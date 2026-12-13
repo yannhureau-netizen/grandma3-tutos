@@ -570,6 +570,8 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <tr><td><code>Tracking</code></td><td>Le cue 4 redevient bleu, comme au cue 2</td></tr>
 <tr><td><code>Cue Only</code></td><td>Le cue 4 garde son rouge : il est écrit dedans</td></tr>
 </tbody></table></div>
+<div class="stop"><p><strong>Avant de supprimer, regarde ton world et ton filtre.</strong> <code>Delete</code> n'enlève que ce à quoi tu as accès. Depuis le world « Contres », <code>Delete Cue 3</code> ne devrait retirer que les contres : le cue reste, avec les autres machines. Pour supprimer le cue entier, passe au world 1 et au filtre 1. Le détail et les sources sont dans le <a href="grandma3-worlds.html#supprimer">tuto worlds et filtres</a>.</p></div>
+<p><code>Store</code> et <code>Update</code> suivent la même règle : ils ne touchent que ce qui passe le world et le filtre (<a href="https://help.malighting.com/grandMA3/2.5/HTML/worldfilter.html">manuel : Worlds and Filters</a>). Si une correction n'est prise qu'à moitié, vérifie ça en premier.</p>
 
 <h3>Renuméroter</h3>
 <p>Dans la Sequence Sheet, sélectionne les numéros au lasso, appuie sur <code>Edit</code>, touche la sélection et tape le nouveau numéro. La renumérotation ne change pas l'ordre des cues (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_renumber.html">manuel : Renumber Cues</a>). Pour déplacer un cue, fais une copie en <code>Status</code>, contrôle-la, puis supprime l'original en <code>Cue Only</code>.</p>
@@ -729,6 +731,10 @@ Store Cue 6 "Final" CueFade 0/1</code></pre>
 <div class="trap"><h3>J'ai stocké dans la mauvaise séquence</h3>
 <p>Sans précision, <code>Store Cue</code> écrit dans la séquence sélectionnée.</p>
 <p><strong>À faire :</strong> <code>Oops</code>, puis nomme-la : <code>Store Sequence 12 Cue 3</code>.</p></div>
+
+<div class="trap"><h3>J'ai supprimé un cue et il est toujours là</h3>
+<p>Un world ou un filtre est actif. Seules les machines ou les valeurs auxquelles tu as accès sont parties.</p>
+<p><strong>À faire :</strong> <code>Oops</code>, puis <code>World 1</code>, <code>Select Filter 1</code>, et recommence.</p></div>
 </section>
 
 <section id="tester">
