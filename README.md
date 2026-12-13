@@ -1,6 +1,6 @@
 # Tutoriels grandMA3
 
-Onze tutoriels en français pour grandMA3 2.5, pensés pour la tournée. Chaque page contient un simulateur pour essayer le principe avant de passer sur la console.
+Douze tutoriels en français pour grandMA3 2.5, pensés pour la tournée. Chaque page contient un simulateur pour essayer le principe avant de passer sur la console.
 
 Les bases de la console sont supposées connues.
 
@@ -14,6 +14,7 @@ Les bases de la console sont supposées connues.
 | [Layouts](grandma3-layouts.html) | Plan de feu, page de jeu, lasso et Selection Grid, images, Web Remote |
 | [MAtricks](grandma3-matricks.html) | Découper une sélection, étaler des valeurs, mélanger, miroir, grille |
 | [Phasers](grandma3-phasers.html) | Créer cinq effets, régler la forme et la phase, tempo, generators |
+| [Bitmap et NDI](grandma3-bitmap.html) | Image ou vidéo sur la grille, canvas, attributs pilotés, Bitmap Control, flux NDI et plan B |
 | [Recipes](grandma3-recipes.html) | Cuisson et modes de Cook, phaser recipes, recipe presets |
 | [Worlds et filtres](grandma3-worlds.html) | Accès aux machines, At Filter, filtres de séquence et de preset, masques, travail à deux |
 | [Timecode](grandma3-timecode.html) | Sources d'horloge, offset, enregistrement des cues, jour du concert |

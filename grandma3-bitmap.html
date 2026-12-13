@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grandMA3 : le bitmap et le NDI pas à pas</title>
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --ink:#1b1638; --soft:#5a5478;
+  --page:#fff; --wash:#f0eff8; --line:#d3d0e6;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --danger:#b3123f;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --code:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#3a22b8}
+:focus-visible{outline:3px solid #e0417c;outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
+h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+p,ul,ol,dl{max-width:70ch}
+p{margin:0 0 1rem}
+li{margin-bottom:.45rem}
+code{font:.88em/1.5 var(--code);background:var(--wash);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-left:5px solid var(--congo);padding:.8rem 1rem;margin:0 0 1rem;max-width:78ch;white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.6 var(--code)}
+pre code{background:none;padding:0;font-size:1em}
+
+.hero a{color:#fff}
+
+.hero{background:var(--congo);color:#fff;padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.hero p{font-size:1.15rem;max-width:46ch}
+.hero .small{font-size:.95rem;color:#d4cef5}
+.rig{background:var(--congo-deep);padding:1.1rem;border-radius:6px}
+.venues{display:flex;gap:.5rem;border:0;padding:0;margin:0 0 .8rem;flex-wrap:wrap}
+.venues legend{padding:0;margin-bottom:.5rem;font-size:.95rem;color:#d4cef5}
+.venues label{position:relative;cursor:pointer}
+.venues input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.venues span{display:block;padding:.5rem 1rem;border:2px solid #7466cc;border-radius:4px;font-weight:600}
+.venues input:checked+span{background:#fff;color:var(--congo);border-color:#fff}
+.venues input:focus-visible+span{outline:3px solid var(--lat);outline-offset:3px}
+.rig svg{display:block;width:100%;height:auto}
+.rig table{color:#fff;font-size:.92rem;margin:.8rem 0 0}
+.rig th,.rig td{border-color:#44339c;padding:.35rem .5rem .35rem 0}
+.rig td:first-child{white-space:nowrap}
+.rig th{color:#d4cef5}
+.rig .small{margin:.7rem 0 0}
+
+.layout{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem);display:grid;grid-template-columns:210px minmax(0,1fr);gap:4rem}
+nav{position:sticky;top:0;align-self:start;padding:3.5rem 0 2rem;max-height:100vh;overflow:auto}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--congo);text-decoration:underline}
+section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+
+.table{overflow-x:auto;margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:3px solid var(--congo);font-weight:700}
+.table table{min-width:600px;font-size:.96rem}
+.stop{border-left:5px solid var(--danger);padding:.2rem 0 .2rem 1rem;max-width:70ch;margin:1.2rem 0 1.5rem}
+.stop strong{color:var(--danger)}
+
+.trap{border-top:1px solid var(--line);padding:1.1rem 0 .4rem;max-width:78ch}
+.trap h3{margin:0 0 .4rem;font-size:1.25rem}
+.trap p{margin:0 0 .6rem}
+
+.check{border-top:5px solid var(--congo);padding-top:1rem;margin:0 0 2.5rem}
+.check h3{margin-top:0}
+.check ul{list-style:none;padding:0}
+.check label{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;padding:.3rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--congo)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+button{font:600 1rem var(--body);background:var(--congo);color:#fff;border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font-size:.95rem}
+
+@media(max-width:900px){
+  .hero-in,.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  nav{position:static;max-height:none;padding:2rem 0 0}
+  nav ol{columns:2;gap:1.5rem}
+  nav li{break-inside:avoid}
+  section{padding-top:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt}
+  .hero{background:none;color:#000;padding:0 0 1rem}
+  .hero-in,.layout{display:block;padding:0}
+  .hero .small{color:#333}
+  .rig,nav,button{display:none}
+  section{padding:1.2rem 0 0}
+  h2,h3{break-after:avoid}
+  pre,.trap,tr,.stop{break-inside:avoid}
+  .table{overflow:visible}.table table{min-width:0}
+  .check{break-before:page;font-size:12pt}
+  .check input:checked+span{text-decoration:none;color:inherit}
+}
+
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.2rem;margin-top:1rem;font-size:.95rem}
+.reglages fieldset{grid-column:1/-1;margin:0}
+.reglages output{font-weight:700}
+.reglages input[type=range]{display:block;width:100%;height:1.6rem;accent-color:var(--face)}
+.reglages .coche{display:flex;gap:.6rem;align-items:center}
+.reglages .coche input{width:1.2rem;height:1.2rem;accent-color:var(--face)}
+@media(max-width:480px){.reglages{grid-template-columns:1fr}}
+.deux{grid-template-columns:1fr;gap:.2rem;margin-top:0}
+#message{color:#fff;font-size:1.02rem;min-height:3.2em;margin:.6rem 0 0}
+.vue{display:grid;grid-template-columns:1fr;gap:.6rem;margin:.2rem 0 .4rem}
+.vue canvas{display:block;width:100%;height:auto;background:#0f0638;border-radius:4px}
+.source{display:flex;align-items:center;gap:.8rem;color:#d4cef5;font-size:.95rem}
+.source canvas{width:96px;flex:none;image-rendering:auto}
+#pause{margin-left:auto;background:#fff;color:var(--congo);padding:.45rem .9rem}
+.trois{grid-template-columns:1fr 1fr 1fr;margin-top:.4rem}
+@media(max-width:480px){.trois{grid-template-columns:1fr;gap:.2rem}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="small"><a href="index.html">Accueil</a> &nbsp; <a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a></p>
+      <h1>Bitmap et NDI, pas à pas</h1>
+      <p>Pose une image ou une vidéo sur tes projecteurs : chaque machine devient un pixel. Avec le NDI, l'image arrive en direct du serveur vidéo.</p>
+      <p class="small">Pour grandMA3 2.5. Ici, 72 washs sont rangés dans la Selection Grid, en six rangs de douze. Le cadre violet est le canvas. Bouge-le et regarde qui reçoit l'image.</p>
+    </div>
+    <div class="rig" id="sim">
+      <fieldset class="venues"><legend>Contenu</legend>
+          <label><input type="radio" name="contenu" value="barre"><span>Barre</span></label>
+          <label><input type="radio" name="contenu" value="nuages" checked><span>Nuages</span></label>
+          <label><input type="radio" name="contenu" value="mire"><span>Mire</span></label>
+      </fieldset>
+      <fieldset class="venues"><legend>Content Mode</legend>
+          <label><input type="radio" name="mode" value="none"><span>None</span></label>
+          <label><input type="radio" name="mode" value="clip" checked><span>Clip</span></label>
+          <label><input type="radio" name="mode" value="wrap"><span>Wrap</span></label>
+      </fieldset>
+      <fieldset class="venues"><legend>Taille du canvas</legend>
+          <label><input type="radio" name="cadre" value="large"><span>Trop large</span></label>
+          <label><input type="radio" name="cadre" value="ajuste" checked><span>Dimensions From Selection</span></label>
+      </fieldset>
+      <div class="vue">
+        <div class="source"><canvas id="vue-media" width="48" height="27" role="img" aria-label="Le média, vu en entier"></canvas><span>Le média</span><button type="button" id="pause">Pause</button></div>
+        <canvas id="vue-grille" width="800" height="400" role="img" aria-label="La Selection Grid : 72 machines et le cadre violet du canvas"></canvas>
+      </div>
+      <div class="reglages trois">
+        <label>X : <output id="o-x"></output><input type="range" id="x" min="-12" max="12" step="1" value="0"></label>
+        <label>Zoom : <output id="o-zoom"></output><input type="range" id="zoom" min="50" max="200" step="10" value="100"></label>
+        <label>Rotate : <output id="o-angle"></output><input type="range" id="angle" min="0" max="90" step="5" value="0"></label>
+      </div>
+      <p class="small" id="message" aria-live="polite"></p>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sommaire">
+  <ol>
+    <li><a href="#comprendre">Comprendre</a></li>
+    <li><a href="#besoin">Bitmap ou phaser ?</a></li>
+    <li><a href="#grille">Ranger les machines</a></li>
+    <li><a href="#media">Préparer le média</a></li>
+    <li><a href="#creer">Créer le bitmap</a></li>
+    <li><a href="#cadrer">Cadrer l'image</a></li>
+    <li><a href="#channels">Ce que l'image pilote</a></li>
+    <li><a href="#jouer">Dans le show</a></li>
+    <li><a href="#controle">Piloter en direct</a></li>
+    <li><a href="#ndi">Le NDI, c'est quoi</a></li>
+    <li><a href="#ndi-reseau">NDI : le réseau</a></li>
+    <li><a href="#ndi-regler">NDI : le régler</a></li>
+    <li><a href="#ndi-show">NDI : la coupure</a></li>
+    <li><a href="#exemples">Huit situations</a></li>
+    <li><a href="#tournee">En tournée</a></li>
+    <li><a href="#depanner">Dépanner</a></li>
+    <li><a href="#tester">À tester en onPC</a></li>
+    <li><a href="#exercice">S'entraîner</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="comprendre">
+<h2>Comprendre</h2>
+<p>Un phaser calcule un mouvement. Un bitmap, lui, <strong>regarde une image</strong>. Il la pose sur ta sélection, et chaque machine prend la valeur du point qu'elle a sous elle. L'image bouge, les machines suivent.</p>
+<p>Trois objets se suivent. Retiens cette chaîne, elle explique presque toutes les pannes :</p>
+<pre>Le média          pool Images, Gobos, Symbols ou Videos (un fichier, ou un flux NDI)
+   → le bitmap      pool Bitmaps : cadrage, attributs pilotés
+      → les machines  une sélection rangée dans la Selection Grid</pre>
+<p>Le lien entre l'image et les machines s'appelle le <strong>canvas</strong>. C'est un cadre, dessiné en violet dans la <code>Selection Grid</code>. L'image est étalée dans ce cadre. Une machine hors du cadre ne reçoit rien (<a href="https://help.malighting.com/grandMA3/2.5/HTML/bitmap.html">manuel : Bitmap</a>).</p>
+
+<h3>Ce que la machine reçoit</h3>
+<ul>
+<li>Elle ne reçoit pas une image. Elle reçoit <strong>un point</strong> : une couleur, un niveau.</li>
+<li>Douze machines sur six rangs font une image de 72 points. Un visage ou un texte y sera illisible. Une vague, une flamme ou un balayage passe très bien.</li>
+<li>Le bitmap n'affiche rien sur un mur LED vidéo. Pour ça, il faut un serveur média.</li>
+</ul>
+<p>Dans le simulateur en haut, mets le contenu sur « Barre » et tourne-la : tu obtiens un balayage en diagonale, sans calculer une seule phase.</p>
+</section>
+
+<section id="besoin">
+<h2>Bitmap ou phaser ?</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Tu veux</th><th scope="col">Prends</th></tr></thead>
+<tbody>
+<tr><td>Une vague régulière, calée sur le tempo</td><td>Un <a href="grandma3-phasers.html">phaser</a></td></tr>
+<tr><td>Une bougie, un scintillement</td><td>Un <a href="grandma3-phasers.html#generators">generator Random</a></td></tr>
+<tr><td>Des nuages, du feu, de l'eau sur une grande surface</td><td>Un bitmap avec une vidéo</td></tr>
+<tr><td>Une forme qui traverse la scène en biais ou en rond</td><td>Un bitmap avec une image ou une vidéo</td></tr>
+<tr><td>Les couleurs du mur LED qui débordent sur les projecteurs</td><td>Un bitmap avec un <a href="#ndi">flux NDI</a></td></tr>
+<tr><td>Huit machines en ligne qui s'allument l'une après l'autre</td><td>Un phaser : plus simple à caler et à corriger</td></tr>
+</tbody></table></div>
+<p>Mon repère : sous une vingtaine de points, le phaser gagne presque toujours. Le bitmap devient intéressant avec des barres à pixels, des matrices ou un mur de wash.</p>
+</section>
+
+<section id="grille">
+<h2>Ranger les machines</h2>
+<p>C'est l'étape qui décide du résultat. Le bitmap ne connaît pas ta scène. Il ne voit que la <code>Selection Grid</code>. Si elle est en ligne, ton image est écrasée sur une ligne.</p>
+
+<h3>À la main</h3>
+<ol>
+<li>Ouvre la fenêtre <code>Selection Grid</code>.</li>
+<li>Place le curseur, puis sélectionne le premier rang :
+<pre><code>Grid 0 / 0
+Fixture 101 Thru 112</code></pre></li>
+<li>Descends d'un rang et recommence :
+<pre><code>Grid 0 / 1
+Fixture 201 Thru 212</code></pre></li>
+<li>Stocke un groupe. Il garde la disposition (<a href="https://help.malighting.com/grandMA3/2.5/HTML/operate_selection.html">manuel : Selection Grid</a>) :
+<pre><code>Store Group 50 "Mur pixel"</code></pre></li>
+</ol>
+<p>Le détail de la grille est dans le <a href="grandma3-matricks.html#grille">tuto MAtricks</a>, et l'ordre des groupes dans le <a href="grandma3-groupes.html#ordre">tuto groupes</a>.</p>
+
+<h3>Depuis la 3D</h3>
+<p>Si ta 3D est juste, la barre d'outils du 3D Viewer peut appliquer la sélection à la grille, vue depuis la caméra. C'est rapide pour un plan irrégulier. Limite signalée par le manuel : cela ne marche pas quand ce sont des sous-machines, des pixels par exemple, qui sont sélectionnées.</p>
+
+<h3>Les machines à plusieurs pixels</h3>
+<p>Sélectionne les machines, puis appuie sur <code>Down</code>. Tu descends d'un niveau : les pixels se placent dans la grille selon leur dessin dans le fixture type. <code>Up</code> te ramène aux machines entières.</p>
+<p>Regarde bien la grille à ce moment. Si une barre de dix pixels n'occupe pas dix cases, l'image sera fausse.</p>
+
+<h3>Les trous comptent</h3>
+<p>Si le contre est à quatre mètres derrière la face, laisse des lignes vides entre les deux. L'image les traverse, et le mouvement garde une vitesse naturelle. Sans trous, elle saute d'un pont à l'autre.</p>
+</section>
+
+<section id="media">
+<h2>Préparer le média</h2>
+<p>Un bitmap accepte une image, un gobo, un symbole ou une vidéo. Pour un premier essai, importe une des trois petites vidéos fournies par MA : tu sauras que le fichier n'est pas en cause.</p>
+
+<h3>Les limites à respecter</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Limite</th><th scope="col">Valeur</th></tr></thead>
+<tbody>
+<tr><td>Définition</td><td>1920 × 1080 au maximum. Une vidéo 8K prévisualisée peut faire planter le système.</td></tr>
+<tr><td>Cadence</td><td>60 images par seconde au maximum, 30 conseillées. Le DMX ne sort pas plus vite.</td></tr>
+<tr><td>Pool Videos</td><td>100 Mo au total</td></tr>
+<tr><td>Pool Images</td><td>100 Mo au total</td></tr>
+<tr><td>Tous les pools de médias</td><td>300 Mo au total</td></tr>
+</tbody></table></div>
+<p>(manuels : <a href="https://help.malighting.com/grandMA3/2.5/HTML/bitmap.html">Bitmap</a>, <a href="https://help.malighting.com/grandMA3/2.5/HTML/videos.html">Videos</a> et <a href="https://help.malighting.com/grandMA3/2.5/HTML/images.html">Images</a>)</p>
+<p>Mon conseil : exporte en petit. Pour 72 machines, une vidéo de 320 × 180 suffit largement. Le fichier est léger, et le show se sauvegarde plus vite.</p>
+
+<h3>Importer une vidéo</h3>
+<ol>
+<li>Copie le fichier dans le dossier <code>gma3_library/media/videos</code>, sur ta clé ou dans onPC.</li>
+<li>Ouvre le pool <code>Videos</code> et fais <code>Edit</code> sur une case vide.</li>
+<li><code>Import</code>. Si besoin, touche <code>Internal</code> dans la barre de titre pour choisir la clé.</li>
+<li>Touche le fichier. Il doit <strong>jouer dans l'aperçu</strong>.</li>
+<li><code>Import</code>, donne un nom, ferme.</li>
+</ol>
+<p>Le manuel ne donne pas de liste de formats. Si l'aperçu reste vide, il y a deux causes possibles : le format n'est pas lu, ou il manque l'accord pour les logiciels tiers. Il se trouve dans <code>Menu</code>, <code>Settings</code>, <code>Software Update</code>, <code>EULA</code>, bouton <code>Third-Party Software</code>.</p>
+
+<h3>Importer une image</h3>
+<p>Même chemin dans le pool <code>Images</code>, avec le dossier <code>gma3_library/media/images</code>. Le bouton <code>Add Alpha</code> rend transparentes les zones noires.</p>
+
+<h3>Le bouton Installed</h3>
+<p>Activé, il garde le lien avec le fichier du dossier. Remplace ce fichier par un autre du même nom, et le show suit. Pratique quand le vidéaste t'envoie une nouvelle version. En échange, le fichier doit être présent sur chaque console : pense-y avant de partir avec ta clé.</p>
+
+<h3>Bien choisir l'image</h3>
+<ul>
+<li><strong>Du contraste.</strong> Une image douce donne un plateau gris.</li>
+<li><strong>De grandes formes.</strong> Un détail plus petit que l'écart entre deux machines saute de l'une à l'autre.</li>
+<li><strong>Du vrai noir.</strong> C'est lui qui éteint les machines.</li>
+<li><strong>Une boucle propre.</strong> Dernière image égale à la première, sinon tout le plateau sursaute.</li>
+</ul>
+</section>
+
+<section id="creer">
+<h2>Créer le bitmap</h2>
+<ol>
+<li>Ajoute la fenêtre : <code>Add Window</code>, onglet <code>Data Pools</code>, <code>Bitmaps</code>.</li>
+<li>Sélectionne le groupe « Mur pixel ». La grille montre ta disposition.</li>
+<li>Fais <code>Edit</code> sur une case vide du pool. L'éditeur s'ouvre, sur l'onglet <code>Config</code>.</li>
+<li>Dans la colonne <code>Content</code>, choisis ton média.</li>
+<li>Touche <code>Dimensions From Selection</code>. Le canvas prend la taille de ta sélection.</li>
+<li>Mets <code>Content Mode</code> sur <code>Clip</code>. L'image remplit le canvas.</li>
+<li>Touche <code>At</code>. Le bitmap s'applique à ta sélection, et le cadre violet apparaît dans la grille.</li>
+<li>Vérifie que le cadre recouvre tes machines. Corrige avec les faders <code>X</code> et <code>Y</code>.</li>
+<li>Ferme et donne un nom.</li>
+</ol>
+<p>La fois suivante, sélectionne le groupe et touche le bitmap dans son pool, ou tape :</p>
+<pre><code>Group 50
+At Bitmap "Nuages"</code></pre>
+<p><code>Revert</code>, dans la barre de titre, annule tout ce que tu as changé depuis l'ouverture de l'éditeur.</p>
+<div class="stop"><p><strong>Avant la 2.5.1.1 :</strong> supprimer un bitmap rangé dans un autre data pool que le premier effaçait <strong>tout le data pool</strong>. C'est corrigé dans la 2.5.1.1 (<a href="https://help.malighting.com/grandMA3/2.5/HTML/rn_bug_fix_version-2-5-1-1.html">notes de version</a>). Si tu n'es pas à jour, garde tes bitmaps dans le data pool 1.</p></div>
+</section>
+
+<section id="cadrer">
+<h2>Cadrer l'image</h2>
+<p>Par défaut, le canvas mesure <strong>64 × 64 cases</strong>. Avec douze machines, tu n'en occupes qu'un coin. C'est la première cause de « ça marche mais je ne vois rien bouger ». D'où <code>Dimensions From Selection</code>, dès le début.</p>
+
+<h3>Content Mode</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Effet</th><th scope="col">Pour</th></tr></thead>
+<tbody>
+<tr><td><code>None</code> (par défaut)</td><td>L'image garde sa taille en pixels. Elle peut n'occuper qu'un petit bout du canvas, ou en dépasser.</td><td>Une image dessinée exactement à la taille de ta grille</td></tr>
+<tr><td><code>Clip</code></td><td>L'image s'étire pour remplir le canvas.</td><td>Presque tout le temps</td></tr>
+<tr><td><code>Wrap</code></td><td>L'image se répète sur tout le canvas.</td><td>Un motif court répété sur une longue ligne de barres</td></tr>
+</tbody></table></div>
+<p>Essaie les trois dans le simulateur, avec le canvas large puis ajusté.</p>
+
+<h3>Les faders</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Fader</th><th scope="col">Ce qu'il change</th></tr></thead>
+<tbody>
+<tr><td><code>X</code>, <code>Y</code></td><td>Déplace le canvas dans la grille</td></tr>
+<tr><td><code>Zoom</code></td><td>Agrandit ou réduit, en gardant les proportions</td></tr>
+<tr><td><code>Aspect</code></td><td>Étire en hauteur seulement</td></tr>
+<tr><td><code>Rotate</code></td><td>Tourne le canvas</td></tr>
+<tr><td><code>R</code>, <code>G</code>, <code>B</code></td><td>Change la couleur du média joué</td></tr>
+</tbody></table></div>
+<p>Chaque fader a son <code>Reset</code>, et <code>Reset All</code> remet tout à zéro. Les mêmes réglages sont sur les encodeurs tant que l'éditeur est ouvert.</p>
+
+<h3>Interpolate et Alpha</h3>
+<ul>
+<li><code>Interpolate</code> adoucit le passage d'une machine à l'autre. Active-le pour des nuages, coupe-le pour des pixels nets.</li>
+<li><code>Alpha</code> tient compte de la transparence du média.</li>
+</ul>
+
+<h3>L'autre sens : adapter la sélection</h3>
+<p><code>Format Selection</code> fait l'inverse de <code>Dimensions From Selection</code> : il étire ta sélection dans la grille pour qu'elle colle au canvas. <code>Auto Format</code> le fait tout seul à chaque nouvelle sélection. C'est utile pour poser un même bitmap sur des groupes de tailles différentes. Attention, il change la place des machines dans la grille : ne restocke pas ton groupe juste après, sauf si c'est voulu.</p>
+</section>
+
+<section id="channels">
+<h2>Choisir ce que l'image pilote</h2>
+<p>L'onglet <code>Channel</code> de l'éditeur liste les attributs commandés. Une ligne par attribut :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Colonne</th><th scope="col">Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>Attribute</code></td><td>L'attribut de la machine : dimmer, couleur, tilt…</td></tr>
+<tr><td><code>Source</code></td><td>Ce qu'on lit dans l'image, par exemple l'intensité du point</td></tr>
+<tr><td><code>Value Low</code></td><td>La valeur donnée quand la source est au minimum</td></tr>
+<tr><td><code>Value High</code></td><td>La valeur donnée quand la source est au maximum</td></tr>
+</tbody></table></div>
+<p>Les notes de la 2.0 citent aussi une colonne <code>Virtual Dimmer</code>. Elle règle le cas des machines LED sans canal de dimmer.</p>
+
+<h3>Trois réglages à connaître</h3>
+<ul>
+<li><strong>Un fond de lumière.</strong> Dimmer, <code>Value Low</code> à 20 : le noir de l'image ne descend plus sous 20 %. Le plateau reste lisible.</li>
+<li><strong>Le dimmer seul.</strong> Garde la ligne du dimmer et enlève celles des couleurs. L'image découpe la lumière, et tes presets de couleur restent maîtres de la teinte.</li>
+<li><strong>Du mouvement.</strong> Ajoute <code>Tilt</code> avec l'intensité comme source et une petite plage. Les zones claires lèvent les faisceaux. Cet exemple est dans le manuel.</li>
+</ul>
+<div class="stop"><p><strong>Attention au tilt :</strong> garde une plage étroite et contrôle les deux bornes une par une. Une image mal cadrée peut envoyer les faisceaux dans le public.</p></div>
+<p>Les attributs qui n'ont pas de ligne restent libres. Tu peux donc poser un preset de position par-dessus un bitmap de couleur.</p>
+</section>
+
+<section id="jouer">
+<h2>Le mettre dans le show</h2>
+
+<h3>Dans un cue</h3>
+<pre><code>Group 50
+At Bitmap "Nuages"
+Store Cue 12 "Pont, nuages"</code></pre>
+<p>Le cue garde le lien vers le bitmap. Dans la Fixture Sheet, les attributs pilotés affichent le bitmap comme source de leur valeur.</p>
+
+<h3>Dans un preset</h3>
+<p>Les notes de la 2.0 parlent de presets <strong>Selective</strong>. C'est logique : la disposition dans la grille compte autant que les machines. Les modes sont dans le <a href="grandma3-presets.html#modes">tuto presets</a>.</p>
+
+<h3>Dans une recipe</h3>
+<p>Depuis la 2.2, la colonne <code>Values</code> d'une ligne accepte un bitmap. Groupe « Mur pixel » plus bitmap « Nuages » : le cue se recuit avec le kit du soir. C'est la méthode que je te conseille en tournée. Voir le <a href="grandma3-recipes.html#creer">tuto recipes</a>.</p>
+
+<h3>Régler la vitesse</h3>
+<p>Une vidéo joue à sa propre vitesse. Dans l'éditeur, <code>SpeedMaster</code> lui attribue un speed master, qui règle alors la lecture. Le manuel ne dit pas à quel tempo la vidéo retrouve sa vitesse d'origine : cherche-le une fois, et note-le.</p>
+<p>Une vidéo n'a pas de temps fort connu de la console. Pour un effet calé sur le tempo, garde un phaser.</p>
+
+<h3>L'arrêter</h3>
+<ul>
+<li><strong>Dans la séquence :</strong> donne une valeur fixe aux <strong>mêmes attributs</strong> dans le cue suivant. Si le bitmap pilote dimmer et couleur, il faut les deux. Sinon la moitié continue à bouger, par <a href="grandma3-cues.html#tracking">tracking</a>.</li>
+<li><strong>À part :</strong> mets le bitmap dans sa propre séquence, sur un executor. <code>Off</code> la coupe.</li>
+<li><strong>En programmation :</strong> <code>ClearAll</code>.</li>
+</ul>
+<p>La vidéo tourne en boucle. Sur le <a href="https://forum.malighting.com/forum/thread/9179-speed-in-bitmaps/">forum MA</a>, un utilisateur cherchait une lecture unique. Il ne signale qu'un contournement : mettre le speed master à zéro au bout du temps voulu.</p>
+
+<h3>Doser le niveau</h3>
+<p>Le bitmap occupe le dimmer. Pour baisser l'ensemble sans toucher à l'image, pense au <a href="grandma3-groupes.html#masters">group master</a>.</p>
+</section>
+
+<section id="controle">
+<h2>Le piloter en direct</h2>
+<p>Les réglages de l'éditeur appartiennent au bitmap. Change le zoom, et tous les cues qui l'utilisent changent. Pour avoir un cadrage <strong>par cue</strong>, il faut une machine de contrôle : le fixture type <strong>Bitmap Control</strong>, de la marque MA Lighting.</p>
+
+<h3>L'installer</h3>
+<ol>
+<li>Dans le <a href="grandma3-patch.html">patch</a>, ajoute une machine <code>Bitmap Control</code>. Donne-lui un FID, 901 par exemple. Elle n'occupe aucun canal DMX.</li>
+<li>Sélectionne tes machines rangées et applique le bitmap.</li>
+<li>Sélectionne la machine de contrôle et applique-lui <strong>le même</strong> bitmap :
+<pre><code>Fixture 901
+At Bitmap "Nuages"</code></pre></li>
+<li>Tourne ses attributs : <code>X</code>, <code>Y</code>, <code>Zoom</code>, <code>R</code>, <code>G</code>, <code>B</code>.</li>
+<li>Stocke ces valeurs dans un cue ou un preset, comme pour n'importe quelle machine.</li>
+</ol>
+<p>L'éditeur du bitmap a aussi un bouton <code>Control Fixture</code>. Il choisit cette machine et active <code>Link Control Fixture</code>.</p>
+
+<h3>Plusieurs médias dans un bitmap</h3>
+<p>Un bitmap peut contenir plusieurs lignes de configuration : nuages, feu, balayage. Une seule joue, celle au fond vert. Deux façons d'en changer :</p>
+<ul>
+<li>à la main : touche la ligne, puis <code>Select Bitmap Config</code> ;</li>
+<li>par cue : l'attribut <code>Config</code> de la machine Bitmap Control.</li>
+</ul>
+<p>La seconde est précieuse. Elle te permet de passer d'un flux NDI à une vidéo de secours avec un simple cue.</p>
+<div class="stop"><p><strong>Une limite :</strong> le manuel cite <code>X</code>, <code>Y</code>, <code>R</code>, <code>G</code>, <code>B</code> et <code>Zoom</code> pour cette machine. Il ne cite ni <code>Rotate</code> ni <code>Aspect</code>. Pour deux angles différents, prépare deux configurations.</p></div>
+</section>
+<section id="ndi">
+<h2>Le NDI, c'est quoi</h2>
+<p>Le NDI transporte une vidéo en direct par le câble réseau. Un ordinateur émet, la console reçoit. Dans le bitmap, rien ne change : à la place du fichier, tu choisis le flux.</p>
+<pre>Serveur média ou ordinateur  (Resolume, MadMapper…)
+   → réseau vidéo
+      → pool Videos, objet réglé sur la source NDI
+         → bitmap
+            → tes machines</pre>
+
+<h3>À quoi ça sert en concert</h3>
+<ul>
+<li><strong>Prolonger le mur LED.</strong> Les washs prennent les couleurs du contenu vidéo, en direct.</li>
+<li><strong>Laisser la main au vidéaste.</strong> Il change de contenu, la lumière suit sans que tu reprogrammes.</li>
+<li><strong>Éviter la limite de 100 Mo.</strong> Les vidéos restent sur le serveur.</li>
+</ul>
+<div class="table"><table>
+<thead><tr><th scope="col"></th><th scope="col">Vidéo importée</th><th scope="col">Flux NDI</th></tr></thead>
+<tbody>
+<tr><td><strong>Dépend de</strong></td><td>Ton show seul</td><td>Un ordinateur, un réseau, un vidéaste</td></tr>
+<tr><td><strong>Contenu</strong></td><td>Fixé à l'avance, 100 Mo en tout</td><td>Libre, modifiable en direct</td></tr>
+<tr><td><strong>Vitesse</strong></td><td>Speed master sur la console</td><td>Réglée à la source</td></tr>
+<tr><td><strong>Retard</strong></td><td>Sans objet</td><td>À mesurer avec ton matériel</td></tr>
+<tr><td><strong>En show</strong></td><td>Le plus sûr</td><td>Prévois toujours un plan B</td></tr>
+</tbody></table></div>
+<p>Si le contenu ne change jamais, importe-le. Le NDI se justifie quand l'image est vivante.</p>
+</section>
+
+<section id="ndi-reseau">
+<h2>NDI : préparer le réseau</h2>
+
+<h3>La règle d'or</h3>
+<p>Le flux doit arriver sur <strong>toutes les stations qui calculent</strong>, et pas seulement sur ta console : chaque console, chaque onPC, chaque Processing Unit de la session (<a href="https://help.malighting.com/grandMA3/2.5/HTML/bitmap.html">manuel : Bitmap</a>). Un modérateur du <a href="https://forum.malighting.com/forum/thread/69753-ndi/">forum MA</a> le répète pour les bitmaps.</p>
+<p>C'est le piège classique. Tu vois l'image sur ton écran, le bitmap est bon, et aucune machine ne s'allume. Les PU, qui calculent une partie des valeurs, n'ont pas le flux.</p>
+
+<h3>Un réseau à part</h3>
+<p>La console reçoit le NDI par n'importe lequel de ses trois ports Ethernet, toujours selon ce modérateur. Garde quand même la vidéo loin du MA-Net :</p>
+<pre>Con1   MA-Net3       consoles, PU, nodes
+Con2   NDI           serveur média, consoles, PU
+Con3   libre, ou Art-Net et sACN</pre>
+<p>Les noms <code>Con1</code> à <code>Con3</code> viennent du menu réseau de la console. La répartition est ma proposition.</p>
+<ol>
+<li>Un switch gigabit réservé à la vidéo, ou un VLAN à part.</li>
+<li>Une plage d'adresses différente de celle du MA-Net, par exemple 192.168.50.x avec le masque 255.255.255.0.</li>
+<li>Une adresse fixe par appareil. Sur console : <code>Menu</code>, <code>Network</code>, <code>My Interfaces</code>, <code>DHCP</code> sur <code>No</code>, puis <code>IP</code> et <code>Mask</code>. En onPC, cela se règle dans l'ordinateur (<a href="https://help.malighting.com/grandMA3/2.5/HTML/network_interface.html">manuel : Interfaces and IP</a>).</li>
+<li>Coupe le wifi des ordinateurs. Avec deux réseaux actifs, le NDI peut partir par le mauvais.</li>
+</ol>
+
+<h3>Combien ça pèse</h3>
+<p>Les débits maximaux donnés par <a href="https://docs.ndi.video/all/getting-started/white-paper/bandwidth/ndi-high-bandwidth-based-on-speedhq2-8bit-4-2-2">la documentation NDI</a> :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Flux</th><th scope="col">Pleine qualité</th><th scope="col">Flux réduit (640 × 360)</th></tr></thead>
+<tbody>
+<tr><td>720p, 50 images</td><td>97 Mbit/s</td><td>66 Mbit/s</td></tr>
+<tr><td>1080p, 50 images</td><td>126 Mbit/s</td><td>66 Mbit/s</td></tr>
+<tr><td>1080p, 60 images</td><td>132 Mbit/s</td><td>66 Mbit/s</td></tr>
+</tbody></table></div>
+<p>Compte un flux <strong>par station qui reçoit</strong>. Une console, un backup et quatre PU en 1080p à 60 images : 6 × 132 = <strong>792 Mbit/s</strong> à la sortie du serveur. Un câble gigabit est presque plein. Avec le flux réduit : 396 Mbit/s.</p>
+<p>MA demande un réseau d'un gigabit pour le MA-Net3, avec 200 Mbit/s réservés en moyenne (<a href="https://help.malighting.com/grandMA3/2.5/HTML/network_design.html">manuel : Network Design</a>). Tu vois pourquoi les deux ne doivent pas partager le même câble.</p>
+
+<h3>Se trouver sur le réseau</h3>
+<p>Les appareils NDI s'annoncent tout seuls, par un système appelé mDNS. Il ne sort pas du réseau local (<a href="https://docs.ndi.video/all/getting-started/white-paper/discovery-and-registration/mdns">documentation NDI : mDNS</a>). Donc :</p>
+<ul>
+<li>source et consoles dans la <strong>même plage d'adresses</strong> ;</li>
+<li>sous Windows, réseau déclaré <strong>Privé</strong>. En Public, la source reste invisible ;</li>
+<li>pare-feu de l'ordinateur ouvert pour le logiciel vidéo.</li>
+</ul>
+</section>
+
+<section id="ndi-regler">
+<h2>NDI : le régler dans la console</h2>
+
+<h3>1. Côté source</h3>
+<ol>
+<li>Sors en <strong>1920 × 1080 au maximum</strong>. Depuis la 2.2, un flux plus grand est <strong>bloqué</strong> : une icône clignote sur l'objet du pool Videos. Réduis la définition, puis relance le flux.</li>
+<li>Reste à 25 ou 30 images par seconde. Au-delà, le DMX ne suit pas.</li>
+<li>Donne au flux un nom clair, « LUMIERE » par exemple.</li>
+<li>Demande au vidéaste une sortie <strong>réservée à la lumière</strong>. Il pourra la simplifier sans toucher à son mur.</li>
+</ol>
+
+<h3>2. Créer l'objet vidéo</h3>
+<ol>
+<li>Pool <code>Videos</code>, <code>Edit</code> sur une case vide.</li>
+<li>Touche <code>Source</code>, puis <code>NDI</code>.</li>
+<li>Touche <code>Select Source</code> et choisis le flux. Liste vide : la console ne voit aucune source sur le réseau.</li>
+<li>Choisis la bande passante : <code>Lowest</code> ou <code>Highest</code>.</li>
+<li>L'image doit bouger dans l'aperçu. Nomme l'objet et ferme (<a href="https://help.malighting.com/grandMA3/2.5/HTML/videos.html">manuel : Videos</a>).</li>
+</ol>
+<p>Mon conseil : commence par <code>Lowest</code>. Il demande sans doute le flux réduit du NDI, en 640 × 360 : c'est déjà bien plus que ton nombre de machines. Passe en <code>Highest</code> seulement si tu vois une différence sur le plateau.</p>
+
+<h3>3. L'utiliser dans le bitmap</h3>
+<p>Ouvre ton bitmap, colonne <code>Content</code>, et choisis cet objet vidéo. Le reste est identique : <code>Dimensions From Selection</code>, <code>Clip</code>, <code>At</code>.</p>
+
+<h3>4. Vérifier sur toute la session</h3>
+<ol>
+<li>Ouvre le pool <code>Videos</code> sur <strong>chaque</strong> console et onPC : l'image bouge-t-elle partout ?</li>
+<li>Regarde les <strong>vraies machines</strong>, y compris celles qui sortent par les PU.</li>
+<li>Débranche une station et rebranche-la. Note le temps de retour.</li>
+</ol>
+
+<h3>L'accord Third-Party Software</h3>
+<p>Les sources ne disent pas toutes la même chose. Les notes de la 2.0 indiquent qu'il n'est plus nécessaire pour le NDI. Le manuel 2.5 ne le demande que pour certains formats de vidéo. Sur le forum, des utilisateurs l'activent encore pour le NDI. Si ton image ne vient pas, l'activer est un essai simple.</p>
+
+<h3>Prends une version récente</h3>
+<p>La 2.5 corrige plusieurs bugs qui touchent ce sujet en session (<a href="https://help.malighting.com/grandMA3/2.5/HTML/rn_bugfixes-2-5.html">notes de version 2.5</a>) :</p>
+<ul>
+<li>la source NDI choisie n'était pas transmise aux autres stations ;</li>
+<li>les bitmaps ne marchaient parfois plus après un changement de show ;</li>
+<li>des nodes pouvaient planter quand un bitmap était utilisé.</li>
+</ul>
+</section>
+
+<section id="ndi-show">
+<h2>NDI : survivre à la coupure</h2>
+<p>Un ordinateur redémarre, un câble sort, le vidéaste ferme son logiciel. Le manuel ne dit pas ce que fait le bitmap quand le flux s'arrête. Pars du principe que tu ne peux pas compter dessus, et prépare la suite.</p>
+
+<h3>Plan B dans le même bitmap</h3>
+<ol>
+<li>Ajoute une deuxième configuration, avec une petite vidéo <strong>importée</strong> dans les mêmes couleurs.</li>
+<li>Patche une machine Bitmap Control et lie-la au bitmap (<a href="#controle">voir plus haut</a>).</li>
+<li>Crée deux presets sur cette machine : « NDI » avec la première configuration, « Secours » avec la seconde.</li>
+<li>Mets « Secours » sur une touche, dans une séquence à part.</li>
+</ol>
+
+<h3>Plan C sans image</h3>
+<p>Garde un cue avec de simples presets de couleur et un dimmer fixe, sur la même touche que tes autres secours. Il ne dépend ni du réseau, ni du média.</p>
+
+<h3>Garder une image du flux</h3>
+<p>La console peut photographier un flux NDI et le ranger dans le pool d'images :</p>
+<pre><code>Store Image 3.13 /NDI=0</code></pre>
+<p><code>0</code> désigne le premier flux, et <code>3</code> le pool Images (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ok_ndi.html">manuel : /NDI</a>). Utilise cette photo comme contenu de secours : les couleurs seront proches de la vidéo. Avant la 2.5, le rouge et le bleu étaient inversés sur ces photos.</p>
+
+<h3>La feuille à remplir avec le vidéaste</h3>
+<ul>
+<li>Nom exact du flux, et nom de l'ordinateur</li>
+<li>Définition et cadence</li>
+<li>Adresses IP, masque, numéro de switch ou de VLAN</li>
+<li>Contenu envoyé avant le show, entre les titres et à la fin</li>
+<li>Qui prévient qui avant un redémarrage</li>
+</ul>
+</section>
+
+<section id="exemples">
+<h2>Huit situations</h2>
+<p>Les valeurs sont des points de départ que je te propose. Ajuste à l'œil.</p>
+
+<h3>1. Nuages lents sur un cyclo LED</h3>
+<p>Vidéo de nuages en gris. Garde seulement le dimmer, <code>Value Low</code> à 40, <code>Interpolate</code> actif. La couleur vient d'un preset bleu. Change le preset : le ciel change d'heure.</p>
+
+<h3>2. Feu sur des barres au sol</h3>
+<p>Vidéo de flammes, dimmer et couleur pilotés. Sélectionne les pixels avec <code>Down</code>. Pousse un peu <code>R</code> si les flammes tirent vers le jaune.</p>
+
+<h3>3. Balayage en diagonale</h3>
+<p>Une vidéo d'une barre blanche qui traverse, en <code>Clip</code>, avec <code>Rotate</code>. Dimmer seul. Une seconde configuration avec l'angle opposé te donne le retour.</p>
+
+<h3>4. Le logo qui apparaît</h3>
+<p>Il faut beaucoup de points : compte au moins une quinzaine de rangs de pixels pour une lettre lisible. En dessous, choisis une forme simple, un cercle ou une croix.</p>
+
+<h3>5. Le mur LED déborde sur les washs</h3>
+<p>Flux NDI, bande passante <code>Lowest</code>, couleur pilotée, dimmer laissé à tes cues. La vidéo donne la teinte, et toi tu gardes le niveau.</p>
+
+<h3>6. Une vague sur le pont entier</h3>
+<p>Image d'un dégradé blanc vers noir, plus large que la grille. Ajoute une machine Bitmap Control et stocke deux cues, avec <code>X</code> à gauche puis à droite. Le fondu entre les deux devrait déplacer la vague.</p>
+
+<h3>7. Faisceaux qui respirent</h3>
+<p>Vidéo de nuages, une ligne <code>Tilt</code> avec dix degrés d'écart, pas de dimmer. Pars d'une position haute, au-dessus du public.</p>
+
+<h3>8. Guirlandes et lampes à filament</h3>
+<p>Dimmer seul, vidéo de points lumineux, <code>Value Low</code> à 10 pour garder les filaments tièdes. Coupe <code>Interpolate</code> si tu veux des points nets.</p>
+</section>
+
+<section id="tournee">
+<h2>En tournée</h2>
+<p>Le bitmap voyage bien si tu sépares ce qui change de ce qui reste :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Change chaque soir</th><th scope="col">Reste</th></tr></thead>
+<tbody>
+<tr><td>Le groupe et sa grille</td><td>Le média</td></tr>
+<tr><td>La taille du canvas</td><td>Les attributs pilotés</td></tr>
+<tr><td>Les adresses et câbles NDI</td><td>Le nom du flux et les recipes</td></tr>
+</tbody></table></div>
+<ol>
+<li>Refais le groupe « Mur pixel » avec les machines de la salle, rangées dans la grille.</li>
+<li>Sélectionne-le, ouvre le bitmap et touche <code>Dimensions From Selection</code>. Fais-le pour <strong>chaque</strong> configuration : l'ordre agit sur celle qui est choisie.</li>
+<li>Recuis les cues qui utilisent une recipe.</li>
+<li>Teste avec une image simple : moitié gauche rouge, moitié droite bleue, haut plus clair. Tu vois tout de suite un rang inversé.</li>
+</ol>
+<p>Garde cette mire dans ton show. Elle te fera gagner du temps dans chaque salle.</p>
+
+<h3>Avant l'ouverture des portes</h3>
+<ul>
+<li>Le flux NDI arrive sur toutes les stations.</li>
+<li>Le plan B a été joué une fois, sur les vraies machines.</li>
+<li>Le vidéaste sait que la lumière dépend de lui.</li>
+<li>Aucun contenu ne clignote vite sur tout le plateau, pour les personnes photosensibles.</li>
+</ul>
+</section>
+
+<section id="depanner">
+<h2>Dépanner</h2>
+
+<div class="trap"><h3>Rien ne s'allume</h3>
+<p>Remonte la chaîne : le média, puis le bitmap, puis les machines.</p>
+<p><strong>À faire :</strong> vérifie que le média joue dans son pool. Ouvre la grille : le cadre violet recouvre-t-il les machines ? Puis remplace le contenu par une image toute blanche.</p></div>
+
+<div class="trap"><h3>Toutes les machines font la même chose</h3>
+<p>Le canvas est trop grand pour ta sélection. Elles lisent toutes le même coin de l'image.</p>
+<p><strong>À faire :</strong> <code>Dimensions From Selection</code>, puis <code>Clip</code>.</p></div>
+
+<div class="trap"><h3>L'image est écrasée ou mélangée</h3>
+<p>Les machines ne sont pas rangées dans la grille comme sur scène.</p>
+<p><strong>À faire :</strong> refais la grille et restocke le groupe. Contrôle avec la mire rouge et bleue.</p></div>
+
+<div class="trap"><h3>Seule une partie de la barre réagit</h3>
+<p>Tu as sélectionné les machines entières, et non leurs pixels. Ou le cadre s'arrête avant la fin.</p>
+<p><strong>À faire :</strong> <code>Down</code>, regarde la grille, puis <code>Dimensions From Selection</code>.</p></div>
+
+<div class="trap"><h3>Le cue suivant ne coupe pas tout</h3>
+<p>Un attribut piloté par le bitmap n'a pas reçu de nouvelle valeur.</p>
+<p><strong>À faire :</strong> lis la liste de l'onglet <code>Channel</code>, et donne une valeur à chacun de ces attributs.</p></div>
+
+<div class="trap"><h3>J'ai changé un cue, et les autres ont bougé</h3>
+<p>Tu as modifié le bitmap lui-même.</p>
+<p><strong>À faire :</strong> <code>Oops</code>, puis passe par une machine Bitmap Control, ou duplique le bitmap.</p></div>
+
+<div class="trap"><h3>La vidéo ne s'affiche pas dans l'aperçu</h3>
+<p>Format non lu, ou accord manquant pour les logiciels tiers.</p>
+<p><strong>À faire :</strong> active <code>Third-Party Software</code>, réessaie, puis exporte dans un autre format.</p></div>
+
+<div class="trap"><h3>NDI : la liste des sources est vide</h3>
+<p>La console ne voit pas la source.</p>
+<p><strong>À faire :</strong> vérifie le câble et la lumière du port, puis la plage d'adresses et le masque. Sous Windows, passe le réseau en Privé et contrôle le pare-feu. Coupe le wifi.</p></div>
+
+<div class="trap"><h3>NDI : une icône clignote sur la vidéo</h3>
+<p>Le flux dépasse 1920 × 1080. Il est bloqué.</p>
+<p><strong>À faire :</strong> réduis la définition à la source, puis relance le flux.</p></div>
+
+<div class="trap"><h3>NDI : je vois l'image, mais les machines restent noires</h3>
+<p>Une station qui calcule ne reçoit pas le flux, souvent une PU.</p>
+<p><strong>À faire :</strong> mets un fichier à la place du NDI. S'il sort, le bitmap est bon : le problème est le réseau. Relie chaque PU au réseau vidéo.</p></div>
+
+<div class="trap"><h3>NDI : la source est dans la liste, mais l'image ne vient jamais</h3>
+<p>Le cas existe sur le <a href="https://forum.malighting.com/forum/thread/69753-ndi/">forum MA</a>, en août 2026, sur deux consoles de location en 2.4.2.2. Un onPC du même réseau affichait l'image. Je n'y ai trouvé aucune solution.</p>
+<p><strong>À faire :</strong> essaie <code>Lowest</code>, un câble direct, une mire NDI, l'accord Third-Party, puis une mise à jour. Si rien ne vient, joue le plan B et préviens le support MA.</p></div>
+
+<div class="trap"><h3>NDI : l'image saccade</h3>
+<p>Le réseau est plein, ou partagé avec autre chose.</p>
+<p><strong>À faire :</strong> passe en <code>Lowest</code>, baisse la cadence, et sors la vidéo du switch MA-Net.</p></div>
+</section>
+
+<section id="tester">
+<h2>À tester en onPC</h2>
+<p>Ces points ne sont pas détaillés dans le manuel, ou viennent de mon raisonnement :</p>
+<ul>
+<li>Les formats de vidéo lus par ta version. Fais un fichier court par format et garde la liste.</li>
+<li>Le choix complet de la colonne <code>Source</code>, et les lignes déjà présentes dans un bitmap neuf.</li>
+<li>Le fondu d'un cue vers un bitmap, et d'un bitmap vers un autre.</li>
+<li>Le fondu entre deux valeurs de <code>X</code> sur la machine Bitmap Control (situation 6).</li>
+<li>Le tempo du speed master qui redonne la vitesse d'origine de la vidéo.</li>
+<li>Le départ de la vidéo : repart-elle du début à chaque lancement du cue ?</li>
+<li>Une vidéo <code>Installed</code> sur une console qui n'a pas le fichier.</li>
+<li>Le comportement quand le flux NDI s'arrête : noir, dernière image, ou autre chose ?</li>
+<li>Le retard entre le mur LED et les machines, avec ton réseau. Filme les deux au téléphone, en ralenti.</li>
+</ul>
+</section>
+
+<section id="exercice">
+<h2>S'entraîner</h2>
+<p>Environ une heure et demie en onPC, avec 72 washs LED en six rangs de douze, et les pools Bitmaps et Videos à l'écran. Pour la partie NDI, il faut un second ordinateur avec un logiciel qui émet en NDI.</p>
+<div class="check"><h3>Bitmap</h3><ul>
+<li>Ranger les 72 machines dans la grille et stocker le groupe</li>
+<li>Importer une vidéo et la voir jouer dans l'aperçu</li>
+<li>Créer un bitmap et repérer le cadre violet</li>
+<li>Comparer None, Clip et Wrap</li>
+<li>Toucher Dimensions From Selection et noter la taille obtenue</li>
+<li>Retirer les couleurs et garder seulement le dimmer</li>
+<li>Mettre Value Low à 20 et regarder les zones noires</li>
+<li>Stocker un cue, puis l'arrêter avec des valeurs fixes</li>
+<li>Utiliser le bitmap dans une ligne de recipe</li>
+<li>Attribuer un speed master et chercher la vitesse d'origine</li>
+<li>Patcher une machine Bitmap Control et stocker deux cadrages</li>
+<li>Changer de configuration avec l'attribut Config</li>
+<li>Créer la mire rouge et bleue, et la garder</li>
+</ul></div>
+<div class="check"><h3>NDI</h3><ul>
+<li>Régler les adresses et voir la source dans la liste</li>
+<li>Créer un objet vidéo NDI et le mettre dans un bitmap</li>
+<li>Comparer Lowest et Highest sur les machines</li>
+<li>Envoyer un flux trop grand et repérer l'icône</li>
+<li>Photographier le flux avec Store Image</li>
+<li>Couper la source et noter ce que font les machines</li>
+<li>Passer sur la vidéo de secours avec une seule touche</li>
+</ul></div>
+<p><button type="button" id="reset">Tout décocher</button></p>
+</section>
+
+<footer>
+<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a></p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/bitmap.html">manuel grandMA3 2.5</a>, la <a href="https://docs.ndi.video/all/getting-started/white-paper">documentation NDI</a> et le forum MA. Les procédures n'ont pas été testées sur console.</p>
+</footer>
+</main>
+</div>
+
+<script>
+// Bloc isolé : les noms ne débordent pas sur le script commun plus bas.
+{
+  const $ = id => document.getElementById(id);
+  const G = {w:20, h:10}, SEL = {x:4, y:2, w:12, h:6}, MEDIA = {w:8, h:4};
+  const CANVAS = {large:[20,10], ajuste:[12,6]};
+  const mod = (a, n) => (a % n + n) % n;
+
+  // Où la case (x, y) de la grille tombe dans le média : [u, v] de 0 à 1, ou null si elle ne reçoit rien.
+  const point = (x, y, r) => {
+    const [W, H] = CANVAS[r.cadre], a = -r.angle*Math.PI/180;
+    const dx = x+.5-G.w/2-r.x, dy = y+.5-G.h/2;
+    const cx = (dx*Math.cos(a)-dy*Math.sin(a))/r.zoom + W/2, cy = (dx*Math.sin(a)+dy*Math.cos(a))/r.zoom + H/2;
+    if (cx < 0 || cy < 0 || cx >= W || cy >= H) return null;
+    if (r.mode === "clip") return [cx/W, cy/H];
+    if (r.mode === "wrap") return [mod(cx, MEDIA.w)/MEDIA.w, mod(cy, MEDIA.h)/MEDIA.h];
+    const mx = cx-(W-MEDIA.w)/2, my = cy-(H-MEDIA.h)/2;
+    return mx < 0 || my < 0 || mx >= MEDIA.w || my >= MEDIA.h ? null : [mx/MEDIA.w, my/MEDIA.h];
+  };
+  const machines = Array.from({length:SEL.w*SEL.h}, (_, i) => [SEL.x+i%SEL.w, SEL.y+Math.floor(i/SEL.w)]);
+  const compte = r => machines.filter(([x, y]) => point(x, y, r)).length;
+  const neutre = {cadre:"ajuste", mode:"clip", x:0, zoom:1, angle:0};
+  console.assert(compte(neutre)===72 && compte({...neutre, mode:"none"})===32 && compte({...neutre, mode:"wrap"})===72
+    && compte({...neutre, x:6})===36 && compte({...neutre, cadre:"large"})===72, "cadrage du bitmap");
+
+  // Les contenus rendent [rouge, vert, bleu] de 0 à 1.
+  const CONTENUS = {
+    barre: (u, v, t) => { const d = Math.abs(mod(u-t*.35, 1)-.5), n = Math.max(0, 1-d*6); return [n, n, n]; },
+    nuages: (u, v, t) => { const n = Math.min(1, Math.max(.06, .5+.32*Math.sin(u*7+t*.7+Math.sin(v*4+t*.4))+.3*Math.cos(v*6-t*.5+u*3))); return [n*.35, n*.7, n]; },
+    mire: (u, v) => { const n = v < .5 ? 1 : .4; return u < .5 ? [n, .1*n, .15*n] : [.12*n, .35*n, n]; }
+  };
+  const css = c => `rgb(${c.map(n => Math.round(n*255)).join()})`;
+  const toile = $("vue-grille"), c = toile.getContext("2d"), vue = $("vue-media"), m = vue.getContext("2d"), P = 40;
+  const choix = nom => document.querySelector(`[name=${nom}]:checked`).value;
+  const lire = () => ({cadre:choix("cadre"), mode:choix("mode"), x:+$("x").value, zoom:+$("zoom").value/100, angle:+$("angle").value});
+
+  let t = 1.6, joue = !matchMedia("(prefers-reduced-motion:reduce)").matches, avant = 0;
+  const dessiner = () => {
+    const r = lire(), f = CONTENUS[choix("contenu")];
+    for (let y=0; y<27; y++) for (let x=0; x<48; x++) { m.fillStyle = css(f((x+.5)/48, (y+.5)/27, t)); m.fillRect(x, y, 1, 1); }
+    c.clearRect(0, 0, toile.width, toile.height);
+    c.strokeStyle = "#2f2080"; c.lineWidth = 1;
+    for (let x=0; x<=G.w; x++) { c.beginPath(); c.moveTo(x*P, 0); c.lineTo(x*P, G.h*P); c.stroke(); }
+    for (let y=0; y<=G.h; y++) { c.beginPath(); c.moveTo(0, y*P); c.lineTo(G.w*P, y*P); c.stroke(); }
+    for (const [x, y] of machines) {
+      const p = point(x, y, r);
+      c.beginPath(); c.arc((x+.5)*P, (y+.5)*P, P*.38, 0, 7);
+      c.fillStyle = p ? css(f(...p, t)) : "#0a0426"; c.fill();
+      c.strokeStyle = p ? "#8f83d6" : "#54479c"; c.lineWidth = 2; c.stroke();
+    }
+    const [W, H] = CANVAS[r.cadre];
+    c.save(); c.translate((G.w/2+r.x)*P, G.h/2*P); c.rotate(r.angle*Math.PI/180); c.scale(r.zoom, r.zoom);
+    c.strokeStyle = "#e58bff"; c.lineWidth = 6/r.zoom; c.strokeRect(-W*P/2+3, -H*P/2+3, W*P-6, H*P-6); c.restore();
+  };
+  const dire = () => {
+    const r = lire(), n = compte(r);
+    $("o-x").textContent = r.x; $("o-zoom").textContent = `${Math.round(r.zoom*100)} %`; $("o-angle").textContent = `${r.angle}°`;
+    $("message").textContent = `${n} machines sur 72 reçoivent l'image. ` + (
+      n === 0 ? "Le cadre violet est ailleurs : rien ne sort."
+      : r.mode === "none" && n < 72 ? "Avec None, l'image garde sa petite taille. Les autres machines restent noires."
+      : r.mode === "wrap" ? "Avec Wrap, l'image se répète dans le cadre."
+      : n < 72 ? "Les autres sont hors du cadre violet."
+      : r.cadre === "large" || r.zoom !== 1 || r.x || r.angle ? "Mais le cadre déborde : les bords de l'image tombent à côté."
+      : "Le cadre colle à la sélection : toute l'image est utilisée.");
+  };
+  const bouton = () => { $("pause").textContent = joue ? "Pause" : "Lecture"; };
+  const boucle = h => { if (!joue) return; t += Math.min(.1, (h-avant)/1000); avant = h; dessiner(); requestAnimationFrame(boucle); };
+  const lancer = () => { avant = performance.now(); requestAnimationFrame(boucle); };
+  $("pause").addEventListener("click", () => { joue = !joue; bouton(); if (joue) lancer(); });
+  $("sim").addEventListener("input", () => { dire(); dessiner(); });
+  bouton(); dire(); dessiner(); if (joue) lancer();
+}
+
+// Le stockage peut être bloqué (navigation privée) : les cases marchent quand même.
+const CLE = "ma3-bitmap-checks";
+let faits = [];
+try { faits = JSON.parse(localStorage.getItem(CLE)) || []; } catch {}
+const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch {} };
+const cases = [...document.querySelectorAll(".check li")].map(li=>{
+  const texte = li.textContent, label = document.createElement("label"),
+        box = document.createElement("input"), span = document.createElement("span");
+  box.type = "checkbox"; box.checked = faits.includes(texte); span.textContent = texte;
+  box.addEventListener("change",()=>{ faits = faits.filter(t=>t!==texte); if(box.checked) faits.push(texte); sauve(); });
+  label.append(box,span); li.replaceChildren(label);
+  return box;
+});
+document.getElementById("reset").addEventListener("click",()=>{ cases.forEach(b=>b.checked=false); faits=[]; sauve(); });
+</script>
+</body>
+</html>
