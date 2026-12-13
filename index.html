@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutos grandMA3 en français</title>
+<meta name="description" content="Sept tutos grandMA3 2.5 en français, avec simulateurs : presets, cues, MAtricks, phasers, recipes, timecode et préparation de tournée.">
+<meta property="og:title" content="Tutos grandMA3 en français">
+<meta property="og:description" content="Sept tutos avec simulateurs, des presets au show de tournée.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#170b50">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2321126b'/%3E%3Cpath d='M13 7h6l8 19H5z' fill='%23ffc95c'/%3E%3C/svg%3E">
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --trait:#44339c; --doux:#d4cef5;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--congo-deep)}
+body{margin:0;color:#fff;font:17px/1.5 var(--body)}
+a{color:#fff}
+:focus-visible{outline:3px solid var(--lat);outline-offset:3px}
+.bord{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem)}
+
+.scene{position:relative;background:var(--congo);min-height:clamp(330px,50vh,480px);display:flex;align-items:flex-end;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.titre{position:relative;width:100%;padding-top:9rem;padding-bottom:1.4rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;align-items:end}
+h1{font:800 clamp(2.4rem,6.2vw,4.8rem)/.98 var(--head);margin:0 0 .7rem;max-width:13ch;text-wrap:balance}
+.titre p{margin:0;max-width:52ch;font-size:1.08rem}
+button{font:800 1.7rem/1 var(--head);color:var(--congo-deep);background:var(--sol);border:0;border-radius:8px;width:6.2rem;height:6.2rem;cursor:pointer;box-shadow:0 7px 0 #3f9e67}
+button:active{transform:translateY(5px);box-shadow:0 2px 0 #3f9e67}
+.titre .encours{grid-column:1/-1;border-top:1px solid #7466cc;padding-top:.7rem;max-width:none;color:var(--doux);font-size:1rem}
+
+ol{list-style:none;margin:0;padding:.8rem 0 2rem}
+li a{display:grid;grid-template-columns:2.6rem 17.5rem minmax(0,1fr) auto;gap:0 1.2rem;align-items:baseline;padding:.7rem 1rem;border-bottom:1px solid var(--trait);text-decoration:none;border-radius:4px}
+li .no{font:700 1.5rem/1 var(--head);color:var(--teinte)}
+li strong{font:700 1.5rem/1.15 var(--head)}
+li .quoi{color:var(--doux)}
+li .faits{color:var(--sol);font-size:.92rem;white-space:nowrap}
+li.actif a{background:var(--congo);box-shadow:inset 0 0 0 3px var(--sol)}
+footer{color:var(--doux);font-size:.95rem;padding-bottom:3rem}
+footer p{max-width:70ch;margin:0 0 .6rem}
+
+@media(max-width:760px){
+  .titre{padding-top:8rem}
+  button{width:4.8rem;height:4.8rem;font-size:1.35rem}
+  .titre p{font-size:1rem}
+  li a{grid-template-columns:2rem minmax(0,1fr);padding:.9rem .8rem}
+  li .quoi,li .faits{grid-column:2}
+}
+@media print{canvas,button,.encours{display:none}.scene{min-height:0}.titre{padding-top:0}body,a,li .quoi,li .no,footer{color:#000}.scene,li.actif a,html{background:none}li.actif a{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="scene" id="scene">
+  <canvas id="faisceaux" aria-hidden="true"></canvas>
+  <div class="bord titre">
+    <div>
+      <h1>La grandMA3, cue par cue</h1>
+      <p>Sept tutos en français, avec un simulateur dans chacun. Pars du premier, ou va droit à ce qui te manque.</p>
+    </div>
+    <button type="button" id="go" aria-label="Go+, aperçu du tuto suivant">Go+</button>
+    <p class="encours" id="encours" aria-live="polite"></p>
+  </div>
+</header>
+
+<main class="bord">
+  <ol id="cues">
+    <li style="--teinte:var(--face)"><a href="grandma3-presets.html"><span class="no">1</span><strong>Presets</strong><span class="quoi">Nommer tes valeurs une fois, les corriger partout</span></a></li>
+    <li style="--teinte:var(--lat)"><a href="grandma3-cues.html"><span class="no">2</span><strong>Cues et séquences</strong><span class="quoi">Comprendre le tracking, modifier un cue sans casser la suite</span></a></li>
+    <li style="--teinte:var(--sol)"><a href="grandma3-matricks.html"><span class="no">3</span><strong>MAtricks</strong><span class="quoi">Un sur deux, par paires, en miroir&nbsp;: découper une sélection</span></a></li>
+    <li style="--teinte:var(--contre)"><a href="grandma3-phasers.html"><span class="no">4</span><strong>Phasers</strong><span class="quoi">Créer des effets, les décaler, les caler sur le tempo</span></a></li>
+    <li style="--teinte:var(--face)"><a href="grandma3-recipes.html"><span class="no">5</span><strong>Recipes</strong><span class="quoi">Décrire un résultat, et le recuire quand le kit change</span></a></li>
+    <li style="--teinte:var(--lat)"><a href="grandma3-timecode.html"><span class="no">6</span><strong>Timecode</strong><span class="quoi">Laisser la musique lancer les cues, et garder un plan B</span></a></li>
+    <li style="--teinte:var(--sol)"><a href="grandma3-tournee.html"><span class="no">7</span><strong>Un show, toutes les salles</strong><span class="quoi">Tout réunir pour partir en tournée, avec les checklists</span></a></li>
+  </ol>
+</main>
+
+<footer class="bord">
+  <p>Pour grandMA3 2.5, d'après le <a href="https://help.malighting.com/grandMA3/2.5/">manuel officiel</a>. Les procédures n'ont pas été testées sur console : essaie-les en onPC avant un show.</p>
+  <p>Tes cases cochées restent dans ton navigateur. Site indépendant, sans lien avec MA Lighting.</p>
+</footer>
+
+<script>
+const N = 8, JAUNE = [255,201,92], BLEU = [99,203,255], ROSE = [255,134,176], VERT = [134,238,176];
+// Un tableau par tuto. i : numéro de la lyre, t : secondes. Rend [visée de 0 à 1, niveau, couleur].
+const place = i => (i+.5)/N;
+const tableaux = [
+  {texte:"toutes les lyres visent le même preset « Chant ».", f:() => [.62, 1, JAUNE]},
+  {texte:"quatre lyres changent, les autres gardent leur état.", f:i => i<4 ? [place(i), .55, BLEU] : [place(i)-.22, 1, ROSE]},
+  {texte:"une lyre sur deux.", f:i => [place(i), i%2 ? .05 : 1, VERT]},
+  {texte:"le même mouvement, décalé d'une lyre à l'autre.", bouge:true, f:(i,t) => [place(i)+.13*Math.sin(t*1.7-i*Math.PI/4), 1, BLEU]},
+  {texte:"deux groupes, un preset chacun.", f:i => i<2||i>5 ? [1-place(i), .8, BLEU] : [place(i), 1, JAUNE]},
+  {texte:"un départ à chaque temps, à 120 BPM.", bouge:true, f:(i,t) => [place(i), Math.max(.06, 1-((t*2-i)%N+N)%N/3), ROSE]},
+  {texte:"le même show, ouvert sur toute la salle.", f:i => [place(i)+(place(i)-.5)*.75, 1, [BLEU,ROSE,JAUNE,VERT][i%4]]}
+];
+console.assert(tableaux.length===document.querySelectorAll("#cues li").length, "un tableau par tuto");
+
+const $ = id => document.getElementById(id), toile = $("faisceaux"), ctx = toile.getContext("2d");
+const lignes = [...document.querySelectorAll("#cues li")], calme = matchMedia("(prefers-reduced-motion:reduce)");
+let actif = 0, L, H, image = 0, avant = 0;
+const lyres = Array.from({length:N}, (_,i) => [place(i), 0, JAUNE]);
+
+const dessine = () => {
+  ctx.clearRect(0,0,L,H);
+  const haut = 46, fond = H*1.02, r = Math.min(L/N*.42, 40);
+  ctx.globalCompositeOperation = "lighter";
+  lyres.forEach(([vise,niveau,c],i) => {
+    const x = place(i)*L, bas = vise*L, large = r*1.15, rgb = c.map(Math.round).join();
+    const g = ctx.createLinearGradient(x,haut,bas,fond);
+    g.addColorStop(0,`rgba(${rgb},${.85*niveau})`); g.addColorStop(.45,`rgba(${rgb},${.26*niveau})`); g.addColorStop(1,`rgba(${rgb},${.03*niveau})`);
+    ctx.fillStyle = g; ctx.beginPath();
+    ctx.moveTo(x-5,haut); ctx.lineTo(x+5,haut); ctx.lineTo(bas+large,fond); ctx.lineTo(bas-large,fond); ctx.fill();
+  });
+  ctx.globalCompositeOperation = "source-over";
+  // Le pont, puis les lyres tournées vers leur visée.
+  ctx.strokeStyle = "#7466cc"; ctx.lineWidth = 2; ctx.beginPath();
+  ctx.moveTo(0,8); ctx.lineTo(L,8); ctx.moveTo(0,24); ctx.lineTo(L,24);
+  for (let x=0; x<L; x+=32) { ctx.moveTo(x,24); ctx.lineTo(x+16,8); ctx.lineTo(x+32,24); }
+  ctx.stroke();
+  lyres.forEach(([vise,niveau,c],i) => {
+    const x = place(i)*L;
+    ctx.save(); ctx.translate(x,38); ctx.fillStyle = "#0d0533";
+    ctx.fillRect(-13,-14,26,9); ctx.rotate(Math.atan2(x-vise*L, fond-38));
+    ctx.fillRect(-10,-9,20,24); ctx.fillStyle = `rgba(${c.map(Math.round).join()},${Math.max(.15,niveau)})`;
+    ctx.fillRect(-8,13,16,5); ctx.restore();
+  });
+};
+const anime = ms => {
+  const dt = Math.min(.05,(ms-avant)/1000), k = calme.matches ? 1 : 1-Math.exp(-dt*7), vers = (a,b) => a+(b-a)*k;
+  avant = ms;
+  let ecart = 0;
+  lyres.forEach((l,i) => {
+    const [x,n,c] = tableaux[actif].f(i, calme.matches ? 0 : ms/1000);
+    ecart = Math.max(ecart, Math.abs(x-l[0]), Math.abs(n-l[1]), Math.abs(c[0]-l[2][0])/255, Math.abs(c[2]-l[2][2])/255);
+    lyres[i] = [vers(l[0],x), vers(l[1],n), l[2].map((v,j)=>vers(v,c[j]))];
+  });
+  dessine();
+  // Un tableau fixe s'arrête une fois en place : pas de calcul pour rien.
+  image = (tableaux[actif].bouge && !calme.matches) || ecart>.002 && !calme.matches ? requestAnimationFrame(anime) : 0;
+};
+const relance = () => { if (!image) { avant = performance.now(); image = requestAnimationFrame(anime); } };
+const lance = n => {
+  actif = n;
+  lignes.forEach((l,i)=>l.classList.toggle("actif", i===n));
+  $("encours").textContent = `${lignes[n].querySelector("strong").textContent} : ${tableaux[n].texte}`;
+  relance();
+};
+$("go").addEventListener("click", () => lance((actif+1)%tableaux.length));
+lignes.forEach((l,i) => {
+  l.addEventListener("pointerenter", e => { if (e.pointerType==="mouse") lance(i); });
+  l.addEventListener("focusin", () => lance(i));
+  // Nombre de cases déjà cochées dans ce tuto, lu dans le navigateur.
+  const nom = l.querySelector("a").getAttribute("href").slice("grandma3-".length,-".html".length);
+  let faits = 0;
+  try { faits = (JSON.parse(localStorage.getItem(`ma3-${nom}-checks`)) || []).length; } catch {}
+  if (faits) { const s = document.createElement("span"); s.className = "faits"; s.textContent = faits>1 ? `${faits} cases cochées` : "1 case cochée"; l.querySelector("a").append(s); }
+});
+const taille = () => {
+  const d = Math.min(2, devicePixelRatio||1);
+  L = $("scene").clientWidth; H = $("scene").clientHeight;
+  toile.width = L*d; toile.height = H*d; ctx.setTransform(d,0,0,d,0,0);
+  dessine();
+};
+taille();   // avant la première image, qui a besoin des dimensions
+new ResizeObserver(taille).observe($("scene"));
+lance(0);
+</script>
+</body>
+</html>

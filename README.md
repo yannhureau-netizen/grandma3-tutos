@@ -16,12 +16,14 @@ Les bases de la console sont supposées connues.
 
 ## Utilisation
 
-GitHub affiche le code des pages, pas les pages elles-mêmes. Pour les lire :
+Les tutoriels se lisent en ligne : https://yannhureau-netizen.github.io/grandma3-tutos/
+
+Pour les garder sans connexion :
 
 1. Télécharge le dépôt (bouton **Code**, puis **Download ZIP**) et décompresse-le.
-2. Ouvre `grandma3-tournee.html` dans un navigateur.
+2. Ouvre `index.html` dans un navigateur : c'est la page d'accueil.
 
-Garde les sept fichiers dans le même dossier : ils sont liés entre eux. Il n'y a rien à installer, et les pages fonctionnent sans connexion. Seuls les liens vers le manuel MA demandent Internet.
+Garde tous les fichiers dans le même dossier : ils sont liés entre eux. Il n'y a rien à installer, et les pages fonctionnent sans connexion. Seuls les liens vers le manuel MA demandent Internet.
 
 Les cases cochées dans les listes sont mémorisées par ton navigateur, sur ton ordinateur seulement.
 
