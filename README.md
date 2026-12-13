@@ -7,7 +7,7 @@ Les bases de la console sont supposées connues.
 | Tutoriel | Contenu |
 |---|---|
 | [Un show, toutes les salles](grandma3-tournee.html) | Préparer un showfile qui s'adapte à chaque plan de feu, le sécuriser, checklists |
-| [Patch](grandma3-patch.html) | Adresses, modes, Live Patch, sorties DMX, multipatch, contrôle et dépannage |
+| [Patch](grandma3-patch.html) | Adresses, modes, Live Patch, sorties DMX, stages, multipatch, contrôle et dépannage |
 | [Groupes](grandma3-groupes.html) | Ordre et grille, combinaisons, group masters, recipes, organisation du pool |
 | [Presets](grandma3-presets.html) | Absolu et relatif, modes Selective / Global / Universal, pools, mise à jour |
 | [Cues et séquences](grandma3-cues.html) | Tracking, Cue Only, temps, cue parts, Move In Black, réglages de séquence |

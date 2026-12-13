@@ -167,6 +167,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
     <li><a href="#multipatch">Multipatch</a></li>
     <li><a href="#changer">Changer sans perdre</a></li>
     <li><a href="#gros">Ranger un gros patch</a></li>
+    <li><a href="#stages">Les stages</a></li>
     <li><a href="#regler">Réglages cachés</a></li>
     <li><a href="#exemples">Douze situations</a></li>
     <li><a href="#depanner">Dépanner</a></li>
@@ -190,7 +191,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <tr><td><strong>Type</strong></td><td>La description de la machine</td><td>Robe MegaPointe</td></tr>
 <tr><td><strong>Mode</strong></td><td>La version choisie, avec son nombre de canaux</td><td>Mode 1, 39 canaux</td></tr>
 <tr><td><strong>Fixture ID</strong></td><td>Le numéro que tu tapes au clavier</td><td><code>Fixture 201</code></td></tr>
-<tr><td><strong>Stage</strong></td><td>La scène virtuelle où elle est rangée</td><td>Stage 1</td></tr>
+<tr><td><strong>Stage</strong></td><td>La <a href="#stages">scène virtuelle</a> où elle est rangée</td><td>Stage 1</td></tr>
 </tbody></table></div>
 
 <h3>Le numéro et l'adresse n'ont aucun rapport</h3>
@@ -550,9 +551,6 @@ Machines par univers    = 512 ÷ canaux, arrondi en dessous</pre>
 <h3>Grouping fixture</h3>
 <p>Un mur de 100 panneaux LED prend 100 lignes. Crée une machine <code>Grouping</code>, du fabricant Generic, et mets les panneaux dessous. Tu replies le tout en une ligne, et son numéro sélectionne l'ensemble.</p>
 
-<h3>Plusieurs scènes</h3>
-<p>Un festival avec deux scènes, ou ta tournée plus le kit du lieu : mets chaque ensemble dans son <code>Stage</code>. Le bouton du stage, dans la barre de titre, dit où tombent les nouvelles machines. Vérifie-le avant d'insérer.</p>
-
 <h3>Recevoir et envoyer un patch</h3>
 <div class="table"><table>
 <thead><tr><th scope="col">Tu as</th><th scope="col">Chemin</th></tr></thead>
@@ -562,6 +560,96 @@ Machines par univers    = 512 ÷ canaux, arrondi en dessous</pre>
 <tr><td>Un patch à envoyer au visualiseur</td><td><code>Patch</code>, <code>Export</code>, format MVR</td></tr>
 </tbody></table></div>
 <p>L'import ne s'annule pas avec <code>Oops</code>. Accepte quand la console propose de renommer le show (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sc_psr.html">manuel : Partial Show Read</a>).</p>
+</section>
+
+<section id="stages">
+<h2>Les stages</h2>
+<p>Un <strong>stage</strong> est une scène virtuelle. Chaque machine du patch est rangée dans un stage, comme un fichier dans un dossier. Un show neuf en a un seul : <code>Stage 1</code>.</p>
+<p>Il a deux rôles :</p>
+<ul>
+<li><strong>Ranger.</strong> Tu sépares des ensembles de machines qui n'ont rien à voir.</li>
+<li><strong>Donner un espace.</strong> Il a une taille, une place et un sol. La 3D et les positions XYZ s'en servent.</li>
+</ul>
+<pre>Patch
+├─ Stage 1 « Tournée »   →   201 à 212, 301 à 312…
+└─ Stage 2 « Salle »     →   1101 à 1112, 1201 à 1208…</pre>
+
+<h3>As-tu besoin d'un deuxième stage ?</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Situation</th><th scope="col">Stages</th><th scope="col">Pourquoi</th></tr></thead>
+<tbody>
+<tr><td>Un show, une scène</td><td>1</td><td>Rien à gagner avec plus</td></tr>
+<tr><td>Ta tournée plus le kit du festival</td><td>2</td><td>Le kit local reste à part et se contrôle séparément</td></tr>
+<tr><td>Un lieu avec deux salles, une console</td><td>1 par salle</td><td>Chaque salle a sa 3D et ses mesures</td></tr>
+<tr><td>Un plateau télé avec plusieurs studios, un parc</td><td>1 par lieu</td><td>Tu affiches un lieu à la fois</td></tr>
+<tr><td>Une petite scène B dans le public</td><td>1 le plus souvent</td><td>Elle fait partie du même dessin, et les machines des deux se croisent</td></tr>
+<tr><td>Séparer le pont du fond et la face</td><td>1</td><td>Utilise un layer</td></tr>
+</tbody></table></div>
+<p>La règle que j'applique : un stage de plus quand un ensemble vient d'un autre lieu, ou quand il arrive et repart en bloc, comme un kit de festival. Sinon, un seul suffit. Les usages cités par MA sont le lieu à plusieurs scènes, les studios télé, les parcs et le kit de festival ajouté à une tournée (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_stage.html">manuel : Stages</a>).</p>
+
+<h3>Ce qu'un stage ne fait pas</h3>
+<ul>
+<li>Il ne protège rien. Un cue peut mélanger des machines de plusieurs stages. Pour limiter l'accès d'un pupitreur, il faut un <a href="grandma3-groupes.html#voisins">world</a>.</li>
+<li>Il n'a pas d'univers à lui. Deux machines de deux stages peuvent se chevaucher en DMX.</li>
+<li>Il ne remplace pas les groupes. Tes cues et tes recipes continuent de parler aux <a href="grandma3-groupes.html">groupes</a>.</li>
+</ul>
+
+<h3>Créer un stage</h3>
+<ol>
+<li><code>Menu</code>, <code>Patch</code>, puis <code>Stages</code> à gauche.</li>
+<li>Touche <code>Insert new Stage</code>. Il arrive au-dessus de la ligne choisie.</li>
+<li>Donne-lui un nom : « Salle », « Festival », « Studio B ».</li>
+<li>Règle sa taille si tu travailles en 3D.</li>
+</ol>
+<p>Un nouveau stage fait 30 mètres de large, 30 mètres de profondeur et 15 mètres de haut. Le zéro est au milieu du sol.</p>
+
+<h3>Y mettre des machines</h3>
+<ol>
+<li>Dans le patch, regarde le bouton <code>Stage</code> de la barre de titre. Il dit où vont tomber les nouvelles machines.</li>
+<li>Choisis le bon stage.</li>
+<li>Touche <code>Insert New Fixture</code>, comme d'habitude.</li>
+</ol>
+<p>Pour reprendre des machines d'un autre stage : sélectionne-les, <code>Copy</code>, change de stage, <code>Paste</code>. Les copies sont des <strong>clones</strong> : leur programmation suit quand tu quittes le patch (<a href="https://help.malighting.com/grandMA3/2.5/HTML/operate_clone_patch.html">manuel : Clone Fixtures in the Patch</a>). Donne-leur ensuite un numéro et une adresse.</p>
+
+<h3>S'en servir tous les jours</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">But</th><th scope="col">Geste</th></tr></thead>
+<tbody>
+<tr><td>Sélectionner toutes les machines du kit local</td><td><code>SelectFixtures Stage 2</code></td></tr>
+<tr><td>En faire un groupe</td><td>La même commande, puis <code>Store Group 41 "Salle"</code></td></tr>
+<tr><td>Voir un seul stage en 3D</td><td>Réglages du <code>3D Viewer</code>, champ <code>Stage</code></td></tr>
+<tr><td>Voir tous les stages</td><td>Même champ, choix de tous les stages</td></tr>
+<tr><td>Créer un stage au clavier</td><td><code>Store Stage 2</code></td></tr>
+<tr><td>Lister les stages</td><td><code>List Stage</code></td></tr>
+</tbody></table></div>
+<p>La première ligne vaut le détour à elle seule. Le matin, <code>SelectFixtures Stage 2</code>, puis <code>Highlt</code> et <code>Next</code> : tu contrôles le kit de la salle sans toucher au tien.</p>
+
+<h3>Les placer côte à côte en 3D</h3>
+<p>Deux stages créés au même endroit se superposent quand tu affiches tout. Écarte le deuxième :</p>
+<pre><code>Set Stage 2 "POSX" "40"</code></pre>
+<p>Le premier va de -15 à 15 mètres. Le deuxième, centré à 40, va de 25 à 55. Il reste 10 mètres entre les deux (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_stage.html">manuel : Stage</a>).</p>
+
+<h3>L'espace du stage et les XYZ</h3>
+<p>Si tu programmes en pan et tilt, tu peux sauter ce passage. En <strong>XYZ</strong>, tu vises un point de la scène, et la console mesure ce point dans l'espace du stage, le <code>Stage Space</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/xyz.html">manuel : XYZ</a>).</p>
+<ul>
+<li>Mets la vraie taille de la scène <strong>avant</strong> de programmer. Les valeurs XYZ absolues vont de 0 à 100 % de cet espace. Si tu changes l'espace après coup, la même valeur peut désigner un autre point.</li>
+<li>Le bouton <code>Edit</code> du stage permet d'ajouter des surfaces : un praticable, un écran, un podium. La lumière s'y pose dans la 3D.</li>
+<li>Pour un décor plus complexe, insère un objet du fabricant <code>Set</code> dans le patch.</li>
+</ul>
+
+<h3>Exemple : le kit du festival</h3>
+<ol>
+<li><code>Save as</code>, au nom de la date.</li>
+<li>Crée le stage « Festival » à côté de « Tournée ».</li>
+<li>Choisis « Festival » dans le bouton <code>Stage</code>, puis ajoute les machines locales en 1101, 1201 et suivants.</li>
+<li><code>Save and Exit</code>.</li>
+<li><code>SelectFixtures Stage 2</code>, et contrôle chaque machine.</li>
+<li>Ajoute-les à tes groupes par rôle, puis recuis. La suite est dans le <a href="grandma3-tournee.html">tuto tournée</a>.</li>
+</ol>
+<p>Les machines locales doivent éclairer la même scène que les tiennes ? Laisse alors les deux stages au même endroit dans la 3D, sans les écarter.</p>
+
+<div class="stop"><p><strong>Supprimer un stage supprime ses machines et toute leur programmation.</strong> Après le festival, ne supprime pas le stage par réflexe. Rouvre plutôt ton fichier maître, qui ne l'a jamais contenu. Si tu dois vraiment le supprimer, enregistre d'abord sous un autre nom.</p></div>
+<p>Même prudence avec l'export : un stage exporté emporte ses machines avec lui. C'est pratique pour donner ton kit à un collègue, mais il reçoit tout.</p>
 </section>
 
 <section id="regler">
@@ -665,6 +753,10 @@ Machines par univers    = 512 ÷ canaux, arrondi en dessous</pre>
 <div class="trap"><h3>La machine ne répond plus à rien</h3>
 <p><strong>À faire :</strong> cherche une icône P ou une icône de test dans le pool Universes. Sinon, <code>Unpark</code> sur la sélection.</p></div>
 
+<div class="trap"><h3>Des machines manquent dans la 3D ou dans la liste</h3>
+<p>Elles sont dans un autre stage que celui affiché.</p>
+<p><strong>À faire :</strong> change le champ <code>Stage</code> du 3D Viewer, ou le bouton <code>Stage</code> du patch. Tape <code>SelectFixtures Stage 2</code> pour voir ce qu'il contient.</p></div>
+
 <div class="trap"><h3>Mes changements ont disparu</h3>
 <p>Le patch a été quitté avec <code>Discard and Exit</code>.</p>
 <p><strong>À faire :</strong> recommence, puis <code>Save and Exit</code>. Enregistre ensuite le show.</p></div>
@@ -702,6 +794,8 @@ Machines par univers    = 512 ÷ canaux, arrondi en dessous</pre>
 <li><code>DMX Invert Pan</code> sur une seule copie en multipatch.</li>
 <li>Le signe de <code>Offset Pan</code> pour un quart de tour, sur ton type de lyre.</li>
 <li>Après un changement de type : ce qui reste des gobos, des prismes et des presets.</li>
+<li>Déplacer une machine d'un stage à l'autre avec <code>Cut</code> et <code>Paste</code> : sa programmation suit-elle ? Essaie sur une copie du show.</li>
+<li>Changer la taille du <code>Stage Space</code> après avoir stocké des positions XYZ.</li>
 <li>Le nom exact des champs de l'assistant, selon le mode <code>Condensed</code> ou <code>Full</code>.</li>
 </ul>
 </section>
@@ -726,6 +820,7 @@ Machines par univers    = 512 ÷ canaux, arrondi en dessous</pre>
 <li>Limiter les blinders à 70 % avec une courbe</li>
 <li>Remplir une ligne Art-Net de 1 à 5 vers 11 à 15</li>
 <li>Parker une machine, puis la libérer</li>
+<li>Créer un deuxième stage, y mettre quatre machines et les sélectionner avec SelectFixtures Stage 2</li>
 </ul></div>
 <p><button type="button" id="reset">Tout décocher</button></p>
 </section>
