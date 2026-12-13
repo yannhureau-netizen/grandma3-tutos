@@ -185,8 +185,8 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <main>
 <section id="comprendre">
 <h2>Comprendre</h2>
-<p>Un phaser calcule un mouvement. Un bitmap, lui, <strong>regarde une image</strong>. Il la pose sur ta sélection, et chaque machine prend la valeur du point qu'elle a sous elle. L'image bouge, les machines suivent.</p>
-<p>Trois objets se suivent. Retiens cette chaîne, elle explique presque toutes les pannes :</p>
+<p>Un bitmap pose une image sur ta sélection, et chaque machine prend la valeur du point qu'elle a sous elle. Quand l'image bouge, les machines suivent.</p>
+<p>L'image traverse trois étages. En cas de panne, tu les contrôleras dans cet ordre :</p>
 <pre>Le média          pool Images, Gobos, Symbols ou Videos (un fichier, ou un flux NDI)
    → le bitmap      pool Bitmaps : cadrage, attributs pilotés
       → les machines  une sélection rangée dans la Selection Grid</pre>
@@ -194,11 +194,11 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 
 <h3>Ce que la machine reçoit</h3>
 <ul>
-<li>Elle ne reçoit pas une image. Elle reçoit <strong>un point</strong> : une couleur, un niveau.</li>
+<li>Chaque machine reçoit un seul point de l'image : une couleur, un niveau.</li>
 <li>Douze machines sur six rangs font une image de 72 points. Un visage ou un texte y sera illisible. Une vague, une flamme ou un balayage passe très bien.</li>
 <li>Le bitmap n'affiche rien sur un mur LED vidéo. Pour ça, il faut un serveur média.</li>
 </ul>
-<p>Dans le simulateur en haut, mets le contenu sur « Barre » et tourne-la : tu obtiens un balayage en diagonale, sans calculer une seule phase.</p>
+<p>Dans le simulateur en haut, mets le contenu sur « Barre » et tourne-la : tu obtiens un balayage en diagonale.</p>
 </section>
 
 <section id="besoin">
@@ -218,7 +218,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 
 <section id="grille">
 <h2>Ranger les machines</h2>
-<p>C'est l'étape qui décide du résultat. Le bitmap ne connaît pas ta scène. Il ne voit que la <code>Selection Grid</code>. Si elle est en ligne, ton image est écrasée sur une ligne.</p>
+<p>Le bitmap ne connaît de ta scène que la <code>Selection Grid</code>. Si tes machines y sont toutes sur une ligne, l'image est écrasée sur cette ligne.</p>
 
 <h3>À la main</h3>
 <ol>
@@ -260,7 +260,7 @@ Fixture 201 Thru 212</code></pre></li>
 <tr><td>Tous les pools de médias</td><td>300 Mo au total</td></tr>
 </tbody></table></div>
 <p>(manuels : <a href="https://help.malighting.com/grandMA3/2.5/HTML/bitmap.html">Bitmap</a>, <a href="https://help.malighting.com/grandMA3/2.5/HTML/videos.html">Videos</a> et <a href="https://help.malighting.com/grandMA3/2.5/HTML/images.html">Images</a>)</p>
-<p>Mon conseil : exporte en petit. Pour 72 machines, une vidéo de 320 × 180 suffit largement. Le fichier est léger, et le show se sauvegarde plus vite.</p>
+<p>Exporte en petit. Pour 72 machines, une vidéo de 320 × 180 suffit largement. Le fichier est léger, et le show se sauvegarde plus vite.</p>
 
 <h3>Importer une vidéo</h3>
 <ol>
@@ -279,12 +279,8 @@ Fixture 201 Thru 212</code></pre></li>
 <p>Activé, il garde le lien avec le fichier du dossier. Remplace ce fichier par un autre du même nom, et le show suit. Pratique quand le vidéaste t'envoie une nouvelle version. En échange, le fichier doit être présent sur chaque console : pense-y avant de partir avec ta clé.</p>
 
 <h3>Bien choisir l'image</h3>
-<ul>
-<li><strong>Du contraste.</strong> Une image douce donne un plateau gris.</li>
-<li><strong>De grandes formes.</strong> Un détail plus petit que l'écart entre deux machines saute de l'une à l'autre.</li>
-<li><strong>Du vrai noir.</strong> C'est lui qui éteint les machines.</li>
-<li><strong>Une boucle propre.</strong> Dernière image égale à la première, sinon tout le plateau sursaute.</li>
-</ul>
+<p>Prends une image contrastée, avec de vrais noirs : ce sont eux qui éteignent les machines. Une image douce donne un plateau gris. Cherche aussi de grandes formes, car un détail plus petit que l'écart entre deux machines saute de l'une à l'autre.</p>
+<p>Pour une vidéo en boucle, la dernière image doit être égale à la première, sinon tout le plateau sursaute.</p>
 </section>
 
 <section id="creer">
@@ -309,7 +305,7 @@ At Bitmap "Nuages"</code></pre>
 
 <section id="cadrer">
 <h2>Cadrer l'image</h2>
-<p>Par défaut, le canvas mesure <strong>64 × 64 cases</strong>. Avec douze machines, tu n'en occupes qu'un coin. C'est la première cause de « ça marche mais je ne vois rien bouger ». D'où <code>Dimensions From Selection</code>, dès le début.</p>
+<p>Par défaut, le canvas mesure <strong>64 × 64 cases</strong>. Avec douze machines, tu n'en occupes qu'un coin, et tu peux croire que rien ne bouge. Touche donc <code>Dimensions From Selection</code> dès le début.</p>
 
 <h3>Content Mode</h3>
 <div class="table"><table>
@@ -356,11 +352,11 @@ At Bitmap "Nuages"</code></pre>
 </tbody></table></div>
 <p>Les notes de la 2.0 citent aussi une colonne <code>Virtual Dimmer</code>. Elle règle le cas des machines LED sans canal de dimmer.</p>
 
-<h3>Trois réglages à connaître</h3>
+<h3>Trois réglages utiles</h3>
 <ul>
-<li><strong>Un fond de lumière.</strong> Dimmer, <code>Value Low</code> à 20 : le noir de l'image ne descend plus sous 20 %. Le plateau reste lisible.</li>
-<li><strong>Le dimmer seul.</strong> Garde la ligne du dimmer et enlève celles des couleurs. L'image découpe la lumière, et tes presets de couleur restent maîtres de la teinte.</li>
-<li><strong>Du mouvement.</strong> Ajoute <code>Tilt</code> avec l'intensité comme source et une petite plage. Les zones claires lèvent les faisceaux. Cet exemple est dans le manuel.</li>
+<li>Pour garder un fond de lumière, mets <code>Value Low</code> à 20 sur le dimmer. Le noir de l'image ne descend plus sous 20 %, et le plateau reste lisible.</li>
+<li>Pour choisir toi-même la couleur, garde la ligne du dimmer et enlève celles des couleurs. L'image découpe la lumière, et la teinte vient de tes presets.</li>
+<li>Pour avoir du mouvement, ajoute <code>Tilt</code> avec l'intensité comme source et une petite plage. Les zones claires lèvent les faisceaux. Cet exemple est dans le manuel.</li>
 </ul>
 <div class="stop"><p><strong>Attention au tilt :</strong> garde une plage étroite et contrôle les deux bornes une par une. Une image mal cadrée peut envoyer les faisceaux dans le public.</p></div>
 <p>Les attributs qui n'ont pas de ligne restent libres. Tu peux donc poser un preset de position par-dessus un bitmap de couleur.</p>
@@ -419,7 +415,7 @@ At Bitmap "Nuages"</code></pre></li>
 <li>à la main : touche la ligne, puis <code>Select Bitmap Config</code> ;</li>
 <li>par cue : l'attribut <code>Config</code> de la machine Bitmap Control.</li>
 </ul>
-<p>La seconde est précieuse. Elle te permet de passer d'un flux NDI à une vidéo de secours avec un simple cue.</p>
+<p>Avec la seconde, un simple cue te fait passer d'un flux NDI à une vidéo de secours.</p>
 <div class="stop"><p><strong>Une limite :</strong> le manuel cite <code>X</code>, <code>Y</code>, <code>R</code>, <code>G</code>, <code>B</code> et <code>Zoom</code> pour cette machine. Il ne cite ni <code>Rotate</code> ni <code>Aspect</code>. Pour deux angles différents, prépare deux configurations.</p></div>
 </section>
 <section id="ndi">
@@ -432,11 +428,7 @@ At Bitmap "Nuages"</code></pre></li>
             → tes machines</pre>
 
 <h3>À quoi ça sert en concert</h3>
-<ul>
-<li><strong>Prolonger le mur LED.</strong> Les washs prennent les couleurs du contenu vidéo, en direct.</li>
-<li><strong>Laisser la main au vidéaste.</strong> Il change de contenu, la lumière suit sans que tu reprogrammes.</li>
-<li><strong>Éviter la limite de 100 Mo.</strong> Les vidéos restent sur le serveur.</li>
-</ul>
+<p>L'usage le plus parlant, c'est le mur LED qui se prolonge dans la lumière : les washs prennent en direct les couleurs de la vidéo. Si le vidéaste change de contenu, la lumière suit sans que tu reprogrammes. Et comme les vidéos restent sur le serveur, tu échappes à la limite de 100 Mo.</p>
 <div class="table"><table>
 <thead><tr><th scope="col"></th><th scope="col">Vidéo importée</th><th scope="col">Flux NDI</th></tr></thead>
 <tbody>
@@ -446,15 +438,15 @@ At Bitmap "Nuages"</code></pre></li>
 <tr><td><strong>Retard</strong></td><td>Sans objet</td><td>À mesurer avec ton matériel</td></tr>
 <tr><td><strong>En show</strong></td><td>Le plus sûr</td><td>Prévois toujours un plan B</td></tr>
 </tbody></table></div>
-<p>Si le contenu ne change jamais, importe-le. Le NDI se justifie quand l'image est vivante.</p>
+<p>Si le contenu ne change jamais, importe-le. Garde le NDI pour une image qui change en direct.</p>
 </section>
 
 <section id="ndi-reseau">
 <h2>NDI : préparer le réseau</h2>
 
-<h3>La règle d'or</h3>
-<p>Le flux doit arriver sur <strong>toutes les stations qui calculent</strong>, et pas seulement sur ta console : chaque console, chaque onPC, chaque Processing Unit de la session (<a href="https://help.malighting.com/grandMA3/2.5/HTML/bitmap.html">manuel : Bitmap</a>). Un modérateur du <a href="https://forum.malighting.com/forum/thread/69753-ndi/">forum MA</a> le répète pour les bitmaps.</p>
-<p>C'est le piège classique. Tu vois l'image sur ton écran, le bitmap est bon, et aucune machine ne s'allume. Les PU, qui calculent une partie des valeurs, n'ont pas le flux.</p>
+<h3>Qui doit recevoir le flux</h3>
+<p><strong>Toutes les stations qui calculent</strong> : chaque console, chaque onPC, chaque Processing Unit de la session (<a href="https://help.malighting.com/grandMA3/2.5/HTML/bitmap.html">manuel : Bitmap</a>). Un modérateur du <a href="https://forum.malighting.com/forum/thread/69753-ndi/">forum MA</a> le répète pour les bitmaps.</p>
+<p>Les PU calculent une partie des valeurs. Si elles n'ont pas le flux, tu peux voir l'image sur ton écran, avec un bitmap bien réglé, et n'avoir aucune machine allumée.</p>
 
 <h3>Un réseau à part</h3>
 <p>La console reçoit le NDI par n'importe lequel de ses trois ports Ethernet, toujours selon ce modérateur. Garde quand même la vidéo loin du MA-Net :</p>
@@ -479,7 +471,7 @@ Con3   libre, ou Art-Net et sACN</pre>
 <tr><td>1080p, 60 images</td><td>132 Mbit/s</td><td>66 Mbit/s</td></tr>
 </tbody></table></div>
 <p>Compte un flux <strong>par station qui reçoit</strong>. Une console, un backup et quatre PU en 1080p à 60 images : 6 × 132 = <strong>792 Mbit/s</strong> à la sortie du serveur. Un câble gigabit est presque plein. Avec le flux réduit : 396 Mbit/s.</p>
-<p>MA demande un réseau d'un gigabit pour le MA-Net3, avec 200 Mbit/s réservés en moyenne (<a href="https://help.malighting.com/grandMA3/2.5/HTML/network_design.html">manuel : Network Design</a>). Tu vois pourquoi les deux ne doivent pas partager le même câble.</p>
+<p>MA demande un réseau d'un gigabit pour le MA-Net3, avec 200 Mbit/s réservés en moyenne (<a href="https://help.malighting.com/grandMA3/2.5/HTML/network_design.html">manuel : Network Design</a>). Ne fais pas passer les deux sur le même câble.</p>
 
 <h3>Se trouver sur le réseau</h3>
 <p>Les appareils NDI s'annoncent tout seuls, par un système appelé mDNS. Il ne sort pas du réseau local (<a href="https://docs.ndi.video/all/getting-started/white-paper/discovery-and-registration/mdns">documentation NDI : mDNS</a>). Donc :</p>
@@ -509,7 +501,7 @@ Con3   libre, ou Art-Net et sACN</pre>
 <li>Choisis la bande passante : <code>Lowest</code> ou <code>Highest</code>.</li>
 <li>L'image doit bouger dans l'aperçu. Nomme l'objet et ferme (<a href="https://help.malighting.com/grandMA3/2.5/HTML/videos.html">manuel : Videos</a>).</li>
 </ol>
-<p>Mon conseil : commence par <code>Lowest</code>. Il demande sans doute le flux réduit du NDI, en 640 × 360 : c'est déjà bien plus que ton nombre de machines. Passe en <code>Highest</code> seulement si tu vois une différence sur le plateau.</p>
+<p>Je commencerais par <code>Lowest</code>. Il demande sans doute le flux réduit du NDI, en 640 × 360 : c'est déjà bien plus que ton nombre de machines. Passe en <code>Highest</code> seulement si tu vois une différence sur le plateau.</p>
 
 <h3>3. L'utiliser dans le bitmap</h3>
 <p>Ouvre ton bitmap, colonne <code>Content</code>, et choisis cet objet vidéo. Le reste est identique : <code>Dimensions From Selection</code>, <code>Clip</code>, <code>At</code>.</p>
@@ -534,8 +526,8 @@ Con3   libre, ou Art-Net et sACN</pre>
 </section>
 
 <section id="ndi-show">
-<h2>NDI : survivre à la coupure</h2>
-<p>Un ordinateur redémarre, un câble sort, le vidéaste ferme son logiciel. Le manuel ne dit pas ce que fait le bitmap quand le flux s'arrête. Pars du principe que tu ne peux pas compter dessus, et prépare la suite.</p>
+<h2>NDI : prévoir la coupure</h2>
+<p>Le flux peut s'arrêter en plein show : un ordinateur qui redémarre, un câble qui sort, le vidéaste qui ferme son logiciel. Le manuel ne dit pas ce que fait alors le bitmap. Prépare donc un secours.</p>
 
 <h3>Plan B dans le même bitmap</h3>
 <ol>
@@ -580,7 +572,7 @@ Con3   libre, ou Art-Net et sACN</pre>
 <p>Il faut beaucoup de points : compte au moins une quinzaine de rangs de pixels pour une lettre lisible. En dessous, choisis une forme simple, un cercle ou une croix.</p>
 
 <h3>5. Le mur LED déborde sur les washs</h3>
-<p>Flux NDI, bande passante <code>Lowest</code>, couleur pilotée, dimmer laissé à tes cues. La vidéo donne la teinte, et toi tu gardes le niveau.</p>
+<p>Flux NDI, bande passante <code>Lowest</code>, couleur pilotée, dimmer laissé à tes cues. La vidéo donne la teinte, tes cues donnent le niveau.</p>
 
 <h3>6. Une vague sur le pont entier</h3>
 <p>Image d'un dégradé blanc vers noir, plus large que la grille. Ajoute une machine Bitmap Control et stocke deux cues, avec <code>X</code> à gauche puis à droite. Le fondu entre les deux devrait déplacer la vague.</p>
@@ -608,7 +600,7 @@ Con3   libre, ou Art-Net et sACN</pre>
 <li>Recuis les cues qui utilisent une recipe.</li>
 <li>Teste avec une image simple : moitié gauche rouge, moitié droite bleue, haut plus clair. Tu vois tout de suite un rang inversé.</li>
 </ol>
-<p>Garde cette mire dans ton show. Elle te fera gagner du temps dans chaque salle.</p>
+<p>Garde cette mire dans ton show, elle resservira dans chaque salle.</p>
 
 <h3>Avant l'ouverture des portes</h3>
 <ul>
