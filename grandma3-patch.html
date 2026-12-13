@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grandMA3 : le patch pas à pas</title>
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --ink:#1b1638; --soft:#5a5478;
+  --page:#fff; --wash:#f0eff8; --line:#d3d0e6;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --danger:#b3123f;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --code:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#3a22b8}
+:focus-visible{outline:3px solid #e0417c;outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
+h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+p,ul,ol,dl{max-width:70ch}
+p{margin:0 0 1rem}
+li{margin-bottom:.45rem}
+code{font:.88em/1.5 var(--code);background:var(--wash);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-left:5px solid var(--congo);padding:.8rem 1rem;margin:0 0 1rem;max-width:78ch;white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.6 var(--code)}
+pre code{background:none;padding:0;font-size:1em}
+
+.hero a{color:#fff}
+
+.hero{background:var(--congo);color:#fff;padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.hero p{font-size:1.15rem;max-width:46ch}
+.hero .small{font-size:.95rem;color:#d4cef5}
+.rig{background:var(--congo-deep);padding:1.1rem;border-radius:6px}
+.venues{display:flex;gap:.5rem;border:0;padding:0;margin:0 0 .8rem;flex-wrap:wrap}
+.venues legend{padding:0;margin-bottom:.5rem;font-size:.95rem;color:#d4cef5}
+.venues label{position:relative;cursor:pointer}
+.venues input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.venues span{display:block;padding:.5rem 1rem;border:2px solid #7466cc;border-radius:4px;font-weight:600}
+.venues input:checked+span{background:#fff;color:var(--congo);border-color:#fff}
+.venues input:focus-visible+span{outline:3px solid var(--lat);outline-offset:3px}
+.rig svg{display:block;width:100%;height:auto}
+.rig table{color:#fff;font-size:.92rem;margin:.8rem 0 0}
+.rig th,.rig td{border-color:#44339c;padding:.35rem .5rem .35rem 0}
+.rig td:first-child{white-space:nowrap}
+.rig th{color:#d4cef5}
+.rig .small{margin:.7rem 0 0}
+
+.layout{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem);display:grid;grid-template-columns:210px minmax(0,1fr);gap:4rem}
+nav{position:sticky;top:0;align-self:start;padding:3.5rem 0 2rem;max-height:100vh;overflow:auto}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--congo);text-decoration:underline}
+section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+
+.table{overflow-x:auto;margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:3px solid var(--congo);font-weight:700}
+.table table{min-width:600px;font-size:.96rem}
+.stop{border-left:5px solid var(--danger);padding:.2rem 0 .2rem 1rem;max-width:70ch;margin:1.2rem 0 1.5rem}
+.stop strong{color:var(--danger)}
+
+.trap{border-top:1px solid var(--line);padding:1.1rem 0 .4rem;max-width:78ch}
+.trap h3{margin:0 0 .4rem;font-size:1.25rem}
+.trap p{margin:0 0 .6rem}
+
+.check{border-top:5px solid var(--congo);padding-top:1rem;margin:0 0 2.5rem}
+.check h3{margin-top:0}
+.check ul{list-style:none;padding:0}
+.check label{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;padding:.3rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--congo)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+button{font:600 1rem var(--body);background:var(--congo);color:#fff;border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font-size:.95rem}
+
+@media(max-width:900px){
+  .hero-in,.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  nav{position:static;max-height:none;padding:2rem 0 0}
+  nav ol{columns:2;gap:1.5rem}
+  nav li{break-inside:avoid}
+  section{padding-top:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt}
+  .hero{background:none;color:#000;padding:0 0 1rem}
+  .hero-in,.layout{display:block;padding:0}
+  .hero .small{color:#333}
+  .rig,nav,button{display:none}
+  section{padding:1.2rem 0 0}
+  h2,h3{break-after:avoid}
+  pre,.trap,tr,.stop{break-inside:avoid}
+  .table{overflow:visible}.table table{min-width:0}
+  .check{break-before:page;font-size:12pt}
+  .check input:checked+span{text-decoration:none;color:inherit}
+}
+
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.2rem;margin-top:1rem;font-size:.95rem}
+.reglages fieldset{grid-column:1/-1;margin:0}
+.reglages output{font-weight:700}
+.reglages input[type=range]{display:block;width:100%;height:1.6rem;accent-color:var(--face)}
+.reglages .coche{display:flex;gap:.6rem;align-items:center}
+.reglages .coche input{width:1.2rem;height:1.2rem;accent-color:var(--face)}
+@media(max-width:480px){.reglages{grid-template-columns:1fr}}
+.deux{grid-template-columns:1fr;gap:.2rem;margin-top:0}
+#carte{margin-top:.6rem}
+.champs{display:flex;flex-wrap:wrap;gap:1rem;align-items:end}
+.champs label{display:block}
+.champs input[type=number]{font:inherit;width:6rem;padding:.45rem .6rem;border:2px solid #7466cc;border-radius:4px;background:#0f0638;color:#fff}
+.champs input[type=range]{width:11rem;accent-color:var(--contre)}
+#liste{color:var(--contre);font-weight:700}
+#message{color:#fff;font-size:1.02rem;min-height:4.6em;margin-top:.8rem}
+#message.alerte{color:#ffb3bd}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="small"><a href="index.html">Accueil</a> &nbsp; <a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a></p>
+      <h1>Le patch, pas à pas</h1>
+      <p>Le patch relie tes numéros aux vraies machines. Bien fait, il se change en cinq minutes d'une salle à l'autre, et tes cues ne bougent pas.</p>
+      <p class="small">Pour grandMA3 2.5. Place 12 lyres dans un univers où des PAR sont déjà là, puis change de mode et regarde qui se marche dessus.</p>
+    </div>
+    <div class="rig" id="sim">
+      <div class="champs">
+        <label class="small">Nombre de lyres : <output id="nbv">12</output><br><input type="range" id="nb" min="1" max="24" value="12"></label>
+        <label class="small">Première adresse<br><input type="number" id="adr" min="1" max="512" value="1" inputmode="numeric"></label>
+      </div>
+      <div class="reglages deux">
+        <fieldset class="venues"><legend>Canaux par lyre (mode)</legend>
+          <label><input type="radio" name="canaux" value="24" checked><span>24</span></label>
+          <label><input type="radio" name="canaux" value="39"><span>39</span></label>
+        </fieldset>
+        <fieldset class="venues"><legend>PatchOffset</legend>
+          <label><input type="radio" name="ecart" value="0" checked><span>Collées</span></label>
+          <label><input type="radio" name="ecart" value="40"><span>40</span></label>
+        </fieldset>
+      </div>
+      <p class="small" id="message" aria-live="polite"></p>
+      <p class="small">Adresses : <span id="liste"></span></p>
+      <svg id="carte" role="img"></svg>
+      <p class="small">En bleu, les lyres. En vert, les PAR 401 à 408, déjà en 1.401 à 1.480. Chaque ligne fait 32 canaux.</p>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sommaire">
+  <ol>
+    <li><a href="#comprendre">Comprendre</a></li>
+    <li><a href="#papier">Préparer sur papier</a></li>
+    <li><a href="#ajouter">Ajouter des machines</a></li>
+    <li><a href="#colonnes">Lire le tableau</a></li>
+    <li><a href="#adresser">Donner les adresses</a></li>
+    <li><a href="#live">Patch ou Live Patch</a></li>
+    <li><a href="#sens">Pan et tilt à l'envers</a></li>
+    <li><a href="#sortir">Faire sortir le DMX</a></li>
+    <li><a href="#controler">Contrôler</a></li>
+    <li><a href="#multipatch">Multipatch</a></li>
+    <li><a href="#changer">Changer sans perdre</a></li>
+    <li><a href="#gros">Ranger un gros patch</a></li>
+    <li><a href="#regler">Réglages cachés</a></li>
+    <li><a href="#exemples">Douze situations</a></li>
+    <li><a href="#depanner">Dépanner</a></li>
+    <li><a href="#jour">Le jour du montage</a></li>
+    <li><a href="#tester">À tester en onPC</a></li>
+    <li><a href="#exercice">S'entraîner</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="comprendre">
+<h2>Comprendre</h2>
+<p>Le <strong>patch</strong> répond à trois questions pour chaque machine : qui es-tu, comment fonctionnes-tu, et où dois-je t'envoyer les ordres ?</p>
+<pre>Lyre 201   →   type et mode   →   adresse 2.1
+(qui)          (comment)          (où)</pre>
+<div class="table"><table>
+<thead><tr><th scope="col">Mot</th><th scope="col">C'est</th><th scope="col">Exemple</th></tr></thead>
+<tbody>
+<tr><td><strong>Univers</strong></td><td>Un paquet de 512 canaux DMX</td><td>L'univers 2</td></tr>
+<tr><td><strong>Adresse</strong></td><td>Le premier canal de la machine</td><td><code>2.41</code> : univers 2, canal 41</td></tr>
+<tr><td><strong>Type</strong></td><td>La description de la machine</td><td>Robe MegaPointe</td></tr>
+<tr><td><strong>Mode</strong></td><td>La version choisie, avec son nombre de canaux</td><td>Mode 1, 39 canaux</td></tr>
+<tr><td><strong>Fixture ID</strong></td><td>Le numéro que tu tapes au clavier</td><td><code>Fixture 201</code></td></tr>
+<tr><td><strong>Stage</strong></td><td>La scène virtuelle où elle est rangée</td><td>Stage 1</td></tr>
+</tbody></table></div>
+
+<h3>Le numéro et l'adresse n'ont aucun rapport</h3>
+<p>La lyre 201 peut être en <code>2.1</code> ce soir et en <code>7.301</code> demain. Tes cues parlent à la <strong>201</strong>, jamais à l'adresse. C'est ce qui permet de changer de salle sans refaire le show.</p>
+<p>Garde donc tes numéros, et change les adresses autant que tu veux.</p>
+
+<h3>Les trois choses qui doivent être identiques</h3>
+<p>Pour qu'une machine réponde bien, la console et la machine doivent être d'accord sur :</p>
+<ol>
+<li><strong>L'univers.</strong> Le câble qui arrive à la machine sort du bon port.</li>
+<li><strong>L'adresse.</strong> Même nombre sur l'écran de la machine.</li>
+<li><strong>Le mode.</strong> Même nombre de canaux, dans le même ordre.</li>
+</ol>
+<p>Presque toutes les pannes de patch viennent de l'un de ces trois points. Le simulateur en haut de page montre ce qui arrive quand le mode change : une place déjà prise, ou un univers trop plein.</p>
+</section>
+
+<section id="papier">
+<h2>Préparer sur papier</h2>
+<p>Dix minutes de tableau évitent une heure de câble. Il te faut la liste des machines, leur mode et le plan de câblage.</p>
+
+<h3>Le calcul des adresses</h3>
+<pre>Adresse de la machine n = première adresse + (n - 1) × écart
+Machines par univers    = 512 ÷ canaux, arrondi en dessous</pre>
+<p>Exemple avec des lyres de 39 canaux :</p>
+<ul>
+<li>512 ÷ 39 = 13,1. Tu mets donc <strong>13 lyres</strong> par univers, pas plus.</li>
+<li>Collées, elles commencent en 1, 40, 79, 118… Juste, mais pénible à retenir.</li>
+<li>Avec un écart de 40 : 1, 41, 81, 121… Tu perds un canal par machine et tu lis l'adresse de tête.</li>
+</ul>
+
+<h3>Les écarts faciles à retenir</h3>
+<p>Les modes cités sont des exemples. Lis toujours le nombre de canaux sur ta machine.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Canaux</th><th scope="col">Écart</th><th scope="col">Premières adresses</th><th scope="col">Machines par univers</th></tr></thead>
+<tbody>
+<tr><td>7</td><td>10</td><td>1, 11, 21, 31</td><td>51</td></tr>
+<tr><td>18</td><td>20</td><td>1, 21, 41, 61</td><td>25</td></tr>
+<tr><td>24</td><td>25</td><td>1, 26, 51, 76</td><td>20</td></tr>
+<tr><td>39</td><td>40</td><td>1, 41, 81, 121</td><td>12</td></tr>
+<tr><td>47</td><td>50</td><td>1, 51, 101, 151</td><td>10</td></tr>
+</tbody></table></div>
+
+<h3>Un univers par famille et par endroit</h3>
+<p>Le plus économe en canaux n'est pas le plus pratique. Je regroupe par câble : ce qui est sur le même pont part dans le même univers. Si un câble lâche, tu sais tout de suite quelles machines sont touchées.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Univers</th><th scope="col">Contenu</th><th scope="col">Canaux</th><th scope="col">Adresses</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>12 faces sur gradateurs, 101 à 112</td><td>1</td><td>1.1 à 1.12</td></tr>
+<tr><td>1</td><td>4 blinders, 501 à 504</td><td>2</td><td>1.21, 1.23, 1.25, 1.27</td></tr>
+<tr><td>1</td><td>1 brouillard, 901</td><td>2</td><td>1.101</td></tr>
+<tr><td>2</td><td>12 lyres du fond, 201 à 212</td><td>39</td><td>2.1 à 2.441, par 40</td></tr>
+<tr><td>3</td><td>12 wash latéraux, 301 à 312</td><td>24</td><td>3.1 à 3.276, par 25</td></tr>
+</tbody></table></div>
+<p>La dernière lyre occupe 2.441 à 2.479. Il reste 33 canaux : pas assez pour une treizième. Le dernier wash finit en 3.299, donc l'univers 3 garde de la place pour la machine ajoutée au dernier moment.</p>
+
+<h3>Choisir les numéros</h3>
+<p>Donne une centaine par famille : 100 pour la face, 200 pour les contres, 300 pour les latéraux, 400 pour le sol, 500 pour les blinders. Numérote de jardin à cour, vu de la salle. Les machines locales prennent le même numéro plus mille : 1201 pour un contre de la salle. La règle complète est dans le <a href="grandma3-tournee.html">tuto tournée</a>.</p>
+</section>
+
+<section id="ajouter">
+<h2>Ajouter des machines</h2>
+<ol>
+<li>Appuie sur <code>Menu</code>, puis touche <code>Patch</code>. Dans un show vide, l'assistant s'ouvre tout seul.</li>
+<li>Touche la ligne <code>New Fixture</code> en bas de liste, puis <code>Insert New Fixture</code>. Si tu sélectionnes une machine existante, les nouvelles arrivent <strong>au-dessus</strong>.</li>
+<li>Choisis <code>Show</code> pour un type déjà utilisé, ou <code>Library</code> pour un nouveau.</li>
+<li>Cherche par marque ou par nom, puis choisis la machine <strong>et le mode</strong>. Touche <code>Select</code>.</li>
+<li>Remplis l'assistant : nom, quantité, premier numéro, première adresse.</li>
+<li>Touche <code>Create !</code>.</li>
+<li>Contrôle la liste, ferme le patch, puis touche <code>Save and Exit</code>.</li>
+</ol>
+<p>Tant que tu n'as pas choisi <code>Save and Exit</code>, rien n'est appliqué au show. <code>Discard and Exit</code> annule tout (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_add_fixtures.html">manuel : Add Fixtures</a>).</p>
+
+<h3>Exemple : les 12 lyres du fond</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Champ</th><th scope="col">Valeur</th><th scope="col">Résultat</th></tr></thead>
+<tbody>
+<tr><td>Name</td><td><code>Contre 1</code></td><td>Un nom qui dit la place, pas le modèle</td></tr>
+<tr><td>Quantity</td><td><code>12</code></td><td>12 lignes</td></tr>
+<tr><td>FID</td><td><code>201</code></td><td>201 à 212</td></tr>
+<tr><td>Patch</td><td><code>2.1</code></td><td>Collées : 2.1, 2.40, 2.79…</td></tr>
+</tbody></table></div>
+<p>Elles se suivent au plus près. Pour l'écart de 40, passe par <a href="#adresser">Edit Patch</a> juste après.</p>
+
+<h3>Bien choisir le mode</h3>
+<p>Le mode se règle d'abord <strong>sur la machine</strong>. Ensuite, tu prends le même dans la console. Les noms ne sont pas toujours écrits pareil : fie-toi au nombre de canaux.</p>
+<p>Deux modes peuvent avoir le même nombre de canaux, dans un ordre différent. Depuis la 2.5, l'assistant affiche la <strong>Channel Map</strong> à droite : le rôle de chaque canal, un par un. Compare-la avec la notice (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch.html">manuel : Patch</a>).</p>
+<p>Plus de canaux ne veut pas dire mieux. Un mode 16 bits sur pan et tilt rend les mouvements lents plus doux. Un mode pixel complet mange les univers et ne sert que si tu pilotes chaque pixel.</p>
+
+<h3>Ta machine n'est pas dans la liste</h3>
+<ol>
+<li>Cherche avec le nom de la marque seul, puis avec le modèle seul.</li>
+<li>Active <code>Shares</code> si la console est connectée au World Server.</li>
+<li>Sinon, télécharge le fichier sur <a href="https://gdtf-share.com/">gdtf-share.com</a>. Copie-le sur une clé, dans <code>grandMA3/gma3_library/fixturetypes</code>.</li>
+<li>Dans le patch, ouvre <code>Fixture Types</code>, <code>Import</code>, et choisis la clé.</li>
+</ol>
+<p>Le fichier doit finir par <code>.gdtf</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ft_import_gdtf.html">manuel : Import GDTF</a>). Les fichiers sont parfois faits par d'autres utilisateurs : teste chaque canal avant de programmer.</p>
+</section>
+
+<section id="colonnes">
+<h2>Lire le tableau</h2>
+<p>Le bouton <code>Columns</code> de la barre de titre a deux modes. <code>Condensed</code> montre l'essentiel, <code>Full</code> montre tout.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Colonne</th><th scope="col">Sert à</th><th scope="col">Quand y toucher</th></tr></thead>
+<tbody>
+<tr><td><code>FID</code></td><td>Le numéro de la machine</td><td>À la création. Plus après</td></tr>
+<tr><td><code>IDType</code>, <code>CID</code></td><td>Un second numéro, d'une autre famille</td><td>Salle, fumée, pyro</td></tr>
+<tr><td><code>FixtureType</code>, <code>Mode</code></td><td>Le modèle</td><td>Quand la salle fournit autre chose</td></tr>
+<tr><td><code>Patch</code></td><td>L'adresse</td><td>À chaque date</td></tr>
+<tr><td><code>Offset Pan</code>, <code>Offset Tilt</code></td><td>Décale la sortie, en degrés</td><td>Machine accrochée de travers</td></tr>
+<tr><td><code>DMX Invert Pan</code>, <code>Tilt</code></td><td>Inverse le sens en scène</td><td>Machine qui part à l'envers</td></tr>
+<tr><td><code>Enc Invert Pan</code>, <code>Tilt</code></td><td>Inverse le sens de l'encodeur</td><td>Confort de programmation</td></tr>
+<tr><td><code>Pos X/Y/Z</code>, <code>Rot X/Y/Z</code></td><td>Place dans la 3D</td><td>Si tu prépares en 3D</td></tr>
+<tr><td><code>Master React</code></td><td>Réaction aux masters</td><td>Fumée, lumière de service</td></tr>
+<tr><td><code>Gel Color</code></td><td>Gélatine d'un projecteur classique</td><td>Pour une 3D fidèle</td></tr>
+<tr><td><code>Note</code>, <code>Tags</code></td><td>Tes remarques</td><td>« Lampe faible », « à changer »</td></tr>
+</tbody></table></div>
+
+<h3>Master React</h3>
+<ul>
+<li><code>Grand</code> : suit le grand master et les group masters.</li>
+<li><code>Group</code> : pour les group masters additifs, qui échappent alors au grand master.</li>
+<li><code>None</code> : ignore les deux, et la machine sort aussi de la fonction Solo.</li>
+</ul>
+<p>Mets le brouillard sur <code>None</code> : il continue quand tu baisses le grand master. Ne fais pas la même chose sur un projecteur, car ton bouton de secours ne l'éteindrait plus.</p>
+
+<h3>Les autres familles de numéros</h3>
+<p>En plus de <code>Fixture</code>, il existe <code>Channel</code>, <code>Houselights</code>, <code>NonDim</code>, <code>Media</code>, <code>Fog</code>, <code>Effect</code> et <code>Pyro</code>. Les six derniers se renomment.</p>
+<p>Exemple : la lumière de salle en <code>Houselights 101</code>, sans FID. Elle ne sera jamais prise dans un <code>Fixture Thru</code> tapé trop vite. Pour l'appeler, appuie trois fois sur la touche <code>Channel</code>, puis tape 101 (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_what_are_fixtures.html">manuel : What are Fixtures</a>).</p>
+<p>Ne prends pas <code>Generic</code>, <code>MArker</code> ni <code>PSR</code> pour des machines normales. La console se les réserve.</p>
+</section>
+
+<section id="adresser">
+<h2>Donner les adresses</h2>
+
+<h3>Au clavier, dans le tableau</h3>
+<ol>
+<li>Sélectionne les cases de la colonne <code>Patch</code>, <strong>dans l'ordre</strong>, de la première à la dernière machine.</li>
+<li>Tape <code>2.1</code>, puis <code>Please</code>.</li>
+</ol>
+<p>Les machines se suivent dans l'ordre de sélection. Si tu sélectionnes de bas en haut, la 212 prend la première adresse.</p>
+
+<h3>Avec Edit Patch</h3>
+<p>Sélectionne les mêmes cases et touche <code>Patch</code> en bas. À gauche, tes machines. À droite, les univers avec les places prises.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Bouton</th><th scope="col">Effet</th></tr></thead>
+<tbody>
+<tr><td><code>PatchTo</code></td><td>Tape une adresse</td></tr>
+<tr><td><code>PatchOffset</code></td><td>Écart entre deux machines. Plus petit que le mode, il est ignoré et elles se collent</td></tr>
+<tr><td><code>Patch To Next Free Address</code></td><td>Prochaine place libre</td></tr>
+<tr><td><code>Patch To Next Free Universe</code></td><td>Prochain univers vide</td></tr>
+<tr><td><code>Move Patched To Selected Universe</code></td><td>Change d'univers, garde les adresses</td></tr>
+<tr><td><code>SkipPatched</code></td><td>Saute les places prises quand tu fais défiler</td></tr>
+<tr><td><code>Unpatch</code></td><td>Retire l'adresse, garde la machine</td></tr>
+</tbody></table></div>
+<p>Pour les 12 lyres : <code>PatchOffset</code> à 40, puis <code>PatchTo</code> à 2.1. Tu obtiens 2.1, 2.41, 2.81, jusqu'à 2.441.</p>
+
+<h3>En ligne de commande</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">But</th><th scope="col">Commande</th></tr></thead>
+<tbody>
+<tr><td>Adresser une machine</td><td><code>Patch Fixture 201 2.1</code></td></tr>
+<tr><td>Ouvrir Edit Patch pour une série</td><td><code>Patch Fixture 201 Thru 212</code></td></tr>
+<tr><td>Qui occupe ce canal ?</td><td><code>SelectFixtures DMXUniverse 2.41</code></td></tr>
+<tr><td>Déplacer tout un univers</td><td><code>Move DMXUniverse 1 At DMXUniverse 11</code></td></tr>
+</tbody></table></div>
+<p>La dernière commande fait gagner beaucoup de temps en festival : toutes les machines de l'univers 1 passent au 11 et gardent leur adresse de départ (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_dmx_universe.html">manuel : DMX Universes</a>).</p>
+
+<h3>Deux façons d'écrire une adresse</h3>
+<p><code>2.1</code> est aussi l'adresse absolue <code>513</code> : 512 canaux pour le premier univers, plus un. Le calcul est :</p>
+<pre>Absolue = (univers - 1) × 512 + adresse</pre>
+<p>Utile quand un plan de salle donne « 1070 ». 1070 moins 1024 fait 46, donc <code>3.46</code>. Le bouton <code>AddressMode</code> passe d'un affichage à l'autre.</p>
+</section>
+
+<section id="live">
+<h2>Patch ou Live Patch</h2>
+<div class="table"><table>
+<thead><tr><th scope="col"></th><th scope="col">Patch</th><th scope="col">Live Patch</th></tr></thead>
+<tbody>
+<tr><td><strong>Ajouter, supprimer</strong></td><td>Oui</td><td>Non</td></tr>
+<tr><td><strong>Changer le type ou le mode</strong></td><td>Oui</td><td>Non</td></tr>
+<tr><td><strong>Changer un numéro</strong></td><td>Oui</td><td>Non</td></tr>
+<tr><td><strong>Adresse, inversion, offset</strong></td><td>Oui</td><td>Oui</td></tr>
+<tr><td><strong>Position 3D, Master React</strong></td><td>Oui</td><td>Oui</td></tr>
+<tr><td><strong>Effet</strong></td><td>Au moment de <code>Save and Exit</code></td><td>Tout de suite</td></tr>
+</tbody></table></div>
+<p>Le Live Patch ne renvoie pas le show à tout le système : il modifie seulement ce qui peut l'être à chaud (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_live.html">manuel : Live Patch</a>).</p>
+<div class="stop"><p><strong>N'ouvre pas le Patch complet pendant un concert.</strong> Pour une adresse ou une inversion, prends le Live Patch. Pour le reste, attends la fin. En Live Patch aussi, une faute de frappe part en scène aussitôt.</p></div>
+</section>
+
+<section id="sens">
+<h2>Corriger le sens de pan et tilt</h2>
+<p>Il y a trois inversions. Prends celle qui répond à ton problème (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_add_fixtures.html">manuel : What Should Be Inverted</a>).</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Ce que tu vois</th><th scope="col">Réglage</th><th scope="col">Change la scène ?</th></tr></thead>
+<tbody>
+<tr><td>En scène la machine part à l'envers. La 3D est juste</td><td><code>DMX Invert</code></td><td>Oui</td></tr>
+<tr><td>La 3D de la console est la seule à l'envers</td><td><code>Invert 3D</code></td><td>Non</td></tr>
+<tr><td>Tout est juste, mais deux rangées face à face tournent en sens contraire quand tu programmes</td><td><code>Enc Invert</code></td><td>Non</td></tr>
+</tbody></table></div>
+<p>L'inversion peut aussi se faire dans le menu de la machine. Choisis un seul endroit. Si la machine et la console inversent toutes les deux, tu reviens au point de départ.</p>
+<p>Si tu utilises les XYZ, évite <code>Invert 3D</code> : le manuel prévient que la sortie DMX s'inverse alors aussi. Il faut corriger le type de machine.</p>
+
+<h3>Offset Pan et Offset Tilt</h3>
+<p>Une lyre est accrochée avec un quart de tour. Mets <code>Offset Pan</code> à 90, ou à -90 selon le sens. Toutes ses positions redeviennent presque justes, sans toucher un seul preset.</p>
+<p>L'offset s'applique juste avant la sortie. Tu ne le vois ni dans le programmeur ni dans les cues. Note-le, et remets-le à zéro à la date suivante.</p>
+</section>
+
+<section id="sortir">
+<h2>Faire sortir le DMX</h2>
+<p>Patcher une machine en univers 2 ne suffit pas. Il faut encore dire par où sort l'univers 2.</p>
+
+<h3>Par les prises XLR</h3>
+<ol>
+<li><code>Menu</code>, puis <code>Connector Configuration</code>.</li>
+<li>Trouve ta console ou ton node, puis le port : A, B, C…</li>
+<li>Mets le numéro d'univers dans le champ <code>XLR</code>.</li>
+<li>Laisse le mode sur <code>Out</code>.</li>
+</ol>
+<p>Exemple : port A en univers 1, port B en univers 2. Écris « U2 » sur le câble branché au port B (<a href="https://help.malighting.com/grandMA3/2.5/HTML/dmx_port_config.html">manuel : DMX Port Configuration</a>).</p>
+
+<h3>Par le réseau, en Art-Net ou en sACN</h3>
+<ol>
+<li><code>Menu</code>, puis <code>DMX Protocols</code>. Choisis <code>Art-Net</code> ou <code>sACN</code>.</li>
+<li>Vérifie <code>Interface</code> : c'est la prise réseau utilisée.</li>
+<li>Touche <code>Insert new Art-Net-Data</code>, puis remplis la ligne.</li>
+<li>Mets <code>Enabled</code> sur <code>Yes</code>.</li>
+<li>Allume <code>Enable Output</code> en haut.</li>
+<li>Console seule, hors session : allume aussi <code>Send Art-Net If Idle Master</code>.</li>
+</ol>
+<p>L'étape 6 est le piège classique. Tout semble juste, et rien ne sort (<a href="https://help.malighting.com/grandMA3/2.5/HTML/dmx_ethernet_artnet_transmit.html">manuel : Transmit DMX Using Art-Net</a>).</p>
+
+<h3>Exemple : envoyer 1 à 5 vers les boîtiers de la salle</h3>
+<p>La salle écoute en Art-Net 11 à 15.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Champ</th><th scope="col">Valeur</th></tr></thead>
+<tbody>
+<tr><td><code>Mode</code></td><td><code>Auto</code></td></tr>
+<tr><td><code>Local Universe</code></td><td>1</td></tr>
+<tr><td><code>Amount</code></td><td>5</td></tr>
+<tr><td><code>Art-Net Absolute</code></td><td>11</td></tr>
+</tbody></table></div>
+<p>Ton patch reste en 1 à 5. Seule la sortie change. C'est souvent plus rapide que de repatcher.</p>
+<div class="stop"><p><strong>Attention au zéro.</strong> L'Art-Net compte à partir de 0, la console à partir de 1. Si tout est décalé d'un univers, c'est là qu'il faut regarder. Demande à la salle comment son matériel compte.</p></div>
+
+<h3>Univers accordé ou non</h3>
+<p>La console a un nombre limité de <strong>paramètres</strong>. Un paramètre est une fonction de la machine : un pan en 16 bits prend deux canaux mais compte pour un seul (<a href="https://help.malighting.com/grandMA3/2.5/HTML/system_parameter.html">manuel : Parameters</a>).</p>
+<p>Au-delà de la limite, des univers passent en rouge dans le pool Universes : ils ne sont pas <code>Granted</code>, et rien ne sort. Un onPC sans matériel MA n'a pas de quoi sortir. Tu peux quand même tout préparer et tout voir en 3D.</p>
+</section>
+
+<section id="controler">
+<h2>Contrôler, machine par machine</h2>
+<p>Fais-le dès que le courant est là, avant la moindre position.</p>
+
+<h3>Le tour en cinq gestes</h3>
+<ol>
+<li>Sélectionne la famille : <code>Fixture 201 Thru 212</code>.</li>
+<li>Allume <code>Highlt</code>.</li>
+<li>Appuie sur <code>Next</code>. Une seule machine s'allume.</li>
+<li>Vérifie : bon numéro, bonne place, bonne couleur, pan et tilt dans le bon sens.</li>
+<li>Recommence jusqu'à la dernière, puis éteins <code>Highlt</code>.</li>
+</ol>
+
+<h3>La DMX Sheet</h3>
+<p>Ouvre-la par <code>Add Window</code>. Elle montre la valeur qui part sur chaque canal. C'est elle qui tranche :</p>
+<ul>
+<li><strong>La valeur bouge dans la DMX Sheet, la machine ne bouge pas.</strong> Le problème est après la console : sortie, câble, adresse ou mode de la machine.</li>
+<li><strong>La valeur ne bouge pas.</strong> Le problème est dans la console : patch, sélection, master ou canal parké.</li>
+</ul>
+
+<h3>Tester un canal sans machine</h3>
+<p>Ces commandes envoient une valeur brute, sans passer par le patch :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">But</th><th scope="col">Commande</th></tr></thead>
+<tbody>
+<tr><td>Canal 3 de l'univers 1 à 50 %</td><td><code>DMXUniverse 1.3 At 50</code></td></tr>
+<tr><td>Canaux 8 à 15 de l'univers 2 à 42 %</td><td><code>DMXUniverse 2.8 Thru 15 At 42</code></td></tr>
+<tr><td>Tout arrêter</td><td><code>Off DMXUniverse Thru</code></td></tr>
+</tbody></table></div>
+<p>N'oublie jamais la dernière. Une petite icône blanche dans le pool Universes signale un test resté actif.</p>
+
+<h3>Parker une machine</h3>
+<p><code>Park</code> bloque une valeur en sortie, quoi que fassent les cues :</p>
+<pre><code>Park Fixture 901</code></pre>
+<pre><code>Unpark Fixture 901</code></pre>
+<p>Pratique pour une lumière de service ou une machine folle. Ne tape pas <code>At 50</code> sans filtre après <code>Park</code> : <strong>tous</strong> les canaux vont à 50, pan, tilt et reset compris (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_park.html">manuel : Park</a>). Une icône P bleue marque les univers concernés.</p>
+</section>
+
+<section id="multipatch">
+<h2>Multipatch : deux machines, un seul numéro</h2>
+<p>Les machines en multipatch copient une machine principale. Elles ont leur propre adresse, mais pas leur propre vie.</p>
+<ol>
+<li>Dans le patch, sélectionne la machine principale.</li>
+<li>Touche <code>Create Multipatch</code>.</li>
+<li>Tape le nombre de copies, puis <code>Please</code>.</li>
+<li>Donne une adresse à chaque copie.</li>
+</ol>
+<div class="table"><table>
+<thead><tr><th scope="col"></th><th scope="col">Même adresse</th><th scope="col">Multipatch</th><th scope="col">Numéros séparés</th></tr></thead>
+<tbody>
+<tr><td><strong>Réglage</strong></td><td>Deux machines en 1.21</td><td>Une adresse chacune</td><td>Une adresse chacune</td></tr>
+<tr><td><strong>Les séparer plus tard</strong></td><td>Il faut aller sur la machine</td><td>Il faut refaire le patch</td><td>Déjà fait</td></tr>
+<tr><td><strong>Effets et MAtricks</strong></td><td>Une seule</td><td>Une seule</td><td>Les deux</td></tr>
+<tr><td><strong>Sens du pan et du tilt</strong></td><td>À régler sur la machine</td><td>À essayer par copie</td><td>Libre</td></tr>
+<tr><td><strong>Bon pour</strong></td><td>Dépannage</td><td>PAR de salle, décor</td><td>Tout le reste</td></tr>
+</tbody></table></div>
+<p>Dans le doute, prends des numéros séparés. Pour agir sur une copie, écris <code>Fixture 2 Multipatch 1</code>. N'utilise pas son numéro interne, qui peut changer (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_add_multipatch.html">manuel : Multipatch</a>).</p>
+</section>
+
+<section id="changer">
+<h2>Changer sans perdre le show</h2>
+
+<h3>Ce qui détruit, ce qui ne détruit pas</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Geste</th><th scope="col">Programmation</th></tr></thead>
+<tbody>
+<tr><td>Changer l'adresse</td><td>Gardée</td></tr>
+<tr><td>Retirer l'adresse (<code>Unpatch</code>)</td><td>Gardée, rien ne sort</td></tr>
+<tr><td>Retirer le numéro</td><td>Gardée, mais la machine n'est plus modifiable</td></tr>
+<tr><td>Changer le type</td><td>Gardée pour ce que les deux machines ont en commun</td></tr>
+<tr><td><strong>Supprimer la machine</strong></td><td><strong>Perdue, sans Oops</strong></td></tr>
+<tr><td><strong>Supprimer un Stage</strong></td><td><strong>Perdue pour toutes ses machines</strong></td></tr>
+</tbody></table></div>
+<p>Sources : <a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_remove_fixtures.html">Remove Fixtures</a> et <a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_stage.html">Stages</a>. La ligne sur le changement de type est mon résumé, à contrôler sur ton show.</p>
+<div class="stop"><p><strong>Enregistre sous un nouveau nom avant d'ouvrir le patch.</strong> C'est ton seul retour en arrière sûr.</p></div>
+
+<h3>Remplacer un modèle par un autre</h3>
+<ol>
+<li><code>Save as</code>.</li>
+<li>Dans le patch, sélectionne les cases <code>FixtureType</code> des machines à remplacer.</li>
+<li>Édite, choisis le nouveau modèle et son mode.</li>
+<li>Refais les adresses : le nombre de canaux a changé.</li>
+<li><code>Save and Exit</code>, puis contrôle les couleurs, les gobos et les positions.</li>
+</ol>
+<p>Les gobos changent presque toujours : la roue n'est pas la même. Si tu remplaces plusieurs types par un seul, lis d'abord la précaution du <a href="grandma3-tournee.html">tuto tournée</a>.</p>
+
+<h3>Ajouter des machines qui font comme les autres</h3>
+<p>Le patch sait cloner tout seul :</p>
+<ol>
+<li>Sélectionne les lyres 201 à 206 et touche <code>Copy</code>.</li>
+<li>Touche la ligne devant laquelle tu veux les insérer, puis <code>Paste</code>.</li>
+<li>Les copies affichent en bleu clair <code>Cloned 201</code>, <code>Cloned 202</code>…</li>
+<li>Donne-leur un numéro et une adresse.</li>
+<li><code>Save and Exit</code> : c'est là que la programmation est recopiée.</li>
+</ol>
+<p>Les copies arrivent <strong>au-dessus</strong> de la ligne choisie (<a href="https://help.malighting.com/grandMA3/2.5/HTML/operate_clone_patch.html">manuel : Clone Fixtures in the Patch</a>).</p>
+</section>
+
+<section id="gros">
+<h2>Ranger un gros patch</h2>
+
+<h3>Le Split View</h3>
+<p>Active <code>Split View</code> dans la barre de titre. La liste se range à gauche par type, univers, hiérarchie, layer ou class. L'onglet <code>DMX Universes</code> a une ligne <code>&lt;Unpatched&gt;</code> : c'est la liste de ce que tu as oublié d'adresser.</p>
+
+<h3>Layers et classes</h3>
+<p>Ce sont deux étiquettes, héritées des logiciels de dessin. Dans la console, elles se valent. Je m'en sers ainsi : le <strong>layer</strong> pour l'endroit (« Pont fond »), la <strong>class</strong> pour le propriétaire (« Tournée », « Salle »).</p>
+
+<h3>Grouping fixture</h3>
+<p>Un mur de 100 panneaux LED prend 100 lignes. Crée une machine <code>Grouping</code>, du fabricant Generic, et mets les panneaux dessous. Tu replies le tout en une ligne, et son numéro sélectionne l'ensemble.</p>
+
+<h3>Plusieurs scènes</h3>
+<p>Un festival avec deux scènes, ou ta tournée plus le kit du lieu : mets chaque ensemble dans son <code>Stage</code>. Le bouton du stage, dans la barre de titre, dit où tombent les nouvelles machines. Vérifie-le avant d'insérer.</p>
+
+<h3>Recevoir et envoyer un patch</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Tu as</th><th scope="col">Chemin</th></tr></thead>
+<tbody>
+<tr><td>Un fichier MVR du bureau d'études</td><td><code>Menu</code>, <code>Show Creator</code>, <code>Partial Show Read</code></td></tr>
+<tr><td>Le show grandMA3 de la salle</td><td>Même chemin</td></tr>
+<tr><td>Un patch à envoyer au visualiseur</td><td><code>Patch</code>, <code>Export</code>, format MVR</td></tr>
+</tbody></table></div>
+<p>L'import ne s'annule pas avec <code>Oops</code>. Accepte quand la console propose de renommer le show (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sc_psr.html">manuel : Partial Show Read</a>).</p>
+</section>
+
+<section id="regler">
+<h2>Les réglages cachés utiles</h2>
+
+<h3>La valeur au repos</h3>
+<p>Une lyre sans ordre va à sa valeur par défaut, souvent pan et tilt au centre. Si elle éclaire alors le premier rang, change son repos :</p>
+<ol>
+<li><code>ClearAll</code>.</li>
+<li>Sélectionne les lyres et donne-leur la bonne position, sans toucher au dimmer.</li>
+<li>Tape :
+<pre><code>Store Default</code></pre></li>
+<li><code>ClearAll</code>, puis vérifie.</li>
+</ol>
+<p>Même idée avec <code>Store Highlight</code>, pour que <code>Highlt</code> garde la position actuelle ou sorte en blanc (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_parameter_list.html">manuel : Parameter List</a>).</p>
+
+<h3>Limiter un projecteur</h3>
+<p>Tes blinders aveuglent le public à 100 %. Une courbe DMX les limite pour de bon, quoi que disent les cues :</p>
+<ol>
+<li>Dans le patch, ouvre <code>DMX Curves</code> et insère une courbe. Elle est en <code>MinMax</code> par défaut.</li>
+<li>Nomme-la « Max 70 » et mets <code>Max</code> à 70 %.</li>
+<li>Ouvre <code>Parameter List</code>, trouve les dimmers des blinders, et choisis la courbe dans <code>DMX Curve</code>.</li>
+<li><code>Save and Exit</code>.</li>
+</ol>
+<p>Il existe aussi des courbes <code>Switch</code>, pour un appareil qui ne connaît que marche et arrêt (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_dmx_curves.html">manuel : DMX Curves</a>).</p>
+
+<h3>RDM : changer l'adresse à distance</h3>
+<p>Sur des machines compatibles, la console peut lire et changer l'adresse sans monter au pont. Active le RDM dans <code>Live Patch</code>, onglet <code>RDM</code>, puis passe le port XLR de <code>Out</code> à <code>RDM</code>. Ouvre ensuite la fenêtre <code>RDM Devices</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/rdm.html">manuel : RDM</a>).</p>
+<p>En mode RDM, le débit DMX du port devient variable. Je le remets sur <code>Out</code> une fois les adresses faites.</p>
+</section>
+
+<section id="exemples">
+<h2>Douze situations</h2>
+
+<div class="trap"><h3>1. Même kit, autres adresses</h3>
+<p>La salle a câblé tes contres en univers 5. <code>Live Patch</code>, sélectionne les 12 cases <code>Patch</code> dans l'ordre, tape <code>5.1</code>. Pas de fichier rechargé, pas de cue touché.</p></div>
+
+<div class="trap"><h3>2. Tout est décalé de dix univers</h3>
+<p>En festival, ton kit arrive en 11 à 15. Décale la sortie Art-Net, sans toucher au patch. Ou déplace les univers un par un avec <code>Move DMXUniverse</code>.</p></div>
+
+<div class="trap"><h3>3. Une lyre en panne</h3>
+<p>La 207 est morte et la salle prête un autre modèle. Change son type, garde le numéro 207. Si rien ne la remplace, retire son adresse : sa programmation attend la prochaine date.</p></div>
+
+<div class="trap"><h3>4. Deux lyres échangées au montage</h3>
+<p>La 203 est à la place de la 204. Échange leurs deux adresses dans le Live Patch. Dix secondes, et personne ne remonte au pont.</p></div>
+
+<div class="trap"><h3>5. Un pont accroché à l'envers</h3>
+<p>Les pans vont tous dans le mauvais sens. Sélectionne toute la colonne <code>DMX Invert Pan</code> pour ces machines et change-les d'un coup.</p></div>
+
+<div class="trap"><h3>6. Le plan donne l'adresse 1070</h3>
+<p>Il compte en absolu. 1070 - 1024 = 46, donc <code>3.46</code>.</p></div>
+
+<div class="trap"><h3>7. Gradateurs de salle dans le désordre</h3>
+<p>Les faces sont sur les circuits 3, 7, 12 et 24. Donne les adresses une par une : 101 en <code>1.3</code>, 102 en <code>1.7</code>, 103 en <code>1.12</code>, 104 en <code>1.24</code>. Tu auras quatre faces qui se suivent au clavier.</p></div>
+
+<div class="trap"><h3>8. Le kit n'est pas connu</h3>
+<p>Prépare avec des types proches, sans adresse. Programme avec des groupes et des <a href="grandma3-presets.html">presets</a>. Sur place, change le type et donne les adresses.</p></div>
+
+<div class="trap"><h3>9. Une barre LED de 12 cellules</h3>
+<p>En mode simple, 4 canaux et une seule couleur. En mode pixel, 12 × 3 = 36 canaux, et chaque cellule se pilote. Choisis le mode simple si tu ne fais pas d'effet dans la barre.</p></div>
+
+<div class="trap"><h3>10. La lumière de salle</h3>
+<p>Patche-la en <code>Houselights</code>, sans FID. Elle échappe aux <code>Fixture Thru</code>, et tu la trouves avec la touche <code>Channel</code>.</p></div>
+
+<div class="trap"><h3>11. Une fumée qui doit survivre au noir</h3>
+<p><code>Master React</code> sur <code>None</code>. Teste avec le grand master à zéro.</p></div>
+
+<div class="trap"><h3>12. Une première partie sur ta console</h3>
+<p>Ses machines en plus vont dans leur propre layer, avec une plage de numéros libre : 2001 et suivants. Après le show, retire leurs adresses. Ne supprime rien avant d'avoir sauvegardé.</p></div>
+</section>
+
+<section id="depanner">
+<h2>Dépanner</h2>
+
+<div class="trap"><h3>Rien ne sort, sur aucun univers</h3>
+<p><strong>À faire :</strong> regarde le grand master, puis le pool Universes. Barre rouge : pas assez de paramètres. Barre verte : vérifie <code>Enable Output</code> et <code>Send Art-Net If Idle Master</code>.</p></div>
+
+<div class="trap"><h3>Un seul univers est mort</h3>
+<p><strong>À faire :</strong> vérifie le numéro d'univers du port, puis échange le câble avec un univers qui marche. Si la panne suit le câble, c'est lui.</p></div>
+
+<div class="trap"><h3>La première machine marche, les suivantes font n'importe quoi</h3>
+<p>Le mode n'a pas le bon nombre de canaux, ou l'écart n'est pas celui des machines.</p>
+<p><strong>À faire :</strong> lis le mode <strong>et</strong> l'adresse sur l'écran de la deuxième machine. Compare avec le patch.</p></div>
+
+<div class="trap"><h3>Une machine s'allume quand je bouge le pan d'une autre</h3>
+<p>Deux machines se chevauchent.</p>
+<p><strong>À faire :</strong> tape <code>SelectFixtures DMXUniverse 2.41</code> avec l'adresse suspecte, puis refais les adresses.</p></div>
+
+<div class="trap"><h3>Deux machines font exactement la même chose</h3>
+<p>Elles ont la même adresse sur leur écran.</p>
+<p><strong>À faire :</strong> corrige sur la machine, ou à distance en RDM.</p></div>
+
+<div class="trap"><h3>La couleur est fausse, le reste marche</h3>
+<p>Deux modes au même nombre de canaux, dans un autre ordre.</p>
+<p><strong>À faire :</strong> compare la Channel Map et la notice. Change de mode.</p></div>
+
+<div class="trap"><h3>La machine clignote ou tremble</h3>
+<p>Câble, bouchon DMX absent en bout de ligne, ou deux sources sur le même univers.</p>
+<p><strong>À faire :</strong> débranche la ligne au milieu pour trouver la moitié fautive. Cherche aussi une autre console sur le réseau.</p></div>
+
+<div class="trap"><h3>La machine ne répond plus à rien</h3>
+<p><strong>À faire :</strong> cherche une icône P ou une icône de test dans le pool Universes. Sinon, <code>Unpark</code> sur la sélection.</p></div>
+
+<div class="trap"><h3>Mes changements ont disparu</h3>
+<p>Le patch a été quitté avec <code>Discard and Exit</code>.</p>
+<p><strong>À faire :</strong> recommence, puis <code>Save and Exit</code>. Enregistre ensuite le show.</p></div>
+</section>
+
+<section id="jour">
+<h2>Le jour du montage</h2>
+<ol>
+<li><strong>Avant d'arriver :</strong> patch prêt en onPC, show enregistré sous le nom de la date.</li>
+<li><strong>Au déchargement :</strong> donne au pont une feuille avec numéro, mode, univers et adresse.</li>
+<li><strong>Avant de lever :</strong> chaque machine est allumée au sol. Corriger en bas prend une minute, en haut un quart d'heure.</li>
+<li><strong>Réseau branché :</strong> contrôle les univers, un par un.</li>
+<li><strong>Pont en place :</strong> tour complet avec <code>Highlt</code> et <code>Next</code>.</li>
+<li><strong>Patch fini :</strong> enregistre, puis n'ouvre plus que le Live Patch.</li>
+</ol>
+
+<h3>La feuille à donner à l'équipe</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">N°</th><th scope="col">Place</th><th scope="col">Mode</th><th scope="col">Univers</th><th scope="col">Adresse</th></tr></thead>
+<tbody>
+<tr><td>201</td><td>Pont fond, jardin</td><td>Mode 1, 39 canaux</td><td>2</td><td>1</td></tr>
+<tr><td>202</td><td>Pont fond</td><td>Mode 1, 39 canaux</td><td>2</td><td>41</td></tr>
+<tr><td>203</td><td>Pont fond</td><td>Mode 1, 39 canaux</td><td>2</td><td>81</td></tr>
+</tbody></table></div>
+<p>La suite de la journée, des groupes aux positions, est dans le <a href="grandma3-tournee.html">tuto tournée</a>. Pour voir tes machines à leur place, continue avec le <a href="grandma3-layouts.html">tuto layouts</a>.</p>
+</section>
+
+<section id="tester">
+<h2>À tester en onPC</h2>
+<p>Ces points viennent d'un raisonnement ou ne sont pas détaillés dans le manuel :</p>
+<ul>
+<li>Une série qui ne tient pas dans l'univers : le simulateur passe la machine entière à l'univers suivant. Vérifie ce que fait ta console.</li>
+<li>Un chevauchement : est-il refusé, signalé, ou est-ce l'ancienne machine qui perd son adresse ?</li>
+<li><code>Move DMXUniverse</code> vers un univers déjà occupé.</li>
+<li><code>DMX Invert Pan</code> sur une seule copie en multipatch.</li>
+<li>Le signe de <code>Offset Pan</code> pour un quart de tour, sur ton type de lyre.</li>
+<li>Après un changement de type : ce qui reste des gobos, des prismes et des presets.</li>
+<li>Le nom exact des champs de l'assistant, selon le mode <code>Condensed</code> ou <code>Full</code>.</li>
+</ul>
+</section>
+
+<section id="exercice">
+<h2>S'entraîner</h2>
+<p>Environ deux heures en onPC, dans un show vide. Aucune machine n'est nécessaire.</p>
+<div class="check"><h3>Le parcours complet</h3><ul>
+<li>Calculer sur papier les adresses de 12 lyres de 39 canaux, par 40</li>
+<li>Ajouter les 12 lyres en 201 à 212 avec l'assistant</li>
+<li>Refaire leurs adresses avec Edit Patch et un PatchOffset de 40</li>
+<li>Ajouter 12 wash, 12 faces et 4 blinders selon le tableau d'univers</li>
+<li>Comparer deux modes d'une même machine avec la Channel Map</li>
+<li>Trouver qui occupe 2.41 avec SelectFixtures DMXUniverse</li>
+<li>Déplacer l'univers 2 en 12, puis le ramener</li>
+<li>Échanger deux adresses dans le Live Patch</li>
+<li>Inverser un pan, puis mettre un Offset Pan de 90 et regarder la DMX Sheet</li>
+<li>Créer un multipatch de deux copies</li>
+<li>Patcher une lumière de salle en Houselights et l'appeler avec Channel</li>
+<li>Copier 6 lyres dans le patch et vérifier que leurs cues ont suivi</li>
+<li>Changer le type de deux lyres et noter ce qui a changé</li>
+<li>Limiter les blinders à 70 % avec une courbe</li>
+<li>Remplir une ligne Art-Net de 1 à 5 vers 11 à 15</li>
+<li>Parker une machine, puis la libérer</li>
+</ul></div>
+<p><button type="button" id="reset">Tout décocher</button></p>
+</section>
+
+<footer>
+<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a></p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/patch.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+</footer>
+</main>
+</div>
+
+<script>
+// Bloc isolé : les noms ne débordent pas sur le script commun plus bas.
+{
+  const $ = id => document.getElementById(id), svg = $("carte");
+  const COL = 32, C = 18, HAUT = 512/COL*C, TEINTES = ["#63cbff","#3f86d8"];
+  // Déjà en place dans l'univers 1 : 8 PAR LED de 10 canaux, en 1.401 à 1.480.
+  const PAR = Array.from({length:8}, (_,i) => ({nom:`PAR ${401+i}`, de:401+i*10, a:410+i*10}));
+
+  // Une machine ne coupe jamais un univers : si elle déborde, elle commence le suivant.
+  const patcher = (nb, canaux, premiere, ecart) => {
+    const l = []; let u = 1, a = premiere;
+    for (let i=0; i<nb; i++) {
+      if (a+canaux-1>512) { u++; a = 1; }
+      l.push({nom:201+i, u, de:a, a:a+canaux-1});
+      a += Math.max(ecart, canaux);
+    }
+    return l;
+  };
+  const conflits = l => l.filter(m => m.u===1 && PAR.some(p => m.de<=p.a && m.a>=p.de));
+  const t = patcher(13,39,1,0), d = patcher(13,39,1,40);
+  console.assert(t[12].u===1 && t[12].a===507 && patcher(14,39,1,0)[13].u===2, "13 lyres de 39 par univers");
+  console.assert(d[11].de===441 && d[11].a===479 && d[12].u===2 && d[12].de===1, "12 lyres par 40");
+  console.assert(conflits(patcher(12,24,1,0)).length===0 && conflits(t).length===3, "chevauchement");
+
+  const choix = nom => +document.querySelector(`[name=${nom}]:checked`).value;
+  const bande = (u, de, a, f) => {
+    // Une machine peut occuper plusieurs lignes de la carte.
+    let s = "";
+    for (let c=de-1; c<a;) { const r = Math.floor(c/COL), fin = Math.min(a,(r+1)*COL); s += f((c%COL)*C, r*C, (fin-c)*C); c = fin; }
+    return s;
+  };
+  const dessine = () => {
+    const nb = +$("nb").value, canaux = choix("canaux"), ecart = choix("ecart"), prem = Math.max(1, Math.min(512, Math.round(+$("adr").value)||1));
+    const l = patcher(nb, canaux, prem, ecart), pris = conflits(l), dernier = l[nb-1], nu = dernier.u;
+    $("nbv").textContent = nb;
+    svg.setAttribute("viewBox", `0 0 ${COL*C} ${nu*(HAUT+34)}`);
+    svg.innerHTML = Array.from({length:nu}, (_,k) => {
+      const u = k+1, y0 = k*(HAUT+34)+26;
+      const rect = (c,o=1) => (x,y,w) => `<rect x="${x+.5}" y="${y0+y+.5}" width="${w-1}" height="${C-1}" fill="${c}" opacity="${o}"/>`;
+      let s = `<text x="0" y="${y0-8}" font-size="17" font-weight="700" fill="#fff">Univers ${u}</text><rect y="${y0}" width="${COL*C}" height="${HAUT}" fill="#0f0638"/>`;
+      if (u===1) PAR.forEach((p,i) => s += bande(1,p.de,p.a,rect(i%2?"#59b184":"#86eeb0")));
+      l.forEach((m,i) => {
+        if (m.u!==u) return;
+        s += bande(u,m.de,m.a,rect(TEINTES[i%2]));
+        if (u===1) PAR.forEach(p => { const a = Math.max(m.de,p.de), b = Math.min(m.a,p.a); if (a<=b) s += bande(1,a,b,rect("#ff4d63")); });
+        // L'étiquette va au début de la machine, ou à la ligne suivante si la place manque.
+        let x = (m.de-1)%COL, r = Math.floor((m.de-1)/COL);
+        if (COL-x<3) { x = 0; r++; }
+        s += `<text x="${x*C+3}" y="${y0+r*C+14}" font-size="14" font-weight="700" fill="#170b50">${m.nom}</text>`;
+      });
+      return s;
+    }).join("");
+    svg.setAttribute("aria-label", `Carte DMX : ${nb} lyres de ${canaux} canaux, de ${l[0].u}.${l[0].de} à ${dernier.u}.${dernier.a}, ${pris.length} en conflit`);
+    $("liste").textContent = `${l.slice(0,4).map(m=>`${m.u}.${m.de}`).join(", ")}${nb>5?"…":""}${nb>4?` ${dernier.u}.${dernier.de}`:""}`;
+    const m = $("message"), saut = l.find(x=>x.u>1);
+    m.textContent = pris.length
+      ? `Conflit : ${pris.length>1?`les lyres ${pris[0].nom} ${pris.length>2?"à":"et"} ${pris.at(-1).nom}`:`la lyre ${pris[0].nom}`} et les PAR veulent les mêmes canaux, en rouge. Change l'adresse ou le mode.`
+      : saut ? `Aucun conflit. La ${saut.nom} ne tenait plus dans l'univers 1 : elle part en ${saut.u}.1. Il lui faut un deuxième câble, ou un deuxième port.`
+      : `Aucun conflit. Tout tient dans l'univers 1, jusqu'au canal ${dernier.a}.`;
+    m.classList.toggle("alerte", pris.length>0);
+  };
+  $("sim").addEventListener("input", dessine);
+  dessine();
+}
+
+// Le stockage peut être bloqué (navigation privée) : les cases marchent quand même.
+const CLE = "ma3-patch-checks";
+let faits = [];
+try { faits = JSON.parse(localStorage.getItem(CLE)) || []; } catch {}
+const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch {} };
+const cases = [...document.querySelectorAll(".check li")].map(li=>{
+  const texte = li.textContent, label = document.createElement("label"),
+        box = document.createElement("input"), span = document.createElement("span");
+  box.type = "checkbox"; box.checked = faits.includes(texte); span.textContent = texte;
+  box.addEventListener("change",()=>{ faits = faits.filter(t=>t!==texte); if(box.checked) faits.push(texte); sauve(); });
+  label.append(box,span); li.replaceChildren(label);
+  return box;
+});
+document.getElementById("reset").addEventListener("click",()=>{ cases.forEach(b=>b.checked=false); faits=[]; sauve(); });
+</script>
+</body>
+</html>

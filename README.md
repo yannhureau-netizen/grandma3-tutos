@@ -1,12 +1,13 @@
 # Tutoriels grandMA3
 
-Huit tutoriels en français pour grandMA3 2.5, pensés pour la tournée. Chaque page contient un simulateur pour essayer le principe avant de passer sur la console.
+Neuf tutoriels en français pour grandMA3 2.5, pensés pour la tournée. Chaque page contient un simulateur pour essayer le principe avant de passer sur la console.
 
 Les bases de la console sont supposées connues.
 
 | Tutoriel | Contenu |
 |---|---|
 | [Un show, toutes les salles](grandma3-tournee.html) | Préparer un showfile qui s'adapte à chaque plan de feu, le sécuriser, checklists |
+| [Patch](grandma3-patch.html) | Adresses, modes, Live Patch, sorties DMX, multipatch, contrôle et dépannage |
 | [Presets](grandma3-presets.html) | Absolu et relatif, modes Selective / Global / Universal, pools, mise à jour |
 | [Cues et séquences](grandma3-cues.html) | Tracking, Cue Only, temps, cue parts, Move In Black, réglages de séquence |
 | [Layouts](grandma3-layouts.html) | Plan de feu, page de jeu, lasso et Selection Grid, images, Web Remote |
