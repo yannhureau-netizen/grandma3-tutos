@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grandMA3 : les layouts pas à pas</title>
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --ink:#1b1638; --soft:#5a5478;
+  --page:#fff; --wash:#f0eff8; --line:#d3d0e6;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --danger:#b3123f;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --code:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#3a22b8}
+:focus-visible{outline:3px solid #e0417c;outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
+h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+p,ul,ol,dl{max-width:70ch}
+p{margin:0 0 1rem}
+li{margin-bottom:.45rem}
+code{font:.88em/1.5 var(--code);background:var(--wash);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-left:5px solid var(--congo);padding:.8rem 1rem;margin:0 0 1rem;max-width:78ch;white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.6 var(--code)}
+pre code{background:none;padding:0;font-size:1em}
+
+.hero a{color:#fff}
+
+.hero{background:var(--congo);color:#fff;padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.hero p{font-size:1.15rem;max-width:46ch}
+.hero .small{font-size:.95rem;color:#d4cef5}
+.rig{background:var(--congo-deep);padding:1.1rem;border-radius:6px}
+.venues{display:flex;gap:.5rem;border:0;padding:0;margin:0 0 .8rem;flex-wrap:wrap}
+.venues legend{padding:0;margin-bottom:.5rem;font-size:.95rem;color:#d4cef5}
+.venues label{position:relative;cursor:pointer}
+.venues input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.venues span{display:block;padding:.5rem 1rem;border:2px solid #7466cc;border-radius:4px;font-weight:600}
+.venues input:checked+span{background:#fff;color:var(--congo);border-color:#fff}
+.venues input:focus-visible+span{outline:3px solid var(--lat);outline-offset:3px}
+.rig svg{display:block;width:100%;height:auto}
+.rig table{color:#fff;font-size:.92rem;margin:.8rem 0 0}
+.rig th,.rig td{border-color:#44339c;padding:.35rem .5rem .35rem 0}
+.rig td:first-child{white-space:nowrap}
+.rig th{color:#d4cef5}
+.rig .small{margin:.7rem 0 0}
+
+.layout{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem);display:grid;grid-template-columns:210px minmax(0,1fr);gap:4rem}
+nav{position:sticky;top:0;align-self:start;padding:3.5rem 0 2rem;max-height:100vh;overflow:auto}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--congo);text-decoration:underline}
+section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+
+.table{overflow-x:auto;margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:3px solid var(--congo);font-weight:700}
+.table table{min-width:600px;font-size:.96rem}
+.stop{border-left:5px solid var(--danger);padding:.2rem 0 .2rem 1rem;max-width:70ch;margin:1.2rem 0 1.5rem}
+.stop strong{color:var(--danger)}
+
+.trap{border-top:1px solid var(--line);padding:1.1rem 0 .4rem;max-width:78ch}
+.trap h3{margin:0 0 .4rem;font-size:1.25rem}
+.trap p{margin:0 0 .6rem}
+
+.check{border-top:5px solid var(--congo);padding-top:1rem;margin:0 0 2.5rem}
+.check h3{margin-top:0}
+.check ul{list-style:none;padding:0}
+.check label{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;padding:.3rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--congo)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+button{font:600 1rem var(--body);background:var(--congo);color:#fff;border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font-size:.95rem}
+
+@media(max-width:900px){
+  .hero-in,.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  nav{position:static;max-height:none;padding:2rem 0 0}
+  nav ol{columns:2;gap:1.5rem}
+  nav li{break-inside:avoid}
+  section{padding-top:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt}
+  .hero{background:none;color:#000;padding:0 0 1rem}
+  .hero-in,.layout{display:block;padding:0}
+  .hero .small{color:#333}
+  .rig,nav,button{display:none}
+  section{padding:1.2rem 0 0}
+  h2,h3{break-after:avoid}
+  pre,.trap,tr,.stop{break-inside:avoid}
+  .table{overflow:visible}.table table{min-width:0}
+  .check{break-before:page;font-size:12pt}
+  .check input:checked+span{text-decoration:none;color:inherit}
+}
+
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.2rem;margin-top:1rem;font-size:.95rem}
+.reglages fieldset{grid-column:1/-1;margin:0}
+.reglages output{font-weight:700}
+.reglages input[type=range]{display:block;width:100%;height:1.6rem;accent-color:var(--face)}
+.reglages .coche{display:flex;gap:.6rem;align-items:center}
+.reglages .coche input{width:1.2rem;height:1.2rem;accent-color:var(--face)}
+@media(max-width:480px){.reglages{grid-template-columns:1fr}}
+.deux{grid-template-columns:1fr;gap:.2rem;margin-top:0}
+#feuille{touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;margin-top:.6rem;background:#0f0638;border-radius:4px}
+#feuille g:focus-visible{outline:3px solid var(--lat)}
+#message{color:#fff;font-size:1.02rem;min-height:3em}
+#grille{color:var(--sol);font-weight:700}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="small"><a href="index.html">Accueil</a> &nbsp; <a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a></p>
+      <h1>Les layouts, pas à pas</h1>
+      <p>Dessine ton plan de feu une fois, puis joue dessus avec le doigt. Tes machines, tes groupes et tes couleurs tiennent sur une seule page.</p>
+      <p class="small">Pour grandMA3 2.5. Ce layout simplifié reprend le principe : touche, entoure au lasso, puis allume Setup et vois ce qui change.</p>
+    </div>
+    <div class="rig" id="sim">
+      <div class="reglages deux">
+        <fieldset class="venues"><legend>Setup</legend>
+          <label><input type="radio" name="etat" value="jouer" checked><span>Éteint</span></label>
+          <label><input type="radio" name="etat" value="setup"><span>Allumé</span></label>
+        </fieldset>
+        <fieldset class="venues"><legend>Selection Mode</legend>
+          <label><input type="radio" name="sel" value="2d" checked><span>2D Grid</span></label>
+          <label><input type="radio" name="sel" value="ligne"><span>Linearize</span></label>
+        </fieldset>
+      </div>
+      <svg id="feuille" viewBox="0 0 600 340" role="group" aria-label="Layout d'essai : 18 lyres, 3 groupes, 4 couleurs"></svg>
+      <p class="small" id="grille"></p>
+      <p class="small" id="message" aria-live="polite"></p>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sommaire">
+  <ol>
+    <li><a href="#comprendre">Comprendre</a></li>
+    <li><a href="#ecran">Préparer l'écran</a></li>
+    <li><a href="#creer">Créer un plan de feu</a></li>
+    <li><a href="#ajouter">Ajouter des boutons</a></li>
+    <li><a href="#outils">Les outils de Setup</a></li>
+    <li><a href="#ranger">Ranger proprement</a></li>
+    <li><a href="#element">Régler un élément</a></li>
+    <li><a href="#apparence">Le rendre lisible</a></li>
+    <li><a href="#fenetre">Régler la fenêtre</a></li>
+    <li><a href="#jouer">Jouer avec</a></li>
+    <li><a href="#plan">Exemple : le plan</a></li>
+    <li><a href="#palette">Exemple : la palette</a></li>
+    <li><a href="#exemples">Douze situations</a></li>
+    <li><a href="#tournee">En tournée</a></li>
+    <li><a href="#depanner">Dépanner</a></li>
+    <li><a href="#tester">À tester en onPC</a></li>
+    <li><a href="#exercice">S'entraîner</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="comprendre">
+<h2>Comprendre</h2>
+<p>Un <strong>layout</strong> est une feuille de dessin. Tu y poses tes machines à leur vraie place, et autour, les boutons dont tu as besoin : groupes, couleurs, positions, séquences, macros. Ensuite, tu joues sur cette feuille avec le doigt.</p>
+<pre>Layout 1 « Plan »  →  élément  →  objet : Fixture 101, Groupe 3, Preset 4.2, Macro 8…</pre>
+
+<h3>Trois mots à ne pas mélanger</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Mot</th><th scope="col">C'est</th><th scope="col">Comparaison</th></tr></thead>
+<tbody>
+<tr><td><strong>Layout</strong></td><td>L'objet rangé dans le pool <code>Layouts</code>, avec tout son contenu</td><td>Le dessin</td></tr>
+<tr><td><strong>Layout Viewer</strong></td><td>La fenêtre qui affiche un layout</td><td>Le cadre</td></tr>
+<tr><td><strong>Élément</strong></td><td>Une case posée sur le layout, reliée à un objet</td><td>L'étiquette sur le dessin</td></tr>
+</tbody></table></div>
+<p>Un élément est un <strong>raccourci</strong>. Tu peux l'agrandir, le renommer ou le supprimer : la machine ou le preset d'origine ne change pas. Un même groupe peut avoir dix boutons dans dix layouts.</p>
+
+<h3>Ce que tu peux y poser</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Objet</th><th scope="col">Quand tu touches l'élément</th></tr></thead>
+<tbody>
+<tr><td>Machine ou sous-machine</td><td>Elle est sélectionnée</td></tr>
+<tr><td>Groupe</td><td>Ses machines sont sélectionnées</td></tr>
+<tr><td><a href="grandma3-presets.html">Preset</a></td><td>Il s'applique à la sélection</td></tr>
+<tr><td><a href="grandma3-cues.html">Séquence</a></td><td>Go+, Toggle, Flash ou autre, selon l'action choisie</td></tr>
+<tr><td>Macro, vue, world…</td><td>Elle se lance ou s'ouvre</td></tr>
+<tr><td>Console ou processeur</td><td>Affiche son état sur le réseau</td></tr>
+<tr><td>Rien</td><td>Un simple cadre, un titre ou une image</td></tr>
+</tbody></table></div>
+<p>La limite est de 10 000 éléments par layout (<a href="https://help.malighting.com/grandMA3/2.5/HTML/layouts.html">manuel : Layouts</a>). Le comportement exact au toucher dépend de l'action, détaillée <a href="#element">plus bas</a>.</p>
+
+<h3>Pourquoi s'en servir</h3>
+<ul>
+<li><strong>Tu vois le plan de feu</strong>, pas une liste de numéros. « La troisième du pont de face » se touche, sans chercher son numéro.</li>
+<li><strong>Tout est au même endroit.</strong> Plus besoin de passer du pool Groups au pool Color.</li>
+<li><strong>Tu repères les pannes.</strong> Une machine allumée sur l'écran et éteinte en scène se voit tout de suite.</li>
+<li><strong>Tu sélectionnes en deux dimensions.</strong> Un coup de lasso donne une vraie grille pour tes effets.</li>
+</ul>
+</section>
+
+<section id="ecran">
+<h2>Préparer l'écran</h2>
+<ol>
+<li>Ouvre <code>Add Window</code> dans un espace libre.</li>
+<li>Dans l'onglet <code>Tools</code>, choisis <code>Layout Viewer</code>. Donne-lui au moins la moitié de l'écran.</li>
+<li>Ajoute le pool <code>Layouts</code> à côté.</li>
+<li>Dans la barre de titre du viewer, règle <code>Layout</code> sur <code>&lt;Link Selected&gt;</code>.</li>
+<li>Stocke la vue.</li>
+</ol>
+<p>Avec <code>&lt;Link Selected&gt;</code>, la fenêtre suit le layout sélectionné dans le pool. Pour qu'une fenêtre montre toujours le plan de feu, choisis ce layout par son nom.</p>
+
+<h3>Les deux vies du viewer</h3>
+<div class="table"><table>
+<thead><tr><th scope="col"></th><th scope="col">Setup éteint</th><th scope="col">Setup allumé</th></tr></thead>
+<tbody>
+<tr><td><strong>Tu es en train de</strong></td><td>Jouer</td><td>Dessiner</td></tr>
+<tr><td><strong>Toucher une lyre</strong></td><td>Sélectionne la machine</td><td>Sélectionne la case</td></tr>
+<tr><td><strong>Glisser</strong></td><td>Lasso de sélection</td><td>Déplace la case</td></tr>
+<tr><td><strong>Les encodeurs</strong></td><td>Pan, tilt, couleur…</td><td>Position et taille des cases</td></tr>
+<tr><td><strong>À gauche</strong></td><td>Rien</td><td>La barre d'outils</td></tr>
+</tbody></table></div>
+<div class="stop"><p><strong>Éteins Setup avant le show.</strong> C'est l'erreur la plus fréquente avec les layouts : tu crois sélectionner une lyre, et tu déplaces son dessin. Essaie les deux modes dans le simulateur en haut de page.</p></div>
+</section>
+
+<section id="creer">
+<h2>Créer un plan de feu</h2>
+
+<h3>Le plus rapide : depuis une sélection</h3>
+<ol>
+<li>Sélectionne tes machines <strong>dans l'ordre</strong>, de jardin à cour.</li>
+<li>Appuie sur <code>Assign</code>, puis touche une case vide du pool Layouts. Ou tape :
+<pre><code>Assign Layout 1</code></pre></li>
+<li>Nomme-le :
+<pre><code>Label Layout 1 "Plan"</code></pre></li>
+</ol>
+<p>La console reprend la place de chaque machine dans la <strong>Selection Grid</strong> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/layout_create.html">manuel : Create a Layout</a>). Une sélection en ligne donne une ligne. Une sélection déjà rangée en 6 colonnes et 3 rangées donne 3 ponts.</p>
+
+<h3>Exemple : 3 ponts de 6 lyres</h3>
+<p>Les lyres 101 à 106 sont au fond, 201 à 206 au milieu, 301 à 306 à la face.</p>
+<ol>
+<li>Range la sélection en grille de 6 par 3. La méthode est dans le <a href="grandma3-phasers.html#grille">tuto phasers</a>.</li>
+<li>Vérifie dans la fenêtre Selection Grid : trois rangées de six.</li>
+<li><code>Assign Layout 1</code>.</li>
+</ol>
+<p>Tu obtiens trois lignes propres, sans rien déplacer à la main. Si le fond et la face sont inversés, passe par l'outil <a href="#ranger">Grid</a>, qui sait retourner les rangées.</p>
+
+<h3>Depuis le plan 3D</h3>
+<p>Si tes machines sont bien placées dans la 3D, ne les replace pas. Le layout peut copier ce que voit une caméra :</p>
+<ol>
+<li>Dans la fenêtre 3D, prépare une caméra vue de dessus.</li>
+<li>Dans le layout, active <code>Setup</code> et sélectionne les cases des machines.</li>
+<li>Dans la barre d'encodeurs, touche <code>Function</code> jusqu'à <code>Arrangement</code>.</li>
+<li>Mets <code>LayoutType</code> sur <code>Camera</code> et choisis ta caméra.</li>
+<li>Règle <code>Scale</code> et <code>Ratio</code>, puis touche <code>Apply</code>.</li>
+</ol>
+<p>C'est la meilleure méthode pour un pont en arc, un cercle ou des machines éparpillées (<a href="https://help.malighting.com/grandMA3/2.5/HTML/layout_encoder_bar.html">manuel : Layout Encoder Bar</a>).</p>
+
+<h3>Les barres LED et les machines à cellules</h3>
+<p>Une assignation simple ne prend que les machines, pas leurs cellules. Pour avoir chaque cellule, sélectionne aussi les sous-machines avant d'assigner. Tu peux ensuite cacher la case principale ou la mettre à côté, comme un bouton « toute la barre ».</p>
+
+<h3>Les machines en multipatch</h3>
+<p>Elles ne viennent pas toutes seules. Demande-les, puis touche l'endroit voulu dans le viewer (<a href="https://help.malighting.com/grandMA3/2.5/HTML/layout_multipatch.html">manuel : Assign Multipatch Fixture</a>) :</p>
+<pre><code>Assign Fixture 1 Multipatch 1 Thru 5</code></pre>
+</section>
+
+<section id="ajouter">
+<h2>Ajouter des boutons</h2>
+<p>Trois chemins mènent au même résultat.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Méthode</th><th scope="col">Geste</th><th scope="col">Quand</th></tr></thead>
+<tbody>
+<tr><td><strong>Au doigt</strong></td><td><code>Assign</code>, touche l'objet dans son pool, touche un endroit vide du layout</td><td>Un ou deux boutons</td></tr>
+<tr><td><strong>En commande</strong></td><td><code>Assign Group 5 At Layout 1</code></td><td>Plusieurs à la suite</td></tr>
+<tr><td><strong>Depuis une case vide</strong></td><td>En Setup, outil <code>+</code>, dessine une case, édite-la, puis <code>Object</code></td><td>Tu dessines la page avant de la remplir</td></tr>
+</tbody></table></div>
+
+<h3>Commandes d'ajout</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">But</th><th scope="col">Commande</th></tr></thead>
+<tbody>
+<tr><td>Un groupe</td><td><code>Assign Group 5 At Layout 1</code></td></tr>
+<tr><td>Une macro</td><td><code>Assign Macro 1 At Layout 1</code></td></tr>
+<tr><td>Une couleur</td><td><code>Assign Preset 4.2 At Layout 1</code></td></tr>
+<tr><td>Une séquence</td><td><code>Assign Sequence 40 At Layout 1</code></td></tr>
+<tr><td>Une série de groupes</td><td><code>Assign Group 1 Thru 8 At Layout 1</code></td></tr>
+<tr><td>Une console du réseau</td><td><code>Assign "NomDeLaConsole" At Layout 3</code></td></tr>
+<tr><td>Sélectionner les machines du plan, et elles seules</td><td><code>SelectFixtures Layout 1</code></td></tr>
+</tbody></table></div>
+<p>La dernière commande ignore les machines contenues dans les groupes posés sur le layout. Elle ne prend que celles qui ont leur propre case.</p>
+</section>
+
+<section id="outils">
+<h2>Les outils de Setup</h2>
+<p>Active <code>Setup</code> dans la barre de titre. La barre d'outils apparaît à gauche.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Outil</th><th scope="col">Effet</th></tr></thead>
+<tbody>
+<tr><td><strong>Auto</strong></td><td>Fait presque tout, selon l'endroit touché. À garder par défaut</td></tr>
+<tr><td><strong>Select</strong></td><td>Sélectionne, une case ou au lasso</td></tr>
+<tr><td><strong>Move</strong></td><td>Déplace</td></tr>
+<tr><td><strong>Resize</strong></td><td>Change la taille, librement</td></tr>
+<tr><td><strong>Resize, ratio fixe</strong></td><td>Change la taille sans déformer</td></tr>
+<tr><td><strong>Add</strong></td><td>Crée une case vide</td></tr>
+<tr><td><strong>Delete</strong></td><td>Supprime la case, pas l'objet</td></tr>
+<tr><td><strong>Align Selection</strong></td><td>Aligne les cases sélectionnées</td></tr>
+</tbody></table></div>
+
+<h3>Avec l'outil Auto</h3>
+<ul>
+<li>Glisser <strong>dans</strong> la case : elle se déplace.</li>
+<li>Glisser <strong>un bord</strong> : ce côté s'étire.</li>
+<li>Glisser <strong>un coin</strong> : la taille change. Avec <code>MA</code> enfoncé, les proportions restent.</li>
+</ul>
+
+<h3>La grille aimantée</h3>
+<p>Active <code>Snap To Grid</code> dans les réglages de la fenêtre. Les cases s'accrochent à la grille et s'alignent sans effort. <code>Visible Grid</code> règle la grille que tu vois, <code>Snap Grid</code> celle qui aimante.</p>
+<p>Mon réglage de départ : cases de 100 par 100, aimant à 25, grille visible à 100. Baisse l'aimant seulement pour les petits ajustements.</p>
+</section>
+
+<section id="ranger">
+<h2>Ranger proprement</h2>
+<p>Déplacer vingt cases au doigt donne un plan de travers. La barre d'encodeurs fait mieux. Elle a deux fonctions : <code>Position</code> et <code>Arrangement</code>.</p>
+
+<h3>Function : Position</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Encodeur ou touche</th><th scope="col">Effet sur la sélection</th></tr></thead>
+<tbody>
+<tr><td><code>Pos X</code>, <code>Pos Y</code></td><td>Gauche et droite, haut et bas</td></tr>
+<tr><td><code>Width</code>, <code>Height</code></td><td>Taille des cases</td></tr>
+<tr><td><code>Scale</code></td><td>Écarte ou resserre tout l'ensemble</td></tr>
+<tr><td><code>Ratio</code></td><td>Écarte ou resserre en largeur seulement</td></tr>
+<tr><td><code>Rotate</code></td><td>Fait tourner l'ensemble. Il faut plus d'une case</td></tr>
+<tr><td><code>Align</code></td><td>Étale la valeur sur la sélection</td></tr>
+<tr><td><code>Reset Position</code></td><td>Ramène le coin bas gauche de la sélection à 0 et 0</td></tr>
+<tr><td><code>Edit Selected</code></td><td>Ouvre l'éditeur pour toutes les cases choisies</td></tr>
+</tbody></table></div>
+<p>Les valeurs se tapent aussi dans le calculateur. Exemple : six cases, <code>Pos X</code>, puis <code>285 Thru 1535</code>. Elles se répartissent à distance égale, dans l'ordre où tu les as sélectionnées.</p>
+
+<h3>Function : Arrangement</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Layout Type</th><th scope="col">Pour</th><th scope="col">Exemple</th></tr></thead>
+<tbody>
+<tr><td><code>Line</code></td><td>Un pont, une rampe</td><td>12 PAR au sol</td></tr>
+<tr><td><code>Grid</code></td><td>Plusieurs ponts, un mur de blinders</td><td>6 colonnes, 3 rangées</td></tr>
+<tr><td><code>Circle</code></td><td>Un cercle de ponts, un drum riser</td><td>8 lyres autour de la batterie</td></tr>
+<tr><td><code>Camera</code></td><td>Recopier la 3D</td><td>Un plan irrégulier</td></tr>
+</tbody></table></div>
+<p>Avec <code>Grid</code>, les boutons <code>Row Order</code> et <code>Column Order</code> retournent le sens. Utile quand la 101 se retrouve à cour au lieu de jardin. Si <code>Apply on</code> est éteint, rien ne bouge tant que tu ne touches pas <code>Apply</code>.</p>
+
+<h3>Exemple chiffré : centrer 3 ponts</h3>
+<p>Je pars d'une feuille de 1920 par 1080 et de cases de 100 par 100.</p>
+<pre>Largeur du pont  = 5 écarts × 250 + une case de 100 = 1350
+Marge de gauche  = (1920 - 1350) ÷ 2               = 285
+Pos X            = 285, 535, 785, 1035, 1285, 1535</pre>
+<div class="table"><table>
+<thead><tr><th scope="col">Pont</th><th scope="col">Machines</th><th scope="col">Pos X</th><th scope="col">Pos Y</th></tr></thead>
+<tbody>
+<tr><td>Fond</td><td>101 à 106</td><td>285 Thru 1535</td><td>880</td></tr>
+<tr><td>Milieu</td><td>201 à 206</td><td>285 Thru 1535</td><td>680</td></tr>
+<tr><td>Face</td><td>301 à 306</td><td>285 Thru 1535</td><td>480</td></tr>
+</tbody></table></div>
+<p>Il reste le bas de la feuille, de 0 à 400, pour les groupes et les couleurs.</p>
+</section>
+
+<section id="element">
+<h2>Régler un élément</h2>
+<p>En Setup, édite une case. Pour en régler vingt d'un coup, sélectionne-les, puis touche <code>Edit Selected</code>. L'éditeur a trois onglets (<a href="https://help.malighting.com/grandMA3/2.5/HTML/layout_elements_edit.html">manuel : Edit Layout Elements</a>).</p>
+
+<h3>General : ce que fait la case</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Effet</th></tr></thead>
+<tbody>
+<tr><td><code>Object</code></td><td>L'objet relié. Change-le sans toucher à la place ni à la taille</td></tr>
+<tr><td><code>Action</code></td><td>Ce qui se passe quand tu touches la case</td></tr>
+<tr><td><code>Appearance</code></td><td>Couleur ou image de la case</td></tr>
+<tr><td><code>Mirror</code>, <code>Appearance Rotation</code></td><td>Retourne ou tourne l'image, par quarts de tour</td></tr>
+<tr><td><code>Full Resolution</code></td><td>Image en pleine qualité. À réserver au fond de plan</td></tr>
+</tbody></table></div>
+<p>L'action a deux valeurs spéciales. <code>&lt;Layout Default&gt;</code> suit le réglage commun à ce type d'objet. <code>&lt;Object Default&gt;</code> suit l'action de l'objet lui-même.</p>
+
+<h3>Quelle action pour une séquence</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Action</th><th scope="col">Effet</th><th scope="col">Bouton type</th></tr></thead>
+<tbody>
+<tr><td><code>Go+</code></td><td>Cue suivant</td><td>Le morceau en cours</td></tr>
+<tr><td><code>Toggle</code></td><td>Allume, puis éteint</td><td>Un effet, une ambiance</td></tr>
+<tr><td><code>Flash</code></td><td>Allumé tant que tu appuies</td><td>Blinders</td></tr>
+<tr><td><code>Temp</code></td><td>Allumé tant que tu appuies, avec les temps du cue</td><td>Un accent plus doux</td></tr>
+<tr><td><code>Select</code></td><td>Sélectionne la séquence, sans la lancer</td><td>Page d'encodage</td></tr>
+</tbody></table></div>
+
+<h3>Arrangement : sa forme</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Effet</th></tr></thead>
+<tbody>
+<tr><td><code>Position X/Y</code>, <code>Width</code>, <code>Height</code></td><td>Place et taille, au pixel près</td></tr>
+<tr><td><code>Name</code>, <code>ID</code>, <code>CID</code></td><td>Affiche ou cache le nom et les numéros</td></tr>
+<tr><td><code>Bar</code>, <code>Value</code></td><td>Barre de dimmer et niveau en chiffres</td></tr>
+<tr><td><code>Border Size</code>, <code>Border Color</code></td><td>Contour</td></tr>
+<tr><td><code>Padding</code></td><td>Marge entre le bord et le contenu</td></tr>
+<tr><td><code>Element Visible</code></td><td>Cache la case sans la supprimer</td></tr>
+<tr><td><code>Selection Relevance</code></td><td>Teinte la case selon que l'objet concerne toute la sélection ou une partie</td></tr>
+</tbody></table></div>
+<p>Pour un plan lisible : affiche l'<code>ID</code> et la <code>Bar</code>, cache le nom. Vingt fois « Robe Pointe 8 » ne sert à rien, « 104 » oui.</p>
+
+<h3>Custom Text : tes propres mots</h3>
+<p>Ajoute une étiquette : « Pont de face », « Solo ». Les alignements <code>OutsideLeft</code>, <code>OutsideRight</code>, <code>Above</code> et <code>Below</code> placent le texte <strong>hors</strong> de la case. Pratique pour nommer une petite case sans la couvrir. <code>Vertical</code> écrit de haut en bas, pour une perche latérale.</p>
+<p>Un texte placé dans la case remplace le nom de l'élément à l'affichage.</p>
+</section>
+
+<section id="apparence">
+<h2>Le rendre lisible</h2>
+
+<h3>La feuille de fond</h3>
+<p>Le fond du layout s'appelle le <strong>canvas</strong>. Édite le layout, touche <code>Settings</code>, puis donne-lui une taille et une image (<a href="https://help.malighting.com/grandMA3/2.5/HTML/layout_edit.html">manuel : Edit Layout</a>).</p>
+<ol>
+<li>Exporte le plan de feu ou le plan de salle en image. Reste à 1920 par 1080 au maximum.</li>
+<li>Copie l'image dans <code>gma3_library/media/images</code> et importe-la dans le pool <code>Images</code>.</li>
+<li>Crée une appearance qui utilise cette image.</li>
+<li>Mets <code>DimensionW</code> à 1920 et <code>DimensionH</code> à 1080.</li>
+<li>Choisis cette appearance dans <code>Canvas Appearance</code>.</li>
+<li>Pose tes machines par-dessus, à leur place sur le plan.</li>
+</ol>
+<p>Assombris l'image avant de l'importer. Sur un plan blanc, les cases sont illisibles et l'écran t'éblouit pendant le show.</p>
+<div class="stop"><p><strong>Remplis Canvas Appearance ou laisse aussi Pool Appearance vide.</strong> Sans image de fond définie, la console prend l'apparence de la case du pool et l'étale derrière ton plan.</p></div>
+
+<h3>Le poids des images</h3>
+<ul>
+<li>100 Mo au total pour le pool Images, et 300 Mo pour tous les pools de médias réunis (<a href="https://help.malighting.com/grandMA3/2.5/HTML/images.html">manuel : Images</a>).</li>
+<li>Beaucoup d'images en pleine qualité ralentissent l'écran. La console baisse alors leur qualité d'elle-même.</li>
+<li>Une image de 150 pixels ou moins s'affiche toujours en qualité réduite. Fais tes icônes en 256 par 256.</li>
+</ul>
+
+<h3>Une seule icône, toutes les couleurs</h3>
+<p>Une appearance peut teinter une image, mais seulement ses parties claires. Le noir reste noir (<a href="https://help.malighting.com/grandMA3/2.5/HTML/appear_create.html">manuel : Create Appearances</a>).</p>
+<ol>
+<li>Dessine une icône <strong>blanche sur fond noir</strong> : une lyre, un blinder, un PAR.</li>
+<li>Importe-la et active <code>Add Alpha</code> : le noir devient transparent.</li>
+<li>Crée une appearance par famille, avec la même image et une teinte différente.</li>
+</ol>
+
+<h3>Les modèles par défaut</h3>
+<p>Chaque type d'objet a un modèle : taille, style, action, textes affichés. Règle-le <strong>avant</strong> de remplir tes pages, et tu n'auras presque rien à retoucher.</p>
+<ol>
+<li>Ouvre <code>Menu</code>, <code>Preferences and Timings</code>, <code>Layout Elements</code>.</li>
+<li>Règle les lignes Fixture, Group, Preset et Sequence.</li>
+</ol>
+<p>Autre chemin : règle une case à ton goût, puis touche <code>Save as Default</code> dans son éditeur. Ces modèles sont rangés dans ton profil utilisateur.</p>
+
+<h3>Render Style</h3>
+<p>Depuis la 2.5, une case peut s'afficher comme dans son pool (<code>Pool</code>) ou comme sur un executor (<code>Executor</code>). Règle-le pour tout le layout, par type, ou case par case. Le style <code>Executor</code> est utile pour une séquence : tu vois le cue en cours.</p>
+</section>
+
+<section id="fenetre">
+<h2>Les réglages de la fenêtre</h2>
+<p>Touche le logo MA en haut à gauche du viewer (<a href="https://help.malighting.com/grandMA3/2.5/HTML/layout_view_settings.html">manuel : Layout View Settings</a>).</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Effet</th><th scope="col">Mon conseil en show</th></tr></thead>
+<tbody>
+<tr><td><code>Layout</code></td><td>Suit la sélection, ou reste sur un layout précis</td><td>Un layout précis</td></tr>
+<tr><td><code>Setup</code></td><td>Dessiner ou jouer</td><td>Off</td></tr>
+<tr><td><code>Layer</code></td><td>Niveaux affichés : <code>Value</code>, <code>Output</code> ou <code>DMX</code></td><td><code>Output</code></td></tr>
+<tr><td><code>Show Selection</code></td><td>Cadre jaune autour des machines sélectionnées</td><td>On</td></tr>
+<tr><td><code>Lock Position</code></td><td>Interdit de déplacer les cases</td><td>On</td></tr>
+<tr><td><code>2 Finger Edit</code></td><td>Ouvre l'éditeur avec deux doigts ou un clic droit</td><td>Off</td></tr>
+<tr><td><code>Lasso Filter</code></td><td>Ce que le lasso attrape : <code>All</code>, <code>Fixtures</code>, <code>Others</code></td><td><code>Fixtures</code></td></tr>
+<tr><td><code>Selection Mode</code></td><td>Lasso en <code>2D Grid</code> ou en ligne (<code>Linearize</code>)</td><td><code>2D Grid</code></td></tr>
+<tr><td><code>Auto Fit</code></td><td>Recadre tout seul quand la fenêtre change</td><td>On</td></tr>
+<tr><td><code>Fit Type</code></td><td>Cadre sur <code>Elements</code>, <code>Canvas</code> ou <code>Both</code></td><td><code>Canvas</code></td></tr>
+</tbody></table></div>
+<p>La page de réglages du manuel appelle encore <code>2 Finger Edit</code> « Right Click To Edit ». C'est le même bouton, renommé en 2.2.</p>
+
+<h3>Value, Output ou DMX</h3>
+<p>Exemple : les contres sont à 100 dans le cue, et leur group master est à 50.</p>
+<ul>
+<li><code>Value</code> montre ce que tu as programmé.</li>
+<li><code>Output</code> montre ce qui sort vraiment, master compris.</li>
+<li><code>DMX</code> montre la valeur envoyée dans le câble.</li>
+</ul>
+<p>Pour surveiller un show, <code>Output</code> est le plus parlant. Pour voir les valeurs dans les mêmes couleurs que la fixture sheet, active <code>Value Colors</code> dans les réglages du layout et <code>Value</code> sur les cases.</p>
+
+<h3>Garder le zoom</h3>
+<p>Active <code>ViewPosActive</code> dans les réglages du layout : il se rouvre avec le cadrage mémorisé. C'est aussi ce qui permet deux layouts des mêmes machines, l'un sur l'ensemble, l'autre zoomé sur le drum.</p>
+</section>
+
+<section id="jouer">
+<h2>Jouer avec</h2>
+
+<h3>Le geste de base</h3>
+<ol>
+<li>Setup éteint.</li>
+<li>Touche le groupe « Face ».</li>
+<li>Touche la couleur « Ambre ».</li>
+<li>Touche la position « Chant ».</li>
+<li><code>ClearAll</code>, ou stocke.</li>
+</ol>
+<p>Quatre touches, un seul écran. Avec les pools, le même geste demande trois fenêtres.</p>
+
+<h3>Le lasso et la Selection Grid</h3>
+<p>Glisse le doigt autour de plusieurs machines. Le réglage <code>Selection Mode</code> change tout pour les effets :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Lasso sur 3 ponts de 6</th><th scope="col">2D Grid (cadre vert)</th><th scope="col">Linearize (cadre jaune)</th></tr></thead>
+<tbody>
+<tr><td>Selection Grid</td><td>6 colonnes, 3 rangées</td><td>Une ligne de 18</td></tr>
+<tr><td>Dimmer 0 Thru 100</td><td>Le même dégradé sur chaque pont</td><td>Un seul dégradé de la première à la dernière</td></tr>
+<tr><td>À utiliser pour</td><td>Vagues, miroirs, effets par pont</td><td>Une chenille qui passe partout</td></tr>
+</tbody></table></div>
+<p>C'est la façon la plus rapide d'obtenir une grille pour les <a href="grandma3-matricks.html">MAtricks</a> et les <a href="grandma3-phasers.html#grille">phasers</a>.</p>
+
+<h3>Tu as déjà une sélection</h3>
+<p>Tu as tapé les numéros au pavé, et la grille est une simple ligne. Touche le bouton de la barre de titre qui envoie le dessin vers la Selection Grid. Les machines y prennent la place qu'elles ont sur le layout.</p>
+<p><strong>Pour une grille propre, aligne tes cases.</strong> Si une lyre est dessinée un peu plus haut que ses voisines, elle risque d'avoir sa propre rangée.</p>
+
+<h3>Encoder une recipe depuis le layout</h3>
+<p>Le Layout Viewer fait partie des fenêtres utilisables en mode Edit Recipe. Touche un groupe puis un preset, et ils deviennent les ingrédients de la <a href="grandma3-recipes.html">recipe</a>.</p>
+
+<h3>Sur une tablette</h3>
+<p>Une vue avec un layout plein écran fait une bonne télécommande en salle, par la Web Remote (<a href="https://help.malighting.com/grandMA3/2.5/HTML/network_webremote.html">manuel : Web Remote</a>).</p>
+<ol>
+<li>Active la Web Remote sur la console, dans le menu réseau.</li>
+<li>Sur la tablette, ouvre l'adresse IP de la console suivie de <code>:8080</code>, ou scanne le QR code.</li>
+<li>L'utilisateur <code>Remote</code> a ses propres vues : prépare-lui un layout avec de grosses cases.</li>
+</ol>
+<p>Depuis la 2.5, cet utilisateur a par défaut le droit <code>Presets</code>, sans accès à Setup. Parfait pour viser depuis le plateau sans risquer de casser la page.</p>
+</section>
+
+<section id="plan">
+<h2>Exemple complet : un plan de feu</h2>
+<p>Kit : 18 lyres sur 3 ponts, 8 PAR LED au sol, 4 blinders, 2 faces. Compte une demi-heure la première fois.</p>
+<ol>
+<li><strong>Les modèles.</strong> Fixture : 100 par 100, <code>ID</code> et <code>Bar</code> affichés, nom caché.</li>
+<li><strong>La feuille.</strong> Crée le layout avec les 18 lyres rangées en 6 par 3. Canvas à 1920 par 1080.</li>
+<li><strong>Les lyres.</strong> <code>Function</code> sur <code>Position</code>, <code>Pos X</code> à <code>285 Thru 1535</code> pour chaque pont, puis les hauteurs 880, 680 et 480.</li>
+<li><strong>Le sol.</strong> Sélectionne les 8 PAR, <code>Assign</code>, touche le bas du plan. Avec <code>Line</code>, étale-les. Réduis leurs cases à 60 par 60.</li>
+<li><strong>Les blinders.</strong> Entre les lyres du fond, en cases larges : 140 par 50.</li>
+<li><strong>Les étiquettes.</strong> Une case vide par pont, avec un Custom Text : « Fond », « Milieu », « Face ».</li>
+<li><strong>Les couleurs.</strong> Une icône par type de machine, une teinte par famille.</li>
+<li><strong>Le contrôle.</strong> Setup éteint, touche chaque case une à une en <code>Highlight</code>. La bonne machine doit s'allumer.</li>
+<li><strong>La protection.</strong> <code>Lock Position</code>, puis :
+<pre><code>Lock Layout 1</code></pre></li>
+</ol>
+<div class="stop"><p><strong>Ne saute pas le contrôle 8.</strong> Deux machines inversées dans le plan passent inaperçues à la maison. Le soir du show, tu éteins la mauvaise.</p></div>
+</section>
+
+<section id="palette">
+<h2>Exemple complet : une page pour jouer au feeling</h2>
+<p>Une première partie que tu ne connais pas, un festival, un DJ. Tout tient sur un layout, lu de haut en bas : <strong>qui, quoi, où, comment</strong>.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Rangée</th><th scope="col">Contenu</th><th scope="col">Action</th><th scope="col">Forme</th></tr></thead>
+<tbody>
+<tr><td>1 Qui</td><td>Groupes : Tout, Lyres, Wash, Sol, Impairs, Pairs</td><td>Sélectionner</td><td>Grandes cases, en blanc</td></tr>
+<tr><td>2 Couleur</td><td>10 presets de couleur</td><td>Appliquer</td><td>Cases à la couleur du preset, sans nom</td></tr>
+<tr><td>3 Position</td><td>Chant, Batterie, Public, Éventail, Croisé</td><td>Appliquer</td><td>Cases bleues, avec nom</td></tr>
+<tr><td>4 Effets</td><td>Séquences : vague, cercle, chenille</td><td><code>Toggle</code></td><td>Style Executor</td></tr>
+<tr><td>5 Accents</td><td>Séquences : blinders, strobe, noir</td><td><code>Flash</code></td><td>Très grandes, en rouge, tout en bas</td></tr>
+</tbody></table></div>
+<h3>Trois règles pour les doigts</h3>
+<ul>
+<li>Laisse un vide entre les rangées. Dans le noir, tu vises moins bien.</li>
+<li>Éloigne le noir du strobe. Ce sont les deux que l'on confond.</li>
+<li>Les accents en bas, près de toi. Les choix lents en haut.</li>
+</ul>
+<h3>Attention aux couleurs dans le programmeur</h3>
+<p>Un preset touché reste dans ton programmeur, qui passe devant les séquences. Pense au <code>ClearAll</code>. Pour des couleurs sans programmeur, pose plutôt une séquence par couleur : la méthode est dans les <a href="grandma3-cues.html#exemples">douze situations</a> du tuto cues.</p>
+</section>
+
+<section id="exemples">
+<h2>Douze situations</h2>
+
+<div class="trap"><h3>1. Trouver une machine en panne</h3>
+<p>Layout en <code>Output</code>, toutes les machines à 100. Compare avec la scène. Celle qui est allumée sur l'écran et pas en vrai a un problème. Touche-la, puis <code>Highlight</code>, pour la confirmer au collègue sur le pont.</p></div>
+
+<div class="trap"><h3>2. Un projecteur ajouté le jour même</h3>
+<p>Sélectionne-le, <code>Assign</code>, touche sa place dans le viewer. Trois secondes, sans ouvrir Setup.</p></div>
+
+<div class="trap"><h3>3. Six lyres de plus, comme les premières</h3>
+<p>Le clone copie aussi la case, avec sa taille et son style :</p>
+<pre><code>Clone Fixture 101 Thru 106 At Fixture 107 Thru 112 If Layout 1</code></pre>
+<p>Les nouvelles cases arrivent un peu décalées des anciennes. Déplace-les ensemble. Sans <code>If Layout 1</code>, le clone agit aussi dans tout le show.</p></div>
+
+<div class="trap"><h3>4. Remplacer un groupe sans refaire la page</h3>
+<p>Édite la case, touche <code>Object</code>, choisis le nouveau groupe. La place, la taille et la couleur restent.</p></div>
+
+<div class="trap"><h3>5. Une pastille de couleur sans texte</h3>
+<p>Pose le preset, cache <code>Name</code> et <code>ID</code>, largeur et hauteur à 80. Dix presets forment un nuancier compact.</p></div>
+
+<div class="trap"><h3>6. Un cercle autour de la batterie</h3>
+<p>Sélectionne les cases des 8 lyres dans l'ordre, <code>Arrangement</code>, <code>Circle</code>. Règle le rayon, puis <code>Apply</code>. Le lasso en <code>2D Grid</code> sera bizarre sur un cercle : préfère <code>Linearize</code>.</p></div>
+
+<div class="trap"><h3>7. Deux plans des mêmes machines</h3>
+<p>Le premier montre les vraies places, pour viser et dépanner. Le second range les machines en grille serrée, pour les effets.</p>
+<pre><code>Copy Layout 1 At 11</code></pre>
+<p>Range le 11 avec <code>Grid</code>. Le plan 1 ne bouge pas.</p></div>
+
+<div class="trap"><h3>8. Un bouton « page suivante »</h3>
+<p>Pose une vue sur le layout. La toucher ouvre cette vue, donc une autre page. Mets le même bouton de retour au même endroit sur chaque page.</p></div>
+
+<div class="trap"><h3>9. Surveiller le réseau</h3>
+<p>Un layout « Système » avec la console principale, la console de secours et les processeurs. Leur barre de couleur montre l'état de chacun. Un coup d'œil avant l'ouverture des portes suffit.</p></div>
+
+<div class="trap"><h3>10. Sélectionner seulement ce qui est dessiné</h3>
+<p>Un layout « Face et latéraux » devient une sélection toute prête :</p>
+<pre><code>SelectFixtures Layout 4</code></pre></div>
+
+<div class="trap"><h3>11. Une page propre pour le remplaçant</h3>
+<p>Dix cases, pas plus : les morceaux en <code>Go+</code>, la face, les blinders, le noir. Écris la consigne en Custom Text sous chaque case. Verrouille le layout.</p></div>
+
+<div class="trap"><h3>12. Un pense-bête à l'écran</h3>
+<p>Une case vide avec un texte : « Solo de guitare à cour », « Pas de fumée sur le 4 ». Change le texte chaque soir.</p></div>
+</section>
+
+<section id="tournee">
+<h2>En tournée</h2>
+<p>Le plan de feu change, tes pages de jeu non. Sépare donc les deux.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Layout</th><th scope="col">Contient</th><th scope="col">D'une salle à l'autre</th></tr></thead>
+<tbody>
+<tr><td><strong>Plan</strong></td><td>Des machines</td><td>À refaire ou à adapter</td></tr>
+<tr><td><strong>Palette</strong></td><td>Groupes, presets, séquences</td><td>Ne change pas</td></tr>
+<tr><td><strong>Système</strong></td><td>Consoles et processeurs</td><td>À vérifier si le réseau change</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Pose des groupes, pas des machines,</strong> sur tes pages de jeu. Tu mets à jour le contenu du groupe, et le bouton suit.</li>
+<li><strong>Un layout par salle</strong> si tu y reviens : « Plan Lyon », « Plan Bruxelles ».</li>
+<li><strong>Change de type de machine dans le patch</strong> plutôt que de supprimer et repatcher. Les cases restent en place.</li>
+<li><strong>Emporte tes images</strong> avec le show, dans le dossier de la clé. Garde les originaux.</li>
+<li><strong>Attention au profil.</strong> Les modèles par défaut sont liés à l'utilisateur : sur la console d'un autre, charge ton show ou ton profil avant de créer des cases.</li>
+</ul>
+<p>La méthode complète est dans le <a href="grandma3-tournee.html">tuto tournée</a>.</p>
+</section>
+
+<section id="depanner">
+<h2>Dépanner</h2>
+
+<div class="trap"><h3>Je touche une lyre, rien n'est sélectionné</h3>
+<p>Setup est resté allumé : tu sélectionnes la case, pas la machine. Autre cause : l'action de la case a été changée.</p>
+<p><strong>À faire :</strong> éteins Setup. Sinon, remets <code>Action</code> sur <code>&lt;Layout Default&gt;</code>.</p></div>
+
+<div class="trap"><h3>Mes cases bougent pendant le show</h3>
+<p><strong>À faire :</strong> <code>Oops</code>, puis Setup sur Off et <code>Lock Position</code> sur On.</p></div>
+
+<div class="trap"><h3>Des machines manquent à l'écran</h3>
+<p>Elles sont hors du canvas, cachées, ou en multipatch.</p>
+<p><strong>À faire :</strong> passe <code>Fit Type</code> sur <code>Elements</code> et touche Zoom to Fit. Vérifie ensuite <code>Element Visible</code>.</p></div>
+
+<div class="trap"><h3>Zoom to Fit ne répond pas</h3>
+<p>Les dimensions du canvas sont à 0.</p>
+<p><strong>À faire :</strong> remplis <code>DimensionW</code> et <code>DimensionH</code>, ou cadre sur <code>Elements</code>.</p></div>
+
+<div class="trap"><h3>Le lasso attrape aussi les boutons</h3>
+<p><strong>À faire :</strong> <code>Lasso Filter</code> sur <code>Fixtures</code>.</p></div>
+
+<div class="trap"><h3>Mon effet part dans un ordre étrange</h3>
+<p>La Selection Grid vient du lasso, et les cases ne sont pas alignées.</p>
+<p><strong>À faire :</strong> ouvre la fenêtre Selection Grid et compte les rangées. Aligne les cases, ou passe en <code>Linearize</code>.</p></div>
+
+<div class="trap"><h3>L'écran rame</h3>
+<p>Trop de grandes images.</p>
+<p><strong>À faire :</strong> coupe <code>Full Resolution</code> sur les icônes et réduis la taille des fichiers.</p></div>
+
+<div class="trap"><h3>Setup refuse de s'ouvrir</h3>
+<p>Le layout est verrouillé, un autre utilisateur est en train de l'éditer, ou tes droits sont limités.</p>
+<p><strong>À faire :</strong> cherche le cadenas sur la case du pool, puis <code>Unlock Layout 1</code>.</p></div>
+
+<div class="trap"><h3>Une image s'affiche derrière tout le plan</h3>
+<p>C'est l'apparence du pool, prise faute de mieux.</p>
+<p><strong>À faire :</strong> choisis une <code>Canvas Appearance</code>, même unie et sombre.</p></div>
+</section>
+
+<section id="tester">
+<h2>À tester en onPC</h2>
+<p>Ces points viennent d'un raisonnement ou ne sont pas détaillés dans le manuel :</p>
+<ul>
+<li>L'ordre exact du lasso en <code>Linearize</code> : regarde la Selection Grid après un lasso sur deux ponts.</li>
+<li>La tolérance d'alignement : à partir de quel décalage une machine change de rangée en <code>2D Grid</code>.</li>
+<li><code>Assign Group 1 Thru 8 At Layout 1</code> : où se posent les huit cases.</li>
+<li>Le sens des rangées quand tu crées un layout depuis une grille : fond en haut ou en bas.</li>
+<li>Deux cases l'une sur l'autre : laquelle reçoit le toucher.</li>
+<li>L'action par défaut de chaque type d'objet sur ta version : elle dépend de tes modèles.</li>
+</ul>
+</section>
+
+<section id="exercice">
+<h2>S'entraîner</h2>
+<p>Environ deux heures en onPC, avec 18 lyres, quelques groupes et une dizaine de presets.</p>
+<div class="check"><h3>Le parcours complet</h3><ul>
+<li>Préparer une vue avec un Layout Viewer et le pool Layouts</li>
+<li>Régler les modèles Fixture, Group, Preset et Sequence</li>
+<li>Ranger 18 lyres en grille de 6 par 3 et créer le layout « Plan »</li>
+<li>Mettre le canvas à 1920 par 1080 et placer les ponts avec Pos X et Pos Y</li>
+<li>Refaire le même rangement avec Arrangement, en Grid</li>
+<li>Importer un plan en image et le mettre en fond</li>
+<li>Créer une icône blanche et l'utiliser en trois couleurs</li>
+<li>Ajouter un groupe au doigt, un autre en commande, un troisième depuis une case vide</li>
+<li>Modifier dix cases d'un coup avec Edit Selected</li>
+<li>Comparer 2D Grid et Linearize avec un dimmer 0 Thru 100</li>
+<li>Construire la palette en cinq rangées et la jouer sur un morceau</li>
+<li>Mettre une séquence en Toggle et une autre en Flash</li>
+<li>Copier le plan et ranger la copie en cercle</li>
+<li>Ouvrir la palette sur un téléphone avec la Web Remote</li>
+<li>Verrouiller le layout et essayer de déplacer une case</li>
+</ul></div>
+<p><button type="button" id="reset">Tout décocher</button></p>
+</section>
+
+<footer>
+<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a></p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/layouts.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+</footer>
+</main>
+</div>
+
+<script>
+// Bloc isolé : les noms ne débordent pas sur le script commun plus bas.
+{
+  const $ = id => document.getElementById(id), svg = $("feuille");
+  const COULEURS = {Rouge:"#ff5d6c", Bleu:"#4f8dff", Ambre:"#ffc95c", Vert:"#86eeb0"};
+  const lyres = [1,2,3].flatMap((p,r) => [1,2,3,4,5,6].map((n,c) => ({type:"lyre", nom:`${p}0${n}`, pont:p, x:60+c*96, y:45+r*62, l:56, h:44, teinte:null})));
+  const boutons = [
+    ...["Fond","Milieu","Face"].map((nom,i) => ({type:"groupe", nom, pont:i+1, x:72+i*104, y:250, l:92, h:40})),
+    ...Object.keys(COULEURS).map((nom,i) => ({type:"couleur", nom, x:60+i*78, y:310, l:66, h:40})),
+    {type:"clear", nom:"ClearAll", x:500, y:310, l:100, h:40}];
+  const cases = [...lyres, ...boutons];
+  let choisies = [], grille = [];      // lyres sélectionnées, puis leur place [x,y] dans la Selection Grid
+
+  // 2D : une colonne par abscisse différente, une rangée par hauteur différente.
+  const ranger = (l, mode) => {
+    const rang = (k,v) => [...new Set(l.map(m=>m[k]))].sort((a,b)=>a-b).indexOf(v);
+    const tri = [...l].sort((a,b)=>a.y-b.y||a.x-b.x);
+    return mode==="2d" ? l.map(m=>[rang("x",m.x),rang("y",m.y)]) : l.map(m=>[tri.indexOf(m),0]);
+  };
+  const taille = g => g.length ? [0,1].map(k=>Math.max(...g.map(p=>p[k]))+1).join(" × ") : "";
+  console.assert(taille(ranger(lyres,"2d"))==="6 × 3" && taille(ranger(lyres,"ligne"))==="18 × 1", "grille");
+  console.assert(taille(ranger([...lyres.slice(0,6),{x:60,y:50}],"2d"))==="6 × 2", "case de travers");
+
+  const choix = nom => document.querySelector(`[name=${nom}]:checked`).value;
+  const setup = () => choix("etat")==="setup";
+  const dire = t => { $("message").textContent = t; };
+  const dessine = () => {
+    svg.innerHTML = cases.map((m,i) => {
+      const sel = choisies.includes(m), fond = m.type==="couleur" ? COULEURS[m.nom] : m.teinte || (m.type==="lyre" ? "#2c1b85" : "#44339c");
+      const clair = m.type==="couleur" || m.teinte;
+      return `<g data-i="${i}" tabindex="0" role="button" aria-label="${m.type==="lyre" ? `Lyre ${m.nom}${sel ? ", sélectionnée" : ""}` : m.nom}">
+        <rect x="${m.x-m.l/2}" y="${m.y-m.h/2}" width="${m.l}" height="${m.h}" rx="5" fill="${fond}" stroke="${sel ? "#ffe94a" : "#7466cc"}" stroke-width="${sel ? 5 : 1.5}"/>
+        <text x="${m.x}" y="${m.y+7}" text-anchor="middle" font-size="19" font-weight="700" fill="${clair ? "#170b50" : "#fff"}">${m.nom}</text></g>`;
+    }).join("") + `<rect id="lasso" fill="none" stroke-width="3" stroke-dasharray="7 5"/>`;
+    $("grille").textContent = choisies.length ? `Selection Grid : ${taille(grille)}` : "Selection Grid : vide";
+  };
+  const touche = m => {
+    if (setup()) return dire(`Setup : tu as choisi la case « ${m.nom} », pas ${m.type==="lyre" ? "la machine" : "son action"}. Glisse pour la déplacer.`);
+    if (m.type==="lyre") {
+      choisies = choisies.includes(m) ? choisies.filter(x=>x!==m) : [...choisies,m];
+      grille = ranger(choisies,"ligne"); dire(`${choisies.length} lyre${choisies.length>1?"s":""} en sélection.`);
+    } else if (m.type==="groupe") {
+      choisies = [...new Set([...choisies, ...lyres.filter(l=>l.pont===m.pont)])];
+      grille = ranger(choisies,"ligne"); dire(`Groupe « ${m.nom} » ajouté : ${choisies.length} lyres.`);
+    } else if (m.type==="couleur") {
+      choisies.forEach(l=>l.teinte=COULEURS[m.nom]);
+      dire(choisies.length ? `« ${m.nom} » appliqué à ${choisies.length} lyre${choisies.length>1?"s":""}.` : "Aucune sélection : le preset n'a rien à colorer.");
+    } else { choisies = []; lyres.forEach(l=>l.teinte=null); dire("Programmeur vide."); }
+  };
+
+  // Un appui court touche la case. Un glissé fait un lasso, ou déplace la case en Setup.
+  let geste = null;
+  const point = e => { const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [p.x,p.y]; };
+  svg.addEventListener("pointerdown", e => {
+    const g = e.target.closest("[data-i]"), [x,y] = point(e);
+    geste = {m:g && cases[g.dataset.i], x, y, bouge:false}; svg.setPointerCapture(e.pointerId);
+    if (geste.m) { geste.dx = geste.m.x-x; geste.dy = geste.m.y-y; }
+  });
+  svg.addEventListener("pointermove", e => {
+    if (!geste) return;
+    const [x,y] = point(e), borne = (v,a,b) => Math.max(a,Math.min(b,v));
+    if (!geste.bouge && Math.hypot(x-geste.x,y-geste.y)<8) return;
+    geste.bouge = true; geste.fx = x; geste.fy = y;
+    if (setup()) {
+      if (!geste.m) return;
+      // Aimant de 10, comme Snap To Grid.
+      geste.m.x = Math.round(borne(x+geste.dx,35,565)/10)*10; geste.m.y = Math.round(borne(y+geste.dy,25,325)/10)*10;
+      return dessine();
+    }
+    const c = $("lasso"), o = {x:Math.min(x,geste.x), y:Math.min(y,geste.y), width:Math.abs(x-geste.x), height:Math.abs(y-geste.y), stroke:choix("sel")==="2d" ? "#86eeb0" : "#ffe94a"};
+    for (const k in o) c.setAttribute(k,o[k]);
+  });
+  svg.addEventListener("pointerup", () => {
+    const g = geste; geste = null;
+    if (!g) return;
+    if (!g.bouge) { if (g.m) touche(g.m); }
+    else if (setup()) { if (g.m) dire(`La case « ${g.m.nom} » a bougé. ${g.m.type==="lyre" ? "La machine, elle, n'a pas changé de place en scène." : ""}`); }
+    else {
+      const [x1,x2] = [g.x,g.fx].sort((a,b)=>a-b), [y1,y2] = [g.y,g.fy].sort((a,b)=>a-b);
+      choisies = lyres.filter(l => l.x>=x1 && l.x<=x2 && l.y>=y1 && l.y<=y2);
+      grille = ranger(choisies, choix("sel")); dire(choisies.length ? `Lasso : ${choisies.length} lyre${choisies.length>1?"s":""}.` : "Le lasso n'a attrapé aucune lyre.");
+    }
+    dessine();
+  });
+  svg.addEventListener("pointercancel", () => { geste = null; dessine(); });
+  svg.addEventListener("keydown", e => {
+    const g = e.target.closest("[data-i]");
+    if (!g || (e.key!=="Enter" && e.key!==" ")) return;
+    e.preventDefault(); touche(cases[g.dataset.i]); dessine(); svg.querySelector(`[data-i="${g.dataset.i}"]`).focus();
+  });
+  $("sim").addEventListener("change", e => {
+    if (e.target.name==="etat") { choisies = []; grille = []; dire(setup() ? "Setup allumé : les cases se déplacent, les machines ne répondent plus." : "Setup éteint : tu joues."); }
+    else if (choisies.length) { grille = ranger(choisies, choix("sel")); }
+    dessine();
+  });
+  dessine(); dire("Touche une lyre, un groupe, puis une couleur. Ou entoure plusieurs lyres au lasso.");
+}
+
+// Le stockage peut être bloqué (navigation privée) : les cases marchent quand même.
+const CLE = "ma3-layouts-checks";
+let faits = [];
+try { faits = JSON.parse(localStorage.getItem(CLE)) || []; } catch {}
+const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch {} };
+const cases = [...document.querySelectorAll(".check li")].map(li=>{
+  const texte = li.textContent, label = document.createElement("label"),
+        box = document.createElement("input"), span = document.createElement("span");
+  box.type = "checkbox"; box.checked = faits.includes(texte); span.textContent = texte;
+  box.addEventListener("change",()=>{ faits = faits.filter(t=>t!==texte); if(box.checked) faits.push(texte); sauve(); });
+  label.append(box,span); li.replaceChildren(label);
+  return box;
+});
+document.getElementById("reset").addEventListener("click",()=>{ cases.forEach(b=>b.checked=false); faits=[]; sauve(); });
+</script>
+</body>
+</html>
