@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grandMA3 : les phasers pas à pas</title>
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --ink:#1b1638; --soft:#5a5478;
+  --page:#fff; --wash:#f0eff8; --line:#d3d0e6;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --danger:#b3123f;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --code:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#3a22b8}
+:focus-visible{outline:3px solid #e0417c;outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
+h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+p,ul,ol,dl{max-width:70ch}
+p{margin:0 0 1rem}
+li{margin-bottom:.45rem}
+code{font:.88em/1.5 var(--code);background:var(--wash);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-left:5px solid var(--congo);padding:.8rem 1rem;margin:0 0 1rem;max-width:78ch;white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.6 var(--code)}
+pre code{background:none;padding:0;font-size:1em}
+
+.hero a{color:#fff}
+
+.hero{background:var(--congo);color:#fff;padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.hero p{font-size:1.15rem;max-width:46ch}
+.hero .small{font-size:.95rem;color:#d4cef5}
+.rig{background:var(--congo-deep);padding:1.1rem;border-radius:6px}
+.venues{display:flex;gap:.5rem;border:0;padding:0;margin:0 0 .8rem;flex-wrap:wrap}
+.venues legend{padding:0;margin-bottom:.5rem;font-size:.95rem;color:#d4cef5}
+.venues label{position:relative;cursor:pointer}
+.venues input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.venues span{display:block;padding:.5rem 1rem;border:2px solid #7466cc;border-radius:4px;font-weight:600}
+.venues input:checked+span{background:#fff;color:var(--congo);border-color:#fff}
+.venues input:focus-visible+span{outline:3px solid var(--lat);outline-offset:3px}
+.rig svg{display:block;width:100%;height:auto}
+.rig table{color:#fff;font-size:.92rem;margin:.8rem 0 0}
+.rig th,.rig td{border-color:#44339c;padding:.35rem .5rem .35rem 0}
+.rig td:first-child{white-space:nowrap}
+.rig th{color:#d4cef5}
+.rig .small{margin:.7rem 0 0}
+
+.layout{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem);display:grid;grid-template-columns:210px minmax(0,1fr);gap:4rem}
+nav{position:sticky;top:0;align-self:start;padding:3.5rem 0 2rem;max-height:100vh;overflow:auto}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--congo);text-decoration:underline}
+section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+
+.table{overflow-x:auto;margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:3px solid var(--congo);font-weight:700}
+.table table{min-width:600px;font-size:.96rem}
+.stop{border-left:5px solid var(--danger);padding:.2rem 0 .2rem 1rem;max-width:70ch;margin:1.2rem 0 1.5rem}
+.stop strong{color:var(--danger)}
+
+.trap{border-top:1px solid var(--line);padding:1.1rem 0 .4rem;max-width:78ch}
+.trap h3{margin:0 0 .4rem;font-size:1.25rem}
+.trap p{margin:0 0 .6rem}
+
+.check{border-top:5px solid var(--congo);padding-top:1rem;margin:0 0 2.5rem}
+.check h3{margin-top:0}
+.check ul{list-style:none;padding:0}
+.check label{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;padding:.3rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--congo)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+button{font:600 1rem var(--body);background:var(--congo);color:#fff;border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font-size:.95rem}
+
+@media(max-width:900px){
+  .hero-in,.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  nav{position:static;max-height:none;padding:2rem 0 0}
+  nav ol{columns:2;gap:1.5rem}
+  nav li{break-inside:avoid}
+  section{padding-top:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt}
+  .hero{background:none;color:#000;padding:0 0 1rem}
+  .hero-in,.layout{display:block;padding:0}
+  .hero .small{color:#333}
+  .rig,nav,button{display:none}
+  section{padding:1.2rem 0 0}
+  h2,h3{break-after:avoid}
+  pre,.trap,tr,.stop{break-inside:avoid}
+  .table{overflow:visible}.table table{min-width:0}
+  .check{break-before:page;font-size:12pt}
+  .check input:checked+span{text-decoration:none;color:inherit}
+}
+
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.2rem;margin-top:1rem;font-size:.95rem}
+.reglages fieldset{grid-column:1/-1;margin:0}
+.reglages output{font-weight:700}
+.reglages input[type=range]{display:block;width:100%;height:1.6rem;accent-color:var(--face)}
+.reglages .coche{display:flex;gap:.6rem;align-items:center}
+.reglages .coche input{width:1.2rem;height:1.2rem;accent-color:var(--face)}
+@media(max-width:480px){.reglages{grid-template-columns:1fr}}
+.clair{color:#fff;margin:1.2rem 0 2rem;max-width:700px}
+.clair .small{color:#d4cef5}
+.clair button{background:#fff;color:var(--congo);margin-top:.8rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="small"><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a></p>
+      <h1>Les phasers, pas à pas</h1>
+      <p>Un phaser fait tourner une machine entre plusieurs valeurs, en boucle. Deux étapes suffisent : dimmer à 0, dimmer à 100. Tout le reste consiste à régler le passage de l'une à l'autre, et le décalage entre les machines.</p>
+      <p class="small">Pour grandMA3 2.5. Le simulateur montre le principe avec un dimmer à deux étapes. Il ne remplace pas un essai en onPC.</p>
+    </div>
+    <div class="rig" id="sim">
+      <svg id="barres" viewBox="0 0 600 170" role="img" aria-label="Simulation de projecteurs animés par un phaser"></svg>
+      <div class="reglages">
+        <fieldset class="venues"><legend>Phase</legend>
+          <label><input type="radio" name="ph" value="0"><span>0</span></label>
+          <label><input type="radio" name="ph" value="360" checked><span>0 à 360</span></label>
+          <label><input type="radio" name="ph" value="180"><span>Un sur deux</span></label>
+        </fieldset>
+        <label class="coche"><input type="checkbox" id="wings"> Wings 2 (symétrie)</label>
+        <label class="coche"><input type="checkbox" id="doux" checked> Courbe douce</label>
+        <label>Machines <output id="o-n"></output><input type="range" id="n" min="4" max="14" value="8"></label>
+        <label>Vitesse <output id="o-bpm"></output><input type="range" id="bpm" min="10" max="180" step="5" value="60"></label>
+        <label>Transition <output id="o-tr"></output><input type="range" id="tr" min="0" max="100" step="10" value="100"></label>
+        <label>Largeur de l'étape allumée <output id="o-w"></output><input type="range" id="w" min="20" max="180" step="10" value="100"></label>
+      </div>
+      <p class="small" id="duree"></p>
+      <button type="button" id="pause" style="background:#fff;color:var(--congo)">Pause</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sommaire">
+  <ol>
+    <li><a href="#comprendre">Comprendre</a></li>
+    <li><a href="#creer">Créer : cinq effets</a></li>
+    <li><a href="#regler">Régler la forme</a></li>
+    <li><a href="#repartir">Répartir sur les machines</a></li>
+    <li><a href="#grille">La Selection Grid</a></li>
+    <li><a href="#tempo">Caler sur le tempo</a></li>
+    <li><a href="#ranger">Ranger et utiliser</a></li>
+    <li><a href="#modifier">Modifier</a></li>
+    <li><a href="#arreter">Arrêter proprement</a></li>
+    <li><a href="#generators">Les generators</a></li>
+    <li><a href="#tournee">En tournée</a></li>
+    <li><a href="#depanner">Dépanner</a></li>
+    <li><a href="#exercice">S'entraîner</a></li>
+    <li><a href="grandma3-matricks.html">Tuto : les MAtricks</a></li>
+    <li><a href="grandma3-presets.html">Tuto : les presets</a></li>
+    <li><a href="grandma3-cues.html">Tuto : cues et séquences</a></li>
+    <li><a href="grandma3-timecode.html">Tuto : le timecode</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="comprendre">
+<h2>Comprendre</h2>
+
+<h3>Une étape ou plusieurs</h3>
+<p>Un preset fixe contient une seule étape. Dès qu'il y en a deux, la console passe de l'une à l'autre en boucle : c'est un phaser. Il n'y a pas de moteur d'effets séparé. Un chaser, un cercle et un arc-en-ciel se construisent de la même façon (<a href="https://help.malighting.com/grandMA3/2.5/HTML/phaser.html">manuel : Phasers</a>).</p>
+
+<h3>Absolu ou relatif</h3>
+<p>C'est le choix qui compte le plus.</p>
+<ul>
+<li><strong>Absolu</strong> : l'étape donne la valeur elle-même. « Dimmer à 100 », « Pan à 30° ». Le phaser décide de tout.</li>
+<li><strong>Relatif</strong> : l'étape ajoute ou retire quelque chose à la valeur en place. « Dimmer moins 20 », « Tilt plus 10° ». Le phaser bouge autour d'une base.</li>
+</ul>
+<p>La console gère les deux séparément. Tu peux donc poser un cercle relatif sur n'importe quel preset de position : il tournera autour du chant, puis autour du public. Les deux couches sont détaillées dans le <a href="grandma3-presets.html#couches">tuto presets</a>.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Effet</th><th scope="col">Choix conseillé</th></tr></thead>
+<tbody>
+<tr><td>Cercle, balancement, vague de tilt</td><td>Relatif, sur un preset de position</td></tr>
+<tr><td>Chaser franc, strobe de dimmer</td><td>Absolu, de 0 à 100</td></tr>
+<tr><td>Respiration légère d'un plein feu</td><td>Relatif, par exemple de 0 à -30</td></tr>
+<tr><td>Changement de couleurs</td><td>Absolu, avec des presets de couleur</td></tr>
+<tr><td>Aller-retour entre deux endroits précis</td><td>Absolu, avec deux presets de position</td></tr>
+</tbody></table></div>
+
+<h3>Les réglages, en deux familles</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Portée</th><th scope="col">Ce qu'il change</th></tr></thead>
+<tbody>
+<tr><td><strong>Width</strong></td><td>Chaque étape</td><td>La durée de l'étape. 100 % égale un temps.</td></tr>
+<tr><td><strong>Transition</strong></td><td>Chaque étape</td><td>La part de l'étape passée à changer de valeur. 0 % claque, 100 % glisse tout du long.</td></tr>
+<tr><td><strong>Accel, Decel</strong></td><td>Chaque étape</td><td>La douceur du départ et de l'arrivée. 0 % est linéaire, -100 % donne presque un sinus.</td></tr>
+<tr><td><strong>Speed</strong></td><td>Tout le phaser</td><td>La vitesse, en BPM, Hertz ou secondes</td></tr>
+<tr><td><strong>Phase</strong></td><td>Tout le phaser</td><td>Le décalage de chaque machine, en degrés</td></tr>
+<tr><td><strong>Measure</strong></td><td>Tout le phaser</td><td>Le nombre de temps d'une boucle</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="creer">
+<h2>Créer : cinq effets</h2>
+<p>La méthode est toujours la même : sélectionner, créer les étapes, choisir la forme, étaler la phase, stocker. Ouvre une fenêtre Phaser Editor, ou touche <code>Phaser</code> dans la barre d'encodeurs.</p>
+<p>La touche <code>Step</code> est le raccourci à connaître. Garde-la enfoncée et touche les presets l'un après l'autre : chaque nouveau preset du même attribut ouvre une étape.</p>
+
+<h3>1. La vague de dimmer</h3>
+<ol>
+<li>Sélectionne les machines.</li>
+<li>Garde <code>Step</code> enfoncé, touche le preset dimmer 0, puis le preset dimmer 100. Relâche.</li>
+<li>Sélectionne toutes les étapes avec le bouton au bout de la Step Bar.</li>
+<li>Outil <code>Select Form</code>, puis la sinusoïde.</li>
+<li>Outil <code>Change Phase</code>, puis <code>360</code>.</li>
+<li>Stocke.</li>
+</ol>
+<p>Au clavier, la phase s'écrit :</p>
+<pre><code>At Phase 0 Thru 360</code></pre>
+<p>Source : <a href="https://help.malighting.com/grandMA3/2.5/HTML/phaser_create_dimmer.html">manuel : Create a Sinus Dimmer Phaser</a>.</p>
+
+<h3>2. Le chaser, une machine à la fois</h3>
+<p>Même départ que la vague, mais l'allumage est net et court. Voici le calcul pour 8 machines :</p>
+<ol>
+<li>Étape 1 : dimmer 100, <code>Width</code> 100. Étape 2 : dimmer 0, <code>Width</code> 700.</li>
+<li>Les deux étapes : <code>Transition</code> 0.</li>
+<li>Toute la boucle : <code>Measure</code> 8 et phase de 0 à 360.</li>
+</ol>
+<p>Chaque machine s'allume un temps sur huit. Avec un autre nombre de machines N, mets <code>Measure</code> à N et la largeur éteinte à (N - 1) × 100. Pour ne pas refaire ce calcul dans chaque salle, crée-le en phaser recipe avec <code>Adaptive Width</code> et <code>Adaptive Measure</code> (<a href="grandma3-recipes.html#phaser">tuto recipes</a>).</p>
+
+<h3>3. Le cercle autour d'une position</h3>
+<ol>
+<li>Sélectionne les machines et ouvre le Phaser Editor.</li>
+<li>Touche <code>R+</code>, l'ajout de point relatif.</li>
+<li>Pose un point juste au-dessus du centre de la grille, puis un autre juste en dessous.</li>
+<li>Outil <code>Select Form</code>, puis le cercle.</li>
+<li>Outil <code>Change Phase</code>, puis <code>360</code>.</li>
+<li>Ralentis. À 60 BPM, beaucoup de lyres ne suivent pas. Pars de 20 :
+<pre><code>At Speed BPM 20</code></pre></li>
+<li>Stocke ce cercle seul dans un preset.</li>
+</ol>
+<p>Pour l'utiliser : dimmer, preset de position, puis ton cercle (<a href="https://help.malighting.com/grandMA3/2.5/HTML/phaser_create_circle_preset.html">manuel : Circle Phaser Around a Position Preset</a>).</p>
+
+<h3>4. L'arc-en-ciel</h3>
+<ol>
+<li>Sélectionne les machines. Il faut un mélange de couleurs, pas une roue.</li>
+<li>Garde <code>Step</code> enfoncé et touche rouge, vert, bleu.</li>
+<li>Étale la phase sur <code>360</code>, ou laisse-la à 0 pour que tout change ensemble.</li>
+</ol>
+<p>Pour la scène, deux ou trois teintes proches donnent souvent un résultat plus lisible que tout le spectre : bleu, cyan, lavande, par exemple.</p>
+
+<h3>5. Le coup unique</h3>
+<p>Un flash, un aller simple, un balayage sur un accent : limite le nombre de cycles.</p>
+<pre><code>At NShot 1</code></pre>
+<p>Les valeurs décimales marchent aussi. Pour relancer un NShot terminé dans le programmeur, utilise <code>Sync</code> dans la barre d'encodeurs.</p>
+
+<div class="stop"><p><strong>Vérifie ce que tu stockes.</strong> Si tu as mis les machines à Full pour voir ton effet, le dimmer est actif dans l'étape 1 et partira avec le preset. Désactive-le avant de stocker un mouvement ou une couleur.</p></div>
+</section>
+
+<section id="regler">
+<h2>Régler la forme</h2>
+
+<h3>Quatre formes de base</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Rendu</th><th scope="col">Transition</th><th scope="col">Accel et Decel</th></tr></thead>
+<tbody>
+<tr><td>Respiration, douce aux deux bouts</td><td>100</td><td>-100</td></tr>
+<tr><td>Va-et-vient mécanique, linéaire</td><td>100</td><td>0</td></tr>
+<tr><td>Allumé, éteint, sans fondu</td><td>0</td><td>Sans effet</td></tr>
+<tr><td>Attaque franche, puis chute lente</td><td>0 sur l'étape allumée, 100 sur l'étape éteinte</td><td>0</td></tr>
+</tbody></table></div>
+<p>L'outil <code>Select Form</code> règle tout cela d'un coup : rectangle, dent de scie, sinus, cercle. Il écrase tes réglages de transition, d'accel et de decel. Choisis donc la forme d'abord, et affine ensuite (<a href="https://help.malighting.com/grandMA3/2.5/HTML/phaser_editor.html">manuel : Phaser Editor</a>).</p>
+
+<h3>Allumer plus ou moins longtemps</h3>
+<p>C'est le rôle de <code>Width</code>. Avec deux étapes, garde un total de 200 : 50 allumé et 150 éteint donne des éclats courts, sans changer la durée de la boucle. Essaie le curseur du simulateur en haut de page, avec la transition à 0.</p>
+
+<h3>Agir sur la bonne étape</h3>
+<p>Un réglage d'étape s'applique aux étapes sélectionnées dans la Step Bar, et aux attributs allumés dans la barre du haut. Regarde ces deux endroits avant de tourner un encodeur. Pour alterner entre une étape et toutes : <code>MA</code> + <code>Set</code>.</p>
+
+<h3>Les vues de l'éditeur</h3>
+<ul>
+<li><strong>2D</strong> pour les mouvements. Les outils taille, rotation et miroir sont là.</li>
+<li><strong>1D</strong> pour les dimmers et les couleurs : tu vois la courbe et les temps.</li>
+<li><strong>Sheet</strong> pour lire et taper des valeurs exactes. C'est la vue à ouvrir quand un effet ne fait pas ce que tu crois.</li>
+</ul>
+</section>
+
+<section id="repartir">
+<h2>Répartir sur les machines</h2>
+<p>La phase décale les machines, et MAtricks décide lesquelles vont ensemble (<a href="grandma3-matricks.html">tuto MAtricks</a>). Voici ce que cela donne sur une rangée :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Rendu</th><th scope="col">Phase</th><th scope="col">MAtricks</th></tr></thead>
+<tbody>
+<tr><td>Toutes ensemble</td><td>0</td><td>Aucun</td></tr>
+<tr><td>Vague d'un bout à l'autre</td><td>0 à 360</td><td>Aucun</td></tr>
+<tr><td>Même vague, sens inverse</td><td>360 à 0</td><td>Aucun</td></tr>
+<tr><td>Une machine sur deux</td><td>0 à 180</td><td><code>XGroup</code> 2</td></tr>
+<tr><td>Symétrie, des bords vers le centre ou l'inverse</td><td>0 à 360</td><td><code>XWings</code> 2</td></tr>
+<tr><td>Vague par paires</td><td>0 à 360</td><td><code>XBlock</code> 2</td></tr>
+<tr><td>Scintillement</td><td>0 à 360</td><td><code>Shuffle</code></td></tr>
+<tr><td>Deux vagues à la suite</td><td>0 à 720</td><td>Aucun</td></tr>
+</tbody></table></div>
+<p>Règle MAtricks <strong>avant</strong> de taper la phase. Changer la sélection ensuite ne redistribue pas les valeurs déjà données (<a href="https://help.malighting.com/grandMA3/2.5/HTML/matricks_shuffle.html">manuel : Shuffle</a>). Dans une recipe, au contraire, la répartition est recalculée à chaque cuisson.</p>
+
+<h3>Des mouvements en miroir</h3>
+<p>Avec des ailes seules, les deux côtés tournent dans le même sens. Pour un vrai miroir, mets <code>XWings</code> à 2, puis <code>Transform</code> sur <code>Mirror</code> en bas de la fenêtre MAtricks.</p>
+<ul>
+<li>Avec un nombre impair, la machine du milieu ne fait que du tilt, pour garder la symétrie.</li>
+<li>Le miroir crée des valeurs brutes. Stocke-le dans un preset avec ses MAtricks avant de l'utiliser dans un cue, sinon tu perds la référence (<a href="https://help.malighting.com/grandMA3/2.5/HTML/matricks_transform.html">manuel : Transform</a>).</li>
+</ul>
+</section>
+
+<section id="grille">
+<h2>Phasers et Selection Grid</h2>
+<p>La console ne sait pas où tes machines sont accrochées. Pour étaler une phase, elle lit leur place dans la <strong>Selection Grid</strong>, la grille où se range ta sélection.</p>
+
+<h3>La règle à connaître</h3>
+<p>Une plage comme <code>0 Thru 360</code> avance en <strong>X</strong>, de colonne en colonne. Deux machines dans la même colonne reçoivent la même phase, même sur deux lignes différentes. C'est visible sur les captures du <a href="https://help.malighting.com/grandMA3/2.5/HTML/operate_selection.html">manuel : Selection Grid</a>, avec un dimmer.</p>
+<p>Donc, si tes ponts sont bien alignés dans la grille, ils font tous la même chose en même temps. Pour que chaque lyre ait son propre décalage, il faut les mettre sur une seule ligne.</p>
+
+<h3>Exemple : 24 lyres sur 4 ponts</h3>
+<p>Six spots par pont, bien alignés. On veut un cercle où les 24 lyres sont toutes décalées. Les numéros vont de 101 à 106 sur le premier pont, puis 201 à 206, 301 à 306 et 401 à 406.</p>
+
+<div class="rig clair" id="sim-grille">
+  <fieldset class="venues"><legend>Rendu</legend>
+    <label><input type="radio" name="rendu" value="A" checked><span>A. Toutes décalées</span></label>
+    <label><input type="radio" name="rendu" value="B"><span>B. Diagonale</span></label>
+    <label><input type="radio" name="rendu" value="C"><span>C. Ponts identiques</span></label>
+  </fieldset>
+  <fieldset class="venues"><legend>Nombre de ponts</legend>
+    <label><input type="radio" name="ponts" value="3"><span>3</span></label>
+    <label><input type="radio" name="ponts" value="4" checked><span>4</span></label>
+  </fieldset>
+  <svg id="lyres" role="img" aria-labelledby="lyres-texte"></svg>
+  <p class="small" id="lyres-texte" aria-live="polite"></p>
+  <button type="button" id="lyres-pause">Pause</button>
+</div>
+
+<h3>A. Les 24 lyres toutes décalées, pas à pas</h3>
+<ol>
+<li><strong>Sélectionne pont après pont</strong>, toujours de jardin à cour :
+<pre><code>Fixture 101 Thru 106 + 201 Thru 206 + 301 Thru 306 + 401 Thru 406</code></pre></li>
+<li><strong>Range-les sur une seule ligne</strong>, dans l'ordre des numéros :
+<pre><code>Grid "Linearize" "Numerical"</code></pre>
+La Selection Grid doit montrer 24 cases côte à côte, de 0 à 23.</li>
+<li><strong>Stocke ce groupe</strong> sous le nom « Spots ligne ». Il garde l'ordre et la grille.</li>
+<li><strong>Donne une position de base</strong> avec un preset, par exemple « Public ».</li>
+<li><strong>Crée le cercle relatif</strong> dans le Phaser Editor : <code>R+</code>, un point juste au-dessus du centre, un autre juste en dessous, puis <code>Select Form</code> et le cercle.</li>
+<li><strong>Ralentis :</strong>
+<pre><code>At Speed BPM 20</code></pre></li>
+<li><strong>Étale la phase</strong> avec l'outil <code>Change Phase</code> et le bouton <code>360</code>, ou :
+<pre><code>At Phase 0 Thru 360</code></pre></li>
+<li><strong>Contrôle en vue Sheet.</strong> La 101 est à 0°, la 102 à 15°, la 201 à 90°, la 406 à 345°. Pan et Tilt doivent avoir la même phase sur une même machine.</li>
+<li><strong>Désactive le dimmer et la position de base</strong>, puis stocke le cercle seul dans un preset.</li>
+</ol>
+
+<h3>D'où viennent les 15 degrés</h3>
+<pre>Écart entre deux lyres = 360 ÷ nombre de lyres</pre>
+<p>Avec 24 lyres, 360 ÷ 24 = 15°. Avec 3 ponts, 360 ÷ 18 = 20°. La dernière s'arrête un cran avant 360, car 360° et 0° sont le même point du cercle. La capture du <a href="https://help.malighting.com/grandMA3/2.5/HTML/phaser_create_circle_preset.html">manuel</a> le montre avec 8 machines : le bouton <code>360</code> place la dernière à 315°.</p>
+<p>Si ta dernière lyre affiche tout de même 360°, elle double la première. Tape alors <code>At Phase 0 Thru 345</code>, ou <code>340</code> pour 3 ponts.</p>
+<p>À 20 BPM, un cercle à deux étapes dure 6 secondes. Deux voisines ont donc un quart de seconde d'écart, et deux ponts une seconde et demie.</p>
+
+<h3>B. La vague en diagonale</h3>
+<p>Chaque pont fait la même vague, avec un léger retard sur le précédent. Le cercle étant actif, règle la phase pont par pont :</p>
+<pre><code>Fixture 101 Thru 106
+At Phase 0 Thru 300
+Fixture 201 Thru 206
+At Phase 30 Thru 330
+Fixture 301 Thru 306
+At Phase 60 Thru 360
+Fixture 401 Thru 406
+At Phase 90 Thru 390</code></pre>
+<p>Il y a 60° entre deux colonnes et 30° entre deux ponts. Change ce 30 pour pencher plus ou moins la diagonale. À 60, la vague devient une diagonale parfaite : chaque lyre bouge avec sa voisine en biais.</p>
+
+<h3>C. Les ponts identiques</h3>
+<p>Ici, on garde la grille en 6 colonnes et 4 lignes. Sélectionne les 24 lyres comme au départ, puis :</p>
+<pre><code>Set Selection MAtricks "XWidth" 6
+Grid "UseMatricksPositions"
+At Phase 0 Thru 360</code></pre>
+<p>Les lyres 101, 201, 301 et 401 tournent ensemble. Stocke cette sélection comme deuxième groupe, « Spots grille ». Il servira aussi pour viser une colonne ou un pont entier.</p>
+
+<h3>Changer le sens de la vague</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Sens voulu</th><th scope="col">Avec le groupe « Spots grille »</th></tr></thead>
+<tbody>
+<tr><td>De jardin à cour</td><td><code>At Phase 0 Thru 360</code></td></tr>
+<tr><td>De cour à jardin</td><td><code>At Phase 360 Thru 0</code></td></tr>
+<tr><td>Du premier pont au dernier</td><td><code>Grid "Transpose"</code>, puis la phase</td></tr>
+<tr><td>En symétrie, des bords au centre</td><td><code>XWings</code> 2, puis la phase</td></tr>
+</tbody></table></div>
+<p>Transpose échange lignes et colonnes : les ponts deviennent les colonnes, et la vague passe de l'un à l'autre. Dans une recipe, tu peux laisser la grille tranquille et remplir <code>Phase Y</code>.</p>
+
+<h3>Les trous et les décalages</h3>
+<p>La phase compte les cases, vides comprises. Si un pont a un trou au milieu et que tu gardes la case vide, la vague met le temps de le traverser. Si un pont est décalé d'une demi-lyre, un simple décalage dans la grille change aussi sa phase. C'est utile quand tu le veux, et déroutant quand tu ne l'as pas vu. Regarde la grille avant d'étaler.</p>
+
+<h3>Et les pixels ?</h3>
+<p>Même principe. Sélectionne tes barres LED, appuie sur <code>Down</code> pour passer aux pixels, et regarde leur disposition dans la grille. La phase court alors de pixel en pixel.</p>
+
+<h3>Passer de 4 à 3 ponts en tournée</h3>
+<p>Dans un preset, la phase est figée : enlève un pont, et il manque un quart du cercle. Deux solutions :</p>
+<ul>
+<li><strong>À la main :</strong> remets « Spots ligne » à jour, réétale la phase sur 360 et mets le preset à jour.</li>
+<li><strong>En phaser recipe :</strong> le groupe « Spots ligne », la phase de 0 à 360 dans <code>Phase X</code>. Tu changes le groupe, tu recuis, l'écart passe seul de 15° à 20°. Voir le <a href="grandma3-recipes.html#phaser">tuto recipes</a>.</li>
+</ul>
+<p>Pour créer ou corriger une grille, tout est dans le <a href="grandma3-matricks.html#grille">tuto MAtricks</a>.</p>
+</section>
+
+<section id="tempo">
+<h2>Caler sur le tempo</h2>
+
+<h3>Calculer la durée d'une boucle</h3>
+<pre>Durée (s) = nombre de temps × 60 ÷ BPM</pre>
+<p>Sans <code>Measure</code>, le nombre de temps est la somme des largeurs. Deux étapes à 100 % font 2 temps : à 120 BPM, la boucle dure 1 seconde. Avec <code>Measure</code> à 4, elle dure 2 secondes au même tempo. Veille alors à ce que le total des largeurs fasse aussi 4 temps, soit 400 % (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_measure.html">manuel : Measure</a>).</p>
+
+<h3>Utiliser un speed master</h3>
+<p>Ne règle pas la vitesse effet par effet. Attribue le même speed master à tous les effets rythmiques, mets-le sur un exécuteur, et tape le tempo une seule fois.</p>
+<pre><code>At SpeedMaster 1
+Master 3.1 At BPM 120</code></pre>
+<ul>
+<li><strong>Speed master 1</strong> pour les dimmers et les couleurs, au tempo du morceau.</li>
+<li><strong>Speed master 2</strong> pour les mouvements, bien plus lents.</li>
+<li><strong>Speed master 16</strong> suit le son entrant. Pratique en club, mais garde une commande manuelle.</li>
+</ul>
+<p>Pour doubler ou diviser par deux, utilise <code>Speed Scale</code>. Il y a 16 speed masters, de 0 à 225 BPM (<a href="https://help.malighting.com/grandMA3/2.5/HTML/masters_speed.html">manuel : Speed Masters</a>).</p>
+
+<h3>LearnSpeed, Learn et ReSync</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Commande</th><th scope="col">Effet</th></tr></thead>
+<tbody>
+<tr><td><code>LearnSpeed</code></td><td>Apprend la vitesse à partir de tes frappes. C'est la touche <code>Learn</code>, maintenue, plus la touche de l'exécuteur.</td></tr>
+<tr><td><code>Learn</code></td><td>Apprend la vitesse et replace le point de départ</td></tr>
+<tr><td><code>ReSync</code></td><td>Ramène peu à peu le phaser sur le temps, sans saut</td></tr>
+</tbody></table></div>
+<p>La touche <code>Learn</code> du pupitre tape donc <code>LearnSpeed</code>. Si ton effet est au bon tempo mais à contretemps, il lui manque le point de départ : mets <code>Learn</code> sur un exécuteur.</p>
+
+<h3>Le réglage Sync du cue</h3>
+<p>Avec un speed master attribué, la colonne <code>Sync</code> de la Sequence Sheet change le départ de l'effet (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_sequence_sheet.html">manuel : Sequence Sheet</a>) :</p>
+<ul>
+<li><strong>Activé</strong> : l'effet rejoint une horloge commune. Plusieurs effets restent ensemble, mais un flash démarre n'importe où dans la boucle.</li>
+<li><strong>Désactivé</strong> : l'effet part toujours du début. À choisir pour un accent ou un flash.</li>
+</ul>
+</section>
+
+<section id="ranger">
+<h2>Ranger et utiliser</h2>
+
+<h3>Sépare la base et le mouvement</h3>
+<p>Dans un cue, superpose trois presets : la position, la couleur, l'effet. Tu changes chacun sans toucher aux autres. Un preset « Refrain bleu cercle public » qui contient tout ne sert qu'une fois.</p>
+
+<h3>Choisis le bon pool</h3>
+<ul>
+<li>Un effet de dimmer seul va dans le pool Dimmer, un mouvement seul dans Position.</li>
+<li>Un effet qui mélange les attributs va dans un pool <strong>All</strong>. Réserve-lui-en un, nommé « Effets ».</li>
+<li>Mets la forme et la répartition dans le nom : « Cercle petit 360 », « Chaser ailes ».</li>
+</ul>
+
+<h3>Le mode de preset</h3>
+<p>Les trois modes sont expliqués dans le <a href="grandma3-presets.html#modes">tuto presets</a>. La phase appartient à chaque machine. Un preset stocké en <strong>Selective</strong> garde ta répartition exacte, mais seulement pour ces machines. En <strong>Global</strong> ou <strong>Universal</strong>, il s'étend aux autres, sans connaître leur place dans le nouveau groupe : réétale la phase après l'avoir appelé.</p>
+
+<h3>Quand passer aux phaser recipes</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Phaser classique</th><th scope="col">Phaser recipe</th></tr></thead>
+<tbody>
+<tr><td>Rapide à improviser dans le programmeur</td><td>Un peu plus long à préparer</td></tr>
+<tr><td>La phase est figée sur chaque machine</td><td>La phase est recalculée selon le groupe</td></tr>
+<tr><td>Bien pour un essai, un cue unique, une date</td><td>À préférer pour la conduite d'une tournée</td></tr>
+</tbody></table></div>
+<p>Pour convertir un effet qui te plaît, ouvre l'éditeur du preset. <code>Turn into Phaser Recipe</code> y est proposé pour les presets phaser universels. La suite est dans le <a href="grandma3-recipes.html#phaser">tuto recipes</a>.</p>
+</section>
+
+<section id="modifier">
+<h2>Modifier</h2>
+
+<h3>Changer la valeur d'une étape</h3>
+<p>Ton arc-en-ciel doit passer par le blanc au lieu du vert, en étape 2. Phaser actif dans le programmeur :</p>
+<ol>
+<li><code>Step</code>, puis <code>2</code>.</li>
+<li>Touche le preset blanc.</li>
+</ol>
+
+<h3>Ajouter ou enlever une étape</h3>
+<pre><code>Next Step
+Delete Step 3</code></pre>
+<p><code>Next Step</code> t'amène à l'étape suivante. Donne-lui une valeur et elle existe.</p>
+
+<h3>Régler une étape sans que ça bouge</h3>
+<p>Active <code>Single Step</code> dans la barre d'encodeurs. Le phaser se fige sur l'étape choisie, tu règles, puis tu le désactives. C'est le moyen le plus simple de corriger un aller-retour de position.</p>
+
+<h3>Mettre à jour un preset d'effet</h3>
+<ol>
+<li><code>Edit</code>, puis touche le preset. Les valeurs reviennent dans le programmeur, et donc sur scène. Passe en <code>Blind</code> avant si le public est là.</li>
+<li>Règle.</li>
+<li><code>Update</code>, puis confirme.</li>
+</ol>
+<p>Si tu ajoutes une base absolue à un effet relatif déjà utilisé dans des cues, ou l'inverse, elle n'y arrive pas toute seule. Fais ensuite un Recast, en remplaçant le numéro par celui de ton preset :</p>
+<pre><code>Recast Preset 21.1</code></pre>
+<p>Recast a une limite : il n'agit que là où le cue a déjà un lien au preset dans la couche absolue (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_recast.html">manuel : Recast</a>). Pour un effet purement relatif, rappelle-le et restocke-le dans les cues concernés.</p>
+</section>
+
+<section id="arreter">
+<h2>Arrêter proprement</h2>
+<p>Avec le tracking, un effet continue dans les cues suivants tant que rien ne l'arrête. Le cue qui suit un effet doit donc dire ce qui le remplace.</p>
+<ul>
+<li><strong>Un effet absolu</strong> s'arrête quand une valeur fixe arrive sur le même attribut.</li>
+<li><strong>Un effet relatif</strong> peut survivre à un changement de position : le cercle continue, autour du nouveau point. Pour l'arrêter, il faut ramener sa valeur relative à 0.</li>
+<li><strong>Stomp</strong> fait les deux. Il reprend la dernière valeur fixe en absolu, et 0 en relatif.</li>
+</ul>
+<pre><code>Stomp
+Stomp FeatureGroup "Position"
+Stomp Group "Contre"</code></pre>
+<p>Stomp agit dans le programmeur. Stocke ensuite le résultat dans le cue d'arrêt (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_stomp.html">manuel : Stomp</a>).</p>
+<p>Dans les réglages d'une séquence, <code>Auto Stomp</code> permet à une valeur absolue d'un cue d'arrêter un phaser lancé par une autre exécution. Utile avec une page d'effets joués à la main par-dessus la conduite.</p>
+</section>
+
+<section id="generators">
+<h2>Les generators : le hasard</h2>
+<p>Un phaser répète toujours la même boucle. Un generator de type <strong>Random</strong> fait varier la sienne à chaque passage, et d'une machine à l'autre. C'est l'outil pour une bougie, un scintillement ou un néon fatigué (<a href="https://help.malighting.com/grandMA3/2.5/HTML/generator.html">manuel : Generator</a>).</p>
+
+<div class="table"><table>
+<thead><tr><th scope="col">Tu veux</th><th scope="col">Utilise</th></tr></thead>
+<tbody>
+<tr><td>Un motif régulier, calé sur la musique</td><td>Phaser</td></tr>
+<tr><td>Un motif régulier, dans un ordre mélangé</td><td>Phaser avec <code>Shuffle</code></td></tr>
+<tr><td>Quelque chose de vivant, qui ne se répète pas</td><td>Generator Random</td></tr>
+<tr><td>Une image ou une vidéo étalée sur des machines</td><td>Bitmap, plus bas</td></tr>
+</tbody></table></div>
+
+<h3>Comment ça marche</h3>
+<p>Chaque machine va d'une valeur basse à une valeur haute, puis revient. Les réglages <strong>Variance</strong> disent de combien chaque passage peut s'écarter. Sans variance, il reste un phaser très simple.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Ce qu'il fait</th></tr></thead>
+<tbody>
+<tr><td><strong>Attribute</strong></td><td>L'attribut animé. Laissé vide, le generator s'applique à tous les attributs.</td></tr>
+<tr><td><strong>Low, High</strong></td><td>Les deux bornes, en pourcentage de la course totale de l'attribut</td></tr>
+<tr><td><strong>Low Variance, High Variance</strong></td><td>L'écart possible, toujours vers l'intérieur : jamais sous Low, jamais au-dessus de High</td></tr>
+<tr><td><strong>Speed, Speed Variance</strong></td><td>La vitesse et son irrégularité. Un speed master peut la piloter.</td></tr>
+<tr><td><strong>Phase, Phase Variance</strong></td><td>Le point de départ. La variance désynchronise les machines.</td></tr>
+<tr><td><strong>Attack, Decay</strong></td><td>La longueur de la montée et de la descente</td></tr>
+<tr><td><strong>Ratio, Ratio Variance</strong></td><td>Le partage du temps entre le bas et le haut</td></tr>
+<tr><td><strong>Random Start</strong></td><td><code>No</code> : même départ à chaque lancement. <code>Yes</code> : départ différent à chaque fois.</td></tr>
+<tr><td><strong>Speed Once, Phase Once</strong></td><td><code>Yes</code> : tiré une seule fois, au lancement. <code>No</code> : recalculé à chaque boucle.</td></tr>
+</tbody></table></div>
+
+<h3>Créer et appliquer un Random</h3>
+<ol>
+<li>Ouvre le pool : <code>Add Window</code>, onglet <code>Data Pools</code>, <code>Generator</code>.</li>
+<li>Fais <code>Edit</code> sur une case vide. L'éditeur s'ouvre.</li>
+<li>Choisis l'<code>Attribute</code> de la première ligne.</li>
+<li>Règle Low et High, puis la vitesse, puis les variances. Garde cet ordre, tu verras mieux ce que chacune apporte.</li>
+<li>Ajoute une ligne, un <em>Random Channel</em>, pour chaque autre attribut à animer.</li>
+<li>Ferme et nomme l'objet.</li>
+<li>Sélectionne des machines et touche le generator dans le pool. Stocke dans un cue ou un preset.</li>
+</ol>
+<p>Ou en commande. La seconde applique le même hasard à un autre attribut :</p>
+<pre><code>At Generator "Bougie"
+Attribute "Zoom" At Generator "Bougie"</code></pre>
+<p>Un generator n'est lié à aucune machine. Il s'applique donc à n'importe quel kit, ce qui est parfait en tournée.</p>
+
+<h3>Cinq exemples</h3>
+<p>Ces valeurs sont des points de départ que je te propose. Le rendu dépend beaucoup des machines, ajuste à l'œil.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Effet</th><th scope="col">Attribut</th><th scope="col">Low et High</th><th scope="col">Vitesse</th><th scope="col">Le reste</th></tr></thead>
+<tbody>
+<tr><td><strong>Bougie</strong></td><td>Dimmer</td><td>25 et 70</td><td>90 BPM, variance moyenne</td><td>Low et High Variance moyennes, Attack et Decay longs, Phase Variance au maximum. Couleur chaude fixe.</td></tr>
+<tr><td><strong>Étoiles</strong></td><td>Dimmer</td><td>0 et 100</td><td>30 BPM, variance moyenne</td><td>High Variance forte, Ratio qui favorise le bas, Phase Variance au maximum</td></tr>
+<tr><td><strong>Néon fatigué</strong></td><td>Dimmer</td><td>10 et 100</td><td>100 BPM, variance forte</td><td>Attack et Decay à 0, Ratio Variance forte, Ratio qui favorise le haut. Une ou deux machines seulement.</td></tr>
+<tr><td><strong>Ciel qui passe</strong></td><td>Dimmer</td><td>40 et 80</td><td>6 BPM, variance faible</td><td>Attack et Decay très longs, sur les latéraux ou le cyclo</td></tr>
+<tr><td><strong>Faisceaux qui respirent</strong></td><td>Zoom</td><td>15 et 40</td><td>10 BPM, variance moyenne</td><td>Attack et Decay longs, Phase Variance au maximum, avec un peu de fumée</td></tr>
+</tbody></table></div>
+<p>Pour un feu plus crédible, ajoute une deuxième ligne sur le vert, avec une petite plage : la flamme varie alors entre orange et ambre. L'effet dépend du système de couleurs de la machine.</p>
+<div class="stop"><p><strong>Le néon fatigué clignote.</strong> Garde-le bref et sur peu de machines, pour les personnes photosensibles.</p></div>
+
+<h3>Le piège : il travaille en absolu</h3>
+<p>Un Random n'agit que sur la couche absolue. Il remplace donc la valeur en place au lieu de bouger autour.</p>
+<ul>
+<li><strong>Sur Pan et Tilt</strong>, il écrase ton preset de position, et ses bornes portent sur toute la course de la machine. Pour un mouvement désordonné autour du chant, prends plutôt un phaser relatif avec <code>Shuffle</code>.</li>
+<li><strong>Sur le dimmer</strong>, c'est Low et High qui fixent le niveau. Pour baisser l'ensemble, utilise un group master.</li>
+<li><strong>Pour l'arrêter</strong>, donne une valeur fixe au même attribut dans le cue suivant.</li>
+</ul>
+
+<h3>Mettre à jour un generator</h3>
+<p>Modifie l'objet dans le pool : les cues et presets qui l'utilisent suivent (<a href="https://help.malighting.com/grandMA3/2.5/HTML/key_rn_v2_0.html">manuel : Release Notes 2.0</a>). Avant d'y toucher, regarde où il sert :</p>
+<pre><code>ListReference Generator 2</code></pre>
+<ul>
+<li><code>Revert</code> annule tout ce que tu as fait depuis l'ouverture de l'éditeur.</li>
+<li>Si un changement de vitesse ou de phase ne se voit pas, <code>Speed Once</code> ou <code>Phase Once</code> est sur <code>Yes</code>. Relance le generator.</li>
+<li>Si toutes les machines bougent ensemble, monte <code>Phase Variance</code>.</li>
+<li>Pour que le show démarre chaque soir de la même façon, mets <code>Random Start</code> sur <code>No</code>.</li>
+</ul>
+
+<h3>Dans une recipe</h3>
+<p>Une ligne de recipe accepte un generator à la place du preset, dans <code>Values</code>. Groupe « Contre » plus generator « Étoiles » : le cue s'adapte au kit du soir. Il faut la 2.2 ou plus. Voir le <a href="grandma3-recipes.html#creer">tuto recipes</a>.</p>
+
+<h3>Le cousin : Bitmap</h3>
+<p>Un Bitmap, rangé dans son propre pool, projette une image ou une vidéo sur la grille de sélection. Chaque machine devient un pixel. C'est fait pour les barres LED, les matrices et les murs de wash (<a href="https://help.malighting.com/grandMA3/2.5/HTML/bitmap.html">manuel : Bitmap</a>).</p>
+<ol>
+<li>Dispose les machines dans la <code>Selection Grid</code> comme sur scène, et stocke le groupe. Il garde cette disposition.</li>
+<li>Fais <code>Edit</code> sur une case vide du pool Bitmap et choisis le fichier dans <code>Content</code>.</li>
+<li>Mets <code>Content Mode</code> sur <code>Clip</code> pour remplir toute la surface.</li>
+<li>Touche <code>Dimensions From Selection</code> pour adapter le cadre à ta sélection.</li>
+<li>Dans <code>Bitmap Channels</code>, choisis les attributs pilotés : couleur, dimmer, ou même tilt.</li>
+<li>Applique :
+<pre><code>At Bitmap "Nuages"</code></pre></li>
+</ol>
+<p>Trois idées : des nuages lents sur un cyclo LED, une texture de feu sur des barres au sol, un dégradé qui traverse un mur de wash. Reste en 1920 × 1080 au maximum et en 30 images par seconde. Le manuel signale un risque de plantage si une vidéo 8K est prévisualisée dans le Layout Viewer.</p>
+</section>
+
+<section id="tournee">
+<h2>En tournée</h2>
+<ul>
+<li><strong>Mouvements en relatif.</strong> Tu refais les positions le matin, les effets suivent.</li>
+<li><strong>Trois tailles de cercle</strong> : petit pour un club, moyen pour un théâtre, grand pour un festival. Change le preset, pas les cues.</li>
+<li><strong>Vitesse selon les machines.</strong> Une grosse lyre n'atteint pas la fin du mouvement là où une petite le fait. Si le cercle rétrécit ou devient carré, ralentis ou réduis l'amplitude.</li>
+<li><strong>Attention aux fins de course.</strong> Près d'une butée de pan ou de tilt, un effet relatif est coupé net. Décale la position de base.</li>
+<li><strong>Après un changement de type de machine, vérifie chaque effet.</strong> Avant la 2.5, certains phasers pouvaient perdre des données à cette étape (<a href="https://help.malighting.com/grandMA3/2.5/HTML/rn_bugfixes-2-5.html">manuel : Bug Fixes 2.5</a>).</li>
+<li><strong>Doucement sur les éclats rapides.</strong> Ils peuvent déclencher des crises chez les personnes photosensibles. Limite leur durée, et demande à la salle si une annonce ou un affichage est prévu.</li>
+</ul>
+<p>Prépare une page de dix effets sûrs : trois dimmers, trois mouvements, deux couleurs, un accent en NShot, et un bouton Stomp. Elle te servira dans tous les festivals.</p>
+</section>
+
+<section id="depanner">
+<h2>Dépanner</h2>
+
+<div class="trap"><h3>Toutes les machines font la même chose en même temps</h3>
+<p>La phase est à 0 partout. Si seuls les ponts sont identiques entre eux, c'est la <a href="#grille">grille</a> : les lyres d'une même colonne partagent la même phase.</p>
+<p><strong>À faire :</strong> <code>At Phase 0 Thru 360</code>, avec le bon attribut actif.</p></div>
+
+<div class="trap"><h3>La vague part dans un ordre bizarre</h3>
+<p>La phase suit l'ordre de sélection, pas la place des machines sur scène.</p>
+<p><strong>À faire :</strong> sélectionne de jardin à cour, restocke le groupe, puis réétale la phase. Vérifie aussi qu'un <code>Shuffle</code> n'est pas resté actif.</p></div>
+
+<div class="trap"><h3>Le cercle est un huit ou une ligne</h3>
+<p>Les poignées des points sont mal orientées, ou Pan et Tilt n'ont pas la même phase.</p>
+<p><strong>À faire :</strong> sélectionne toutes les étapes et rechoisis <code>Circle</code> dans <code>Select Form</code>. Contrôle ensuite la phase de Pan et de Tilt en vue Sheet.</p></div>
+
+<div class="trap"><h3>Le mouvement saccade ou ne va pas au bout</h3>
+<p>La vitesse demandée dépasse celle de la machine.</p>
+<p><strong>À faire :</strong> descends vers 20 BPM, puis remonte. Regarde aussi si la machine a un canal de vitesse Pan/Tilt réglé trop lent.</p></div>
+
+<div class="trap"><h3>L'effet ne suit pas le speed master</h3>
+<p>L'attribut n'a pas de speed master, ou le cue en a un autre.</p>
+<p><strong>À faire :</strong> regarde la couche <code>SpeedMaster</code> en vue Sheet, puis la colonne du même nom dans la Sequence Sheet. Le speed master du cue passe avant celui de la séquence.</p></div>
+
+<div class="trap"><h3>L'effet continue dans le cue suivant</h3>
+<p>Il est suivi par le tracking, souvent en relatif.</p>
+<p><strong>À faire :</strong> <code>Stomp</code> sur le groupe, puis stocke dans le cue d'arrêt.</p></div>
+
+<div class="trap"><h3>Le flash ne démarre jamais au même endroit</h3>
+<p><code>Sync</code> est activé sur le cue.</p>
+<p><strong>À faire :</strong> désactive-le pour les accents.</p></div>
+
+<div class="trap"><h3>Mon réglage ne touche qu'une partie de l'effet</h3>
+<p>Une seule étape est sélectionnée, ou un attribut est éteint dans la barre.</p>
+<p><strong>À faire :</strong> sélectionne toutes les étapes, rallume les attributs, et regarde si <code>Single Step</code> est resté actif.</p></div>
+</section>
+
+<section id="exercice">
+<h2>S'entraîner</h2>
+<p>Une petite heure en onPC, avec le show de démo et la fenêtre 3D.</p>
+<div class="check"><h3>Le parcours complet</h3><ul>
+<li>Vague de dimmer sur un groupe, phase de 0 à 360</li>
+<li>La même avec XWings 2, puis XGroup 2</li>
+<li>Passer la transition à 0 et réduire la largeur allumée</li>
+<li>Chaser sur 8 machines avec Measure 8</li>
+<li>Cercle relatif à 20 BPM, stocké sans le dimmer</li>
+<li>Poser ce cercle sur trois positions différentes</li>
+<li>24 lyres sur 4 ponts : le cercle en ligne, puis en grille, et comparer</li>
+<li>Arc-en-ciel en trois étapes, puis remplacer le vert par le blanc</li>
+<li>Attribuer un speed master et taper le tempo d'un morceau</li>
+<li>Deux cues : le premier lance le cercle, le second l'arrête avec Stomp</li>
+<li>Refaire le chaser en phaser recipe et changer le nombre de machines</li>
+<li>Créer le generator Bougie, d'abord sans variance, puis avec</li>
+</ul></div>
+<p><button type="button" id="reset">Tout décocher</button></p>
+</section>
+
+<footer>
+<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a></p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/phaser.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+</footer>
+</main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const mod = (a,b) => ((a%b)+b)%b;
+// Étape 1 = 0 % (largeur 200-w), étape 2 = 100 % (largeur w). Chaque étape commence par sa transition, puis tient.
+function niveau(temps, w, tr, doux){
+  const eteint = (200-w)/100, t = mod(temps,2), allume = t >= eteint;
+  const part = allume ? (t-eteint)/(w/100) : t/eteint;
+  let f = tr ? Math.min(1, part/(tr/100)) : 1;
+  if (doux) f = (1-Math.cos(Math.PI*f))/2;
+  return allume ? f : 1-f;
+}
+function decalages(n, phase, wings){
+  return Array.from({length:n},(_,i)=>{
+    if (phase===180) return i%2 ? 180 : 0;
+    const rang = wings ? Math.min(i,n-1-i) : i, total = wings ? Math.ceil(n/2) : n;
+    return phase*rang/total;
+  });
+}
+console.assert(niveau(0,100,0,false)===0 && niveau(1,100,0,false)===1 && Math.abs(niveau(1.5,100,100,false)-.5)<1e-9, "niveau");
+console.assert(decalages(4,360,false).join()==="0,90,180,270" && decalages(4,360,true).join()==="0,180,180,0", "decalages");
+
+const lis = () => ({n:+$("n").value, bpm:+$("bpm").value, tr:+$("tr").value, w:+$("w").value, doux:$("doux").checked,
+  wings:$("wings").checked, phase:+document.querySelector("[name=ph]:checked").value});
+let etat, temps = 0, avant = null, marche = !matchMedia("(prefers-reduced-motion:reduce)").matches;
+function construit(){
+  etat = lis(); etat.dec = decalages(etat.n, etat.phase, etat.wings);
+  const pas = 600/etat.n, l = pas*.62;
+  $("barres").innerHTML = etat.dec.map((_,i)=>{
+    const x = pas*(i+.5);
+    return `<path d="M${x-3} 22L${x-l/2} 150H${x+l/2}L${x+3} 22Z" fill="#ffc95c"/><circle cx="${x}" cy="16" r="9" fill="#ffc95c" stroke="#7466cc" stroke-width="2"/>`;
+  }).join("");
+  $("o-n").textContent = etat.n; $("o-bpm").textContent = etat.bpm+" BPM"; $("o-tr").textContent = etat.tr+" %";
+  $("o-w").textContent = etat.w+" % (éteinte : "+(200-etat.w)+" %)";
+  $("duree").textContent = "Une boucle dure 2 temps, soit "+(120/etat.bpm).toLocaleString("fr-FR",{maximumFractionDigits:2})+" s.";
+  peint();
+}
+function peint(){
+  const e = $("barres").children;
+  etat.dec.forEach((d,i)=>{
+    const v = niveau(temps-d/180, etat.w, etat.tr, etat.doux);
+    e[2*i].setAttribute("opacity", v*.85); e[2*i+1].setAttribute("fill-opacity", .1+v*.9);
+  });
+}
+function boucle(t){
+  if (!marche) { avant = null; return; }
+  if (avant!==null) temps = mod(temps+Math.min(t-avant,100)/60000*etat.bpm, 2);
+  avant = t; peint(); requestAnimationFrame(boucle);
+}
+const bouton = () => $("pause").textContent = marche ? "Pause" : "Lancer l'animation";
+$("pause").addEventListener("click",()=>{ marche = !marche; bouton(); if (marche) requestAnimationFrame(boucle); });
+$("sim").addEventListener("input", construit);
+construit(); bouton(); requestAnimationFrame(boucle);
+
+// Les cercles sur plusieurs ponts (bloc isolé : les noms ne débordent pas sur le reste de la page).
+{
+  const phases = (rendu, ponts) => Array.from({length:ponts},(_,p)=>Array.from({length:6},(_,c)=>
+    rendu==="A" ? (p*6+c)*360/(ponts*6) : rendu==="B" ? c*60+p*30 : c*60));
+  console.assert(new Set(phases("A",4).flat()).size===24 && phases("A",4)[1][0]===90 && phases("A",4)[3][5]===345, "rendu A");
+  console.assert(phases("A",3)[2][5]===340 && phases("C",4)[0][2]===phases("C",4)[3][2], "rendus A et C");
+  const texte = {
+    A: n => `${n} lyres, ${n} décalages différents. Écart : ${360/n}° d'une lyre à la suivante, pont après pont.`,
+    B: () => "60° entre deux colonnes, 30° entre deux ponts. Deux lyres côte à côte ne sont jamais ensemble.",
+    C: () => "60° entre deux colonnes. Les lyres d'une même colonne tournent ensemble."
+  };
+  let tours = 0, dernier = null, tourne = !matchMedia("(prefers-reduced-motion:reduce)").matches, plan;
+  const choix = nom => document.querySelector(`[name=${nom}]:checked`).value;
+  const place = () => $("lyres").querySelectorAll(".point").forEach((pt,i)=>{
+    const a = 2*Math.PI*(tours - plan[i]/360);
+    pt.setAttribute("transform",`translate(${30*Math.sin(a)} ${-30*Math.cos(a)})`);
+  });
+  const dessine = () => {
+    const ponts = +choix("ponts"), g = phases(choix("rendu"), ponts);
+    plan = g.flat();
+    $("lyres").setAttribute("viewBox",`0 0 600 ${ponts*112}`);
+    $("lyres").innerHTML = g.map((ligne,p)=>`<path d="M0 ${p*112+46}H600" stroke="#44339c" stroke-width="4"/>`+ligne.map((ph,c)=>
+      `<g transform="translate(${c*100+50} ${p*112+46})"><circle r="30" fill="#170b50" stroke="#7466cc" stroke-width="2"/>
+       <text y="6" text-anchor="middle" font-size="17" fill="#d4cef5">${(p+1)*100+c+1}</text>
+       <circle class="point" r="9" fill="#ffc95c"/>
+       <text y="56" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">${ph}°</text></g>`).join("")).join("");
+    $("lyres-texte").textContent = texte[choix("rendu")](ponts*6);
+    place();
+  };
+  const anime = t => {
+    if (!tourne) { dernier = null; return; }
+    if (dernier!==null) tours = (tours+Math.min(t-dernier,100)/6000)%1; // 20 BPM, 2 temps : 6 s
+    dernier = t; place(); requestAnimationFrame(anime);
+  };
+  const libelle = () => $("lyres-pause").textContent = tourne ? "Pause" : "Lancer l'animation";
+  $("lyres-pause").addEventListener("click",()=>{ tourne = !tourne; libelle(); if (tourne) requestAnimationFrame(anime); });
+  $("sim-grille").addEventListener("input", dessine);
+  dessine(); libelle(); requestAnimationFrame(anime);
+}
+
+// Le stockage peut être bloqué (navigation privée) : les cases marchent quand même.
+const CLE = "ma3-phasers-checks";
+let faits = [];
+try { faits = JSON.parse(localStorage.getItem(CLE)) || []; } catch {}
+const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch {} };
+const cases = [...document.querySelectorAll(".check li")].map(li=>{
+  const texte = li.textContent, label = document.createElement("label"),
+        box = document.createElement("input"), span = document.createElement("span");
+  box.type = "checkbox"; box.checked = faits.includes(texte); span.textContent = texte;
+  box.addEventListener("change",()=>{ faits = faits.filter(t=>t!==texte); if(box.checked) faits.push(texte); sauve(); });
+  label.append(box,span); li.replaceChildren(label);
+  return box;
+});
+document.getElementById("reset").addEventListener("click",()=>{ cases.forEach(b=>b.checked=false); faits=[]; sauve(); });
+</script>
+</body>
+</html>

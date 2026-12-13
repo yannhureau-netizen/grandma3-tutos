@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grandMA3 : les MAtricks pas à pas</title>
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --ink:#1b1638; --soft:#5a5478;
+  --page:#fff; --wash:#f0eff8; --line:#d3d0e6;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --danger:#b3123f;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --code:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#3a22b8}
+:focus-visible{outline:3px solid #e0417c;outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
+h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+p,ul,ol,dl{max-width:70ch}
+p{margin:0 0 1rem}
+li{margin-bottom:.45rem}
+code{font:.88em/1.5 var(--code);background:var(--wash);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-left:5px solid var(--congo);padding:.8rem 1rem;margin:0 0 1rem;max-width:78ch;white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.6 var(--code)}
+pre code{background:none;padding:0;font-size:1em}
+
+.hero a{color:#fff}
+
+.hero{background:var(--congo);color:#fff;padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.hero p{font-size:1.15rem;max-width:46ch}
+.hero .small{font-size:.95rem;color:#d4cef5}
+.rig{background:var(--congo-deep);padding:1.1rem;border-radius:6px}
+.venues{display:flex;gap:.5rem;border:0;padding:0;margin:0 0 .8rem;flex-wrap:wrap}
+.venues legend{padding:0;margin-bottom:.5rem;font-size:.95rem;color:#d4cef5}
+.venues label{position:relative;cursor:pointer}
+.venues input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.venues span{display:block;padding:.5rem 1rem;border:2px solid #7466cc;border-radius:4px;font-weight:600}
+.venues input:checked+span{background:#fff;color:var(--congo);border-color:#fff}
+.venues input:focus-visible+span{outline:3px solid var(--lat);outline-offset:3px}
+.rig svg{display:block;width:100%;height:auto}
+.rig table{color:#fff;font-size:.92rem;margin:.8rem 0 0}
+.rig th,.rig td{border-color:#44339c;padding:.35rem .5rem .35rem 0}
+.rig td:first-child{white-space:nowrap}
+.rig th{color:#d4cef5}
+.rig .small{margin:.7rem 0 0}
+
+.layout{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem);display:grid;grid-template-columns:210px minmax(0,1fr);gap:4rem}
+nav{position:sticky;top:0;align-self:start;padding:3.5rem 0 2rem;max-height:100vh;overflow:auto}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--congo);text-decoration:underline}
+section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+
+.table{overflow-x:auto;margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:3px solid var(--congo);font-weight:700}
+.table table{min-width:600px;font-size:.96rem}
+.stop{border-left:5px solid var(--danger);padding:.2rem 0 .2rem 1rem;max-width:70ch;margin:1.2rem 0 1.5rem}
+.stop strong{color:var(--danger)}
+
+.trap{border-top:1px solid var(--line);padding:1.1rem 0 .4rem;max-width:78ch}
+.trap h3{margin:0 0 .4rem;font-size:1.25rem}
+.trap p{margin:0 0 .6rem}
+
+.check{border-top:5px solid var(--congo);padding-top:1rem;margin:0 0 2.5rem}
+.check h3{margin-top:0}
+.check ul{list-style:none;padding:0}
+.check label{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;padding:.3rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--congo)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+button{font:600 1rem var(--body);background:var(--congo);color:#fff;border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font-size:.95rem}
+
+@media(max-width:900px){
+  .hero-in,.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  nav{position:static;max-height:none;padding:2rem 0 0}
+  nav ol{columns:2;gap:1.5rem}
+  nav li{break-inside:avoid}
+  section{padding-top:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt}
+  .hero{background:none;color:#000;padding:0 0 1rem}
+  .hero-in,.layout{display:block;padding:0}
+  .hero .small{color:#333}
+  .rig,nav,button{display:none}
+  section{padding:1.2rem 0 0}
+  h2,h3{break-after:avoid}
+  pre,.trap,tr,.stop{break-inside:avoid}
+  .table{overflow:visible}.table table{min-width:0}
+  .check{break-before:page;font-size:12pt}
+  .check input:checked+span{text-decoration:none;color:inherit}
+}
+
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.2rem;margin-top:1rem;font-size:.95rem}
+.reglages fieldset{grid-column:1/-1;margin:0}
+.reglages output{font-weight:700}
+.reglages input[type=range]{display:block;width:100%;height:1.6rem;accent-color:var(--face)}
+.reglages .coche{display:flex;gap:.6rem;align-items:center}
+.reglages .coche input{width:1.2rem;height:1.2rem;accent-color:var(--face)}
+@media(max-width:480px){.reglages{grid-template-columns:1fr}}
+.trois{grid-template-columns:auto auto auto;justify-content:start}
+.trois fieldset{grid-column:auto}
+.pas{display:flex;gap:.6rem;margin-top:.4rem}
+.pas button{background:#fff;color:var(--congo)}
+@media(max-width:900px){.trois{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="small"><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a></p>
+      <h1>MAtricks, pas à pas</h1>
+      <p>MAtricks découpe ta sélection sans que tu aies à la refaire. Un sur deux, par paires, des bords vers le centre : tu règles le découpage, puis tu étales une valeur dessus.</p>
+      <p class="small">Pour grandMA3 2.5. Change un réglage, puis touche Next pour parcourir les positions, comme sur la console.</p>
+    </div>
+    <div class="rig" id="sim">
+      <svg id="barres" viewBox="0 0 600 200" role="img" aria-labelledby="lecture"></svg>
+      <p class="small" id="lecture" aria-live="polite"></p>
+      <div class="reglages trois">
+        <fieldset class="venues"><legend>XWings</legend>
+          <label><input type="radio" name="wings" value="1" checked><span>None</span></label>
+          <label><input type="radio" name="wings" value="2"><span>2</span></label>
+        </fieldset>
+        <fieldset class="venues"><legend>XBlock</legend>
+          <label><input type="radio" name="block" value="1" checked><span>None</span></label>
+          <label><input type="radio" name="block" value="2"><span>2</span></label>
+          <label><input type="radio" name="block" value="5"><span>5</span></label>
+        </fieldset>
+        <fieldset class="venues"><legend>XGroup</legend>
+          <label><input type="radio" name="group" value="0" checked><span>None</span></label>
+          <label><input type="radio" name="group" value="2"><span>2</span></label>
+          <label><input type="radio" name="group" value="3"><span>3</span></label>
+        </fieldset>
+      </div>
+      <div class="pas">
+        <button type="button" id="prev">Prev</button>
+        <button type="button" id="next">Next</button>
+        <button type="button" id="set">Set</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sommaire">
+  <ol>
+    <li><a href="#comprendre">Comprendre</a></li>
+    <li><a href="#decouper">Les quatre découpages</a></li>
+    <li><a href="#parcourir">Parcourir la sélection</a></li>
+    <li><a href="#etaler">Étaler des valeurs</a></li>
+    <li><a href="#melanger">Mélanger et décaler</a></li>
+    <li><a href="#miroir">Inverser, faire miroir</a></li>
+    <li><a href="#grille">Travailler en grille</a></li>
+    <li><a href="#ranger">Ranger et réutiliser</a></li>
+    <li><a href="#exemples">Huit exemples</a></li>
+    <li><a href="#tournee">En tournée</a></li>
+    <li><a href="#depanner">Dépanner</a></li>
+    <li><a href="#exercice">S'entraîner</a></li>
+    <li><a href="grandma3-presets.html">Tuto : les presets</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="comprendre">
+<h2>Comprendre</h2>
+
+<h3>Tout part de l'ordre de sélection</h3>
+<p>Quand tu sélectionnes dix machines, la console les range en ligne, une par case, dans la <strong>Selection Grid</strong>. MAtricks ne connaît que ces cases. Il ignore où les machines sont accrochées.</p>
+<p>Sélectionne donc de jardin à cour avant de stocker tes groupes. Un groupe garde les machines, leur ordre et leur place dans la grille (<a href="https://help.malighting.com/grandMA3/2.5/HTML/group_create.html">manuel : Create New Groups</a>).</p>
+
+<h3>Une case, plusieurs machines</h3>
+<p>Un réglage MAtricks déplace des machines dans la même case. Celles qui partagent une case reçoivent toujours la même valeur. Avec dix machines et <code>XBlock</code> à 2, il reste cinq cases : la console croit en avoir cinq.</p>
+
+<h3>Trois axes</h3>
+<p>Chaque réglage existe en X, en Y et en Z. Sur une simple rangée, seul X compte. Y sert dès que tu as plusieurs lignes, par exemple trois perches. Commence par X, les autres marchent pareil.</p>
+
+<h3>Ouvrir la fenêtre</h3>
+<p>Touche <code>MAtricks</code> dans la barre d'encodeurs, ou ajoute la fenêtre à une vue. Elle a trois familles de réglages (<a href="https://help.malighting.com/grandMA3/2.5/HTML/matricks.html">manuel : MAtricks and Shuffle</a>) :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Famille</th><th scope="col">Réglages</th><th scope="col">À quoi elle sert</th></tr></thead>
+<tbody>
+<tr><td><strong>Grid</strong></td><td>X, Block, Group, Wings, Width</td><td>Découper la sélection</td></tr>
+<tr><td><strong>Layers</strong></td><td>Fade, Delay, Speed, Phase, avec un début et une fin</td><td>Étaler des temps ou une phase sur le découpage</td></tr>
+<tr><td><strong>Shuffle</strong></td><td>Shuffle, Shift</td><td>Mélanger ou décaler</td></tr>
+</tbody></table></div>
+<p>Si une famille manque à l'écran, touche son nom dans la barre de titre. Pour un axe, touche <code>X</code>, <code>Y</code> ou <code>Z</code> à gauche.</p>
+</section>
+
+<section id="decouper">
+<h2>Les quatre découpages</h2>
+<p>Voici dix machines, numérotées de 1 à 10. Les machines entre crochets partagent une case.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Question à te poser</th><th scope="col">Résultat sur dix machines</th></tr></thead>
+<tbody>
+<tr><td><strong>XBlock 2</strong></td><td>Combien de voisines travaillent ensemble ?</td><td>[1 2] [3 4] [5 6] [7 8] [9 10]</td></tr>
+<tr><td><strong>XGroup 2</strong></td><td>En combien d'équipes alternées ?</td><td>[1 3 5 7 9] [2 4 6 8 10]</td></tr>
+<tr><td><strong>XWings 2</strong></td><td>En combien d'ailes face à face ?</td><td>[1 10] [2 9] [3 8] [4 7] [5 6]</td></tr>
+<tr><td><strong>XWidth 5</strong></td><td>Combien de colonnes ?</td><td>Deux lignes de cinq : 1 à 5, puis 6 à 10</td></tr>
+</tbody></table></div>
+
+<h3>Block et Group : ne les confonds plus</h3>
+<p><strong>Block</strong> donne la <em>taille</em> d'un paquet de voisines. <strong>Group</strong> donne le <em>nombre</em> d'équipes, distribuées comme des cartes. Avec dix machines, <code>XBlock</code> 5 fait deux moitiés, et <code>XGroup</code> 2 fait pairs et impairs.</p>
+
+<h3>Group et Width</h3>
+<p>Les deux se ressemblent à l'écran. Group empile les machines dans la même case. Width les pose sur la ligne suivante, en Y, et tu peux encore les viser une par une (<a href="https://help.malighting.com/grandMA3/2.5/HTML/matricks_width.html">manuel : Widths</a>).</p>
+
+<h3>En commande</h3>
+<p>Pratique dans une macro, ou pour aller vite :</p>
+<pre><code>Set Selection MAtricks "XWings" 2
+Set Selection MAtricks "XBlock" 2
+Reset Selection MAtricks</code></pre>
+<p>Les réglages se combinent : <code>XWings</code> 2 avec <code>XBlock</code> 2 donne des paires symétriques. Essaie dans le simulateur, puis contrôle toujours le résultat dans la Selection Grid.</p>
+</section>
+
+<section id="parcourir">
+<h2>Parcourir la sélection</h2>
+<p>C'est l'usage le plus simple, et le meilleur allié du matin pour refaire les positions.</p>
+<ol>
+<li>Sélectionne le groupe et active <code>Highlight</code>.</li>
+<li><code>Next</code> : la première machine s'allume seule, <code>X</code> passe à 1.</li>
+<li>Règle sa position, puis encore <code>Next</code>. <code>Prev</code> revient en arrière.</li>
+<li><code>Set</code> : tu retrouves toute la sélection. Un nouveau <code>Set</code> reprend là où tu étais.</li>
+</ol>
+<p>Le découpage s'applique aussi ici. Avec <code>XWings</code> 2, <code>Next</code> te donne les deux machines des bords, puis les deux suivantes. Avec <code>XGroup</code> 2, il alterne entre impaires et paires.</p>
+<p>Pour aller droit à une case :</p>
+<pre><code>Set Selection MAtricks "X" 6</code></pre>
+<div class="stop"><p><strong>Reviens à la sélection complète avant de stocker un groupe.</strong> Tant que <code>X</code> a une valeur, tu travailles sur une partie des machines seulement.</p></div>
+</section>
+
+<section id="etaler">
+<h2>Étaler des valeurs</h2>
+<p>Le découpage ne se voit pas tant que toutes les machines ont la même valeur. Il prend son sens avec une plage. Règle MAtricks, <strong>puis</strong> tape la plage.</p>
+
+<h3>Une valeur</h3>
+<pre><code>At 0 Thru 100
+At 100 Thru 0 Thru 100</code></pre>
+<p>La première ligne monte d'un bout à l'autre. La seconde creuse le centre. Avec <code>XWings</code> 2, la première devient symétrique : bords à 0, centre à 100.</p>
+<p>À l'encodeur, utilise <code>Align</code>. Le mode <code>/</code> ouvre un éventail de pan, et <code>&gt;&lt;</code> agit sur le centre. Align est aussi sensible à l'ordre de sélection (<a href="https://help.malighting.com/grandMA3/2.5/HTML/operate_align.html">manuel : Align</a>).</p>
+
+<h3>Un delay ou un fade</h3>
+<p>C'est ce qui transforme un changement de couleur banal en vague. Le delay décale le départ de chaque case, le fade règle la durée du passage.</p>
+<pre><code>At Delay 0 Thru 2</code></pre>
+<p>Dans une recipe, remplis plutôt <code>Delay From X</code> et <code>Delay To X</code>. Le bouton entre les deux champs échange le début et la fin : la vague change de sens d'un seul geste.</p>
+
+<h3>Une phase</h3>
+<pre><code>At Phase 0 Thru 360</code></pre>
+<p>Le <a href="grandma3-phasers.html#repartir">tuto phasers</a> donne les combinaisons de phase et de MAtricks pour chaque rendu.</p>
+
+<h3>Calculer le temps total</h3>
+<pre>Durée visible = delay de la dernière case + fade</pre>
+<p>Un delay de 0 à 2 secondes avec un fade de 1 seconde dure 3 secondes. Si ton cue suivant part avant, la vague sera coupée.</p>
+</section>
+
+<section id="melanger">
+<h2>Mélanger et décaler</h2>
+
+<h3>Shuffle</h3>
+<p>Le bouton <code>Shuffle</code> tire un ordre au hasard sur les trois axes. Pour un seul axe, change <code>XShuffle</code> avec <code>+</code> et <code>-</code> jusqu'au dessin qui te plaît.</p>
+<pre><code>MAtricks "XShuffle" +
+MAtricks "XShuffle" 4</code></pre>
+<ul>
+<li>Chaque numéro correspond à un ordre fixe. Même numéro et même nombre de machines : même résultat tous les soirs.</li>
+<li>Avec un autre nombre de machines, le même numéro donne un autre dessin. À revérifier dans chaque salle.</li>
+<li>Shuffle change l'ordre de sélection, pas la lumière en place. Redonne ta plage après.</li>
+</ul>
+
+<h3>Shuffle sur plusieurs lignes</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">ShuffleMode</th><th scope="col">Effet</th></tr></thead>
+<tbody>
+<tr><td><code>Linked</code></td><td>Les machines d'une même colonne restent ensemble. Les colonnes entières sont mélangées.</td></tr>
+<tr><td><code>Unlinked</code></td><td>Chaque ligne est mélangée de son côté</td></tr>
+<tr><td><code>Auto</code></td><td><code>Linked</code> sur un axe, <code>Unlinked</code> sur deux ou trois</td></tr>
+</tbody></table></div>
+
+<h3>Shift</h3>
+<p><code>XShift</code> décale la sélection dans la grille. Une valeur positive va vers la droite, une négative vers la gauche. Une idée de variante : la même vague avec un autre point de départ.</p>
+</section>
+
+<section id="miroir">
+<h2>Inverser, faire miroir</h2>
+
+<h3>Wings ne retourne pas les mouvements</h3>
+<p>Avec <code>XWings</code> 2, les deux machines d'une case reçoivent la même valeur. Parfait pour un dimmer. Pour un pan, elles partent toutes les deux du même côté.</p>
+<p>Pour qu'elles s'ouvrent vers l'extérieur ensemble, il faut inverser le pan d'une aile :</p>
+<ol>
+<li><code>XWings</code> 2.</li>
+<li><code>InvertStyle</code> sur <code>Pan</code>, en bas de la fenêtre.</li>
+<li>Active l'inversion sur la ligne <code>Wings</code>.</li>
+<li>Tourne l'encodeur de pan : les deux ailes s'ouvrent ou se ferment.</li>
+</ol>
+<p>Les machines inversées s'affichent en vert dans la fixture sheet et dans la 3D. Si rien n'est vert, l'inversion n'agit pas.</p>
+
+<h3>Transform Mirror</h3>
+<p>Garde <code>Transform</code> appuyé et choisis <code>Mirror</code>. La console inverse pour toi et règle <code>InvertStyle</code> sur <code>Pan</code>. C'est le bon outil pour un cercle symétrique (<a href="https://help.malighting.com/grandMA3/2.5/HTML/matricks_transform.html">manuel : Transform</a>).</p>
+<ul>
+<li>Il faut un découpage actif, comme <code>XWings</code> 2. Sinon, rien à mettre en miroir.</li>
+<li>Avec un nombre impair, la machine du centre fait seulement le tilt.</li>
+<li>S'il y a un phaser, seul le phaser est mis en miroir, pas la position fixe.</li>
+<li>Stocke le résultat dans un preset avec ses MAtricks, puis utilise ce preset. Stocké directement dans un cue, il perd son lien.</li>
+</ul>
+</section>
+
+<section id="grille">
+<h2>Travailler en grille</h2>
+<p>Trois perches de six machines ne sont pas une ligne de dix-huit. Range-les en grille et tu pourras faire une vague de haut en bas, ou une ligne à la fois.</p>
+
+<h3>Créer la grille</h3>
+<ol>
+<li>Sélectionne les 18 machines, perche après perche, toujours de jardin à cour.</li>
+<li>Mets <code>XWidth</code> à 6. La Selection Grid montre trois lignes de six.</li>
+<li>Fige la disposition et libère MAtricks :
+<pre><code>Grid "UseMatricksPositions"</code></pre></li>
+<li>Stocke le groupe. La grille est dedans.</li>
+</ol>
+<p>Pour une implantation irrégulière, place le curseur de la grille à la main, puis sélectionne les machines de la ligne :</p>
+<pre><code>Grid 0/1</code></pre>
+<p>Le coin de départ est 0/0. La Selection Grid peut aussi reprendre la disposition vue dans la 3D (<a href="https://help.malighting.com/grandMA3/2.5/HTML/operate_selection.html">manuel : Selection Grid</a>).</p>
+
+<h3>Corriger une grille</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Commande</th><th scope="col">Effet</th></tr></thead>
+<tbody>
+<tr><td><code>Grid "Transpose"</code></td><td>Échange lignes et colonnes</td></tr>
+<tr><td><code>Grid "Flip" "X"</code></td><td>Retourne la grille de gauche à droite</td></tr>
+<tr><td><code>Grid "RemoveGaps"</code></td><td>Supprime les cases vides</td></tr>
+<tr><td><code>Grid "Linearize" "LeftToRight"</code></td><td>Remet tout sur une seule ligne</td></tr>
+</tbody></table></div>
+<p>Les mêmes outils sont dans la barre à gauche de la fenêtre (<a href="https://help.malighting.com/grandMA3/2.5/HTML/selection-grid-tool-bar.html">manuel : Selection Grid Tool Bar</a>). Garde les cases vides si elles représentent un vrai trou sur le pont : la vague mettra le temps de le traverser.</p>
+
+<h3>Rx, Ry, Rz</h3>
+<p>Ces boutons disent sur quoi étaler la plage. <code>Rx</code> éteint, <code>At 0 Thru 100</code> s'étale sur toute la largeur de la grille. <code>Rx</code> allumé, chaque ligne fait son propre 0 à 100. La différence se voit quand les lignes sont décalées ou de longueurs différentes. Si elles sont bien alignées, chaque colonne a la même valeur dans les deux cas. Pour donner une valeur à chaque machine, mets-les sur une seule ligne, comme dans <a href="grandma3-phasers.html#grille">l'exemple des 24 lyres</a>. Le cadre de la sélection devient vert foncé quand un de ces boutons est actif : c'est le premier endroit à regarder si une plage semble fausse.</p>
+
+<h3>Les machines à pixels</h3>
+<p>Sélectionne une barre LED et appuie sur <code>Down</code> : tu passes à ses pixels, rangés comme dans la machine. Ce niveau a ses propres MAtricks. <code>Up</code> revient aux machines entières.</p>
+</section>
+
+<section id="ranger">
+<h2>Ranger et réutiliser</h2>
+
+<h3>Le pool MAtricks</h3>
+<p>Règle ta fenêtre, puis appuie longuement sur une case vide du pool. Ou en commande :</p>
+<pre><code>Store MAtricks 1
+Label MAtricks 1 "Ailes"
+Call MAtricks 1</code></pre>
+<p>Voici une base à préparer une fois pour toutes :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Nom</th><th scope="col">Contenu</th></tr></thead>
+<tbody>
+<tr><td>Rien</td><td>Aucun réglage, pour revenir à zéro d'un geste</td></tr>
+<tr><td>Ailes</td><td><code>XWings</code> 2</td></tr>
+<tr><td>Pairs impairs</td><td><code>XGroup</code> 2</td></tr>
+<tr><td>Paires</td><td><code>XBlock</code> 2</td></tr>
+<tr><td>Vague 2 s</td><td><code>Delay From X</code> 0, <code>Delay To X</code> 2</td></tr>
+<tr><td>Vague 2 s ailes</td><td>Les mêmes, plus <code>XWings</code> 2</td></tr>
+<tr><td>Phase 360</td><td><code>Phase From X</code> 0, <code>Phase To X</code> 360</td></tr>
+<tr><td>Phase 360 ailes</td><td>Les mêmes, plus <code>XWings</code> 2</td></tr>
+</tbody></table></div>
+
+<h3>Dans une recipe</h3>
+<p>C'est là que MAtricks devient un outil de tournée. Dans le programmeur, le résultat est figé : chaque machine garde sa valeur. Dans une recipe, le découpage reste une règle, recalculée à chaque cuisson.</p>
+<pre>Groupe « Contre »  +  Preset « Bleu »  +  MAtricks « Vague 2 s ailes »</pre>
+<ul>
+<li>Un MAtricks avec une seule propriété peut être copié dans la recipe, sans lien au pool. Avec plusieurs, il reste toujours en référence (<a href="https://help.malighting.com/grandMA3/2.5/HTML/rn_features-2-4.html">manuel : Features 2.4</a>).</li>
+<li>Une valeur tapée dans la ligne de recipe passe avant celle de l'objet du pool.</li>
+<li>Pour retirer ces exceptions : <code>Clear Individuals</code>.</li>
+</ul>
+<p>Pour donner un MAtricks du pool à la première ligne de recipe du cue 1 :</p>
+<pre><code>Assign MAtricks 4 At Cue 1 Part 0.1</code></pre>
+<p>Après une modification d'un objet du pool, vérifie un cue qui l'utilise et recuis si besoin. La marche à suivre est dans le <a href="grandma3-recipes.html#cuire">tuto recipes</a>.</p>
+
+<h3>Deux sélections en même temps</h3>
+<p>Tu disposes d'une sélection 1 et d'une sélection 2, chacune avec ses MAtricks. Utile pour alterner entre faces et contres pendant l'encodage. <code>ClearAll</code> vide les deux, <code>ClearSelection</code> seulement l'active.</p>
+<pre><code>Select Selection 2</code></pre>
+</section>
+
+<section id="exemples">
+<h2>Huit exemples</h2>
+<p>Les durées sont des points de départ de mon cru.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Rendu</th><th scope="col">MAtricks</th><th scope="col">Valeur à étaler</th></tr></thead>
+<tbody>
+<tr><td><strong>Rideau de couleur</strong>, de jardin à cour</td><td>Aucun</td><td>Delay 0 à 2, fade 1</td></tr>
+<tr><td><strong>Ouverture</strong>, du centre vers les bords</td><td><code>XWings</code> 2</td><td>Delay 1,5 à 0, fade 0,5</td></tr>
+<tr><td><strong>Fermeture</strong>, des bords vers le centre</td><td><code>XWings</code> 2</td><td>Delay 0 à 1,5, fade 0,5</td></tr>
+<tr><td><strong>Deux couleurs alternées</strong></td><td><code>XGroup</code> 2</td><td><code>Next</code>, rouge, <code>Next</code>, bleu, <code>Set</code></td></tr>
+<tr><td><strong>Éventail de pan</strong></td><td>Aucun</td><td>Pan -30 à 30</td></tr>
+<tr><td><strong>Allumage au hasard</strong></td><td><code>XShuffle</code>, au choix</td><td>Delay 0 à 4, fade 0</td></tr>
+<tr><td><strong>Chenille par paires</strong></td><td><code>XBlock</code> 2</td><td>Phaser de dimmer, phase 0 à 360</td></tr>
+<tr><td><strong>Pluie</strong>, de la perche du haut vers le bas</td><td>Grille en lignes</td><td><code>Delay From Y</code> 0, <code>Delay To Y</code> 2</td></tr>
+</tbody></table></div>
+
+<h3>L'ouverture, en détail</h3>
+<ol>
+<li>Dans la ligne de recipe, mets le groupe « Contre » et le preset dimmer 100.</li>
+<li>Dans <code>MAtricks</code>, mets <code>XWings</code> à 2.</li>
+<li><code>Delay From X</code> 1,5 et <code>Delay To X</code> 0. Les bords sont la première case, ils attendent. Le centre est la dernière, il part tout de suite.</li>
+<li><code>Fade From X</code> et <code>Fade To X</code> à 0,5.</li>
+<li>Lance le cue. Si c'est l'inverse de ce que tu veux, échange les deux delays.</li>
+</ol>
+</section>
+
+<section id="tournee">
+<h2>En tournée</h2>
+<p>Le nombre de machines change chaque soir. Certains réglages suivent, d'autres non.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">De 12 à 8 machines</th><th scope="col">À faire</th></tr></thead>
+<tbody>
+<tr><td><code>XWings</code> 2</td><td>Toujours symétrique</td><td>Rien</td></tr>
+<tr><td><code>XGroup</code> 2</td><td>Toujours une sur deux</td><td>Rien</td></tr>
+<tr><td>Delay ou phase étalés</td><td>La durée totale reste, l'écart entre machines grandit</td><td>Rien, ou raccourcir</td></tr>
+<tr><td><code>XBlock</code> 3</td><td>Deux paquets de trois, puis un paquet de deux</td><td>Choisir 2 ou 4</td></tr>
+<tr><td><code>XWidth</code> 6</td><td>Les lignes ne correspondent plus au plan</td><td>Refaire la grille du groupe</td></tr>
+<tr><td><code>XShuffle</code> 4</td><td>Un autre dessin</td><td>Regarder, changer de numéro si besoin</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Le matin, refais les groupes, pas les effets.</strong> Bon ordre, bonne grille, et les recipes retombent juste.</li>
+<li><strong>Vérifie l'ordre en deux secondes.</strong> Sélectionne le groupe et tape <code>At 0 Thru 100</code>. Le dégradé doit monter de jardin à cour. Puis efface.</li>
+<li><strong>Les machines en multipatch ne comptent pas.</strong> Elles copient leur machine principale.</li>
+<li><strong>Attention au nombre impair.</strong> Avec des ailes, une machine se retrouve seule au centre. Cela se voit surtout en pan.</li>
+</ul>
+</section>
+
+<section id="depanner">
+<h2>Dépanner</h2>
+
+<div class="trap"><h3>Mon réglage MAtricks ne change rien sur scène</h3>
+<p>MAtricks change la sélection, pas les valeurs déjà données.</p>
+<p><strong>À faire :</strong> redonne ta plage, par exemple <code>At Phase 0 Thru 360</code>.</p></div>
+
+<div class="trap"><h3>Seules quelques machines réagissent</h3>
+<p><code>X</code> a encore une valeur, laissée par un <code>Next</code>.</p>
+<p><strong>À faire :</strong> <code>Set</code> pour retrouver toute la sélection, ou <code>Reset Selection MAtricks</code>.</p></div>
+
+<div class="trap"><h3>La vague saute d'un bout à l'autre</h3>
+<p>Les machines ont été sélectionnées dans le désordre.</p>
+<p><strong>À faire :</strong> <code>Grid "Linearize" "Numerical"</code> remet l'ordre des numéros. Si la numérotation ne suit pas le plan, resélectionne à la main. Restocke le groupe ensuite.</p></div>
+
+<div class="trap"><h3>Le dégradé s'arrête avant la fin, ou a des trous</h3>
+<p>Il reste des cases vides dans la grille.</p>
+<p><strong>À faire :</strong> <code>Grid "RemoveGaps"</code>, sauf si le trou est voulu.</p></div>
+
+<div class="trap"><h3>Chaque ligne refait le même dégradé</h3>
+<p><code>Rx</code> est actif, ou tes machines ont la même place en X sur plusieurs lignes.</p>
+<p><strong>À faire :</strong> regarde la couleur du cadre. S'il est vert foncé, éteins <code>Rx</code>. Sinon, remets tout sur une ligne.</p></div>
+
+<div class="trap"><h3>Les deux ailes tournent dans le même sens</h3>
+<p>C'est normal : Wings ne fait pas de miroir.</p>
+<p><strong>À faire :</strong> <code>Transform</code> sur <code>Mirror</code>.</p></div>
+
+<div class="trap"><h3>Le MAtricks de la recipe est ignoré</h3>
+<p>Une valeur individuelle de la ligne passe avant, ou le preset contient déjà ses propres valeurs.</p>
+<p><strong>À faire :</strong> <code>Clear Individuals</code>, puis regarde le preset. Les autres causes sont dans le <a href="grandma3-recipes.html#depanner">tuto recipes</a>.</p></div>
+</section>
+
+<section id="exercice">
+<h2>S'entraîner</h2>
+<p>Une petite heure en onPC, avec dix machines en ligne, la Selection Grid et la 3D côte à côte.</p>
+<div class="check"><h3>Le parcours complet</h3><ul>
+<li>Parcourir les dix machines avec Next, Prev et Set</li>
+<li>Comparer XBlock 2, XGroup 2 et XWings 2 dans la Selection Grid</li>
+<li>Étaler le dimmer de 0 à 100 avec chacun des trois</li>
+<li>Deux couleurs alternées avec XGroup 2</li>
+<li>Changement de couleur en vague, puis depuis le centre</li>
+<li>Essayer quatre valeurs de XShuffle en redonnant la plage</li>
+<li>Ouvrir le pan en symétrie, puis un cercle en Mirror</li>
+<li>Ranger les machines en deux lignes de cinq et stocker le groupe</li>
+<li>Décaler la deuxième ligne de deux cases et comparer une plage avec Rx éteint, puis allumé</li>
+<li>Stocker les huit MAtricks de base dans le pool</li>
+<li>Les utiliser dans une recipe, passer de dix à sept machines et recuire</li>
+</ul></div>
+<p><button type="button" id="reset">Tout décocher</button></p>
+</section>
+
+<footer>
+<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a></p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/matricks.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+</footer>
+</main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id), N = 10;
+// Case (à partir de 0) de chaque machine. Seuls les réglages isolés viennent du manuel ;
+// shortcut: l'ordre ailes, blocs, groupes est supposé, à corriger si la console combine autrement.
+function places(n, {wings, block, group}){
+  return Array.from({length:n},(_,i)=>{
+    let c = wings===2 ? Math.min(i,n-1-i) : i;
+    c = Math.floor(c/block);
+    return group ? c%group : c;
+  });
+}
+const essai = r => places(10,{wings:1,block:1,group:0,...r}).join("");
+console.assert(essai({block:2})==="0011223344" && essai({block:5})==="0000011111", "block");
+console.assert(essai({group:2})==="0101010101" && essai({wings:2})==="0123443210", "group, wings");
+
+let x = 0, actif = false;
+const val = nom => +document.querySelector(`[name=${nom}]:checked`).value;
+function peint(){
+  const c = places(N,{wings:val("wings"),block:val("block"),group:val("group")}), total = Math.max(...c)+1;
+  x = Math.min(x,total);
+  $("barres").innerHTML = c.map((k,i)=>{
+    const cx = 60*i+30, v = actif ? (k===x-1 ? 100 : 0) : total>1 ? Math.round(100*k/(total-1)) : 0;
+    return `<path d="M${cx-3} 40L${cx-19} 150H${cx+19}L${cx+3} 40Z" fill="#ffc95c" opacity="${v*.0085}"/>
+      <circle cx="${cx}" cy="22" r="17" fill="#170b50" stroke="${actif&&k===x-1?"#ffc95c":"#7466cc"}" stroke-width="3"/>
+      <text x="${cx}" y="29" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">${i+1}</text>
+      <text x="${cx}" y="186" text-anchor="middle" font-size="22" fill="#d4cef5">${actif ? "X"+(k+1) : v}</text>`;
+  }).join("");
+  const dans = k => c.map((v,i)=>v===k ? i+1 : 0).filter(Boolean).join(", ");
+  $("lecture").textContent = actif
+    ? `X = ${x} sur ${total}. Machines sélectionnées : ${dans(x-1)}.`
+    : `Toute la sélection, ${total} ${total>1?"cases":"case"}. Valeurs après At 0 Thru 100.`;
+}
+function pas(d){
+  const total = Math.max(...places(N,{wings:val("wings"),block:val("block"),group:val("group")}))+1;
+  x = !x ? (d>0 ? 1 : total) : actif ? (x-1+d+total)%total+1 : x; actif = true; peint();
+}
+$("next").addEventListener("click",()=>pas(1));
+$("prev").addEventListener("click",()=>pas(-1));
+$("set").addEventListener("click",()=>{ if (!x) x = 1; actif = !actif; peint(); });
+$("sim").addEventListener("input", peint);
+peint();
+
+// Le stockage peut être bloqué (navigation privée) : les cases marchent quand même.
+const CLE = "ma3-matricks-checks";
+let faits = [];
+try { faits = JSON.parse(localStorage.getItem(CLE)) || []; } catch {}
+const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch {} };
+const cases = [...document.querySelectorAll(".check li")].map(li=>{
+  const texte = li.textContent, label = document.createElement("label"),
+        box = document.createElement("input"), span = document.createElement("span");
+  box.type = "checkbox"; box.checked = faits.includes(texte); span.textContent = texte;
+  box.addEventListener("change",()=>{ faits = faits.filter(t=>t!==texte); if(box.checked) faits.push(texte); sauve(); });
+  label.append(box,span); li.replaceChildren(label);
+  return box;
+});
+document.getElementById("reset").addEventListener("click",()=>{ cases.forEach(b=>b.checked=false); faits=[]; sauve(); });
+</script>
+</body>
+</html>

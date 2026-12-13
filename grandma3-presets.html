@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grandMA3 : les presets pas à pas</title>
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --ink:#1b1638; --soft:#5a5478;
+  --page:#fff; --wash:#f0eff8; --line:#d3d0e6;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --danger:#b3123f;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --code:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#3a22b8}
+:focus-visible{outline:3px solid #e0417c;outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
+h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+p,ul,ol,dl{max-width:70ch}
+p{margin:0 0 1rem}
+li{margin-bottom:.45rem}
+code{font:.88em/1.5 var(--code);background:var(--wash);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-left:5px solid var(--congo);padding:.8rem 1rem;margin:0 0 1rem;max-width:78ch;white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.6 var(--code)}
+pre code{background:none;padding:0;font-size:1em}
+
+.hero a{color:#fff}
+
+.hero{background:var(--congo);color:#fff;padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.hero p{font-size:1.15rem;max-width:46ch}
+.hero .small{font-size:.95rem;color:#d4cef5}
+.rig{background:var(--congo-deep);padding:1.1rem;border-radius:6px}
+.venues{display:flex;gap:.5rem;border:0;padding:0;margin:0 0 .8rem;flex-wrap:wrap}
+.venues legend{padding:0;margin-bottom:.5rem;font-size:.95rem;color:#d4cef5}
+.venues label{position:relative;cursor:pointer}
+.venues input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.venues span{display:block;padding:.5rem 1rem;border:2px solid #7466cc;border-radius:4px;font-weight:600}
+.venues input:checked+span{background:#fff;color:var(--congo);border-color:#fff}
+.venues input:focus-visible+span{outline:3px solid var(--lat);outline-offset:3px}
+.rig svg{display:block;width:100%;height:auto}
+.rig table{color:#fff;font-size:.92rem;margin:.8rem 0 0}
+.rig th,.rig td{border-color:#44339c;padding:.35rem .5rem .35rem 0}
+.rig td:first-child{white-space:nowrap}
+.rig th{color:#d4cef5}
+.rig .small{margin:.7rem 0 0}
+
+.layout{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem);display:grid;grid-template-columns:210px minmax(0,1fr);gap:4rem}
+nav{position:sticky;top:0;align-self:start;padding:3.5rem 0 2rem;max-height:100vh;overflow:auto}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--congo);text-decoration:underline}
+section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+
+.table{overflow-x:auto;margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:3px solid var(--congo);font-weight:700}
+.table table{min-width:600px;font-size:.96rem}
+.stop{border-left:5px solid var(--danger);padding:.2rem 0 .2rem 1rem;max-width:70ch;margin:1.2rem 0 1.5rem}
+.stop strong{color:var(--danger)}
+
+.trap{border-top:1px solid var(--line);padding:1.1rem 0 .4rem;max-width:78ch}
+.trap h3{margin:0 0 .4rem;font-size:1.25rem}
+.trap p{margin:0 0 .6rem}
+
+.check{border-top:5px solid var(--congo);padding-top:1rem;margin:0 0 2.5rem}
+.check h3{margin-top:0}
+.check ul{list-style:none;padding:0}
+.check label{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;padding:.3rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--congo)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+button{font:600 1rem var(--body);background:var(--congo);color:#fff;border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font-size:.95rem}
+
+@media(max-width:900px){
+  .hero-in,.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  nav{position:static;max-height:none;padding:2rem 0 0}
+  nav ol{columns:2;gap:1.5rem}
+  nav li{break-inside:avoid}
+  section{padding-top:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt}
+  .hero{background:none;color:#000;padding:0 0 1rem}
+  .hero-in,.layout{display:block;padding:0}
+  .hero .small{color:#333}
+  .rig,nav,button{display:none}
+  section{padding:1.2rem 0 0}
+  h2,h3{break-after:avoid}
+  pre,.trap,tr,.stop{break-inside:avoid}
+  .table{overflow:visible}.table table{min-width:0}
+  .check{break-before:page;font-size:12pt}
+  .check input:checked+span{text-decoration:none;color:inherit}
+}
+
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.2rem;margin-top:1rem;font-size:.95rem}
+.reglages fieldset{grid-column:1/-1;margin:0}
+.reglages output{font-weight:700}
+.reglages input[type=range]{display:block;width:100%;height:1.6rem;accent-color:var(--face)}
+.reglages .coche{display:flex;gap:.6rem;align-items:center}
+.reglages .coche input{width:1.2rem;height:1.2rem;accent-color:var(--face)}
+@media(max-width:480px){.reglages{grid-template-columns:1fr}}
+.trois{grid-template-columns:auto auto auto;justify-content:start}
+.trois fieldset{grid-column:auto}
+.pas{display:flex;gap:.6rem;margin-top:.4rem}
+.pas button{background:#fff;color:var(--congo)}
+@media(max-width:900px){.trois{grid-template-columns:1fr}}
+.deux{grid-template-columns:1fr;gap:.2rem;margin-top:0}
+.kit{list-style:none;padding:0;margin:.4rem 0 0;max-width:none}
+.kit li{display:flex;gap:.5rem;margin:0;padding:.45rem .6rem;border-left:6px solid #44339c;border-bottom:1px solid #44339c;color:#b9b0e6}
+.kit li span{margin-left:auto;text-align:right}
+.kit .ok{border-left-color:var(--sol);color:#fff}.kit .ok span{color:var(--sol)}
+.kit .approx{border-left-color:var(--face);color:#fff}.kit .approx span{color:var(--face)}
+.clair{color:#fff;margin:1.2rem 0 1.5rem;max-width:700px}
+.clair .small{color:#d4cef5}
+.clair svg{margin-top:1rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="small"><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a></p>
+      <h1>Les presets, pas à pas</h1>
+      <p>Un preset est une valeur avec un nom. Tes cues n'enregistrent pas « Pan 32° », ils enregistrent « Chant ». Le jour où le chant se déplace, tu corriges un seul endroit.</p>
+      <p class="small">Pour grandMA3 2.5. Le preset du simulateur a été stocké avec les spots 101 à 103. Change son mode et regarde qui répond dans le kit du soir.</p>
+    </div>
+    <div class="rig" id="sim">
+      <div class="reglages deux">
+        <fieldset class="venues"><legend>Contenu du preset</legend>
+          <label><input type="radio" name="contenu" value="couleur" checked><span>Bleu</span></label>
+          <label><input type="radio" name="contenu" value="position"><span>Chant</span></label>
+        </fieldset>
+        <fieldset class="venues"><legend>Preset Mode</legend>
+          <label><input type="radio" name="mode" value="S" checked><span>Selective</span></label>
+          <label><input type="radio" name="mode" value="G"><span>Global</span></label>
+          <label><input type="radio" name="mode" value="U"><span>Universal</span></label>
+        </fieldset>
+      </div>
+      <ul class="kit" id="kit"></ul>
+      <p class="small" id="bilan" aria-live="polite"></p>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sommaire">
+  <ol>
+    <li><a href="#comprendre">Comprendre</a></li>
+    <li><a href="#couches">Absolu et relatif</a></li>
+    <li><a href="#modes">Les trois modes</a></li>
+    <li><a href="#pools">Les pools</a></li>
+    <li><a href="#creer">Créer un preset</a></li>
+    <li><a href="#appeler">Appeler un preset</a></li>
+    <li><a href="#modifier">Modifier, mettre à jour</a></li>
+    <li><a href="#speciaux">Les presets spéciaux</a></li>
+    <li><a href="#base">Une base à construire</a></li>
+    <li><a href="#tournee">En tournée</a></li>
+    <li><a href="#depanner">Dépanner</a></li>
+    <li><a href="#exercice">S'entraîner</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="comprendre">
+<h2>Comprendre</h2>
+
+<h3>Une référence, pas une copie</h3>
+<p>Quand tu appelles un preset et que tu stockes un cue, le cue garde un lien vers le preset. La valeur reste dans le preset. Tu la changes là, et tous les cues qui l'utilisent suivent (<a href="https://help.malighting.com/grandMA3/2.5/HTML/presets.html">manuel : Presets</a>).</p>
+<pre>Cue 12  →  Preset 2.1 « Chant »  →  Pan et Tilt de chaque machine</pre>
+<p>Une valeur liée à un preset porte un <strong>marqueur cyan</strong> dans la fixture sheet et dans la tracking sheet. Pas de cyan : c'est une valeur brute, à corriger cue par cue.</p>
+
+<h3>Ce qu'un preset peut contenir</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Contenu</th><th scope="col">Exemple</th><th scope="col">Repère sur la case</th></tr></thead>
+<tbody>
+<tr><td>Valeurs absolues</td><td>Pan 32, bleu, zoom 15</td><td>Aucun, ou un carré rouge foncé s'il y a aussi du relatif</td></tr>
+<tr><td>Valeurs relatives</td><td>Tilt plus 10</td><td>Carré rose foncé</td></tr>
+<tr><td>Fade et delay</td><td>Bleu en 2 secondes</td><td>Vert pour le fade, orange pour le delay</td></tr>
+<tr><td>Plusieurs étapes</td><td>Un phaser</td><td>Trois points</td></tr>
+<tr><td>MAtricks</td><td>Ailes</td><td>Neuf points verts</td></tr>
+<tr><td>Recipe</td><td>Groupe et preset liés</td><td>Une marmite</td></tr>
+</tbody></table></div>
+<p>Cas à part : un preset qui ne contient <em>que</em> des temps ne laisse pas de lien dans un cue. Ses temps y sont copiés en valeurs brutes.</p>
+</section>
+
+<section id="couches">
+<h2>Absolu et relatif</h2>
+<p>Chaque attribut a deux couches de valeurs. La couche <strong>absolue</strong> dit où aller : « dimmer à 60 ». La couche <strong>relative</strong> dit de combien s'écarter : « 20 de moins ». La console additionne les deux pour obtenir la sortie.</p>
+<pre>Sortie = valeur absolue + valeur relative</pre>
+
+<h3>Vois la différence</h3>
+<p>Quatre machines partent de niveaux différents. Appelle un preset, puis l'autre, puis les deux.</p>
+<div class="rig clair" id="sim-couches">
+  <fieldset class="venues"><legend>Preset appelé</legend>
+    <label><input type="radio" name="appel" value="aucun" checked><span>Aucun</span></label>
+    <label><input type="radio" name="appel" value="abs"><span>Absolu</span></label>
+    <label><input type="radio" name="appel" value="rel"><span>Relatif</span></label>
+    <label><input type="radio" name="appel" value="deux"><span>Les deux</span></label>
+  </fieldset>
+  <div class="reglages">
+    <label>Preset absolu <output id="o-abs"></output><input type="range" id="v-abs" min="0" max="100" step="5" value="60"></label>
+    <label>Preset relatif <output id="o-rel"></output><input type="range" id="v-rel" min="-50" max="50" step="5" value="-20"></label>
+  </div>
+  <svg id="niveaux" viewBox="0 0 600 215" role="img" aria-labelledby="niveaux-texte"></svg>
+  <p class="small" id="niveaux-texte" aria-live="polite"></p>
+</div>
+<p>L'absolu met tout le monde au même niveau : l'équilibre entre les machines est perdu. Le relatif déplace tout le monde du même écart et garde l'équilibre, sauf pour les machines qui butent en bas ou en haut.</p>
+
+<h3>Ce qui change en pratique</h3>
+<div class="table"><table>
+<thead><tr><th scope="col"></th><th scope="col">Preset absolu</th><th scope="col">Preset relatif</th></tr></thead>
+<tbody>
+<tr><td><strong>Il dit</strong></td><td>« Va là »</td><td>« Décale-toi de ça »</td></tr>
+<tr><td><strong>Le résultat dépend de</strong></td><td>Lui seul</td><td>La valeur déjà en place</td></tr>
+<tr><td><strong>Appelé deux fois</strong></td><td>Même résultat</td><td>Même résultat : il ne s'ajoute pas à lui-même</td></tr>
+<tr><td><strong>Seul dans un cue</strong></td><td>Donne une image complète</td><td>A besoin d'une base venue d'un cue précédent</td></tr>
+<tr><td><strong>Repère sur la case</strong></td><td>Aucun</td><td>Carré rose foncé</td></tr>
+<tr><td><strong>À choisir pour</strong></td><td>Positions, couleurs, gobos, niveaux</td><td>Mouvements, corrections, variations</td></tr>
+</tbody></table></div>
+<p>Un preset qui contient les deux affiche deux carrés, rouge foncé et rose foncé (<a href="https://help.malighting.com/grandMA3/2.5/HTML/presets.html">manuel : Presets</a>).</p>
+
+<h3>Créer un preset relatif</h3>
+<p>Exemple : « Lever un peu », 10 de plus en tilt, utilisable sur n'importe quelle position.</p>
+<ol>
+<li><code>ClearAll</code>, puis sélectionne les lyres.</li>
+<li>Passe sur la couche relative : <code>MA</code> + <code>Time</code>, ou touche <code>Relative</code> dans la barre d'encodeurs.</li>
+<li>Tourne l'encodeur de tilt, ou tape :
+<pre><code>Attribute "Tilt" At Relative 10</code></pre></li>
+<li>Stocke dans le pool Position et nomme-le « Lever 10 ».</li>
+<li>Vérifie la case : un carré rose seul. S'il y a aussi un carré rouge, une position absolue est partie avec.</li>
+<li><strong>Reviens sur la couche <code>Absolute</code>.</strong> Sinon, ton prochain réglage ira en relatif sans que tu le voies.</li>
+</ol>
+<p>Regarde dans quelle unité la console affiche le tilt. Selon le <code>Readout</code>, 10 peut vouloir dire 10 degrés ou 10 pour cent de la course, ce qui n'a rien à voir.</p>
+
+<div class="stop"><p><strong>At + 10 n'est pas At Relative 10.</strong> <code>At + 10</code> ajoute 10 à la valeur actuelle : c'est un calcul fait une fois (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_plus.html">manuel : Plus</a>). <code>At Relative 10</code> écrit dans la couche relative, et le décalage reste vivant par-dessus la base (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_relative.html">manuel : Relative</a>). Pour un preset relatif, il te faut la seconde.</p></div>
+
+<h3>Quel mode pour un preset relatif</h3>
+<p>Universal convient souvent, même en position : « 10 de plus » a un sens pour toutes les machines, alors que « Pan 32 » n'en a que pour une. Vérifie le sens, car une machine accrochée à l'envers ou tournée partira de l'autre côté.</p>
+
+<h3>Cinq usages utiles</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Besoin</th><th scope="col">Base absolue</th><th scope="col">Preset relatif</th></tr></thead>
+<tbody>
+<tr><td><strong>Un cercle autour du chant</strong></td><td>« Chant »</td><td>Cercle, en phaser relatif</td></tr>
+<tr><td><strong>Baisser un tableau sans l'écraser</strong></td><td>Les niveaux du cue</td><td>Dimmer -20</td></tr>
+<tr><td><strong>Une respiration</strong></td><td>Plein feu</td><td>Phaser de dimmer, de 0 à -30</td></tr>
+<tr><td><strong>Ouvrir un peu les faisceaux</strong></td><td>Le zoom de chaque type</td><td>Zoom +10</td></tr>
+<tr><td><strong>Viser plus haut pour un balcon</strong></td><td>« Public »</td><td>Tilt +10</td></tr>
+</tbody></table></div>
+<p>Pour baisser les niveaux d'une salle entière, préfère un group master : il agit en proportion et ne fait pas tomber les petits niveaux à zéro.</p>
+
+<h3>Dans les cues : deux pistes séparées</h3>
+<p>Le tracking suit chaque couche de son côté. C'est la source de la plupart des surprises :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Cue</th><th scope="col">Tu stockes</th><th scope="col">En scène</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>« Chant »</td><td>Chant</td></tr>
+<tr><td>2</td><td>« Lever 10 »</td><td>Chant, 10 plus haut</td></tr>
+<tr><td>3</td><td>« Public »</td><td>Public, <strong>toujours 10 plus haut</strong></td></tr>
+<tr><td>4</td><td>Relatif à 0</td><td>Public, à sa place</td></tr>
+</tbody></table></div>
+<p>Le cue 3 a changé la base, pas le décalage. Pour ramener le décalage à zéro :</p>
+<pre><code>Attribute "Tilt" At Relative 0</code></pre>
+<p>Puis stocke. Tu peux en faire un preset « Décalage 0 » pour Pan et Tilt : il te servira à la fin de chaque effet. Pour un phaser, <code>Stomp</code> fait la même chose : il fige la base et met le relatif à 0 (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_stomp.html">manuel : Stomp</a>).</p>
+<p>Pour seulement retirer le relatif de ton programmeur, sans écrire un zéro dans le cue :</p>
+<pre><code>At Relative Knockout</code></pre>
+
+<h3>Un seul décalage à la fois</h3>
+<p>Il n'y a qu'une couche relative par attribut. « Lever 10 » puis « Baisser 5 » ne donne pas 5 : le second remplace le premier. Même chose pour deux phasers relatifs sur Pan et Tilt.</p>
+
+<h3>Mettre à jour un preset mixte</h3>
+<ul>
+<li>Les deux couches sont mises à jour séparément. Corriger la position ne change pas le cercle.</li>
+<li>Si tu ajoutes du relatif à un preset absolu déjà utilisé, les cues ne le prennent pas seuls. Il faut un <code>Recast Preset</code>, et l'inverse est vrai aussi (<a href="https://help.malighting.com/grandMA3/2.5/HTML/presets_edit.html">manuel : Edit or Update Presets</a>).</li>
+<li>Recast demande un lien dans la couche absolue. Un preset purement relatif est donc à rappeler et à restocker.</li>
+<li>Si les deux couches ont un fade, celui de l'absolu passe avant.</li>
+</ul>
+<p>Le plus simple reste de ne pas mélanger : un preset pour la base, un autre pour le décalage.</p>
+
+<h3>Quand éviter le relatif</h3>
+<ul>
+<li><strong>Couleurs.</strong> Un décalage sur un canal change la teinte différemment selon la base. Fais un vrai preset de couleur.</li>
+<li><strong>Gobos et roues.</strong> Un décalage peut tomber entre deux positions de la roue.</li>
+<li><strong>Positions en XYZ.</strong> Les notes de la 1.7 demandent de n'utiliser que de l'absolu avec XYZ (<a href="https://help.malighting.com/grandMA3/2.5/HTML/key_rn_v1_7.html">manuel : Release Notes 1.7</a>).</li>
+<li><strong>Près des butées.</strong> La machine s'arrête au bout de sa course, et le décalage est coupé.</li>
+</ul>
+</section>
+
+<section id="modes">
+<h2>Les trois modes</h2>
+<p>Le mode répond à une question : <strong>quelles machines ont le droit d'utiliser ce preset ?</strong></p>
+<div class="table"><table>
+<thead><tr><th scope="col">Mode</th><th scope="col">Qui peut l'utiliser</th><th scope="col">À choisir pour</th></tr></thead>
+<tbody>
+<tr><td><strong>Selective (S)</strong></td><td>Seulement les machines stockées dedans</td><td>Positions</td></tr>
+<tr><td><strong>Global (G)</strong></td><td>Toutes les machines du même type</td><td>Gobo, prisme, focus, zoom</td></tr>
+<tr><td><strong>Universal (U)</strong></td><td>Toutes les machines qui ont l'attribut</td><td>Dimmer, couleur</td></tr>
+</tbody></table></div>
+
+<h3>Pourquoi les positions restent en Selective</h3>
+<p>Deux lyres qui visent le chant n'ont pas le même pan ni le même tilt, car elles ne sont pas au même endroit. Passe une position en Universal : toutes les machines bougent, mais presque aucune ne vise juste. Essaie « Chant » dans le simulateur.</p>
+
+<h3>Pourquoi les gobos restent en Global</h3>
+<p>Le gobo 3 d'une machine n'a rien à voir avec celui d'une autre. Une valeur par type évite les surprises. Pense à donner un nom d'image, « Feuillage » ou « Lignes », plutôt qu'un numéro de roue.</p>
+
+<h3>Pourquoi les couleurs passent en Universal</h3>
+<p>La console convertit la teinte d'un système de couleurs à l'autre. Un bleu fait sur une LED à 7 couleurs donne un bleu proche sur une RGBA. Proche, pas identique : contrôle les teintes chair et les pastels.</p>
+
+<h3>Lire les lettres S, G et U</h3>
+<p>La case peut en afficher plusieurs. Un preset en <code>G</code> seul a une valeur par type. S'il affiche aussi <code>S</code>, une machine au moins a sa propre valeur, différente des autres. Les lettres en plus décrivent des données stockées dedans, à un niveau plus précis que le mode affiché.</p>
+
+<h3>Le mode se change après coup</h3>
+<p>Le mode règle la façon d'<em>appeler</em> le preset. Depuis la 2.4, tu peux donc le changer à tout moment, quelles que soient les données stockées (<a href="https://help.malighting.com/grandMA3/2.5/HTML/rn_features-2-4.html">manuel : Features 2.4</a>) : menu de la case, <code>Edit Setting</code>, <code>Settings</code>, puis <code>Preset Mode</code>.</p>
+<p>Appelé en Universal sans donnée universelle, le preset prend d'abord une valeur globale, sinon la première valeur selective trouvée.</p>
+</section>
+
+<section id="pools">
+<h2>Les pools</h2>
+<p>Chaque famille a son pool, et chaque pool son numéro. Le preset 4.2 est le deuxième du pool Color.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Pool</th><th scope="col">Numéro</th><th scope="col">Mode conseillé</th></tr></thead>
+<tbody>
+<tr><td>Dimmer</td><td>1</td><td>Universal</td></tr>
+<tr><td>Position</td><td>2</td><td>Selective</td></tr>
+<tr><td>Gobo</td><td>3</td><td>Global</td></tr>
+<tr><td>Color</td><td>4</td><td>Universal, ou Global si tu ajustes chaque type à l'œil</td></tr>
+<tr><td>Beam</td><td>5</td><td>Global</td></tr>
+<tr><td>Focus</td><td>6</td><td>Global</td></tr>
+<tr><td>All 1 à All 5</td><td>21 à 25</td><td>Selon le contenu</td></tr>
+</tbody></table></div>
+
+<h3>Le filtre évite les mélanges</h3>
+<p>Le pool Color ne garde que la couleur, même si le dimmer et la position sont actifs dans ton programmeur. Les pools All, eux, gardent <strong>tout</strong>. C'est leur intérêt et leur danger (<a href="https://help.malighting.com/grandMA3/2.5/HTML/presets_pools.html">manuel : Preset Pools</a>).</p>
+
+<h3>Lire la barre de couleur</h3>
+<p>Sélectionne des machines et regarde le haut de chaque case :</p>
+<ul>
+<li><strong>Verte</strong> : toutes tes machines peuvent utiliser ce preset.</li>
+<li><strong>Jaune</strong> : certaines seulement.</li>
+<li><strong>Case assombrie</strong> : aucune.</li>
+</ul>
+<p>C'est le test le plus rapide pour une machine inconnue : sélectionne-la et parcours tes pools. Le chiffre cyan, sous le numéro, dit combien de machines utilisent le preset en ce moment.</p>
+
+<h3>Deux réglages à faire une fois</h3>
+<p>Touche le logo MA dans le titre du pool :</p>
+<ul>
+<li><code>Preset Mode</code> : le mode donné aux nouveaux presets. Il ne change pas ceux qui existent déjà.</li>
+<li><code>Pool Action</code> : ce que fait un appui. Laisse <code>SelFix/At</code> pour encoder.</li>
+</ul>
+</section>
+
+<section id="creer">
+<h2>Créer un preset</h2>
+
+<h3>La méthode générale</h3>
+<ol>
+<li><code>ClearAll</code>. Un programmeur vide évite de stocker un reste.</li>
+<li>Sélectionne les machines et règle les valeurs.</li>
+<li><code>Store</code>, puis touche une case vide.</li>
+<li>Donne tout de suite un nom.</li>
+</ol>
+<p>Pour choisir le mode, garde <code>Store</code> appuyé une seconde et change <code>Preset Mode</code>. Ou en commande :</p>
+<pre><code>Store Preset 4.1 "Bleu" /Universal
+Store Preset 2.1 "Chant" /Selective</code></pre>
+
+<h3>Une couleur universelle</h3>
+<ol>
+<li>Sélectionne <strong>une seule</strong> machine, celle dont les couleurs sont les plus justes.</li>
+<li>Choisis la teinte et stocke en Universal.</li>
+<li>Sélectionne tous les types de ton kit et appelle le preset.</li>
+<li>Si un type dévie, corrige-le et ajoute une valeur propre à ce type. Voir <a href="#modifier">Corriger un seul type</a>, plus bas.</li>
+</ol>
+
+<h3>Une position</h3>
+<ol>
+<li>Sélectionne un groupe, machines allumées et zoom serré.</li>
+<li>Utilise <code>Highlight</code> et <code>Next</code> pour régler les machines une par une.</li>
+<li><code>Set</code> pour retrouver tout le groupe, puis stocke en Selective.</li>
+<li>Ajoute les autres groupes dans le même preset avec <code>Store</code> et l'option <code>Merge</code>.</li>
+</ol>
+<p>Un seul preset « Chant » pour toutes les lyres vaut mieux qu'un par groupe : tu en as moins à corriger le matin.</p>
+
+<h3>Un gobo global</h3>
+<ol>
+<li>Sélectionne <strong>une machine de chaque type</strong>.</li>
+<li>Choisis sur chacune le gobo qui ressemble le plus à ton idée.</li>
+<li>Stocke en Global.</li>
+</ol>
+
+<h3>Une série de dimmers d'un coup</h3>
+<p>Cette commande crée des presets universels tous les 25 %, à partir du onzième :</p>
+<pre><code>AutoCreate Preset "Dimmer" At Preset 1.11 "DimmerIncrement" 25</code></pre>
+
+<h3>Quand la console te demande un autre mode</h3>
+<p>Si tu stockes en Global des machines du même type avec des valeurs différentes, une fenêtre propose Selective. Lis-la : elle a souvent raison. Deux valeurs différentes pour un même type, c'est en général un oubli dans le programmeur (<a href="https://help.malighting.com/grandMA3/2.5/HTML/presets_create.html">manuel : Create New Presets</a>).</p>
+</section>
+
+<section id="appeler">
+<h2>Appeler un preset</h2>
+<p>Sélectionne, puis touche le preset. Sans sélection, le premier appui choisit les machines qui peuvent l'utiliser, et le deuxième l'appelle.</p>
+<pre><code>Group "Contre"
+At Preset 4.1
+At Preset 2.1</code></pre>
+
+<h3>Dépanner une machine muette</h3>
+<p>La machine n'est pas dans le preset ? Force un autre mode, pour cet appel seulement :</p>
+<pre><code>At Preset 1.3 /Universal</code></pre>
+<p>Idéal pour un dimmer ou une couleur. Pour une position, la machine bougera sans viser juste.</p>
+
+<h3>Prendre la valeur sans le lien</h3>
+<pre><code>Extract Preset 4.2</code></pre>
+<p>La couleur arrive en valeur brute. À réserver au cas où tu veux partir d'un preset pour en créer un autre.</p>
+
+<h3>Retrouver les machines d'un preset</h3>
+<pre><code>SelFix Preset 2.1</code></pre>
+
+<h3>Sur un exécuteur</h3>
+<p>Le comportement dépend du mode (<a href="https://help.malighting.com/grandMA3/2.5/HTML/presets_use.html">manuel : Use Preset</a>) :</p>
+<ul>
+<li><strong>Selective</strong> : le preset peut se jouer seul, avec <code>Go+</code>, <code>Flash</code> ou <code>Toggle</code>. Il connaît ses machines.</li>
+<li><strong>Global ou Universal</strong> : mets la touche sur <code>At</code>. Elle envoie la valeur aux machines sélectionnées, dans le programmeur.</li>
+</ul>
+<p>Pour le busking, une page de couleurs en <code>At</code> et une page de groupes suffisent à jouer un morceau inconnu.</p>
+</section>
+
+<section id="modifier">
+<h2>Modifier, mettre à jour</h2>
+
+<h3>Deux chemins</h3>
+<div class="table"><table>
+<thead><tr><th scope="col"></th><th scope="col">Update</th><th scope="col">Edit</th></tr></thead>
+<tbody>
+<tr><td><strong>Quand</strong></td><td>Le preset est déjà en scène, par un cue ou par toi</td><td>Tu veux ouvrir un preset précis</td></tr>
+<tr><td><strong>Comment</strong></td><td>Change la valeur, <code>Update</code>, touche le preset dans la liste</td><td><code>Edit</code>, touche le preset, change, <code>Update</code>, confirme</td></tr>
+<tr><td><strong>Attention</strong></td><td>Vérifie que tu mets à jour le preset, pas le cue</td><td>Les valeurs sortent sur scène. Passe en <code>Blind</code> avant.</td></tr>
+</tbody></table></div>
+<pre><code>Update Preset 2.1</code></pre>
+
+<h3>Les deux réglages du menu Update</h3>
+<p><strong>Preset Update Mode</strong> :</p>
+<ul>
+<li><code>Original Content Only</code> change seulement ce que le preset contient déjà. C'est le réglage sûr.</li>
+<li><code>Add New Content</code> ajoute aussi les attributs ou les machines en plus.</li>
+</ul>
+<p><strong>Preset Mode</strong> : laisse <code>Default</code>. <code>Force Global</code> et <code>Force Universal</code> effacent les valeurs plus précises déjà stockées. Ils servent à nettoyer un preset, pas à le corriger (<a href="https://help.malighting.com/grandMA3/2.5/HTML/presets_edit.html">manuel : Edit or Update Presets</a>).</p>
+
+<h3>Corriger un seul type</h3>
+<p>Le bleu est bon partout, sauf sur les wash de la salle.</p>
+<ol>
+<li>Sélectionne les wash et appelle le bleu.</li>
+<li>Corrige la teinte à l'œil.</li>
+<li><code>Update</code>, <code>Add New Content</code>, <code>Preset Mode</code> sur <code>Selective</code>, puis touche le bleu.</li>
+</ol>
+<p>Les wash ont maintenant leur propre valeur, et les autres gardent la valeur universelle. Choisis Selective plutôt que Global : le manuel déconseille de mélanger Global et Universal pour un même type, car le résultat devient imprévisible.</p>
+
+<h3>Ajouter un attribut : pense à Recast</h3>
+<p>Tu ajoutes le zoom à un preset déjà utilisé. Les cues existants ne le prennent pas, car leur lien ne porte que sur les attributs d'origine. Il faut le leur dire, avec le numéro de ton preset :</p>
+<pre><code>Recast Preset 21.1</code></pre>
+<p>Recast ajoute ou retire aussi les attributs dans les cues. Il n'agit que si le cue a un lien au preset dans la couche absolue (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_recast.html">manuel : Recast</a>).</p>
+<p>Si le preset sert dans des recipes, il peut falloir les recuire : voir le <a href="grandma3-recipes.html#updater">tuto recipes</a>.</p>
+
+<h3>Avant de supprimer</h3>
+<p>Regarde où il sert :</p>
+<pre><code>ListReference Preset 4.7</code></pre>
+<p>Si tu supprimes un preset utilisé, la lumière ne change pas : ses valeurs sont copiées dans les cues. Mais le lien est perdu, et tu devras ensuite corriger chaque cue.</p>
+</section>
+
+<section id="speciaux">
+<h2>Les presets spéciaux</h2>
+
+<h3>Multistep : un phaser rangé</h3>
+<p>Tu stockes un preset alors qu'un phaser est dans le programmeur. La suite est dans le <a href="grandma3-phasers.html#ranger">tuto phasers</a>.</p>
+
+<h3>Avec MAtricks</h3>
+<p>Le découpage actif est stocké avec les valeurs. Garde un œil sur la case aux neuf points verts : si tu ne voulais pas d'ailes, elles sont dedans. L'option <code>MAtricks</code> de <code>Store</code> permet de l'éviter.</p>
+
+<h3>Embedded : un preset fait de presets</h3>
+<p>« Couplet » contient des liens vers « Bleu » et « Chant ». Change « Bleu », et « Couplet » suit.</p>
+<ol>
+<li>Appelle « Bleu » et « Chant » dans le programmeur.</li>
+<li>Stocke dans un pool All avec l'option <code>Embedded</code> active.</li>
+</ol>
+<p>Reste à un seul niveau. Les longues chaînes affichent un avertissement et peuvent mal se mettre à jour. Pour un assemblage complet, une <a href="grandma3-recipes.html">recipe</a> est plus lisible.</p>
+
+<h3>MAgic : un dégradé qui s'adapte</h3>
+<p>Trois machines définissent les points, et le dégradé s'étale ensuite sur autant de machines que tu veux. Exemple, du bleu au jaune en passant par le magenta :</p>
+<ol>
+<li>Sélectionne trois machines à côté l'une de l'autre.</li>
+<li><code>Next</code> et bleu, <code>Next</code> et magenta, <code>Next</code> et jaune, puis <code>Set</code>.</li>
+<li>Stocke en Selective dans un pool All.</li>
+<li>Menu de la case, <code>Edit Setting</code>, active <code>MAgic</code>.</li>
+<li>Sélectionne tout le groupe et appelle le preset.</li>
+</ol>
+<p>Cinq points au maximum par axe. Appelé dans le programmeur, il laisse des valeurs brutes, sans lien. Pour garder le lien, passe par une <a href="grandma3-recipes.html#presets">recipe</a>.</p>
+
+<h3>Avec des temps</h3>
+<p>Un bleu qui arrive toujours en 2 secondes : stocke la couleur et le fade ensemble. Attention en busking, car ces temps passent avant le Programmer Time master.</p>
+</section>
+
+<section id="base">
+<h2>Une base à construire</h2>
+<p>Voici une liste de départ que je te propose. Garde les mêmes numéros d'un show à l'autre : tes doigts les retiennent.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Pool</th><th scope="col">Presets</th></tr></thead>
+<tbody>
+<tr><td><strong>Dimmer</strong></td><td>0, 25, 50, 75, 100, plus une face à 80</td></tr>
+<tr><td><strong>Position</strong></td><td>Repos, chant, guitare, basse, batterie, centre, public bas, public haut, éventail, croisé, sol, plafond</td></tr>
+<tr><td><strong>Color</strong></td><td>Blanc froid, blanc chaud, rouge, orange, ambre, jaune, vert, cyan, bleu, lavande, magenta, rose</td></tr>
+<tr><td><strong>Gobo</strong></td><td>Ouvert, points, lignes, feuillage, texture, cône</td></tr>
+<tr><td><strong>Beam</strong></td><td>Ouvert, prisme, frost léger, frost fort, strobe lent, strobe rapide</td></tr>
+<tr><td><strong>Focus</strong></td><td>Serré, moyen, large, net sur gobo</td></tr>
+<tr><td><strong>All 1</strong></td><td>Tes effets</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Mets un preset « Ouvert »</strong> dans Gobo et dans Beam. Sans lui, tu ne sais pas sortir proprement d'un gobo ou d'un prisme.</li>
+<li><strong>Nomme selon l'usage</strong>, pas selon la valeur. « Chant » survivra au changement de salle, « Pan 32 » non.</li>
+<li><strong>Reste raisonnable sur les positions.</strong> Chacune est à refaire chaque jour.</li>
+</ul>
+</section>
+
+<section id="tournee">
+<h2>En tournée</h2>
+
+<h3>Une machine du kit local ne répond pas</h3>
+<ol>
+<li>Sélectionne-la et regarde les barres de couleur des pools.</li>
+<li>Case sombre en dimmer ou en couleur : appelle le preset avec <code>/Universal</code>. Si cela convient, passe le preset en Universal.</li>
+<li>Pour les gobos, crée les valeurs du nouveau type, puis ajoute-les aux presets existants avec <code>Add New Content</code>.</li>
+<li>Pour les positions, ajoute la machine à chaque preset, avec <code>Add New Content</code> aussi.</li>
+</ol>
+<p>Un preset corrigé ne suffit pas toujours : si la machine n'est dans aucun cue, elle restera noire. Il faut la cloner ou l'ajouter au groupe de tes recipes. La démarche complète est dans le <a href="grandma3-tournee.html#cas">tuto tournée</a>.</p>
+
+<h3>Le matin, dans l'ordre</h3>
+<ol>
+<li>Sauve une copie du show.</li>
+<li>Refais les positions les plus utilisées d'abord, avec <code>Original Content Only</code>.</li>
+<li>Contrôle le blanc chaud et ta teinte principale sur tous les types.</li>
+<li>Vérifie le focus des gobos, qui change avec la distance.</li>
+<li>Joue trois cues de morceaux différents pour confirmer.</li>
+</ol>
+
+<h3>Emporter ses presets dans un autre show</h3>
+<p>Tu peux les ranger dans les types de machines, puis les recréer dans un autre fichier : <code>Menu</code>, <code>Show Creator</code>, <code>Store Presets to FT</code>. Utilise des presets nommés, en Global ou en Universal. Un preset qui mélange plusieurs familles perd ces attributs à l'import (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sc_fixture_type_presets.html">manuel : Store Presets to Fixture Types</a>).</p>
+</section>
+
+<section id="depanner">
+<h2>Dépanner</h2>
+
+<div class="trap"><h3>J'ai corrigé le preset, le cue ne change pas</h3>
+<p>Le cue contient une valeur brute, ou l'attribut a été ajouté au preset après coup.</p>
+<p><strong>À faire :</strong> cherche le marqueur cyan dans la tracking sheet. Absent : remets le preset et stocke. Présent : <code>Recast Preset</code>.</p></div>
+
+<div class="trap"><h3>Le preset n'agit pas sur certaines machines</h3>
+<p>Leur barre est jaune ou la case est sombre : le mode est trop étroit, ou l'attribut n'existe pas sur la machine.</p>
+<p><strong>À faire :</strong> essaie <code>/Universal</code>. Si rien ne bouge, l'attribut manque.</p></div>
+
+<div class="trap"><h3>Ma couleur allume les machines</h3>
+<p>Le dimmer a été stocké dans un pool All.</p>
+<p><strong>À faire :</strong> range les couleurs dans le pool Color, qui filtre le reste. Pour les pools All, vérifie les carrés blancs en bas de la case : un par famille contenue.</p></div>
+
+<div class="trap"><h3>Toutes mes lyres visent au hasard</h3>
+<p>La position a été stockée ou appelée en Global ou en Universal.</p>
+<p><strong>À faire :</strong> remets <code>Preset Mode</code> sur Selective. Si la case n'affiche plus de <code>S</code>, les valeurs par machine ont été écrasées : reprends ta sauvegarde, ou refais la position.</p></div>
+
+<div class="trap"><h3>Un seul projecteur a une autre teinte</h3>
+<p>Il a sa propre valeur dans le preset. La case affiche un <code>S</code> en plus.</p>
+<p><strong>À faire :</strong> corrige-le, ou nettoie tout le preset avec <code>Force Universal</code>. Tu perdras alors toutes les corrections par type.</p></div>
+
+<div class="trap"><h3>Ma position est bonne dans le preset, mais décalée en scène</h3>
+<p>Une valeur relative traîne, dans le programmeur ou dans un cue plus haut.</p>
+<p><strong>À faire :</strong> affiche la couche <code>Relative</code> dans la fixture sheet, remets-la à 0 et stocke. Voir <a href="#couches">Absolu et relatif</a>.</p></div>
+
+<div class="trap"><h3>L'Update a changé le mauvais endroit</h3>
+<p>Le menu Update a deux côtés, les cues et les presets.</p>
+<p><strong>À faire :</strong> <code>Oops</code>, puis recommence en touchant le preset, à gauche. En commande, <code>Update Preset 2.1</code> évite la question.</p></div>
+
+<div class="trap"><h3>Un preset affiche un avertissement ou un signe infini</h3>
+<p>La chaîne de presets est trop longue, ou deux recipes s'appellent l'une l'autre.</p>
+<p><strong>À faire :</strong> <code>ListReference</code> sur le preset, puis casse la boucle.</p></div>
+</section>
+
+<section id="exercice">
+<h2>S'entraîner</h2>
+<p>Une petite heure en onPC, avec au moins deux types de lyres et un PAR LED.</p>
+<div class="check"><h3>Le parcours complet</h3><ul>
+<li>Régler le Preset Mode de chaque pool : Position en S, Gobo en G, Color et Dimmer en U</li>
+<li>Créer un bleu universel avec une seule machine et l'appeler sur tout le kit</li>
+<li>Corriger ce bleu pour un seul type et repérer la lettre S</li>
+<li>Créer « Chant » en Selective avec Highlight et Next</li>
+<li>Appeler « Chant » avec /Universal sur une machine absente et voir où elle vise</li>
+<li>Stocker trois cues avec ces presets et trouver les marqueurs cyan</li>
+<li>Déplacer « Chant » avec Update et vérifier les trois cues</li>
+<li>Créer « Lever 10 » en relatif et l'appeler sur trois positions différentes</li>
+<li>Refaire les quatre cues du tableau et retrouver le décalage oublié au cue 3</li>
+<li>Ajouter le zoom à un preset All déjà utilisé, puis Recast</li>
+<li>Créer un MAgic bleu, magenta, jaune et l'appeler sur dix machines</li>
+<li>Ajouter une machine d'un nouveau type et la faire répondre aux presets</li>
+<li>ListReference sur un preset, le supprimer, regarder les cues, puis Oops</li>
+</ul></div>
+<p><button type="button" id="reset">Tout décocher</button></p>
+</section>
+
+<footer>
+<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a></p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/presets.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+</footer>
+</main>
+</div>
+
+<script>
+// Bloc isolé : les noms ne débordent pas sur le script commun plus bas.
+{
+  const $ = id => document.getElementById(id);
+  const kit = [
+    {id:101,type:"Spot",a:["couleur","position"]}, {id:102,type:"Spot",a:["couleur","position"]},
+    {id:103,type:"Spot",a:["couleur","position"]}, {id:104,type:"Spot",a:["couleur","position"],note:"ajouté ce soir"},
+    {id:201,type:"Wash",a:["couleur","position"]}, {id:202,type:"Wash",a:["couleur","position"]},
+    {id:301,type:"PAR LED",a:["couleur"]}, {id:401,type:"PC halogène",a:[]}
+  ];
+  const stockes = [101,102,103];
+  // "ok" : répond juste. "approx" : répond, à contrôler. "non" : ne répond pas.
+  const reponse = (m, contenu, mode) => {
+    if (!m.a.includes(contenu)) return "non";
+    if (stockes.includes(m.id)) return "ok";
+    if (mode==="S" || (mode==="G" && m.type!=="Spot")) return "non";
+    return contenu==="position" || m.type!=="Spot" ? "approx" : "ok";
+  };
+  const essai = (c,m) => kit.map(x=>({ok:"o",approx:"a",non:"n"})[reponse(x,c,m)]).join("");
+  console.assert(essai("couleur","S")==="ooonnnnn" && essai("couleur","G")==="oooonnnn" && essai("couleur","U")==="ooooaaan", "couleur");
+  console.assert(essai("position","S")==="ooonnnnn" && essai("position","U")==="oooaaann", "position");
+
+  const choix = nom => document.querySelector(`[name=${nom}]:checked`).value;
+  const dessine = () => {
+    const contenu = choix("contenu"), mode = choix("mode");
+    const mots = {ok:"répond", approx: contenu==="position" ? "vise à côté" : "teinte proche", non:"ne répond pas"};
+    const r = kit.map(m=>reponse(m,contenu,mode));
+    $("kit").innerHTML = kit.map((m,i)=>
+      `<li class="${r[i]}"><strong>${m.id}</strong> ${m.type}${m.note ? `, ${m.note}` : ""}<span>${
+        m.a.includes(contenu) ? mots[r[i]] : contenu==="couleur" ? "pas de couleur" : "pas de pan/tilt"}</span></li>`).join("");
+    const n = r.filter(x=>x!=="non").length;
+    $("bilan").textContent = `${n} machines sur 8 répondent. ` + (contenu==="position"
+      ? (mode==="S" ? "La 104 est à ajouter au preset, avec sa propre visée." : "Celles qui n'étaient pas dans le preset reprennent le pan et le tilt d'une autre machine.")
+      : mode==="S" ? "Même la 104, pourtant du même type, reste muette." : mode==="G" ? "Tous les spots suivent, les autres types non." : "Tout ce qui a de la couleur suit.");
+  };
+  $("sim").addEventListener("input", dessine);
+  dessine();
+}
+
+// Absolu et relatif (bloc isolé).
+{
+  const $ = id => document.getElementById(id), bases = [100,80,50,10];
+  const sortie = (base, appel, a, r) => {
+    const b = appel==="abs"||appel==="deux" ? a : base, d = appel==="rel"||appel==="deux" ? r : 0, v = b+d;
+    return {b, d, v:Math.max(0,Math.min(100,v)), coupe:v<0||v>100};
+  };
+  console.assert(bases.map(b=>sortie(b,"rel",60,-20).v).join()==="80,60,30,0" && sortie(10,"rel",60,-20).coupe, "relatif");
+  console.assert(bases.every(b=>sortie(b,"abs",60,-20).v===60 && sortie(b,"deux",60,-20).v===40), "absolu, deux");
+  const signe = n => n>0 ? "+"+n : ""+n;
+  const dessine = () => {
+    const appel = document.querySelector("[name=appel]:checked").value, a = +$("v-abs").value, r = +$("v-rel").value;
+    const s = bases.map(b=>sortie(b,appel,a,r));
+    $("o-abs").textContent = a; $("o-rel").textContent = signe(r);
+    $("niveaux").innerHTML = s.map((o,i)=>{
+      const x = 150*i+75, h = o.v*1.2, hb = bases[i]*1.2;
+      return `<rect x="${x-32}" y="20" width="64" height="120" fill="none" stroke="#44339c" stroke-width="2"/>
+        <rect x="${x-32}" y="${140-h}" width="64" height="${h}" fill="#ffc95c"/>
+        <path d="M${x-42} ${140-hb}H${x+42}" stroke="#63cbff" stroke-width="3" stroke-dasharray="6 5"/>
+        <text x="${x}" y="172" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">${o.v}</text>
+        <text x="${x}" y="200" text-anchor="middle" font-size="18" fill="${o.coupe?"#ff86b0":"#d4cef5"}">${o.d ? `${o.b} ${o.d<0?"-":"+"} ${Math.abs(o.d)}` : o.b}${o.coupe?" : butée":""}</text>`;
+    }).join("");
+    $("niveaux-texte").textContent = "Pointillé bleu : niveau de départ. " + {
+      aucun:"Les quatre niveaux du cue, sans preset.",
+      abs:`Tout le monde passe à ${a}.`,
+      rel:`Chacune se décale de ${signe(r)} à partir de son niveau.`,
+      deux:`Tout le monde part de ${a}, puis se décale de ${signe(r)}.`}[appel];
+  };
+  $("sim-couches").addEventListener("input", dessine);
+  dessine();
+}
+
+// Le stockage peut être bloqué (navigation privée) : les cases marchent quand même.
+const CLE = "ma3-presets-checks";
+let faits = [];
+try { faits = JSON.parse(localStorage.getItem(CLE)) || []; } catch {}
+const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch {} };
+const cases = [...document.querySelectorAll(".check li")].map(li=>{
+  const texte = li.textContent, label = document.createElement("label"),
+        box = document.createElement("input"), span = document.createElement("span");
+  box.type = "checkbox"; box.checked = faits.includes(texte); span.textContent = texte;
+  box.addEventListener("change",()=>{ faits = faits.filter(t=>t!==texte); if(box.checked) faits.push(texte); sauve(); });
+  label.append(box,span); li.replaceChildren(label);
+  return box;
+});
+document.getElementById("reset").addEventListener("click",()=>{ cases.forEach(b=>b.checked=false); faits=[]; sauve(); });
+</script>
+</body>
+</html>

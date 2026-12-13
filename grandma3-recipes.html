@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grandMA3 : les recipes de A à Z</title>
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --ink:#1b1638; --soft:#5a5478;
+  --page:#fff; --wash:#f0eff8; --line:#d3d0e6;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --danger:#b3123f;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --code:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#3a22b8}
+:focus-visible{outline:3px solid #e0417c;outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
+h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+p,ul,ol,dl{max-width:70ch}
+p{margin:0 0 1rem}
+li{margin-bottom:.45rem}
+code{font:.88em/1.5 var(--code);background:var(--wash);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-left:5px solid var(--congo);padding:.8rem 1rem;margin:0 0 1rem;max-width:78ch;white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.6 var(--code)}
+pre code{background:none;padding:0;font-size:1em}
+
+.hero a{color:#fff}
+
+.hero{background:var(--congo);color:#fff;padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.hero p{font-size:1.15rem;max-width:46ch}
+.hero .small{font-size:.95rem;color:#d4cef5}
+.rig{background:var(--congo-deep);padding:1.1rem;border-radius:6px}
+.venues{display:flex;gap:.5rem;border:0;padding:0;margin:0 0 .8rem;flex-wrap:wrap}
+.venues legend{padding:0;margin-bottom:.5rem;font-size:.95rem;color:#d4cef5}
+.venues label{position:relative;cursor:pointer}
+.venues input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.venues span{display:block;padding:.5rem 1rem;border:2px solid #7466cc;border-radius:4px;font-weight:600}
+.venues input:checked+span{background:#fff;color:var(--congo);border-color:#fff}
+.venues input:focus-visible+span{outline:3px solid var(--lat);outline-offset:3px}
+.rig svg{display:block;width:100%;height:auto}
+.rig table{color:#fff;font-size:.92rem;margin:.8rem 0 0}
+.rig th,.rig td{border-color:#44339c;padding:.35rem .5rem .35rem 0}
+.rig td:first-child{white-space:nowrap}
+.rig th{color:#d4cef5}
+.rig .small{margin:.7rem 0 0}
+
+.layout{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem);display:grid;grid-template-columns:210px minmax(0,1fr);gap:4rem}
+nav{position:sticky;top:0;align-self:start;padding:3.5rem 0 2rem;max-height:100vh;overflow:auto}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--congo);text-decoration:underline}
+section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+
+.table{overflow-x:auto;margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:3px solid var(--congo);font-weight:700}
+.table table{min-width:600px;font-size:.96rem}
+.stop{border-left:5px solid var(--danger);padding:.2rem 0 .2rem 1rem;max-width:70ch;margin:1.2rem 0 1.5rem}
+.stop strong{color:var(--danger)}
+
+.trap{border-top:1px solid var(--line);padding:1.1rem 0 .4rem;max-width:78ch}
+.trap h3{margin:0 0 .4rem;font-size:1.25rem}
+.trap p{margin:0 0 .6rem}
+
+.check{border-top:5px solid var(--congo);padding-top:1rem;margin:0 0 2.5rem}
+.check h3{margin-top:0}
+.check ul{list-style:none;padding:0}
+.check label{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;padding:.3rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--congo)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+button{font:600 1rem var(--body);background:var(--congo);color:#fff;border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font-size:.95rem}
+
+@media(max-width:900px){
+  .hero-in,.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  nav{position:static;max-height:none;padding:2rem 0 0}
+  nav ol{columns:2;gap:1.5rem}
+  nav li{break-inside:avoid}
+  section{padding-top:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt}
+  .hero{background:none;color:#000;padding:0 0 1rem}
+  .hero-in,.layout{display:block;padding:0}
+  .hero .small{color:#333}
+  .rig,nav,button{display:none}
+  section{padding:1.2rem 0 0}
+  h2,h3{break-after:avoid}
+  pre,.trap,tr,.stop{break-inside:avoid}
+  .table{overflow:visible}.table table{min-width:0}
+  .check{break-before:page;font-size:12pt}
+  .check input:checked+span{text-decoration:none;color:inherit}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="small"><a href="grandma3-tournee.html">Retour au tuto tournée</a></p>
+      <h1>Les recipes de A à Z</h1>
+      <p>Une recipe décrit un résultat : ce groupe, avec ce preset, réparti comme ceci. La console la « cuit » pour en faire des valeurs. Quand le kit change, tu changes un ingrédient et tu recuis.</p>
+      <p class="small">Pour grandMA3 2.5. Les phaser recipes existent depuis la 2.4, et leur création avec Edit Recipe depuis la 2.5.</p>
+    </div>
+    <div class="rig">
+      <fieldset class="venues">
+        <legend>La recipe dit : machines 201 à 203 en bleu. Choisis une cuisson.</legend>
+        <label><input type="radio" name="cook" value="avant" checked><span>Avant</span></label>
+        <label><input type="radio" name="cook" value="low"><span>MergeLowPriority</span></label>
+        <label><input type="radio" name="cook" value="merge"><span>Merge</span></label>
+        <label><input type="radio" name="cook" value="over"><span>Overwrite</span></label>
+        <label><input type="radio" name="cook" value="remove"><span>Remove</span></label>
+      </fieldset>
+      <table>
+        <thead><tr><th scope="col">Machine</th><th scope="col">Couleur dans le cue</th><th scope="col">Origine</th></tr></thead>
+        <tbody id="cue"></tbody>
+      </table>
+      <p class="small" id="bilan" aria-live="polite"></p>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sommaire">
+  <ol>
+    <li><a href="#comprendre">Comprendre la cuisson</a></li>
+    <li><a href="#modes">Choisir le bon mode</a></li>
+    <li><a href="#creer">Créer une recipe</a></li>
+    <li><a href="#phaser">Créer une phaser recipe</a></li>
+    <li><a href="#presets">Les recipe presets</a></li>
+    <li><a href="#updater">Mettre à jour</a></li>
+    <li><a href="#cuire">Les options de Cook</a></li>
+    <li><a href="#depanner">Dépanner</a></li>
+    <li><a href="#exercice">S'entraîner</a></li>
+    <li><a href="grandma3-phasers.html">Tuto : les phasers</a></li>
+    <li><a href="grandma3-matricks.html">Tuto : les MAtricks</a></li>
+    <li><a href="grandma3-presets.html">Tuto : les presets</a></li>
+    <li><a href="grandma3-cues.html">Tuto : cues et séquences</a></li>
+    <li><a href="grandma3-timecode.html">Tuto : le timecode</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="comprendre">
+<h2>Comprendre la cuisson</h2>
+
+<h3>Ce que contient une ligne</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Colonne</th><th scope="col">Son rôle</th><th scope="col">Exemple</th></tr></thead>
+<tbody>
+<tr><td><strong>Selection</strong></td><td>Qui. Le plus souvent un groupe.</td><td>Groupe 2 « Contre »</td></tr>
+<tr><td><strong>Values</strong></td><td>Quoi. Une référence à un preset, ou à un <a href="grandma3-phasers.html#generators">generator</a>.</td><td>Preset 4.2 « Bleu »</td></tr>
+<tr><td><strong>MAtricks</strong></td><td>Comment répartir : ailes, blocs, fade, delay, phase. Voir le <a href="grandma3-matricks.html">tuto MAtricks</a>.</td><td>MAtricks « Ailes »</td></tr>
+<tr><td><strong>Filter</strong></td><td>Ce qu'on garde, par un filtre ou un world.</td><td>Couleur seulement</td></tr>
+<tr><td><strong>Enabled</strong></td><td>Cuire la ligne ou l'ignorer.</td><td><code>Yes</code></td></tr>
+</tbody></table></div>
+<p>Seules la sélection et la valeur sont indispensables à une ligne de cue. Une recipe a autant de lignes que nécessaire : une pour le dimmer du contre, une pour sa couleur, une pour sa position, etc. (<a href="https://help.malighting.com/grandMA3/2.5/HTML/recipe-sheet.html">manuel : Recipe Editor</a>).</p>
+
+<h3>Qui gagne en cas de conflit</h3>
+<p>Dans un cue, une valeur stockée à la main passe avant la recipe. La même règle vaut dans un preset (<a href="https://help.malighting.com/grandMA3/2.5/HTML/recipes.html">manuel : Recipes</a>). Entre deux lignes qui visent la même sélection et le même attribut, la dernière l'emporte.</p>
+
+<h3>Lire la marmite</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Marmite</th><th scope="col">Signification</th></tr></thead>
+<tbody>
+<tr><td>Verte, fermée</td><td>Toutes les lignes standard ont cuit. L'objet ne contient que des recipes.</td></tr>
+<tr><td>Violette, fermée</td><td>Toutes les phaser recipes ont cuit.</td></tr>
+<tr><td>Orange</td><td>Mélange de valeurs cuites et de valeurs manuelles.</td></tr>
+<tr><td>Rouge</td><td>Au moins une ligne n'a pas cuit.</td></tr>
+<tr><td>Ouverte, verte ou violette</td><td>Recipe Template, standard ou phaser.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="modes">
+<h2>Choisir le bon mode</h2>
+<p>Le mot « mode » recouvre trois choix indépendants : le type de recipe, l'endroit où tu la ranges et, pour un preset, la façon dont il se comporte quand tu le touches.</p>
+
+<h3>Standard ou phaser</h3>
+<ul>
+<li><strong>Standard recipe</strong> (verte) : un état. Contre en bleu, face à 80 %, position public.</li>
+<li><strong>Phaser recipe</strong> (violette) : deux étapes ou plus. Un chaser de dimmer, un aller-retour de position, un bleu-blanc qui tourne.</li>
+</ul>
+
+<h3>Dans un cue ou dans un preset</h3>
+<ul>
+<li><strong>Dans un cue</strong>, la recipe construit un moment précis de la conduite. C'est le cas le plus courant en tournée.</li>
+<li><strong>Dans un preset</strong>, elle devient un ingrédient réutilisable dans plusieurs cues, ou un bouton pour jouer à la main.</li>
+</ul>
+
+<h3>Les trois comportements d'un recipe preset</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Mode</th><th scope="col">Quand tu touches le preset</th><th scope="col">Idéal pour</th></tr></thead>
+<tbody>
+<tr><td><strong>Avec sélection</strong><br>Recipe Template coupé</td><td>Le programmeur reçoit une référence au preset. La recipe reste dans le preset.</td><td>Un look complet réutilisé tel quel, ou lancé depuis un exécuteur</td></tr>
+<tr><td><strong>Sans sélection</strong><br>Recipe Template coupé</td><td>Les valeurs sont cuites dans le programmeur, sur les machines sélectionnées. Aucune ligne de recipe n'y est chargée.</td><td>Jouer à la main : sélectionner, toucher, voir le résultat</td></tr>
+<tr><td><strong>Template</strong><br>Recipe Template activé</td><td>Les lignes de recipe sont chargées dans le programmeur.</td><td>Construire vite des cues qui gardent leurs recipes</td></tr>
+</tbody></table></div>
+<p>Source : <a href="https://help.malighting.com/grandMA3/2.5/HTML/presets_recipes.html">manuel : Recipe Presets</a>.</p>
+<div class="stop"><p><strong>Le piège du mode sans sélection.</strong> Tu obtiens des valeurs, sans recipe. Si tu les stockes dans un cue, il ne connaîtra pas ton groupe et ne s'adaptera pas au prochain kit. Pour une conduite de tournée, utilise le mode Template.</p></div>
+
+<h3>En résumé</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Je veux</th><th scope="col">Je prends</th></tr></thead>
+<tbody>
+<tr><td>Un cue qui s'adapte à la salle</td><td>Standard recipe dans le cue, avec des groupes</td></tr>
+<tr><td>Un effet qui s'adapte au nombre de machines</td><td>Phaser recipe avec une phase étalée</td></tr>
+<tr><td>Le même look dans cinq morceaux</td><td>Recipe preset avec sélection</td></tr>
+<tr><td>Un effet à poser sur n'importe quel groupe dans mes cues</td><td>Recipe Template sans sélection</td></tr>
+<tr><td>Improviser</td><td>Recipe preset sans sélection</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="creer">
+<h2>Créer une recipe</h2>
+<p>Il te faut d'abord des groupes et des presets propres. Une recipe ne vaut que ce que valent ses ingrédients.</p>
+
+<h3>Méthode 1 : Edit Recipe, la plus rapide</h3>
+<p>Prépare une vue avec les groupes, les presets, le pool MAtricks, les séquences et la fenêtre Recipe Editor (<code>Add Window</code>, <code>Tools</code>). Règle la Pool Action des pools sur <code>SelFix/At</code> ou <code>At</code>, sinon ils ne s'ajouteront pas à la recipe.</p>
+<ol>
+<li>Active le mode avec <code>MA</code> + <code>Edit</code>. <code>Edit</code> et <code>Esc</code> clignotent, et une marmite verte apparaît sur les pools utilisables.</li>
+<li>Touche le groupe « Contre ». Son cadre devient vert.</li>
+<li>Touche le preset dimmer, puis la couleur, puis la position. Chaque preset crée une ligne.</li>
+<li>Pour répartir une ligne, touche un MAtricks juste après son preset. Il s'applique à la ligne entourée de points verts tournants.</li>
+<li>Touche le groupe suivant et recommence. Les choix du groupe précédent passent en marron.</li>
+<li>Stocke :
+<pre><code>Store Sequence 2 Cue 1</code></pre></li>
+<li>Quitte avec <code>Esc</code>.</li>
+</ol>
+<p>Pour revenir sur un preset déjà choisi sans l'enlever, utilise <code>MA</code> + le preset. Le toucher directement le retire (<a href="https://help.malighting.com/grandMA3/2.5/HTML/edit-recipe-mode.html">manuel : Edit Recipe Mode</a>).</p>
+<div class="stop"><p><strong>Passe toujours par des presets.</strong> Dans ce mode, une valeur réglée à l'encodeur n'entre pas dans la recipe. Elle va dans le programmeur comme une valeur manuelle et sera stockée à côté.</p></div>
+
+<h3>Méthode 2 : directement dans le cue</h3>
+<p>Pratique pour compléter un cue existant.</p>
+<ol>
+<li>Ouvre la Sequence Sheet et active <code>Show Recipes</code>.</li>
+<li>Choisis le cue, puis maintiens <code>New Recipe</code> et prends <code>Standard Recipe</code>.</li>
+<li>Remplis <code>Selection</code>, puis <code>Values</code>.</li>
+<li>Ajoute les réglages MAtricks si besoin.</li>
+</ol>
+<p>La ligne cuit toute seule à chaque modification, en basse priorité. Sans groupe, elle ne cuit pas (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_recipe.html">manuel : Cue Recipes</a>).</p>
+
+<h3>Normal ou Strict</h3>
+<p>La colonne <code>Selection Mode</code> règle le sort des sous-machines, par exemple les cellules d'une barre LED :</p>
+<ul>
+<li><strong>Normal</strong> : la valeur descend jusqu'aux cellules.</li>
+<li><strong>Strict</strong> : elle s'applique seulement à ce qui est dans la sélection.</li>
+</ul>
+<p>Les recipes venues d'un show 1.9.7.0 ou plus ancien passent en Strict. Si les cellules d'une barre restent éteintes après une migration, regarde ici en premier.</p>
+</section>
+
+<section id="phaser">
+<h2>Créer une phaser recipe</h2>
+<p>Si les étapes, la phase et la largeur ne te parlent pas encore, commence par le <a href="grandma3-phasers.html">tuto phasers</a>.</p>
+
+<h3>Avec Edit Recipe</h3>
+<ol>
+<li>Active <code>Edit Recipe</code> et touche un groupe.</li>
+<li>Touche un premier preset, par exemple la position « Public bas ».</li>
+<li>Touche <code>Next Step</code> dans la barre d'encodeurs.</li>
+<li>Touche un deuxième preset du même attribut, « Public haut ». Tu as un mouvement à deux étapes.</li>
+<li>Recommence pour chaque étape supplémentaire, puis stocke.</li>
+</ol>
+<p>Comme les étapes sont des presets de position, le mouvement suivra les positions que tu refais dans chaque salle.</p>
+
+<h3>Avec le Recipe Editor</h3>
+<p>Touche <code>Add Phaser Recipe</code>, choisis la sélection, puis l'attribut et une valeur absolue ou relative par étape. Cette voie est utile pour un effet relatif, par exemple un dimmer qui ondule de 20 % autour du niveau du cue.</p>
+
+<h3>Les réglages qui comptent</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Effet</th><th scope="col">Conseil pour la tournée</th></tr></thead>
+<tbody>
+<tr><td><strong>Phase</strong></td><td>Décale les machines entre elles</td><td><code>0 Thru 360</code> pour une vague étalée sur toute la sélection, quel que soit le nombre</td></tr>
+<tr><td><strong>Shape</strong></td><td>La forme du passage d'une étape à l'autre. 22 formes sont fournies.</td><td>Commence par les shapes fournies</td></tr>
+<tr><td><strong>Speed Master</strong></td><td>Remplace la vitesse de la recipe</td><td>Un seul speed master pour tous les effets d'un morceau, réglable avec <code>Learn</code></td></tr>
+<tr><td><strong>NShot</strong></td><td>Nombre de cycles avant l'arrêt</td><td><code>1</code> pour un accent unique</td></tr>
+<tr><td><strong>Direction</strong></td><td>Avant, arrière ou alterné</td><td><code>Alternate</code> pour un aller-retour</td></tr>
+<tr><td><strong>Adaptive Width</strong></td><td>Ajuste la largeur au nombre de positions dans la grille</td><td>Un chaser où une seule machine s'allume à la fois, avec 4 ou 14 machines. Deux étapes seulement.</td></tr>
+<tr><td><strong>Adaptive Measure</strong></td><td>Ajuste la mesure au nombre de positions</td><td>Pour garder un chaser calé sur le tempo quand le kit change</td></tr>
+</tbody></table></div>
+<p>Une valeur que tu règles à la main dans la recipe passe avant celle de la shape. Exception : une courbe réglée à la main est écrasée si tu rappelles la shape (<a href="https://help.malighting.com/grandMA3/2.5/HTML/shapes.html">manuel : Shapes</a>).</p>
+</section>
+
+<section id="presets">
+<h2>Les recipe presets</h2>
+<p>Pour les bases, modes Selective, Global et Universal, pools et Update, lis d'abord le <a href="grandma3-presets.html">tuto presets</a>.</p>
+
+<h3>Créer un recipe preset</h3>
+<ol>
+<li>Sur un emplacement vide, fais glisser le doigt hors de la case pour ouvrir le menu, puis <code>Edit Setting</code>.</li>
+<li>Touche <code>Add Standard Recipe</code>.</li>
+<li>Choisis le preset dans <code>Values</code>, et ajoute les MAtricks.</li>
+<li>Pour le mode avec sélection, choisis un groupe ou touche <code>Take Selection</code>. Pour les deux autres, laisse la sélection vide.</li>
+<li>Pour un template, affiche les <code>Settings</code> et active <code>Recipe Template</code>.</li>
+</ol>
+<p>Tu peux aussi construire la recipe dans le programmeur, puis la ranger dans un preset sans sa sélection. Tape cette commande, puis touche le preset de destination :</p>
+<pre><code>Store /Recipe "NoSelection"</code></pre>
+<p>Range tes recipes dans un pool <strong>All</strong>. Un pool Color accepte aussi les lignes de dimmer et de position, car le filtre du pool est ignoré pour les recipes. Tu aurais des « couleurs » qui font bouger les machines.</p>
+
+<h3>Convertir un preset existant</h3>
+<p>Dans l'éditeur du preset, <code>Turn Into Recipe</code> transforme un preset de valeurs. La version phaser est proposée pour les presets phaser universels. Le résultat est <strong>Selective</strong>, même si l'original était universel : vérifie-le sur un autre type de machine.</p>
+
+<h3>Utiliser un template dans un cue</h3>
+<ol>
+<li>Touche un seul groupe dans le pool.</li>
+<li>Touche un MAtricks si besoin.</li>
+<li>Touche le template. Groupe et template se retrouvent dans la même ligne.</li>
+<li>Stocke dans le cue.</li>
+</ol>
+<p>Ce raccourci date de la 2.5. Il demande un template sans groupe ni MAtricks enregistrés, car ceux du template passent avant les tiens (<a href="https://help.malighting.com/grandMA3/2.5/HTML/rn_features-2-5.html">manuel : Features 2.5</a>).</p>
+
+<h3>Garder le lien d'un MAgic preset</h3>
+<p>Un MAgic preset, comme un dégradé du bleu au jaune, perd son lien quand tu l'appelles dans le programmeur : il laisse des valeurs brutes. Placé dans une recipe, il garde sa référence et se recalcule sur le nombre de machines (<a href="https://help.malighting.com/grandMA3/2.5/HTML/presets_create.html">manuel : Create New Presets</a>).</p>
+</section>
+
+<section id="updater">
+<h2>Mettre à jour</h2>
+<p>Demande-toi d'abord ce qui a changé : l'ingrédient ou la recipe. Un ingrédient se corrige à sa source, une seule fois pour tout le show.</p>
+
+<div class="table"><table>
+<thead><tr><th scope="col">Ce qui a changé</th><th scope="col">Ce que tu fais</th></tr></thead>
+<tbody>
+<tr><td>Les machines d'un groupe</td><td>Mets le groupe à jour, recuis les presets puis les séquences</td></tr>
+<tr><td>La valeur d'un preset (position, teinte)</td><td><code>Update Preset 2.1</code>, puis recuis et contrôle</td></tr>
+<tr><td>Un attribut ajouté ou retiré d'un preset</td><td><code>Recast Preset 21.1</code>, puis recuis</td></tr>
+<tr><td>Un cue doit passer du bleu au rouge</td><td>Change <code>Values</code> dans la ligne du cue</td></tr>
+<tr><td>Un cue doit utiliser un autre groupe</td><td>Change <code>Selection</code> dans la ligne du cue</td></tr>
+<tr><td>Un recipe preset doit changer partout</td><td>Modifie sa ligne dans l'éditeur, puis recuis les séquences</td></tr>
+</tbody></table></div>
+
+<h3>Modifier la recipe d'un cue</h3>
+<p>Le plus sûr est la Sequence Sheet : <code>Show Recipes</code>, puis maintiens la cellule à changer. La ligne recuit aussitôt. Pour retrouver les pools et leurs cadres verts, ouvre le cue en mode recipe :</p>
+<pre><code>EditRecipe Sequence 2 Cue 1</code></pre>
+<p><code>Off</code>, puis un groupe ou un preset, enlève sa ligne. Attention, si plusieurs lignes l'utilisent, elles partent toutes (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_editrecipe.html">manuel : EditRecipe</a>).</p>
+
+<h3>Modifier un recipe preset</h3>
+<p>Ouvre <code>Edit Setting</code> et change la ligne. Le preset recuit à la fermeture. <code>List References</code> te montre avant tout changement les objets qui en dépendent.</p>
+<p>Un <strong>template</strong> fonctionne autrement : il charge ses lignes dans le programmeur, et c'est cette copie que tu stockes. Les cues déjà faits ne devraient donc pas suivre si tu le modifies. Le manuel ne le dit pas noir sur blanc : teste-le en onPC. Mets ce qui doit évoluer partout dans les presets que le template utilise.</p>
+
+<h3>Recuire dans le bon ordre</h3>
+<p>Quand un preset de base change, les recipe presets qui l'utilisent peuvent demander une nouvelle cuisson, et les cues aussi (<a href="https://help.malighting.com/grandMA3/2.5/HTML/presets_edit.html">manuel : Edit or Update Presets</a>). Remonte donc la chaîne. Ici, les recipes sont rangées dans le pool All 1, numéro 21 :</p>
+<pre><code>Cook Preset 21.1 Thru 21.50 /MergeLowPriority
+Cook Sequence 1 Thru 20 /MergeLowPriority</code></pre>
+<p>Garde ces deux lignes dans une macro, avec tes numéros. Sauvegarde avant de la lancer.</p>
+
+<h3>Le piège de la touche Update</h3>
+<p>En balance, tu bouges une machine à l'encodeur et tu fais <code>Update</code>. Si tu choisis le <strong>cue</strong>, tu y ajoutes une valeur manuelle : elle passe avant la recipe et la marmite devient orange. Si tu choisis le <strong>preset</strong>, la correction sert partout où il est utilisé.</p>
+<div class="stop"><p><strong>Dans le menu Update, regarde à gauche d'abord.</strong> Les presets y sont listés, les cues sont à droite. Update sur un cue ne corrige pas la recipe.</p></div>
+</section>
+
+<section id="cuire">
+<h2>Les options de Cook</h2>
+<p>La cuisson manuelle se lance avec <code>MA</code> + <code>Update</code>, ou en commande. Sans option, une fenêtre te demande laquelle utiliser. Le tableau interactif en haut de page montre leur effet sur un même cue.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Option</th><th scope="col">Ce qu'elle fait</th><th scope="col">Quand</th></tr></thead>
+<tbody>
+<tr><td><code>/MergeLowPriority</code></td><td>Remplace le cuit, remplit les vides, garde les valeurs manuelles</td><td>Par défaut, tous les jours</td></tr>
+<tr><td><code>/Merge</code></td><td>Retire le cuit, recuit et remplace à la destination</td><td>Pour que la recipe reprenne la main, ou pour nettoyer d'anciennes machines</td></tr>
+<tr><td><code>/Overwrite</code></td><td>Efface tout le contenu, puis cuit</td><td>Seulement si le cue ne doit contenir que sa recipe</td></tr>
+<tr><td><code>/Remove</code></td><td>Retire les valeurs cuites et jamais modifiées</td><td>Pour voir ce qui est manuel, sur une copie</td></tr>
+<tr><td><code>/Restart</code></td><td>Relance les recipes du programmeur</td><td>Pour revoir un NShot terminé</td></tr>
+</tbody></table></div>
+<div class="stop"><p><strong>Le manuel se contredit sur <code>/Merge</code>.</strong> La page <a href="https://help.malighting.com/grandMA3/2.5/HTML/recipes.html">Recipes</a> dit qu'il respecte les valeurs existantes. Les pages <a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_recipe.html">Cue Recipes</a> et <a href="https://help.malighting.com/grandMA3/2.5/HTML/ok_merge.html">/Merge</a> disent qu'il les remplace. J'ai suivi les deux dernières. Essaie-le sur une copie avant de toucher à ta conduite.</p></div>
+<p>Exemples :</p>
+<pre><code>Cook Sequence 5 /MergeLowPriority
+Cook Sequence 1 /Remove
+Cook Programmer /Restart /Merge</code></pre>
+</section>
+
+<section id="depanner">
+<h2>Dépanner</h2>
+
+<div class="trap"><h3>Marmite rouge, ou nom de ligne en rouge</h3>
+<p>Groupe vide, preset incompatible avec les machines, ou ingrédient manquant.</p>
+<p><strong>À faire :</strong> regarde quelle cellule est rouge. <code>Selection</code> en rouge, c'est le groupe. <code>Values</code> en rouge, c'est le preset : essaie un preset Global ou Universal.</p></div>
+
+<div class="trap"><h3>Le texte de Values est orange</h3>
+<p>Une partie seulement du groupe utilise le preset. Cela arrive avec un groupe de machines différentes.</p>
+<p><strong>À faire :</strong> complète le preset pour les machines manquantes, ou sépare le groupe si c'est voulu.</p></div>
+
+<div class="trap"><h3>J'ai changé la recipe, la scène ne bouge pas</h3>
+<p>Une valeur manuelle passe avant, ou une ligne plus bas vise le même attribut.</p>
+<p><strong>À faire :</strong> active <code>Track Sheet</code>. Les valeurs cuites ont un petit repère vert en haut à droite, les autres sont manuelles.</p></div>
+
+<div class="trap"><h3>Les anciennes machines sont encore dans le cue</h3>
+<p>Elles ont quitté le groupe, mais leurs valeurs cuites sont restées.</p>
+<p><strong>À faire :</strong> sur une copie, recuis avec <code>/Merge</code>, qui retire d'abord tout ce qui était cuit.</p></div>
+
+<div class="trap"><h3>Les MAtricks n'ont aucun effet</h3>
+<p>Dans une recipe, ils n'agissent que sur des données étalées, comme un MAgic preset ou une plage de temps.</p>
+<p><strong>À faire :</strong> donne une plage, par exemple un fade de 1 à 3 secondes ou une phase de 0 à 360.</p></div>
+
+<div class="trap"><h3>Trop de lignes inutiles</h3>
+<p>À force d'essais, des lignes écrasées par d'autres s'accumulent.</p>
+<p><strong>À faire :</strong> cette commande supprime les lignes sans effet dans un cue.</p>
+<pre><code>CleanUp Sequence 1 Cue 2 Part 0 /Type "Recipe"</code></pre>
+<p>Elle supprime aussi les lignes dont le groupe est vide. Ne la lance pas dans une petite salle où un groupe manque pour un soir : la ligne ne reviendrait pas à la date suivante.</p></div>
+
+<div class="trap"><h3>Move In Black ne marche plus après un changement de patch</h3>
+<p>C'était un défaut des cues avec recipes, corrigé en 2.5 (<a href="https://help.malighting.com/grandMA3/2.5/HTML/rn_bugfixes-2-5.html">manuel : Bug Fixes 2.5</a>).</p>
+<p><strong>À faire :</strong> vérifie la version de la console.</p></div>
+
+<div class="trap"><h3>Les effets ont perdu leur forme après un import</h3>
+<p>Le Partial Show Read coupe le lien entre les phaser recipes et leurs shapes.</p>
+<p><strong>À faire :</strong> utilise les shapes fournies, et contrôle chaque effet après l'import.</p></div>
+</section>
+
+<section id="exercice">
+<h2>S'entraîner</h2>
+<p>Compte une demi-heure en onPC, avec le show de démo de MA. À la fin, tu auras vu tout le cycle.</p>
+<div class="check"><h3>Le parcours complet</h3><ul>
+<li>Enregistrer une copie du show de démo</li>
+<li>Créer un cue avec Edit Recipe : un groupe, un dimmer, une couleur, une position</li>
+<li>Vérifier que la marmite est verte</li>
+<li>Changer la couleur dans la ligne du cue</li>
+<li>Retirer deux machines du groupe, recuire avec /MergeLowPriority et noter ce que deviennent leurs valeurs</li>
+<li>Recuire avec /Merge et comparer</li>
+<li>Faire un Update manuel sur le cue et voir la marmite passer à l'orange</li>
+<li>Créer un chaser de dimmer en phaser recipe, avec Adaptive Width</li>
+<li>L'essayer sur un groupe plus petit, puis plus grand</li>
+<li>En faire un template et le poser sur un autre groupe</li>
+</ul></div>
+<p><button type="button" id="reset">Tout décocher</button></p>
+</section>
+
+<footer>
+<p><a href="grandma3-tournee.html">Retour au tuto tournée</a></p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/recipes.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+</footer>
+</main>
+</div>
+
+<script>
+const R=["Rouge","#ff5a52"], B=["Bleu","#63cbff"], W=["Blanc","#fff"], A=["Ambre","#ffc95c"], V=["Vide",null];
+const cuit="Cuite", main="Manuelle", rien="Aucune";
+// Lignes : 201, 202, 203 (dans la recipe), 204 (hors recipe)
+const etats={
+  avant: [[R,cuit],[W,main],[V,rien],[A,main],"La 201 garde une ancienne cuisson. La 202 a été retouchée à la main. La 204 n'est pas dans la recipe."],
+  low:   [[B,cuit],[W,main],[B,cuit],[A,main],"Le cuit est remplacé et le vide rempli. Les valeurs manuelles restent."],
+  merge: [[B,cuit],[B,cuit],[B,cuit],[A,main],"La recipe reprend la 202. La 204, hors recipe, ne bouge pas."],
+  over:  [[B,cuit],[B,cuit],[B,cuit],[V,rien],"Tout est effacé avant la cuisson : la 204 est perdue."],
+  remove:[[V,rien],[W,main],[V,rien],[A,main],"Les valeurs cuites partent. Il ne reste que le manuel."]
+};
+function montre(v){
+  const e=etats[v];
+  document.getElementById("cue").innerHTML=e.slice(0,4).map(([c,o],i)=>
+    `<tr><td><strong>${201+i}</strong></td><td><span aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin-right:.5em;border:2px solid ${c[1]||"#7466cc"};background:${c[1]||"none"}"></span>${c[0]}</td><td>${o}</td></tr>`).join("");
+  document.getElementById("bilan").textContent=e[4];
+}
+document.querySelectorAll("[name=cook]").forEach(i=>i.addEventListener("change",()=>montre(i.value)));
+montre(document.querySelector("[name=cook]:checked").value);
+
+// Le stockage peut être bloqué (navigation privée) : les cases marchent quand même.
+const CLE = "ma3-recipes-checks";
+let faits = [];
+try { faits = JSON.parse(localStorage.getItem(CLE)) || []; } catch {}
+const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch {} };
+const cases = [...document.querySelectorAll(".check li")].map(li=>{
+  const texte = li.textContent, label = document.createElement("label"),
+        box = document.createElement("input"), span = document.createElement("span");
+  box.type = "checkbox"; box.checked = faits.includes(texte); span.textContent = texte;
+  box.addEventListener("change",()=>{ faits = faits.filter(t=>t!==texte); if(box.checked) faits.push(texte); sauve(); });
+  label.append(box,span); li.replaceChildren(label);
+  return box;
+});
+document.getElementById("reset").addEventListener("click",()=>{ cases.forEach(b=>b.checked=false); faits=[]; sauve(); });
+</script>
+</body>
+</html>

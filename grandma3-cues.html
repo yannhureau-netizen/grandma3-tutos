@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grandMA3 : cues et séquences pas à pas</title>
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --ink:#1b1638; --soft:#5a5478;
+  --page:#fff; --wash:#f0eff8; --line:#d3d0e6;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --danger:#b3123f;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --code:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#3a22b8}
+:focus-visible{outline:3px solid #e0417c;outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
+h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+p,ul,ol,dl{max-width:70ch}
+p{margin:0 0 1rem}
+li{margin-bottom:.45rem}
+code{font:.88em/1.5 var(--code);background:var(--wash);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-left:5px solid var(--congo);padding:.8rem 1rem;margin:0 0 1rem;max-width:78ch;white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.6 var(--code)}
+pre code{background:none;padding:0;font-size:1em}
+
+.hero a{color:#fff}
+
+.hero{background:var(--congo);color:#fff;padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.hero p{font-size:1.15rem;max-width:46ch}
+.hero .small{font-size:.95rem;color:#d4cef5}
+.rig{background:var(--congo-deep);padding:1.1rem;border-radius:6px}
+.venues{display:flex;gap:.5rem;border:0;padding:0;margin:0 0 .8rem;flex-wrap:wrap}
+.venues legend{padding:0;margin-bottom:.5rem;font-size:.95rem;color:#d4cef5}
+.venues label{position:relative;cursor:pointer}
+.venues input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.venues span{display:block;padding:.5rem 1rem;border:2px solid #7466cc;border-radius:4px;font-weight:600}
+.venues input:checked+span{background:#fff;color:var(--congo);border-color:#fff}
+.venues input:focus-visible+span{outline:3px solid var(--lat);outline-offset:3px}
+.rig svg{display:block;width:100%;height:auto}
+.rig table{color:#fff;font-size:.92rem;margin:.8rem 0 0}
+.rig th,.rig td{border-color:#44339c;padding:.35rem .5rem .35rem 0}
+.rig td:first-child{white-space:nowrap}
+.rig th{color:#d4cef5}
+.rig .small{margin:.7rem 0 0}
+
+.layout{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem);display:grid;grid-template-columns:210px minmax(0,1fr);gap:4rem}
+nav{position:sticky;top:0;align-self:start;padding:3.5rem 0 2rem;max-height:100vh;overflow:auto}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--congo);text-decoration:underline}
+section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+
+.table{overflow-x:auto;margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:3px solid var(--congo);font-weight:700}
+.table table{min-width:600px;font-size:.96rem}
+.stop{border-left:5px solid var(--danger);padding:.2rem 0 .2rem 1rem;max-width:70ch;margin:1.2rem 0 1.5rem}
+.stop strong{color:var(--danger)}
+
+.trap{border-top:1px solid var(--line);padding:1.1rem 0 .4rem;max-width:78ch}
+.trap h3{margin:0 0 .4rem;font-size:1.25rem}
+.trap p{margin:0 0 .6rem}
+
+.check{border-top:5px solid var(--congo);padding-top:1rem;margin:0 0 2.5rem}
+.check h3{margin-top:0}
+.check ul{list-style:none;padding:0}
+.check label{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;padding:.3rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--congo)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+button{font:600 1rem var(--body);background:var(--congo);color:#fff;border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font-size:.95rem}
+
+@media(max-width:900px){
+  .hero-in,.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  nav{position:static;max-height:none;padding:2rem 0 0}
+  nav ol{columns:2;gap:1.5rem}
+  nav li{break-inside:avoid}
+  section{padding-top:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt}
+  .hero{background:none;color:#000;padding:0 0 1rem}
+  .hero-in,.layout{display:block;padding:0}
+  .hero .small{color:#333}
+  .rig,nav,button{display:none}
+  section{padding:1.2rem 0 0}
+  h2,h3{break-after:avoid}
+  pre,.trap,tr,.stop{break-inside:avoid}
+  .table{overflow:visible}.table table{min-width:0}
+  .check{break-before:page;font-size:12pt}
+  .check input:checked+span{text-decoration:none;color:inherit}
+}
+
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.2rem;margin-top:1rem;font-size:.95rem}
+.reglages fieldset{grid-column:1/-1;margin:0}
+.reglages output{font-weight:700}
+.reglages input[type=range]{display:block;width:100%;height:1.6rem;accent-color:var(--face)}
+.reglages .coche{display:flex;gap:.6rem;align-items:center}
+.reglages .coche input{width:1.2rem;height:1.2rem;accent-color:var(--face)}
+@media(max-width:480px){.reglages{grid-template-columns:1fr}}
+.deux{grid-template-columns:1fr;gap:.2rem;margin-top:0}
+.feuille{overflow-x:auto}
+.rig .feuille th,.rig .feuille td{padding:.4rem .6rem .4rem 0;white-space:nowrap}
+.rig .feuille td{font-weight:700}
+.rig .feuille td.suivi{color:#ff8fe0;font-weight:400;font-style:italic}
+.feuille .monte{color:var(--contre)}.feuille .descend{color:var(--sol)}
+.feuille .change{background:#4a36ad;box-shadow:inset 3px 0 var(--face)}
+.rig .feuille td{padding-left:.5rem}.rig .feuille thead th:not(:first-child){padding-left:.5rem}
+@media(max-width:480px){.rig .feuille table{font-size:.82rem}.rig .feuille th,.rig .feuille td{padding-right:.3rem}.rig .feuille thead th{white-space:normal}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="small"><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a></p>
+      <h1>Cues et séquences, pas à pas</h1>
+      <p>Un cue n'enregistre pas une image complète, il enregistre ce qui change. Tout le reste continue depuis les cues d'avant. Quand tu as compris ça, tu peux corriger un show sans peur.</p>
+      <p class="small">Pour grandMA3 2.5. Dans ce tableau, les lyres sont éteintes du cue 2 au cue 4. Allume-les en rouge dans un cue, et regarde ce qui arrive aux suivants.</p>
+    </div>
+    <div class="rig" id="sim">
+      <div class="reglages deux">
+        <fieldset class="venues"><legend>Tu stockes dans le cue</legend>
+          <label><input type="radio" name="cible" value="1"><span>2</span></label>
+          <label><input type="radio" name="cible" value="2" checked><span>3</span></label>
+          <label><input type="radio" name="cible" value="3"><span>4</span></label>
+        </fieldset>
+        <fieldset class="venues"><legend>Réglage du Store</legend>
+          <label><input type="radio" name="mode" value="rien" checked><span>Avant</span></label>
+          <label><input type="radio" name="mode" value="track"><span>Tracking</span></label>
+          <label><input type="radio" name="mode" value="only"><span>Cue Only</span></label>
+          <label><input type="radio" name="mode" value="dim"><span>Dimmer Cue Only</span></label>
+          <label><input type="radio" name="mode" value="shield"><span>Shield ↑0</span></label>
+        </fieldset>
+      </div>
+      <div class="feuille"><table id="feuille"></table></div>
+      <p class="small" id="resultat" aria-live="polite"></p>
+      <p class="small">Rose en italique : vient d'avant. Gras : stocké ici. Fond clair : différent du départ.</p>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sommaire">
+  <ol>
+    <li><a href="#comprendre">Comprendre</a></li>
+    <li><a href="#lire">Lire la Sequence Sheet</a></li>
+    <li><a href="#creer">Créer une séquence</a></li>
+    <li><a href="#tracking">Le tracking</a></li>
+    <li><a href="#proteger">Corriger sans casser</a></li>
+    <li><a href="#temps">Les temps</a></li>
+    <li><a href="#lancer">Ce qui lance un cue</a></li>
+    <li><a href="#parts">Les cue parts</a></li>
+    <li><a href="#mib">Move In Black</a></li>
+    <li><a href="#jouer">Jouer</a></li>
+    <li><a href="#modifier">Modifier</a></li>
+    <li><a href="#reglages">Réglages de séquence</a></li>
+    <li><a href="#morceau">Un morceau complet</a></li>
+    <li><a href="#exemples">Douze situations</a></li>
+    <li><a href="#tournee">En tournée</a></li>
+    <li><a href="#depanner">Dépanner</a></li>
+    <li><a href="#tester">À tester en onPC</a></li>
+    <li><a href="#exercice">S'entraîner</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="comprendre">
+<h2>Comprendre</h2>
+<p>Un <strong>cue</strong> est un changement enregistré : ce qui bouge, et en combien de temps. Une <strong>séquence</strong> est une liste de cues dans l'ordre. Un <strong>executor</strong> est la poignée qui la joue : un fader et des boutons.</p>
+<pre>Executor 201  →  Séquence 12 « Morning »  →  Cue 3 « Refrain »  →  Part 0  →  valeurs</pre>
+<p>Trois conséquences utiles (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_sequence.html">manuel : Cues and Sequences</a>) :</p>
+<ul>
+<li>Le contenu est dans la séquence. Vider l'executor n'efface pas les cues.</li>
+<li>Une séquence peut jouer sans executor, depuis son pool.</li>
+<li>Une même séquence peut être posée sur plusieurs executors. C'est toujours la même : corriger l'une corrige l'autre.</li>
+</ul>
+
+<h3>Ce qu'il y a dans un cue</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Contenu</th><th scope="col">Exemple</th><th scope="col">Si le preset change</th></tr></thead>
+<tbody>
+<tr><td>Valeur brute</td><td>Dimmer à 70</td><td>Rien ne suit</td></tr>
+<tr><td>Lien vers un <a href="grandma3-presets.html">preset</a></td><td>« Chant », « Bleu »</td><td>Le cue suit</td></tr>
+<tr><td>Ligne de <a href="grandma3-recipes.html">recipe</a></td><td>Groupe « Contres » et preset « Bleu »</td><td>Le cue suit, et le groupe peut changer aussi</td></tr>
+<tr><td>Plusieurs étapes</td><td>Un <a href="grandma3-phasers.html">phaser</a></td><td>Le cue suit si le phaser vient d'un preset</td></tr>
+</tbody></table></div>
+
+<h3>Les deux cues automatiques</h3>
+<ul>
+<li><strong>CueZero</strong> est placé avant le premier cue, vide au départ. Il peut contenir les valeurs par défaut des machines de la séquence, avec le réglage <code>Cue Zero Mode</code>.</li>
+<li><strong>OffCue</strong> est placé à la fin. Son temps sert quand tu éteins la séquence. Pour qu'un morceau s'éteigne en 4 secondes, c'est là qu'il faut le régler.</li>
+</ul>
+</section>
+
+<section id="lire">
+<h2>Lire la Sequence Sheet</h2>
+<p>C'est la fenêtre où tu passes ton temps : un cue par ligne, un réglage par colonne. Le cue en cours a un cadre vert (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_sequence_sheet.html">manuel : Sequence Sheet</a>).</p>
+
+<h3>Active Track Sheet tout de suite</h3>
+<p>Le bouton <code>Track Sheet</code> ajoute les valeurs à droite du tableau. Les couleurs disent d'où vient chaque valeur :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Couleur</th><th scope="col">Sens</th></tr></thead>
+<tbody>
+<tr><td><strong>Magenta</strong></td><td>La valeur vient d'un cue précédent. Rien n'est stocké ici.</td></tr>
+<tr><td><strong>Blanc</strong></td><td>La valeur est stockée dans ce cue.</td></tr>
+<tr><td><strong>Cyan</strong></td><td>Dimmer stocké, plus haut que dans le cue précédent.</td></tr>
+<tr><td><strong>Vert</strong></td><td>Dimmer stocké, plus bas que dans le cue précédent.</td></tr>
+<tr><td><strong>Fond vert d'eau</strong></td><td>La machine se prépare dans le noir.</td></tr>
+</tbody></table></div>
+<p>Une valeur blanche identique à celle du cue d'avant est dite <strong>bloquée</strong> : elle ne change rien à l'image, mais elle arrête toute correction venue d'avant.</p>
+
+<h3>Les colonnes à garder visibles</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Colonne</th><th scope="col">À quoi elle sert</th></tr></thead>
+<tbody>
+<tr><td><code>No</code>, <code>Name</code></td><td>Numéro et nom du cue</td></tr>
+<tr><td><code>Trig Type</code>, <code>Trig Time</code></td><td>Ce qui lance le cue : ton Go, un temps, la fin du précédent</td></tr>
+<tr><td><code>CueIn Fade</code>, <code>CueOut Fade</code></td><td>Temps de montée et de descente</td></tr>
+<tr><td><code>Duration</code></td><td>Durée totale du changement, calculée par la console</td></tr>
+<tr><td><code>Release</code>, <code>Break</code></td><td>Où le tracking s'arrête</td></tr>
+<tr><td><code>MIB Mode</code></td><td>Préparation des lyres dans le noir</td></tr>
+<tr><td><code>Command</code></td><td>Commande lancée par le cue</td></tr>
+<tr><td><code>Note</code></td><td>Ton pense-bête : « attendre la fin du solo »</td></tr>
+</tbody></table></div>
+<p>Pour voir le contenu d'un seul cue, machine par machine, ouvre la <code>Content Sheet</code>. Elle peut suivre le cue en cours ou rester sur celui que tu choisis.</p>
+</section>
+
+<section id="creer">
+<h2>Créer une séquence</h2>
+
+<h3>Les trois premiers cues</h3>
+<ol>
+<li><code>ClearAll</code>, puis fais ton image avec des groupes et des presets.</li>
+<li>Appuie sur <code>Store</code>, puis sur le bouton d'un executor vide. La console crée la séquence et le cue 1.</li>
+<li>Sélectionne cette séquence : <code>Select</code>, puis le bouton de l'executor. Tes commandes iront désormais là.</li>
+<li>Vide le programmeur avec <code>ClearAll</code>.</li>
+<li>Fais <strong>seulement ce qui change</strong> pour l'image suivante, puis :
+<pre><code>Store Cue 2 "Couplet 1"</code></pre></li>
+<li>Recommence pour le cue 3.</li>
+</ol>
+<p>Si tu refais <code>Store</code> sur le même executor sans numéro de cue, la console demande quoi faire. <code>Create Second Cue</code> ajoute un cue avec le numéro entier suivant (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_store.html">manuel : Store Cues</a>).</p>
+<div class="stop"><p><strong>Vide le programmeur entre deux cues.</strong> Sinon chaque cue enregistre à nouveau toutes les valeurs actives. Elles deviennent bloquées, et une correction au cue 1 n'ira pas plus loin que le cue 2.</p></div>
+
+<h3>Le cue existe déjà</h3>
+<p>Exemple : le cue 2 contient le contre à 80. Tu as la face à 60 dans le programmeur.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Choix</th><th scope="col">Contenu du cue 2 après</th><th scope="col">Quand</th></tr></thead>
+<tbody>
+<tr><td><code>Merge</code></td><td>Contre 80, face 60</td><td>Le choix courant : tu ajoutes ou tu corriges</td></tr>
+<tr><td><code>Overwrite</code></td><td>Face 60 seulement</td><td>Tu refais le cue de zéro</td></tr>
+<tr><td><code>Remove</code></td><td>Contre 80. La face est retirée si elle y était</td><td>Tu enlèves une valeur : la précédente revient en tracking</td></tr>
+<tr><td><code>Release</code></td><td>Contre 80, face relâchée</td><td>La séquence cesse de contrôler la face à partir d'ici</td></tr>
+</tbody></table></div>
+<p>Avec <code>Remove</code>, la valeur du programmeur ne compte pas. Elle désigne seulement quels attributs enlever.</p>
+
+<h3>Les numéros</h3>
+<ul>
+<li>Trois décimales sont possibles. Entre 2 et 3, tu peux glisser 2.5, puis 2.25.</li>
+<li><strong>Piège :</strong> 5.2 vient <em>après</em> 5.11, car la console lit 5.200 et 5.110.</li>
+<li>Pour insérer un cue juste après celui qui joue, sans réfléchir au numéro :
+<pre><code>Store Cue +</code></pre></li>
+</ul>
+
+<h3>Commandes de création à connaître</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">But</th><th scope="col">Commande</th></tr></thead>
+<tbody>
+<tr><td>Nom et temps en même temps</td><td><code>Store Cue 3 "Refrain" CueFade 0.5</code></td></tr>
+<tr><td>Montée 2 secondes, descente 4</td><td><code>Store Cue 3 CueFade 2/4</code></td></tr>
+<tr><td>Dans une autre séquence</td><td><code>Store Sequence 12 Cue 3</code></td></tr>
+<tr><td>Ajouter sans fenêtre de choix</td><td><code>Store Cue 3 /Merge</code></td></tr>
+<tr><td>La même chose dans plusieurs cues</td><td><code>Store Cue 3 + 5 + 8 /Merge</code></td></tr>
+<tr><td>Dans tous les cues dont le nom commence par « Refrain »</td><td><code>Store Cue "Refrain*" /Merge</code></td></tr>
+<tr><td>Créer plusieurs noirs numérotés</td><td><code>Store Cue 4 + 8 "Noir 1"</code></td></tr>
+</tbody></table></div>
+<p>La dernière commande nomme les cues « Noir 1 » et « Noir 2 ». Garde une espace avant le chiffre, sinon la console ne compte pas.</p>
+</section>
+
+<section id="tracking">
+<h2>Le tracking</h2>
+<p>La console n'enregistre que les changements. Une valeur reste en place jusqu'à ce qu'un cue la change ou la relâche (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_tracking.html">manuel : What is Tracking</a>).</p>
+
+<h3>Exemple : une couleur oubliée</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Cue</th><th scope="col">Tu stockes</th><th scope="col">En scène</th></tr></thead>
+<tbody>
+<tr><td>1 Intro</td><td>Contres 80, bleu</td><td>Contres 80, bleu</td></tr>
+<tr><td>2 Couplet</td><td>Face 70</td><td>Face 70, contres 80 <strong>bleus</strong></td></tr>
+<tr><td>3 Refrain</td><td>Contres rouges</td><td>Face 70, contres 80 rouges</td></tr>
+<tr><td>4 Couplet 2</td><td>Contres 50</td><td>Face 70, contres 50 <strong>rouges</strong></td></tr>
+</tbody></table></div>
+<p>Au cue 4, tu attendais sans doute du bleu. Le rouge du refrain a continué, car personne n'a dit le contraire. Il faut stocker le bleu au cue 4.</p>
+
+<h3>Ce que le tracking t'apporte</h3>
+<p>Dans le même tableau, le client trouve la face trop forte. Tu la passes à 60 dans le cue 2, et les cues 3 et 4 suivent. Une correction, trois cues.</p>
+
+<h3>Arrêter le tracking</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Outil</th><th scope="col">Effet</th><th scope="col">Exemple</th></tr></thead>
+<tbody>
+<tr><td><code>Block</code></td><td>Écrit en dur les valeurs qui venaient d'avant</td><td><code>Block Cue 5</code> : le cue 5 ne dépend plus des précédents</td></tr>
+<tr><td><code>Unblock</code></td><td>Retire les valeurs stockées pour rien</td><td><code>Unblock Sequence 12</code></td></tr>
+<tr><td><code>Release</code></td><td>Lâche tout ce qui venait d'avant, tout de suite</td><td>Premier cue d'un nouveau tableau</td></tr>
+<tr><td><code>Break</code></td><td>Ne change rien maintenant, mais arrête les corrections futures</td><td>Un noir au cue 6 qui doit rester noir</td></tr>
+</tbody></table></div>
+<p>Où va une machine relâchée ? Elle prend la valeur d'une autre séquence si une autre la contrôle, sinon sa valeur par défaut.</p>
+<p>Tu peux aussi couper le tracking de toute la séquence, dans ses réglages. Chaque cue doit alors contenir toute son image : ce qui n'y est pas est relâché. C'est adapté à une séquence d'un seul cue, rarement à un morceau.</p>
+</section>
+
+<section id="proteger">
+<h2>Corriger sans casser la suite</h2>
+<p>Tu modifies un cue au milieu d'une séquence. Jusqu'où la correction doit-elle aller ? Le simulateur en haut de page montre les quatre réponses principales.</p>
+
+<h3>Le même geste, quatre résultats</h3>
+<p>Dans cette séquence, les lyres sont bleues au cue 1, éteintes au cue 2, et se rallument au cue 5. Tu les allumes en rouge au cue 3.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Cue 4</th><th scope="col">Cue 5</th><th scope="col">À choisir quand</th></tr></thead>
+<tbody>
+<tr><td><strong>Tracking</strong></td><td>Lyres allumées, rouges</td><td>Rouges</td><td>Le changement vaut pour toute la suite</td></tr>
+<tr><td><strong>Cue Only</strong></td><td>Éteintes, comme avant</td><td>Bleues, comme avant</td><td>Le changement ne vaut que pour ce cue</td></tr>
+<tr><td><strong>Dimmer Cue Only</strong></td><td>Éteintes</td><td>Rouges</td><td>Tu gardes la nouvelle couleur, pas l'allumage</td></tr>
+<tr><td><strong>Tracking Shield ↑0</strong></td><td>Allumées, rouges</td><td>Bleues, comme avant</td><td>Tu veux protéger le prochain allumage</td></tr>
+</tbody></table></div>
+
+<h3>Cue Only</h3>
+<pre><code>Store Cue 3 /CueOnly</code></pre>
+<p>La console écrit l'ancienne image dans le cue suivant pour le protéger (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_tracking_cue-only.html">manuel : Cue Only</a>). Tu trouveras donc de nouvelles valeurs blanches au cue 4 : c'est normal.</p>
+<p>Si tu ajoutes une machine qui n'était encore dans aucun cue, la console n'a pas d'ancienne valeur à remettre. Cette option la ramène à sa valeur par défaut au cue suivant :</p>
+<pre><code>Store Cue 3 /CueOnly "OnDefaultNew"</code></pre>
+
+<h3>Tracking Shield</h3>
+<p>Il regarde le dimmer pour savoir quoi protéger (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_tracking_shield.html">manuel : Tracking Shield</a>) :</p>
+<ul>
+<li><code>↑0</code> protège le prochain cue où la machine s'allume en partant de zéro.</li>
+<li><code>&gt;0</code> protège le prochain cue où elle est au-dessus de zéro.</li>
+</ul>
+<p>Si la machine reste à 10 % au lieu d'être éteinte, <code>↑0</code> ne protège rien. Il faut <code>&gt;0</code>.</p>
+
+<h3>Tracking Distance</h3>
+<p>Elle dit jusqu'où une valeur continue. Exemple : des blinders à 70 du cue 3 au cue 5, pas plus loin (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_tracking_distance.html">manuel : Tracking Distance</a>).</p>
+<ol>
+<li>Stocke les blinders dans le cue 3.</li>
+<li>Édite la cellule <code>Tracking Distance</code> du cue 3 et tape <code>5</code>.</li>
+<li>Les blinders restent allumés jusqu'au cue 5 compris, puis reprennent leur valeur d'avant.</li>
+</ol>
+<p>La distance vaut pour <strong>tout</strong> le contenu du cue. Pour limiter les blinders seuls, range-les dans une part à part.</p>
+
+<h3>Break : le noir qui reste noir</h3>
+<ol>
+<li>Crée un filtre qui ne contient que le dimmer.</li>
+<li>Édite la cellule <code>Break</code> du noir et choisis ce filtre.</li>
+</ol>
+<p>Tu peux maintenant ajouter des machines au cue 2. Leur dimmer revient à sa valeur d'avant au cue du noir, sans que tu y penses (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_tracking_break.html">manuel : Break</a>). Le Break ne corrige pas le passé : pose-le avant de modifier.</p>
+</section>
+
+<section id="temps">
+<h2>Les temps</h2>
+
+<h3>Montée, descente, retard</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Temps</th><th scope="col">Ce qu'il règle</th></tr></thead>
+<tbody>
+<tr><td><code>CueInFade</code></td><td>Les dimmers qui montent, et <strong>tout le reste</strong> : couleur, position, zoom</td></tr>
+<tr><td><code>CueOutFade</code></td><td>Seulement les dimmers qui descendent. Sans réglage, il suit la montée</td></tr>
+<tr><td><code>CueInDelay</code></td><td>L'attente avant la montée</td></tr>
+<tr><td><code>CueOutDelay</code></td><td>L'attente avant la descente</td></tr>
+<tr><td><code>Snap Delay</code></td><td>L'attente avant les changements secs, comme un gobo</td></tr>
+</tbody></table></div>
+<p>Avec le pavé, <code>Time</code> écrit le bon mot à ta place : <code>Cue 3 Time 2 / 4</code> donne <code>Cue 3 CueFade 2/4</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_timing.html">manuel : Cue Timing</a>).</p>
+
+<h3>Quatre passages classiques</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Effet voulu</th><th scope="col">Réglage</th><th scope="col">Ce qu'on voit</th></tr></thead>
+<tbody>
+<tr><td><strong>Entrée de refrain</strong></td><td><code>CueFade 0/1.5</code></td><td>Le refrain claque, le couplet s'efface derrière</td></tr>
+<tr><td><strong>Fondu sans trou</strong></td><td><code>CueFade 3 CueDelay 0/2</code></td><td>Le nouveau monte, l'ancien attend 2 secondes avant de descendre</td></tr>
+<tr><td><strong>Noir puis image</strong></td><td><code>CueFade 2/1 CueDelay 1.5/0</code></td><td>Descente en 1 seconde, une demi-seconde de noir, puis montée</td></tr>
+<tr><td><strong>Fin de ballade</strong></td><td><code>CueFade 6/8</code></td><td>La couleur change en 6 secondes, la lumière meurt en 8</td></tr>
+</tbody></table></div>
+<p>Pour appliquer l'un d'eux au cue 3 : <code>Cue 3 CueFade 0/1.5</code>. Pour toute une partie : <code>Cue 1 Thru 6 CueFade 2</code>.</p>
+
+<h3>Un temps différent pour la position</h3>
+<p>Les lumières changent en 1 seconde, les lyres glissent en 6. Deux solutions :</p>
+<ul>
+<li><strong>Par famille :</strong> édite la colonne <code>Position Fade</code> du cue et mets 6. Elle passe avant le temps général.</li>
+<li><strong>Par attribut :</strong> règle un fade individuel dans le programmeur avant de stocker. Il passe avant tout le reste. C'est la méthode pour étaler les machines, avec les <a href="grandma3-matricks.html">MAtricks</a>.</li>
+</ul>
+<p><strong>Exception :</strong> un dimmer qui descend n'écoute pas <code>Dimmer Fade</code>. Il suit toujours le <code>CueOutFade</code>.</p>
+
+<h3>Qui gagne entre deux temps</h3>
+<p>Du moins fort au plus fort :</p>
+<pre>Temps du cue  →  temps de la famille  →  temps individuel  →  Executor Time  →  Rate</pre>
+<p>L'<code>Executor Time</code> remplace les temps stockés quand il est allumé. Si tous tes fades durent soudain la même chose, regarde là. Le <code>Rate</code> accélère ou ralentit sans rien effacer : un astérisque apparaît devant les temps modifiés, et <code>Rate1</code> remet à la normale.</p>
+</section>
+
+<section id="lancer">
+<h2>Ce qui lance un cue</h2>
+<p>La colonne <code>Trig Type</code> choisit le déclencheur.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Type</th><th scope="col">Le cue part</th><th scope="col">Exemple</th></tr></thead>
+<tbody>
+<tr><td><code>Go</code></td><td>Quand tu appuies</td><td>Tous les repères musicaux</td></tr>
+<tr><td><code>Time</code></td><td>Un temps après le <strong>départ</strong> du précédent</td><td>Le flash de fin, 2 secondes après le noir</td></tr>
+<tr><td><code>Follow</code></td><td>Quand le précédent est <strong>fini</strong>, temps individuels compris</td><td>Une image en deux mouvements</td></tr>
+<tr><td><code>Sound</code>, <code>BPM</code></td><td>Sur le son ou le tempo entrant</td><td>Un chaser qui suit la musique</td></tr>
+</tbody></table></div>
+<p>Pour lancer les cues à des heures précises, calées sur un lecteur audio, vois le <a href="grandma3-timecode.html">tuto timecode</a>.</p>
+
+<h3>Time ou Follow : le calcul</h3>
+<p>Le cue 5 a un delay de 1 seconde et un fade de 3 secondes. Il dure donc 4 secondes. Tu appuies sur Go à 0 seconde. Quand part le cue 6 ?</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage du cue 6</th><th scope="col">Départ du cue 6</th><th scope="col">Remarque</th></tr></thead>
+<tbody>
+<tr><td><code>Follow</code></td><td>4 s</td><td>Suit si tu rallonges le cue 5</td></tr>
+<tr><td><code>Follow</code>, Trig Time 2</td><td>6 s</td><td>Deux secondes d'attente en plus</td></tr>
+<tr><td><code>Time</code>, Trig Time 4</td><td>4 s</td><td>Reste à 4 s si tu rallonges le cue 5</td></tr>
+<tr><td><code>Time</code>, Trig Time 2</td><td>2 s</td><td>Part avant la fin du cue 5</td></tr>
+</tbody></table></div>
+<div class="stop"><p><strong>Le déclencheur se règle sur le cue qui part,</strong> pas sur celui d'avant. Pour que le 6 suive le 5, c'est la ligne du 6 que tu édites.</p></div>
+
+<h3>Un cue qui lance autre chose</h3>
+<p>La colonne <code>Command</code> accepte une commande. Exemple : le refrain lance un effet rangé dans la séquence 40.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Cue</th><th scope="col">Command</th></tr></thead>
+<tbody>
+<tr><td>3 Refrain</td><td><code>Go+ Sequence 40</code></td></tr>
+<tr><td>4 Couplet 2</td><td><code>Off Sequence 40</code></td></tr>
+</tbody></table></div>
+<p>Pense toujours à la commande qui éteint. Si tu sautes le cue 4 en répétition, l'effet reste allumé.</p>
+</section>
+
+<section id="parts">
+<h2>Les cue parts</h2>
+<p>Une part est un morceau de cue avec ses propres temps. Toutes les parts partent sur le même Go. Sans réglage, tout est dans la part 0.</p>
+
+<h3>Exemple : un refrain en trois temps</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Part</th><th scope="col">Contenu</th><th scope="col">Temps</th></tr></thead>
+<tbody>
+<tr><td>0 « Claque »</td><td>Contres et blinders à fond</td><td>Fade 0</td></tr>
+<tr><td>1 « Face »</td><td>Face à 80</td><td>Fade 1</td></tr>
+<tr><td>2 « Ouverture »</td><td>Lyres vers « Public »</td><td>Delay 0.5, fade 4</td></tr>
+</tbody></table></div>
+<ol>
+<li>Règle les contres et stocke : <code>Store Cue 3 "Refrain" CueFade 0</code>, puis <code>ClearAll</code>.</li>
+<li>Règle la face : <code>Store Cue 3 Part 1 CueFade 1</code>, puis <code>ClearAll</code>.</li>
+<li>Règle les lyres : <code>Store Cue 3 Part 2 CueFade 4 CueDelay 0.5</code>.</li>
+</ol>
+<p>Au pavé, la deuxième pression sur <code>Cue</code> écrit <code>Part</code>.</p>
+<p>Un attribut d'une machine ne peut être que dans une part par cue. Avec <code>Allow Duplicates</code>, il peut être dans plusieurs, et la part au numéro le plus haut gagne.</p>
+
+<h3>Part ou cue en Follow ?</h3>
+<ul>
+<li><strong>Une part</strong> si tout appartient à la même image. Tu ne risques pas de rester bloqué au milieu.</li>
+<li><strong>Un cue en Follow</strong> si la même machine doit changer deux fois, par exemple blanc puis rouge.</li>
+</ul>
+</section>
+
+<section id="mib">
+<h2>Move In Black</h2>
+<p>Les lyres sont éteintes et doivent se rallumer ailleurs. Avec MIB, la console les déplace pendant qu'elles sont éteintes, pour qu'on ne voie pas le trajet (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_mib.html">manuel : Move In Black</a>).</p>
+
+<h3>Exemple</h3>
+<p>Les lyres s'éteignent au cue 2 et se rallument au cue 5 sur « Batterie ». Le mode se règle <strong>sur le cue 5</strong>, celui où elles se rallument.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">MIB Mode du cue 5</th><th scope="col">Les lyres bougent</th><th scope="col">Pour</th></tr></thead>
+<tbody>
+<tr><td><code>Early</code></td><td>Dès qu'elles sont éteintes, à la fin du cue 2</td><td>Avoir le plus de temps</td></tr>
+<tr><td><code>UponGo</code></td><td>Au Go suivant, avec le cue 3</td><td>Cacher le bruit dans un changement</td></tr>
+<tr><td><code>Late</code></td><td>Dans le dernier cue avant l'allumage, le 4</td><td>Les garder libres le plus longtemps</td></tr>
+<tr><td><code>Defined</code></td><td>Dans le cue que tu choisis avec <code>MIB Target</code></td><td>Un passage bruyant bien précis</td></tr>
+<tr><td><code>None</code></td><td>Au cue 5, allumées</td><td>Un mouvement que l'on veut voir</td></tr>
+</tbody></table></div>
+
+<h3>Pour que ça marche</h3>
+<ul>
+<li>Le dimmer doit être à <strong>zéro</strong>. À 1 %, rien ne se prépare.</li>
+<li>Il faut assez de temps entre l'extinction et l'allumage. Une lyre lente ne traverse pas la scène en une demi-seconde.</li>
+<li>Le réglage <code>MIB</code> de la séquence peut forcer ou couper tous les cues. Des points d'exclamation autour du mode le signalent.</li>
+<li>Pour empêcher une machine de bouger pendant un passage calme, donne-lui la valeur <code>Hold</code> au lieu de 0.</li>
+<li>Évite <code>Defined</code> vers un cue que tu risques de sauter.</li>
+</ul>
+</section>
+
+<section id="jouer">
+<h2>Jouer</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Commande</th><th scope="col">Effet</th><th scope="col">Quand</th></tr></thead>
+<tbody>
+<tr><td><code>Go+</code></td><td>Cue suivant, avec ses temps</td><td>Le concert</td></tr>
+<tr><td><code>Go-</code></td><td>Cue précédent</td><td>Tu es parti trop tôt</td></tr>
+<tr><td><code>&gt;&gt;&gt;</code> et <code>&lt;&lt;&lt;</code></td><td>Suivant ou précédent sans les temps du cue</td><td>Rattraper un retard</td></tr>
+<tr><td><code>Goto Cue 5</code></td><td>Saute au cue 5</td><td>Reprendre au pont</td></tr>
+<tr><td><code>Goto Cue 5 Fade 2</code></td><td>Pareil, en 2 secondes</td><td>Sauter sans que ça se voie</td></tr>
+<tr><td><code>Load Cue 5</code></td><td>Prépare le cue 5. Le prochain <code>Go+</code> l'enverra</td><td>L'artiste annonce qu'il saute un couplet</td></tr>
+<tr><td><code>Pause</code></td><td>Fige fades et phasers. Une deuxième fois, ça repart</td><td>Le chanteur fait durer</td></tr>
+<tr><td><code>Top</code></td><td>Premier cue</td><td>On reprend depuis le début</td></tr>
+<tr><td><code>Off</code></td><td>Éteint la séquence, avec les temps de l'OffCue</td><td>Fin du morceau</td></tr>
+</tbody></table></div>
+<p>Détail dans <a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_playback.html">manuel : Play Back Cues</a>.</p>
+
+<h3>Exemple : sauter un couplet</h3>
+<p>Tu es au cue 3. Le chanteur fait signe qu'il va directement au pont, cue 7.</p>
+<ol>
+<li>Tape <code>Load Cue 7</code>. Rien ne change en scène, l'executor clignote entre le numéro et le nom.</li>
+<li>Au bon moment, appuie sur <code>Go+</code>, comme d'habitude.</li>
+</ol>
+<p>C'est plus sûr que <code>Goto</code> : tu prépares au calme et tu pars sur le temps.</p>
+
+<h3>Quand deux séquences veulent la même machine</h3>
+<p>Par défaut, la dernière qui parle gagne : c'est <code>LTP</code>. Change la priorité d'une séquence quand ça ne convient pas.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Besoin</th><th scope="col">Priority</th><th scope="col">Résultat</th></tr></thead>
+<tbody>
+<tr><td>Séquence de morceau</td><td><code>LTP</code></td><td>Le cas normal</td></tr>
+<tr><td>Ambiance de fond que tout peut recouvrir</td><td><code>Low</code></td><td>Elle revient quand les autres lâchent</td></tr>
+<tr><td>Face d'appoint sur un fader</td><td><code>HTP</code></td><td>Pour le dimmer, le niveau le plus haut gagne : elle ajoute sans jamais baisser</td></tr>
+<tr><td>Position du pupitre, qui ne doit pas bouger</td><td><code>High</code></td><td>Elle passe avant les morceaux</td></tr>
+<tr><td>Séquence de secours</td><td><code>Super</code></td><td>Elle passe même devant le programmeur. À réserver aux urgences</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="modifier">
+<h2>Modifier</h2>
+
+<h3>Mettre à jour le cue en cours</h3>
+<ol>
+<li>Lance le cue.</li>
+<li>Sélectionne les machines et change ce qu'il faut.</li>
+<li>Appuie sur <code>Update</code>, qui clignote. Le menu liste les cues possibles à droite, les presets à gauche.</li>
+<li>Choisis le mode, puis touche le cue voulu.</li>
+</ol>
+<div class="table"><table>
+<thead><tr><th scope="col">Sequence Update Mode</th><th scope="col">Où va la correction</th><th scope="col">Exemple</th></tr></thead>
+<tbody>
+<tr><td><code>Original Content Only</code></td><td>Là où la valeur est stockée, peut-être dans un cue d'avant</td><td>Face trop forte depuis le cue 2 : tu corriges au cue 4, le cue 2 change</td></tr>
+<tr><td><code>Add New Content</code></td><td>Dans le cue en cours</td><td>Face trop forte seulement à partir du cue 4</td></tr>
+</tbody></table></div>
+<p>Ce choix est la question la plus importante de l'Update (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_update.html">manuel : Update Cues</a>). Pour limiter au cue 4 seul, ajoute <code>Cue Only</code>. Et si c'est la position « Chant » qui est fausse, corrige le preset, pas le cue.</p>
+
+<h3>Copier</h3>
+<pre><code>Copy Cue 3 At 7</code></pre>
+<div class="table"><table>
+<thead><tr><th scope="col">Choix</th><th scope="col">Ce qui part</th><th scope="col">Quand</th></tr></thead>
+<tbody>
+<tr><td><code>Content</code></td><td>Seulement ce qui est stocké dans le cue 3</td><td>Répéter un petit changement</td></tr>
+<tr><td><code>Status</code></td><td>Tout, y compris ce qui venait d'avant</td><td><strong>Refaire la même image ailleurs</strong></td></tr>
+<tr><td><code>Look</code></td><td>Comme Status, mais seulement le dimmer pour les machines éteintes</td><td>Même image, sans figer la position des machines éteintes</td></tr>
+</tbody></table></div>
+<p>L'erreur classique est de copier un refrain en <code>Content</code>. Il arrive sans la face, qui venait du cue 2 (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_copy.html">manuel : Copy Cues</a>).</p>
+<p>Coche aussi <code>Cue Only</code> si la copie arrive au milieu d'une séquence, pour protéger la suite.</p>
+
+<h3>Supprimer</h3>
+<p>Supprimer un cue retire ses changements, donc la suite peut bouger.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Delete Values</th><th scope="col">Exemple : tu supprimes le cue 3, qui passait les contres en rouge</th></tr></thead>
+<tbody>
+<tr><td><code>Tracking</code></td><td>Le cue 4 redevient bleu, comme au cue 2</td></tr>
+<tr><td><code>Cue Only</code></td><td>Le cue 4 garde son rouge : il est écrit dedans</td></tr>
+</tbody></table></div>
+
+<h3>Renuméroter</h3>
+<p>Dans la Sequence Sheet, sélectionne les numéros au lasso, appuie sur <code>Edit</code>, touche la sélection et tape le nouveau numéro. La renumérotation ne change pas l'ordre des cues (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_renumber.html">manuel : Renumber Cues</a>). Pour déplacer un cue, fais une copie en <code>Status</code>, contrôle-la, puis supprime l'original en <code>Cue Only</code>.</p>
+
+<h3>Faire le ménage</h3>
+<p>Après plusieurs jours de retouches, la feuille est pleine de valeurs blanches inutiles :</p>
+<pre><code>Unblock Sequence 12</code></pre>
+<p>L'image ne change pas, mais les corrections circulent à nouveau. <strong>Attention :</strong> les blocages que tu avais posés exprès partent avec. Fais une copie de la séquence avant.</p>
+</section>
+
+<section id="reglages">
+<h2>Les réglages de séquence</h2>
+<p>Ouvre-les avec <code>Settings</code>, dans la barre de titre de la feuille. Ceux qui changent vraiment ta façon de jouer (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_sequence_settings.html">manuel : Sequence Settings</a>) :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Effet</th><th scope="col">Morceau</th><th scope="col">Effet ou couleur</th></tr></thead>
+<tbody>
+<tr><td><code>Tracking</code></td><td>Les valeurs continuent de cue en cue</td><td>On</td><td>Au choix</td></tr>
+<tr><td><code>Wrap Around</code></td><td>Revient au premier cue après le dernier</td><td>Off</td><td>On pour un chaser</td></tr>
+<tr><td><code>Release First Cue</code></td><td>Le premier cue ne garde rien du dernier</td><td>On</td><td>On</td></tr>
+<tr><td><code>Restart Mode</code></td><td>Où repartir après un Off</td><td>First Cue</td><td>First Cue</td></tr>
+<tr><td><code>Auto Start</code></td><td>Monter le fader allume la séquence</td><td>Off</td><td>On</td></tr>
+<tr><td><code>Auto Stop</code></td><td>Baisser le fader à zéro l'éteint</td><td>Off</td><td>On</td></tr>
+<tr><td><code>Off when Overridden</code></td><td>S'éteint quand une autre a tout repris</td><td>On</td><td>On</td></tr>
+<tr><td><code>Speed Master</code></td><td>Lie les phasers à un tempo commun</td><td>Au choix</td><td>Oui</td></tr>
+<tr><td><code>Lock Sequence</code></td><td>Interdit les modifications, pas la lecture</td><td>On une fois validé</td><td>On</td></tr>
+</tbody></table></div>
+<p>Les deux dernières colonnes sont mes conseils, pas ceux du manuel. Règle une séquence comme il te plaît, puis <code>Save as Default</code> : les suivantes naîtront comme ça.</p>
+<p><code>Auto Start</code> et <code>Auto Stop</code> sont actifs d'origine. <code>Auto Stop</code> sur un morceau est risqué : un fader descendu par erreur arrête la séquence, et elle repart du premier cue.</p>
+</section>
+
+<section id="morceau">
+<h2>Un morceau complet</h2>
+<p>« Morning », 4 minutes, sept cues. Kit : une face, des contres, des lyres, des blinders. Les groupes et les presets existent déjà.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Cue</th><th scope="col">Ce que tu stockes</th><th scope="col">Temps</th><th scope="col">Trig</th></tr></thead>
+<tbody>
+<tr><td>1 Intro</td><td>Contres 60, bleu. Lyres 0. Release : Yes</td><td>4</td><td>Go</td></tr>
+<tr><td>2 Couplet 1</td><td>Face 70</td><td>2</td><td>Go</td></tr>
+<tr><td>3 Refrain 1</td><td>Contres 100, ambre. Lyres 100, « Public »</td><td>0/1.5</td><td>Go</td></tr>
+<tr><td>3.5 Retombée</td><td>Lyres 60</td><td>3</td><td>Follow</td></tr>
+<tr><td>4 Couplet 2</td><td>Contres 60, bleu. Lyres 0</td><td>2</td><td>Go</td></tr>
+<tr><td>5 Pont</td><td>Face 30. Lyres 80, « Batterie »</td><td>3</td><td>Go</td></tr>
+<tr><td>6 Final</td><td>Face 80, contres 100 ambre, lyres 100 « Public », blinders 100</td><td>0/1</td><td>Go</td></tr>
+<tr><td>OffCue</td><td>Rien</td><td>5</td><td></td></tr>
+</tbody></table></div>
+<p>Ce qui se passe sans que tu l'écrives :</p>
+<ul>
+<li>La face reste à 70 des cues 2 à 4 : elle est stockée une fois.</li>
+<li>Au cue 4, il faut redire « bleu », sinon l'ambre du refrain continue.</li>
+<li>Entre les cues 4 et 5, les lyres vont de « Public » à « Batterie » dans le noir si MIB est actif.</li>
+<li>Au cue 5, les contres restent à 60 en bleu. C'est voulu : rien à stocker.</li>
+</ul>
+
+<h3>Les commandes, dans l'ordre</h3>
+<p>Avant chaque ligne, fais ton image. Après chaque ligne, <code>ClearAll</code>.</p>
+<pre><code>Store Cue 1 "Intro" CueFade 4
+Store Cue 2 "Couplet 1" CueFade 2
+Store Cue 3 "Refrain 1" CueFade 0/1.5
+Store Cue 3.5 "Retombée" CueFade 3
+Store Cue 4 "Couplet 2" CueFade 2
+Store Cue 5 "Pont" CueFade 3
+Store Cue 6 "Final" CueFade 0/1</code></pre>
+<p>Puis, dans la feuille : <code>Follow</code> sur le 3.5, <code>Yes</code> en <code>Release</code> sur le 1, 5 secondes sur l'OffCue.</p>
+</section>
+
+<section id="exemples">
+<h2>Douze situations de concert</h2>
+
+<div class="trap"><h3>1. La face est trop forte sur tout le morceau</h3>
+<p>Corrige la face pendant n'importe quel cue, puis <code>Update</code> en <code>Original Content Only</code>. La correction part au cue 2, là où la face est stockée.</p></div>
+
+<div class="trap"><h3>2. La face est trop forte sur le pont seulement</h3>
+<p>Corrige, puis <code>Update</code> en <code>Add New Content</code> avec <code>Cue Only</code>. Le cue suivant récupère son ancien niveau.</p></div>
+
+<div class="trap"><h3>3. Ajouter un projecteur à tout le morceau</h3>
+<p>Stocke-le au cue 1 avec <code>Store Cue 1 /Merge</code>. Il continue jusqu'à la fin. Ensuite, ajoute-le à 0 dans les cues où il doit s'éteindre.</p></div>
+
+<div class="trap"><h3>4. Retirer un projecteur d'un seul cue</h3>
+<p>Donne-lui n'importe quelle valeur, puis :</p>
+<pre><code>Store Cue 3 /Remove</code></pre>
+<p>Il reprend sa valeur du cue 2. Pour l'éteindre, stocke plutôt 0.</p></div>
+
+<div class="trap"><h3>5. Glisser un noir d'une seconde avant le final</h3>
+<p>Mets tous les dimmers à 0 et stocke un cue entre les deux, en Cue Only :</p>
+<pre><code>Store Cue 5.5 "Noir" CueFade 0 /CueOnly</code></pre>
+<p>Sur le cue 6, mets <code>Time</code> et 1 seconde. Un Go lance le noir, le final arrive seul.</p></div>
+
+<div class="trap"><h3>6. Le refrain 2 identique au refrain 1</h3>
+<pre><code>Copy Cue 3 At 7</code></pre>
+<p>Choisis <code>Status</code>. Pour que les deux restent identiques après coup, range l'image dans un preset et appelle-le dans les deux cues.</p></div>
+
+<div class="trap"><h3>7. Les lyres arrivent une par une</h3>
+<p>Sélectionne-les dans l'ordre, dimmer à 100, puis passe sur la couche <code>Delay</code> et étale de 0 à 2 secondes :</p>
+<pre><code>At Delay 0 Thru 2</code></pre>
+<p>Stocke. La colonne <code>Indiv Delay</code> affiche 2. Un cue en <code>Follow</code> attendra la dernière lyre.</p></div>
+
+<div class="trap"><h3>8. Un gobo qui change pendant le noir</h3>
+<p>Les lyres s'éteignent en 1 seconde et un autre gobo doit arriver ensuite. Mets <code>Snap Delay</code> à 1 sur ce cue : le gobo tourne une fois la lumière éteinte.</p></div>
+
+<div class="trap"><h3>9. Un chaser de quatre pas</h3>
+<p>Quatre cues, tous en <code>Time</code> à 0.5 seconde, fade 0, <code>Wrap Around</code> actif. Monte le <code>Rate</code> pour accélérer. Pour caler sur le tempo, un <a href="grandma3-phasers.html">phaser</a> est plus simple.</p></div>
+
+<div class="trap"><h3>10. Un mur de couleurs pour jouer au feeling</h3>
+<p>Une séquence par couleur, un seul cue chacune, avec <code>Off when Overridden</code>. Tu lances « Rouge », « Bleu » s'éteint tout seul. Le fade du cue devient ton temps de passage.</p></div>
+
+<div class="trap"><h3>11. Préparer un cue sans que ça se voie</h3>
+<p>Appuie sur <code>Prvw</code>, fais l'image du cue 8, puis stocke. La sortie ne bouge pas tant que le cue 8 ne joue pas. Le cadre rouge rappelle que tu es en aperçu.</p></div>
+
+<div class="trap"><h3>12. Deux personnes sur le même show</h3>
+<p>Crée deux séquences qui partagent leurs données. La première a un filtre lumière, la seconde un filtre vidéo. Chacun joue et stocke dans son coin, et les cues sont les mêmes. À la fin, retire les filtres et garde une seule séquence (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_sequence.html">manuel : Shared Data</a>).</p></div>
+</section>
+
+<section id="tournee">
+<h2>En tournée</h2>
+<ul>
+<li><strong>Une séquence par morceau.</strong> La setlist change, tu changes d'executor ou de page. Une longue séquence unique oblige à sauter des cues tous les soirs.</li>
+<li><strong>Chaque morceau commence propre.</strong> Le premier cue doit éteindre ou régler tout ce que le morceau utilise, car tu ne sais pas lequel passera avant.</li>
+<li><strong>Des noms de cue en musique.</strong> « Refrain 2 » aide plus que « Rouge rapide ». Une <code>Note</code> dit quand appuyer.</li>
+<li><strong>Presets et recipes plutôt que valeurs brutes.</strong> La même séquence joue dans une petite salle et un zénith.</li>
+<li><strong>Peu de Follow et de Time.</strong> Un groupe qui joue plus lentement casse tous les enchaînements.</li>
+<li><strong>Une copie avant de toucher.</strong> <code>Copy Sequence 12 At 112</code>, puis corrige la 12. Si la salle d'hier revient, l'originale est là.</li>
+</ul>
+<p>La méthode complète est dans le <a href="grandma3-tournee.html">tuto tournée</a>.</p>
+</section>
+
+<section id="depanner">
+<h2>Dépanner</h2>
+
+<div class="trap"><h3>J'ai corrigé un cue, les suivants ont changé</h3>
+<p>Le tracking a fait son travail.</p>
+<p><strong>À faire :</strong> <code>Oops</code>, puis stocke à nouveau avec <code>/CueOnly</code>.</p></div>
+
+<div class="trap"><h3>J'ai corrigé un cue, les suivants n'ont pas changé</h3>
+<p>Une valeur bloquée arrête la correction juste après.</p>
+<p><strong>À faire :</strong> cherche la première valeur blanche dans la tracking sheet, puis <code>Unblock Cue 4</code>. Un <code>Break</code> peut aussi être la cause : regarde la ligne blanche.</p></div>
+
+<div class="trap"><h3>Le cue n'a pas la même tête selon le chemin</h3>
+<p>Un autre executor a repris certaines machines. <code>Goto</code> réaffirme les valeurs qui venaient d'avant, un <code>Go+</code> normal non.</p>
+<p><strong>À faire :</strong> mets <code>Assert</code> sur le cue pour qu'il reprenne la main à chaque fois. Choisis <code>X-Assert</code> si cela doit suivre les temps de ce cue.</p></div>
+
+<div class="trap"><h3>Une machine reste allumée après le morceau</h3>
+<p>Elle est contrôlée par une autre séquence, ou elle est restée dans le programmeur.</p>
+<p><strong>À faire :</strong> <code>ClearAll</code>, puis regarde quelles séquences sont actives dans le pool. Les effets lancés par une commande de cue sont les premiers suspects.</p></div>
+
+<div class="trap"><h3>Les lyres bougent allumées</h3>
+<p>MIB est coupé, le dimmer n'est pas à zéro, ou le temps est trop court.</p>
+<p><strong>À faire :</strong> contrôle le zéro dans la tracking sheet, puis le <code>MIB Mode</code> du cue où elles se rallument.</p></div>
+
+<div class="trap"><h3>Tous les fades ont la même durée</h3>
+<p><code>Executor Time</code> est allumé. Un texte jaune apparaît en tête de colonne.</p>
+<p><strong>À faire :</strong> éteins-le, ou coupe <code>Use Executor Time</code> sur cette séquence.</p></div>
+
+<div class="trap"><h3>Le cue en Follow part trop tard</h3>
+<p>Il attend la fin complète du précédent, y compris le plus long temps individuel.</p>
+<p><strong>À faire :</strong> lis la colonne <code>Duration</code> du cue d'avant, ou passe en <code>Time</code>.</p></div>
+
+<div class="trap"><h3>J'ai stocké dans la mauvaise séquence</h3>
+<p>Sans précision, <code>Store Cue</code> écrit dans la séquence sélectionnée.</p>
+<p><strong>À faire :</strong> <code>Oops</code>, puis nomme-la : <code>Store Sequence 12 Cue 3</code>.</p></div>
+</section>
+
+<section id="tester">
+<h2>À tester en onPC</h2>
+<p>Ces points sont des déductions ou dépendent de tes réglages :</p>
+<ul>
+<li>La couche <code>Delay</code> avec <code>At Delay 0 Thru 2</code> : vérifie que l'étalement suit bien ton ordre de sélection.</li>
+<li>Les commandes de cue après un <code>Goto</code> ou un <code>Go-</code> : le manuel dit seulement que les faders Temp et de crossfade ne les lancent pas.</li>
+<li>Le noir du point 5 : contrôle que le cue 6 retrouve tous ses niveaux.</li>
+<li>Copier puis supprimer pour déplacer un cue : compare l'image des cues voisins avant et après.</li>
+</ul>
+</section>
+
+<section id="exercice">
+<h2>S'entraîner</h2>
+<p>Environ deux heures en onPC, avec une face, des contres et quelques lyres.</p>
+<div class="check"><h3>Le parcours complet</h3><ul>
+<li>Créer « Morning » avec ses sept cues et ses temps</li>
+<li>Activer Track Sheet et retrouver chaque couleur de valeur</li>
+<li>Passer la face à 60 au cue 2 et vérifier que les cues 3 et 4 suivent</li>
+<li>Allumer les lyres en rouge au cue 2 en Tracking, puis Oops, puis en Cue Only</li>
+<li>Comparer Merge, Overwrite et Remove sur le même cue</li>
+<li>Régler la retombée en Follow, puis en Time, et sentir la différence</li>
+<li>Découper le refrain en trois parts avec trois temps</li>
+<li>Essayer MIB en Early, puis en Late, sur le cue 3 : les lyres sont éteintes depuis l'intro</li>
+<li>Copier le refrain en Content, puis en Status, et comparer</li>
+<li>Faire deux Update de la face : un en Original Content Only, un en Add New Content</li>
+<li>Supprimer un cue en Tracking, Oops, puis en Cue Only</li>
+<li>Bloquer la séquence, corriger le cue 1, constater, puis Unblock</li>
+<li>Sauter un couplet avec Load et Go+</li>
+<li>Jouer tout le morceau, puis l'éteindre avec son OffCue</li>
+</ul></div>
+<p><button type="button" id="reset">Tout décocher</button></p>
+</section>
+
+<footer>
+<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a></p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_sequence.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+</footer>
+</main>
+</div>
+
+<script>
+// Bloc isolé : les noms ne débordent pas sur le script commun plus bas.
+{
+  const $ = id => document.getElementById(id);
+  const colonnes = ["Face","Contres","Lyres","Couleur lyres"], COULEUR = 3, LYRES = 2;
+  const noms = ["1 Intro","2 Couplet","3 Refrain","4 Couplet 2","5 Refrain 2","6 Noir"];
+  // Une ligne par cue, seulement ce qui est stocké (undefined : vient d'avant).
+  const base = [[0,80,100,"bleu"],[70,,0],[,100],[,80],[,100,100],[0,0,0]];
+  const suivre = cues => { let e = []; return cues.map(c => e = colonnes.map((_,i) => c[i] ?? e[i])); };
+  const avant = suivre(base);
+
+  const stocke = (n, mode) => {          // n : index du cue modifié
+    const cues = base.map(c => [...c]);
+    cues[n][LYRES] = 100; cues[n][COULEUR] = "rouge";
+    const protege = (j, i) => { if (cues[j] && cues[j][i] === undefined) cues[j][i] = avant[j][i]; };
+    if (mode==="only" || mode==="dim") protege(n+1, LYRES);
+    if (mode==="only") protege(n+1, COULEUR);
+    if (mode==="shield") protege(avant.findIndex((e,j) => j>n && avant[j-1][LYRES]===0 && e[LYRES]>0), COULEUR);
+    return cues;
+  };
+  const lyres = (n, mode) => suivre(stocke(n,mode)).slice(0,5).map(e => e[LYRES] ? e[COULEUR][0] : "-").join("");
+  console.assert(avant.map(e=>e[LYRES]).join()==="100,0,0,0,100,0", "base");
+  console.assert(lyres(2,"track")==="b-rrr" && lyres(2,"only")==="b-r-b" && lyres(2,"dim")==="b-r-r" && lyres(2,"shield")==="b-rrb", "cue 3");
+  console.assert(lyres(1,"only")==="br--b" && lyres(3,"only")==="b--rb" && lyres(1,"shield")==="brrrb", "cues 2 et 4");
+
+  const choix = nom => document.querySelector(`[name=${nom}]:checked`).value;
+  const dessine = () => {
+    const mode = choix("mode"), n = +choix("cible"), cues = mode==="rien" ? base : stocke(n,mode), apres = suivre(cues);
+    const touches = [];
+    const lignes = apres.map((e,j) => {
+      const cellules = e.map((v,i) => {
+        const pose = cues[j][i] !== undefined, prec = j ? apres[j-1][i] : v;
+        const genre = !pose ? "suivi" : i===COULEUR || v===prec ? "pose" : v>prec ? "monte" : "descend";
+        const change = v !== avant[j][i];
+        // Une couleur sur une machine éteinte ne se voit pas en scène.
+        if (change && (i!==COULEUR || e[LYRES]>0) && !touches.includes(j+1)) touches.push(j+1);
+        return `<td class="${genre}${change ? " change" : ""}">${v}</td>`;
+      }).join("");
+      return `<tr><th scope="row">${noms[j]}</th>${cellules}</tr>`;
+    });
+    $("feuille").innerHTML = `<thead><tr><th scope="col">Cue</th>${colonnes.map(c=>`<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${lignes.join("")}</tbody>`;
+    $("resultat").textContent = mode==="rien" ? "La séquence de départ. Choisis un réglage pour stocker les lyres à 100 en rouge."
+      : touches.length===1 ? `Seul le cue ${touches[0]} change en scène.` : `Cues qui changent en scène : ${touches.join(", ")}.`;
+  };
+  $("sim").addEventListener("input", dessine);
+  dessine();
+}
+
+// Le stockage peut être bloqué (navigation privée) : les cases marchent quand même.
+const CLE = "ma3-cues-checks";
+let faits = [];
+try { faits = JSON.parse(localStorage.getItem(CLE)) || []; } catch {}
+const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch {} };
+const cases = [...document.querySelectorAll(".check li")].map(li=>{
+  const texte = li.textContent, label = document.createElement("label"),
+        box = document.createElement("input"), span = document.createElement("span");
+  box.type = "checkbox"; box.checked = faits.includes(texte); span.textContent = texte;
+  box.addEventListener("change",()=>{ faits = faits.filter(t=>t!==texte); if(box.checked) faits.push(texte); sauve(); });
+  label.append(box,span); li.replaceChildren(label);
+  return box;
+});
+document.getElementById("reset").addEventListener("click",()=>{ cases.forEach(b=>b.checked=false); faits=[]; sauve(); });
+</script>
+</body>
+</html>

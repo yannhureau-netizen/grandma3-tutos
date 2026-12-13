@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grandMA3 : le timecode pas à pas</title>
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --ink:#1b1638; --soft:#5a5478;
+  --page:#fff; --wash:#f0eff8; --line:#d3d0e6;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --danger:#b3123f;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --code:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#3a22b8}
+:focus-visible{outline:3px solid #e0417c;outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
+h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+p,ul,ol,dl{max-width:70ch}
+p{margin:0 0 1rem}
+li{margin-bottom:.45rem}
+code{font:.88em/1.5 var(--code);background:var(--wash);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-left:5px solid var(--congo);padding:.8rem 1rem;margin:0 0 1rem;max-width:78ch;white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.6 var(--code)}
+pre code{background:none;padding:0;font-size:1em}
+
+.hero a{color:#fff}
+
+.hero{background:var(--congo);color:#fff;padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.hero p{font-size:1.15rem;max-width:46ch}
+.hero .small{font-size:.95rem;color:#d4cef5}
+.rig{background:var(--congo-deep);padding:1.1rem;border-radius:6px}
+.venues{display:flex;gap:.5rem;border:0;padding:0;margin:0 0 .8rem;flex-wrap:wrap}
+.venues legend{padding:0;margin-bottom:.5rem;font-size:.95rem;color:#d4cef5}
+.venues label{position:relative;cursor:pointer}
+.venues input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.venues span{display:block;padding:.5rem 1rem;border:2px solid #7466cc;border-radius:4px;font-weight:600}
+.venues input:checked+span{background:#fff;color:var(--congo);border-color:#fff}
+.venues input:focus-visible+span{outline:3px solid var(--lat);outline-offset:3px}
+.rig svg{display:block;width:100%;height:auto}
+.rig table{color:#fff;font-size:.92rem;margin:.8rem 0 0}
+.rig th,.rig td{border-color:#44339c;padding:.35rem .5rem .35rem 0}
+.rig td:first-child{white-space:nowrap}
+.rig th{color:#d4cef5}
+.rig .small{margin:.7rem 0 0}
+
+.layout{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem);display:grid;grid-template-columns:210px minmax(0,1fr);gap:4rem}
+nav{position:sticky;top:0;align-self:start;padding:3.5rem 0 2rem;max-height:100vh;overflow:auto}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--congo);text-decoration:underline}
+section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+
+.table{overflow-x:auto;margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:3px solid var(--congo);font-weight:700}
+.table table{min-width:600px;font-size:.96rem}
+.stop{border-left:5px solid var(--danger);padding:.2rem 0 .2rem 1rem;max-width:70ch;margin:1.2rem 0 1.5rem}
+.stop strong{color:var(--danger)}
+
+.trap{border-top:1px solid var(--line);padding:1.1rem 0 .4rem;max-width:78ch}
+.trap h3{margin:0 0 .4rem;font-size:1.25rem}
+.trap p{margin:0 0 .6rem}
+
+.check{border-top:5px solid var(--congo);padding-top:1rem;margin:0 0 2.5rem}
+.check h3{margin-top:0}
+.check ul{list-style:none;padding:0}
+.check label{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;padding:.3rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--congo)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+button{font:600 1rem var(--body);background:var(--congo);color:#fff;border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font-size:.95rem}
+
+@media(max-width:900px){
+  .hero-in,.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  nav{position:static;max-height:none;padding:2rem 0 0}
+  nav ol{columns:2;gap:1.5rem}
+  nav li{break-inside:avoid}
+  section{padding-top:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt}
+  .hero{background:none;color:#000;padding:0 0 1rem}
+  .hero-in,.layout{display:block;padding:0}
+  .hero .small{color:#333}
+  .rig,nav,button{display:none}
+  section{padding:1.2rem 0 0}
+  h2,h3{break-after:avoid}
+  pre,.trap,tr,.stop{break-inside:avoid}
+  .table{overflow:visible}.table table{min-width:0}
+  .check{break-before:page;font-size:12pt}
+  .check input:checked+span{text-decoration:none;color:inherit}
+}
+
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.2rem;margin-top:1rem;font-size:.95rem}
+.reglages fieldset{grid-column:1/-1;margin:0}
+.reglages output{font-weight:700}
+.reglages input[type=range]{display:block;width:100%;height:1.6rem;accent-color:var(--face)}
+.reglages .coche{display:flex;gap:.6rem;align-items:center}
+.reglages .coche input{width:1.2rem;height:1.2rem;accent-color:var(--face)}
+@media(max-width:480px){.reglages{grid-template-columns:1fr}}
+.deux{grid-template-columns:1fr;gap:.2rem;margin-top:0}
+.recu{font:700 clamp(1.7rem,6vw,2.6rem)/1.1 var(--code);color:var(--sol);margin:1rem 0 0}
+#etat{font-size:1.02rem;color:#fff;min-height:3.2em}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="small"><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a></p>
+      <h1>Le timecode, pas à pas</h1>
+      <p>La musique envoie l'heure, la console envoie les cues. Tout est calé au dixième, tous les soirs. Le plus dur est de savoir quoi faire quand l'heure s'arrête.</p>
+      <p class="small">Pour grandMA3 2.5. Ce morceau commence à 1 heure dans le signal. Fais partir le son au milieu, ou oublie l'offset, et regarde quel cue est en scène.</p>
+    </div>
+    <div class="rig" id="sim">
+      <div class="reglages deux">
+        <fieldset class="venues"><legend>Offset TC Slot</legend>
+          <label><input type="radio" name="offset" value="3600" checked><span>1 h</span></label>
+          <label><input type="radio" name="offset" value="0"><span>Oublié</span></label>
+        </fieldset>
+        <fieldset class="venues"><legend>Assert Previous Events</legend>
+          <label><input type="radio" name="assert" value="oui" checked><span>Yes</span></label>
+          <label><input type="radio" name="assert" value="non"><span>No</span></label>
+        </fieldset>
+      </div>
+      <div class="reglages">
+        <label>Le son démarre à <output id="o-debut"></output><input type="range" id="debut" min="0" max="240" value="0"></label>
+        <label>Le son en est à <output id="o-ici"></output><input type="range" id="ici" min="0" max="240" value="60"></label>
+      </div>
+      <p class="recu" id="recu"></p>
+      <svg id="ligne" viewBox="0 0 600 125" role="img" aria-labelledby="etat"></svg>
+      <p class="small" id="etat" aria-live="polite"></p>
+      <p class="small">Jaune : joué. Bleu : repris par Assert. Vide : manqué. Violet : pas encore.</p>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sommaire">
+  <ol>
+    <li><a href="#comprendre">Comprendre</a></li>
+    <li><a href="#sources">Les sources d'horloge</a></li>
+    <li><a href="#recevoir">Recevoir le signal</a></li>
+    <li><a href="#creer">Créer le timecode</a></li>
+    <li><a href="#enregistrer">Enregistrer en jouant</a></li>
+    <li><a href="#main">Placer à la main</a></li>
+    <li><a href="#affiner">Affiner</a></li>
+    <li><a href="#reglages">Les réglages</a></li>
+    <li><a href="#seul">Travailler sans le son</a></li>
+    <li><a href="#morceau">« Morning » en entier</a></li>
+    <li><a href="#exemples">Dix situations</a></li>
+    <li><a href="#concert">Le jour du concert</a></li>
+    <li><a href="#depanner">Dépanner</a></li>
+    <li><a href="#tester">À tester en onPC</a></li>
+    <li><a href="#exercice">S'entraîner</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="comprendre">
+<h2>Comprendre</h2>
+<p>Le timecode est une horloge. La machine qui lit la musique envoie l'heure en continu, et ta console déclenche des actions à des heures précises. À 1 minute 24, le cue 4 part, tous les soirs au même endroit du morceau.</p>
+<pre>Lecteur audio  →  signal timecode  →  TC Slot 1  →  Timecode « Morning »  →  Séquence 12, Cue 4</pre>
+
+<h3>Deux pools à ne pas confondre</h3>
+<div class="table"><table>
+<thead><tr><th scope="col"></th><th scope="col">Timecode Slots</th><th scope="col">Timecode</th></tr></thead>
+<tbody>
+<tr><td><strong>C'est</strong></td><td>Une horloge</td><td>Une partition : quoi lancer, et quand</td></tr>
+<tr><td><strong>Combien</strong></td><td>16, toujours les mêmes</td><td>Autant que tu veux, un par morceau</td></tr>
+<tr><td><strong>Il reçoit</strong></td><td>Le signal du lecteur</td><td>L'heure d'un slot</td></tr>
+<tr><td><strong>Dans le show file</strong></td><td><strong>Non</strong></td><td>Oui</td></tr>
+</tbody></table></div>
+<div class="stop"><p><strong>Les réglages des slots ne voyagent pas avec ton show.</strong> Le manuel le dit clairement (<a href="https://help.malighting.com/grandMA3/2.5/HTML/timecode_slots.html">manuel : Timecode Slots</a>). Sur chaque nouvelle console, refais-les. Note-les sur ta fiche de tournée.</p></div>
+
+<h3>Ce qu'il y a dans un timecode</h3>
+<pre>Timecode « Morning »
+  Track Group « Lumière »          un dossier, avec ses repères
+    Track : Séquence 12            une piste par objet à piloter
+      Time Range                   une zone de temps
+        Événement 0:52  Go+  Cue 3</pre>
+<p>Une piste peut piloter une séquence, un son, un preset, un groupe, un master, un autre timecode ou un slot (<a href="https://help.malighting.com/grandMA3/2.5/HTML/timecode_tracks.html">manuel : Tracks</a>).</p>
+
+<h3>Faut-il du timecode ?</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Situation</th><th scope="col">Conseil</th></tr></thead>
+<tbody>
+<tr><td>Le groupe joue au clic, avec des pistes lancées</td><td>Oui : le tempo est fixe</td></tr>
+<tr><td>Vidéo, laser ou pyro à caler avec la lumière</td><td>Oui : tout le monde suit la même horloge</td></tr>
+<tr><td>Le groupe joue sans clic</td><td>Non : l'heure ne suit pas les musiciens</td></tr>
+<tr><td>Au clic, mais le chanteur fait durer la fin</td><td>Timecode jusqu'au dernier refrain, puis ton Go</td></tr>
+</tbody></table></div>
+<p>Commence par une séquence qui marche au Go. Le timecode appuie à ta place, il ne remplace pas une bonne conduite. Si tu n'as pas encore la séquence, passe par le <a href="grandma3-cues.html">tuto cues</a>.</p>
+</section>
+
+<section id="sources">
+<h2>Les sources d'horloge</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Source</th><th scope="col">Prise</th><th scope="col">Sens possible</th><th scope="col">Quand</th></tr></thead>
+<tbody>
+<tr><td><strong>LTC</strong> (ou SMPTE)</td><td>XLR 3 points marqué LTC</td><td>Entrée ou sortie</td><td>Le cas courant en tournée</td></tr>
+<tr><td><strong>MIDI timecode</strong> (MTC)</td><td>DIN 5 points MIDI In et Out</td><td>Entrée et sortie</td><td>Ordinateur proche de la console</td></tr>
+<tr><td><strong>ArtTimeCode</strong></td><td>Réseau Art-Net</td><td>Entrée seulement</td><td>Serveur vidéo déjà en réseau</td></tr>
+<tr><td><strong>Générateur du slot</strong></td><td>Aucune</td><td>La console fabrique l'heure</td><td>Répéter sans le son</td></tr>
+<tr><td><strong>Internal</strong></td><td>Aucune</td><td>Horloge propre au timecode</td><td>Encoder seul, avec un fichier son</td></tr>
+</tbody></table></div>
+
+<h3>Lire une adresse</h3>
+<pre>01:02:24:12     1 heure, 2 minutes, 24 secondes, 12 images</pre>
+<p>L'heure sert surtout à ranger les morceaux : 1 h pour le premier, 2 h pour le deuxième.</p>
+
+<h3>Les images par seconde</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Cadence</th><th scope="col">Durée d'une image</th><th scope="col">Entrée LTC de la MA3</th></tr></thead>
+<tbody>
+<tr><td>24 i/s</td><td>42 ms</td><td>Acceptée</td></tr>
+<tr><td>25 i/s</td><td>40 ms</td><td>Acceptée</td></tr>
+<tr><td>30 i/s</td><td>33 ms</td><td>Acceptée</td></tr>
+<tr><td>29,97 ou 30 drop frame</td><td>33 ms</td><td><strong>Lue comme du 30</strong></td></tr>
+</tbody></table></div>
+<p>Mets-toi d'accord avec le son et la vidéo sur une seule cadence, par écrit. Évite le 29,97 et le drop frame si personne n'en a besoin (<a href="https://help.malighting.com/grandMA3/2.5/HTML/fs_connect_smpte_ltc.html">manuel : Connect LTC</a>).</p>
+</section>
+
+<section id="recevoir">
+<h2>Recevoir le signal</h2>
+
+<h3>LTC, pas à pas</h3>
+<ol>
+<li>Demande au son une ligne dédiée. Le LTC est un son : il voyage dans un câble XLR ordinaire.</li>
+<li>Branche-la sur la prise <code>LTC</code> de la console, du command wing ou d'un I/O Node.</li>
+<li>Ouvre <code>Menu</code>, puis <code>Connector Configuration</code>.</li>
+<li>Sur la ligne de ta console, mets <code>SMPTE Mode</code> sur <code>In</code>.</li>
+<li>Dans <code>SMPTE TC</code>, choisis le slot 1.</li>
+<li>Fais lancer le morceau. Dans le pool Timecode Slots, l'heure défile en vert, avec l'icône du signal.</li>
+</ol>
+<p>Niveau recommandé : 0 dBu. La console accepte de -11 à +15 dBu.</p>
+<p>À dire à l'équipe son, par habitude de métier : pas d'égaliseur, de compresseur ni de réverbe sur cette ligne, et surtout pas dans la façade. Ça s'entend, et ce n'est pas joli.</p>
+
+<h3>MIDI</h3>
+<p>Même menu : <code>MIDI TC Mode</code> sur <code>In</code>, et le slot voulu dans <code>MIDI TC</code>.</p>
+
+<h3>ArtTimeCode</h3>
+<ol>
+<li><code>Menu</code>, <code>DMX Protocols</code>, <code>Art-Net</code>.</li>
+<li>Choisis la bonne interface réseau et active <code>Enable Input</code>.</li>
+<li>Il faut au moins une ligne de données, activée, en mode <code>Input</code>.</li>
+<li>Règle <code>Timecode Slot</code> et <code>Stream ID</code>.</li>
+</ol>
+<p>Les trois méthodes sont détaillées dans <a href="https://help.malighting.com/grandMA3/2.5/HTML/timecode_external_connections.html">manuel : External Connections</a>.</p>
+
+<h3>Voir l'heure en grand</h3>
+<p>Ajoute une fenêtre <code>Clock</code>. Mets <code>Clock Source</code> sur <code>Timecode</code>, puis choisis le slot. Garde-la visible pendant le concert : c'est le premier endroit où regarder si rien ne part.</p>
+
+<h3>Régler le slot</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Effet</th><th scope="col">Pour commencer</th></tr></thead>
+<tbody>
+<tr><td><code>Pre Roll</code></td><td>Temps de réception exigé avant d'y croire</td><td>Court, sinon le premier cue est en retard</td></tr>
+<tr><td><code>After Roll</code></td><td>Si le signal coupe, la console continue seule pendant ce temps</td><td>5 à 10 secondes</td></tr>
+<tr><td><code>User Bits</code></td><td>Marque pour distinguer plusieurs signaux</td><td>Ne pas toucher</td></tr>
+<tr><td><code>After Roll Color</code></td><td>Couleur de l'heure quand le signal est perdu</td><td>Une couleur qui saute aux yeux</td></tr>
+</tbody></table></div>
+<p>Les valeurs de la dernière colonne sont mes conseils. Un <code>After Roll</code> long a un défaut : quand la musique s'arrête, la lumière continue d'autant.</p>
+</section>
+
+<section id="creer">
+<h2>Créer le timecode</h2>
+<p>Exemple suivi dans toute la page : « Morning », 4 minutes, la séquence 12 du <a href="grandma3-cues.html#morceau">tuto cues</a>.</p>
+<ol>
+<li>Prépare un écran avec le pool <code>Timecode</code>, le pool <code>Timecode Slots</code> et un <code>Timecode Viewer</code>.</li>
+<li>Crée le timecode :
+<pre><code>Store Timecode "Morning"</code></pre></li>
+<li>Donne-lui sa durée, en secondes :
+<pre><code>Set Timecode "Morning" "Duration" "240"</code></pre></li>
+<li>Touche-le pour le sélectionner : cadre jaune.</li>
+<li>Dans le viewer, ouvre <code>Settings</code> et choisis <code>TCSlot 1</code> dans <code>TC Slot</code>.</li>
+<li>Règle <code>Offset TC Slot</code> sur <code>1h</code> si le morceau commence à 01:00:00:00.</li>
+</ol>
+
+<h3>L'offset, ou pourquoi rien ne démarre</h3>
+<p>Dans ton timecode, le morceau commence à 0. Dans le signal, il commence à 1 heure. L'offset fait le pont :</p>
+<pre>Heure de départ = heure de l'événement + offset
+0:52 + 1 h      = 01:00:52:00</pre>
+<p>Sans offset, la console reçoit 1 h 00 min 52 et cherche cet instant dans un timecode de 4 minutes. Elle ne trouve rien. Essaie dans le simulateur en haut de page.</p>
+
+<h3>Un set complet</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Timecode</th><th scope="col">Durée</th><th scope="col">Offset</th><th scope="col">Réagit entre</th></tr></thead>
+<tbody>
+<tr><td>1 « Morning »</td><td>4:00</td><td>1 h</td><td>01:00:00 et 01:04:00</td></tr>
+<tr><td>2 « Napalm »</td><td>3:30</td><td>2 h</td><td>02:00:00 et 02:03:30</td></tr>
+<tr><td>3 « Ballade »</td><td>5:15</td><td>3 h</td><td>03:00:00 et 03:05:15</td></tr>
+</tbody></table></div>
+<p>Les trois écoutent le même slot avec <code>Auto Start</code>. Le bon morceau démarre seul, dans n'importe quel ordre de setlist. La durée compte : elle empêche un morceau de réagir à l'heure d'un autre (<a href="https://help.malighting.com/grandMA3/2.5/HTML/timecode_settings.html">manuel : Timecode Settings</a>).</p>
+</section>
+
+<section id="enregistrer">
+<h2>Enregistrer en jouant</h2>
+<p>La méthode la plus rapide : tu joues le morceau au Go, la console note les heures.</p>
+<ol>
+<li>Pose la séquence 12 sur un executor. La piste est créée quand tu joues depuis un executor.</li>
+<li>Dans <code>Settings</code>, vérifie <code>Playback and Record</code> : <code>Manual Events</code>.</li>
+<li>Active <code>Setup</code> dans le viewer, puis touche le bouton d'enregistrement. Ou tape :
+<pre><code>Record Timecode "Morning"</code></pre></li>
+<li>Fais lancer la musique depuis le début.</li>
+<li>Joue tes cues au Go, normalement.</li>
+<li>À la fin, touche le bouton Stop. <strong>Vérifie que l'enregistrement est bien arrêté.</strong></li>
+<li>Relance la musique et regarde, sans rien toucher.</li>
+</ol>
+<p>Chaque Go est devenu un losange sur la ligne de temps (<a href="https://help.malighting.com/grandMA3/2.5/HTML/timecode_create.html">manuel : Create a Timecode Show</a>).</p>
+
+<h3>Manual Events ou All Events</h3>
+<div class="table"><table>
+<thead><tr><th scope="col"></th><th scope="col">Manual Events</th><th scope="col">All Events</th></tr></thead>
+<tbody>
+<tr><td><strong>Enregistre</strong></td><td>Tes appuis seulement</td><td>Tes appuis, les Follow et les commandes de cue</td></tr>
+<tr><td><strong>Les cues en Follow</strong></td><td>Partent seuls, comme d'habitude</td><td>Partent à l'heure enregistrée</td></tr>
+<tr><td><strong>Tu changes un temps de Follow après</strong></td><td>Pris en compte</td><td>L'ancienne heure reste</td></tr>
+<tr><td><strong>Tu changes une commande de cue après</strong></td><td>Prise en compte</td><td>Ignorée</td></tr>
+</tbody></table></div>
+<p><code>Manual Events</code> est le réglage d'origine et le meilleur choix pour un concert. Tu gardes la liberté de retoucher la séquence.</p>
+
+<h3>Enregistrer en plusieurs passes</h3>
+<p>Première passe : les cues. Deuxième passe : les blinders. Avant la deuxième, protège la première piste : édite sa cellule <code>Rec</code>. Elle est jouée, mais plus rien ne s'y écrit.</p>
+
+<h3>Enregistrer un fader</h3>
+<p>Un mouvement de fader crée une sous-piste avec ses points. Attention à <code>Auto Start</code> et <code>Auto Stop</code> de la séquence : partir de zéro ou y revenir ajoute aussi des événements de cue. Coupe-les si tu n'en veux pas.</p>
+</section>
+
+<section id="main">
+<h2>Placer à la main</h2>
+<p>Plus lent, plus précis. Pratique pour les flashs en rythme ou quand tu prépares à la maison.</p>
+
+<h3>Créer une piste</h3>
+<ol>
+<li>Active <code>Setup</code>, puis appui long sur <code>New Track Group</code>.</li>
+<li>Déplie le groupe avec le triangle. Il contient déjà une piste.</li>
+<li>Édite la cellule <code>Target</code> et choisis la séquence 12.</li>
+</ol>
+
+<h3>Ajouter un événement</h3>
+<ol>
+<li>À gauche, choisis les <strong>événements</strong> comme cible de sélection, pas les Time Ranges.</li>
+<li>Sélectionne la piste.</li>
+<li>Amène le curseur vert à 0:52, avec l'encodeur <code>Cursor</code> ou en tapant l'heure.</li>
+<li>Touche l'outil d'ajout au curseur.</li>
+<li>En vue <code>Text</code>, règle <code>Token</code> sur <code>Goto</code> et <code>Cue Destination</code> sur le cue 3.</li>
+</ol>
+<div class="stop"><p><strong>Remplis toujours Cue Destination.</strong> Sans elle, un <code>Go+</code> lance le cue suivant, quel qu'il soit. Le jour où tu pars au milieu, tous les cues sont décalés.</p></div>
+
+<h3>Ajouter une série de flashs</h3>
+<p>L'outil d'ajout multiple demande un nombre et un intervalle. L'intervalle vient du tempo :</p>
+<pre>Durée d'un temps = 60 ÷ BPM</pre>
+<div class="table"><table>
+<thead><tr><th scope="col">Tempo</th><th scope="col">Un temps</th><th scope="col">Un demi-temps</th><th scope="col">Une mesure à 4 temps</th></tr></thead>
+<tbody>
+<tr><td>90 BPM</td><td>0,667 s</td><td>0,333 s</td><td>2,667 s</td></tr>
+<tr><td>120 BPM</td><td>0,5 s</td><td>0,25 s</td><td>2 s</td></tr>
+<tr><td>128 BPM</td><td>0,469 s</td><td>0,234 s</td><td>1,875 s</td></tr>
+<tr><td>140 BPM</td><td>0,429 s</td><td>0,214 s</td><td>1,714 s</td></tr>
+</tbody></table></div>
+<p>Exemple : 16 flashs sur les temps d'un refrain à 120 BPM. Curseur sur le premier temps, nombre 16, intervalle 0,5.</p>
+<p>Sur une longue série, l'arrondi s'additionne. À 128 BPM avec 0,47 au lieu de 0,46875, tu as 80 ms de retard au bout de 64 temps. Repars d'un nouveau point toutes les 8 ou 16 mesures.</p>
+</section>
+
+<section id="affiner">
+<h2>Affiner</h2>
+
+<h3>Corriger le retard de ta main</h3>
+<p>En enregistrant, tu appuies souvent un peu après le temps. Trois façons de corriger :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Portée</th><th scope="col">Geste</th></tr></thead>
+<tbody>
+<tr><td>Un seul événement</td><td>Vue <code>Text</code>, colonne <code>Time</code>, tape la bonne heure</td></tr>
+<tr><td>Un passage</td><td>Sélectionne les événements, puis outil Move</td></tr>
+<tr><td>Tout le morceau</td><td>Réduis l'offset : 59 min 59,9 s au lieu de 1 h fait tout partir 0,1 s plus tôt</td></tr>
+</tbody></table></div>
+<p>Pense aussi à l'image. Un fade de 2 secondes qui démarre sur le temps <em>arrive</em> deux secondes après. Pour que l'image soit finie sur le refrain, place l'événement 2 secondes avant.</p>
+
+<h3>Les colonnes utiles de la vue Text</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Colonne</th><th scope="col">Elle règle</th></tr></thead>
+<tbody>
+<tr><td><code>Time</code></td><td>L'heure dans la Time Range</td></tr>
+<tr><td><code>AbsTime</code></td><td>L'heure dans le morceau, celle qui compte</td></tr>
+<tr><td><code>Token</code></td><td>L'action : Go+, Goto, Flash, Off</td></tr>
+<tr><td><code>Cue Destination</code></td><td>Le cue visé</td></tr>
+<tr><td><code>Fade Override</code></td><td>Un fade qui remplace celui du cue, seulement ici</td></tr>
+<tr><td><code>Status</code></td><td>On ou Off, pour un Flash par exemple</td></tr>
+<tr><td><code>Execute Command</code></td><td>Lancer ou non la commande du cue</td></tr>
+</tbody></table></div>
+<p>Un <code>Flash</code> demande <strong>deux</strong> événements : On, puis Off. Sans le second, le blinder reste allumé.</p>
+
+<h3>Les markers</h3>
+<p>Un marker est un repère nommé : « Couplet 1 », « Refrain 1 », « Pont ». Les boutons <code>M&lt;&lt;</code> et <code>&gt;&gt;M</code> sautent de l'un à l'autre (<a href="https://help.malighting.com/grandMA3/2.5/HTML/timecode_markers.html">manuel : Markers</a>).</p>
+<ol>
+<li>Choisis les Time Ranges comme cible de sélection.</li>
+<li>Sélectionne le groupe de pistes.</li>
+<li>Lance la musique et touche <code>+M</code> à chaque changement de partie. Aucune fenêtre ne s'ouvre.</li>
+<li>Nomme-les après, au calme.</li>
+</ol>
+<p>Fais cette passe <strong>avant</strong> d'enregistrer les cues. Tu auras la structure sous les yeux.</p>
+
+<h3>Les Time Ranges : copier un refrain</h3>
+<p>L'heure d'un événement est comptée depuis le début de sa Time Range. Déplace la zone, tout son contenu suit.</p>
+<ol>
+<li>Sur la piste « Blinders », crée une Time Range de 16 secondes au début du refrain 1, à 0:52.</li>
+<li>Place tes flashs dedans.</li>
+<li>Copie la zone et colle-la au début du final, à 3:00.</li>
+</ol>
+<p>Fais-le pour les effets qui se répètent, pas pour les cues principaux : le refrain 2 appellerait le cue du refrain 1. Supprimer une Time Range supprime aussi ses événements (<a href="https://help.malighting.com/grandMA3/2.5/HTML/timceode_time_ranges.html">manuel : Time Ranges</a>).</p>
+</section>
+
+<section id="reglages">
+<h2>Les réglages qui comptent</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Effet</th><th scope="col">Mon conseil en concert</th></tr></thead>
+<tbody>
+<tr><td><code>Auto Start</code></td><td>Démarre quand une heure comprise dans le morceau arrive</td><td>Yes</td></tr>
+<tr><td><code>Auto Stop</code></td><td>S'arrête quand le signal s'arrête</td><td>Yes, avec <code>Keep Playbacks</code></td></tr>
+<tr><td><code>Switch Off</code></td><td><code>Playbacks Off</code> éteint tout ce que le timecode a lancé. <code>Keep Playbacks</code> laisse en place</td><td><code>Keep Playbacks</code></td></tr>
+<tr><td><code>Assert Previous Events</code></td><td>Si tu pars au milieu, reprend ce qui aurait dû se passer avant</td><td>Yes</td></tr>
+<tr><td><code>Record Go</code></td><td><code>as Go</code>, ou <code>as Goto(Status)</code> qui réaffirme toute l'image</td><td><code>as Goto(Status)</code></td></tr>
+<tr><td><code>Loop Mode</code></td><td>Ce qui se passe à la fin, en horloge interne seulement</td><td>Off</td></tr>
+<tr><td><code>Frame Readout</code></td><td>Affichage des images. Ne change pas le signal</td><td>La cadence de la tournée</td></tr>
+<tr><td><code>Lock</code></td><td>Interdit de modifier ou supprimer</td><td>On une fois validé</td></tr>
+</tbody></table></div>
+<div class="stop"><p><strong>Le piège du noir.</strong> Avec <code>Auto Stop</code> et <code>Playbacks Off</code>, un câble débranché peut éteindre toute la scène : le signal s'arrête, le timecode s'arrête, et il coupe ses séquences. <code>Keep Playbacks</code> garde le dernier cue allumé.</p></div>
+<p>Les réglages d'origine des nouveaux timecodes se changent dans <code>Menu</code>, <code>Preference and Timings</code>, <code>Timecode</code>. Fais-le avant de créer les vingt morceaux du set.</p>
+</section>
+
+<section id="seul">
+<h2>Travailler sans le son</h2>
+
+<h3>Avec le fichier audio dans la console</h3>
+<ol>
+<li>Copie le fichier dans <code>gma3_library/media/sounds</code>, sur la clé ou le disque.</li>
+<li>Édite une case du pool <code>Sounds</code>, touche <code>Import</code> et choisis le fichier.</li>
+<li>Dans le timecode, ajoute une piste et choisis ce son comme <code>Target</code>.</li>
+<li>Mets <code>TC Slot</code> sur <code>&lt;Internal&gt;</code> et lance la lecture.</li>
+</ol>
+<p>La forme d'onde s'affiche sur la piste. Tu vois les coups de caisse claire et tu poses tes événements dessus.</p>
+<ul>
+<li><strong>Limite :</strong> 100 Mo pour tous les sons du show (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sound_pool.html">manuel : Sounds Pool</a>). Un WAV stéréo de 4 minutes en qualité CD pèse environ 42 Mo. En mono, 21 Mo.</li>
+<li><strong>Pas de son ?</strong> Monte le master <code>Sound Out</code>, et celui du son lui-même. En session, c'est la console master qui joue.</li>
+<li><strong>Sortie :</strong> S/PDIF sur certaines consoles, ou une carte son USB.</li>
+<li><strong>Demande le même fichier que celui du concert.</strong> Une autre version du morceau peut commencer une demi-seconde plus tard.</li>
+</ul>
+
+<h3>Avec le générateur</h3>
+<p>Le générateur fabrique une heure, comme si le lecteur tournait. L'avantage : tu testes avec les vrais réglages, offset compris.</p>
+<ol>
+<li>Édite le slot 1. Mets <code>Generator Start Time</code> à <code>1h</code> et <code>Generator End Time</code> à <code>1h4m</code>.</li>
+<li>Lance-le :
+<pre><code>Go+ TimecodeSlot 1</code></pre></li>
+<li>« Morning » démarre seul si <code>Auto Start</code> est actif.</li>
+<li>Arrête et remets à zéro :
+<pre><code>Off TimecodeSlot 1</code></pre></li>
+</ol>
+<p><strong>Éteins le générateur avant la balance.</strong></p>
+
+<h3>Envoyer l'heure aux autres</h3>
+<p>La console peut fournir le timecode à la vidéo ou au son : <code>SMPTE Mode</code> sur <code>Out</code>, et le générateur du slot en marche. Il n'y a pas de sortie ArtTimeCode.</p>
+</section>
+
+<section id="morceau">
+<h2>« Morning » en entier</h2>
+<p>Trois pistes, offset 1 h, durée 4 minutes, tempo 120.</p>
+
+<h3>Piste 1 : la séquence 12</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Temps</th><th scope="col">Signal reçu</th><th scope="col">Action</th><th scope="col">Remarque</th></tr></thead>
+<tbody>
+<tr><td>0:00</td><td>01:00:00:00</td><td>Goto Cue 1 « Intro »</td><td></td></tr>
+<tr><td>0:20</td><td>01:00:20:00</td><td>Goto Cue 2 « Couplet 1 »</td><td></td></tr>
+<tr><td>0:52</td><td>01:00:52:00</td><td>Goto Cue 3 « Refrain 1 »</td><td>Le 3.5 suit seul, en Follow</td></tr>
+<tr><td>1:24</td><td>01:01:24:00</td><td>Goto Cue 4 « Couplet 2 »</td><td></td></tr>
+<tr><td>2:20</td><td>01:02:20:00</td><td>Goto Cue 5 « Pont »</td><td></td></tr>
+<tr><td>3:00</td><td>01:03:00:00</td><td>Goto Cue 6 « Final »</td><td></td></tr>
+<tr><td>3:40</td><td>01:03:40:00</td><td>Off</td><td>L'OffCue éteint en 5 secondes</td></tr>
+</tbody></table></div>
+
+<h3>Piste 2 : les blinders</h3>
+<p>Séquence 30, un seul cue, fade 0. Au refrain, un flash par mesure : toutes les 2 secondes à partir de 0:52, huit fois. Pour chaque flash, un On, puis un Off 0,2 seconde plus tard.</p>
+<p>Crée d'abord les huit On avec l'ajout multiple, intervalle 2. Déplace le curseur à 0:52,2 et crée les huit Off de la même façon. Range le tout dans une Time Range, puis copie-la à 3:00.</p>
+
+<h3>Piste 3 : le son</h3>
+<p>Le fichier du morceau, pour travailler à l'hôtel. <strong>Avant le concert, coupe cette piste</strong> avec sa cellule <code>Play</code>.</p>
+</section>
+
+<section id="exemples">
+<h2>Dix situations</h2>
+
+<div class="trap"><h3>1. Le lecteur démarre au milieu en répétition</h3>
+<p>Le groupe reprend au pont, à 2:20. Avec <code>Assert Previous Events</code> et des <code>Goto</code>, la console retrouve l'image. Sans eux, il faut attendre le prochain événement.</p></div>
+
+<div class="trap"><h3>2. Reprendre la main en plein morceau</h3>
+<p>Le lecteur a planté, le groupe continue. Avec <code>Keep Playbacks</code> réglé d'avance :</p>
+<pre><code>Off Timecode "Morning"</code></pre>
+<p>La séquence reste où elle est. Continue au <code>Go+</code> sur son executor. Prépare cette commande sur un bouton, avec une étiquette rouge.</p></div>
+
+<div class="trap"><h3>3. La fin est libre</h3>
+<p>Le chanteur fait durer la dernière note. Supprime l'événement Off de 3:40 et garde la fin au Go. Réduis la durée du timecode à 3:40.</p></div>
+
+<div class="trap"><h3>4. Le morceau a été raccourci</h3>
+<p>Le pont passe de 40 à 24 secondes : tout ce qui suit doit avancer de 16 secondes. Sélectionne les événements à partir de 3:00 et déplace-les. Corrige aussi les markers et la durée.</p></div>
+
+<div class="trap"><h3>5. Quatre mesures d'intro en plus</h3>
+<p>À 120 BPM, quatre mesures font 8 secondes. Si l'intro est la seule partie allongée, déplace tous les événements sauf le premier de 8 secondes.</p></div>
+
+<div class="trap"><h3>6. Un fade différent, juste ce soir-là</h3>
+<p>Le final doit claquer plus fort. Mets <code>Fade Override</code> à 0 sur son événement. La séquence, elle, ne change pas.</p></div>
+
+<div class="trap"><h3>7. Une vidéo et de la lumière ensemble</h3>
+<p>Même source pour les deux, même cadence. Cale la lumière sur l'image projetée, pas sur l'heure : la chaîne vidéo a souvent du retard. Corrige ensuite avec l'offset.</p></div>
+
+<div class="trap"><h3>8. Le même morceau en deux versions</h3>
+<p>Version longue et version télé. Copie le timecode, change l'offset et la durée, et demande au son une autre heure de départ. Les deux pilotent la même séquence.</p>
+<pre><code>Copy Timecode 1 At 21</code></pre></div>
+
+<div class="trap"><h3>9. Un effet de 8 secondes toujours identique</h3>
+<p>Fais-en un petit timecode en horloge interne, par exemple une montée de strobes. Tu peux le lancer seul, ou le mettre en piste dans les autres morceaux.</p></div>
+
+<div class="trap"><h3>10. Une partie des morceaux sans clic</h3>
+<p>Laisse-les au Go. Garde le même executor et le même geste pour tous les morceaux : le timecode ou ta main pilotent la même séquence.</p></div>
+</section>
+
+<section id="concert">
+<h2>Le jour du concert</h2>
+<ol>
+<li><strong>Refais les réglages du slot</strong> si la console n'est pas la tienne.</li>
+<li>Demande au son d'envoyer <strong>le début de chaque morceau</strong>, dix secondes chacun. Vérifie que le bon timecode démarre.</li>
+<li>Fais couper le signal en plein morceau. Regarde la couleur du slot, puis ce que fait la scène.</li>
+<li>Fais partir un morceau au milieu.</li>
+<li>Joue un morceau entier au Go, sans timecode. C'est ton plan B, il doit marcher.</li>
+<li>Coupe les générateurs et les pistes de son.</li>
+<li>Verrouille les timecodes avec <code>Lock</code>.</li>
+</ol>
+
+<h3>La fiche à échanger avec le son et la vidéo</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">À fixer</th><th scope="col">Exemple</th></tr></thead>
+<tbody>
+<tr><td>Type de signal et prise</td><td>LTC sur XLR, à la régie lumière</td></tr>
+<tr><td>Cadence</td><td>25 i/s, non drop</td></tr>
+<tr><td>Niveau</td><td>0 dBu</td></tr>
+<tr><td>Heure de départ de chaque morceau</td><td>Morning 01:00:00:00</td></tr>
+<tr><td>Temps de signal avant la musique</td><td>5 secondes, donc départ à 00:59:55:00</td></tr>
+<tr><td>Lecteur de secours</td><td>Même signal, bascule testée</td></tr>
+</tbody></table></div>
+<p>La règle générale pour s'adapter aux salles reste celle du <a href="grandma3-tournee.html">tuto tournée</a> : le timecode lance les cues, et les cues utilisent des presets et des groupes.</p>
+</section>
+
+<section id="depanner">
+<h2>Dépanner</h2>
+
+<div class="trap"><h3>L'heure ne défile pas dans le slot</h3>
+<p>Le signal n'arrive pas ou n'est pas lu.</p>
+<p><strong>À faire :</strong> dans l'ordre, vérifie que le lecteur tourne, le câble, <code>SMPTE Mode</code> sur <code>In</code>, le bon numéro de slot, puis le niveau. Écoute la ligne au casque, à faible volume : un LTC grésille.</p></div>
+
+<div class="trap"><h3>L'heure défile, rien ne part</h3>
+<p>Le plus souvent : offset oublié, mauvais slot, ou timecode qui n'est pas en lecture.</p>
+<p><strong>À faire :</strong> compare l'heure reçue avec offset et durée. Regarde <code>TC Slot</code>, <code>Auto Start</code>, puis la cellule <code>Play</code> de la piste.</p></div>
+
+<div class="trap"><h3>Deux morceaux partent ensemble</h3>
+<p>Leurs plages se recouvrent.</p>
+<p><strong>À faire :</strong> règle la durée de chaque timecode et une heure différente par morceau.</p></div>
+
+<div class="trap"><h3>Les cues sont décalés d'un cran</h3>
+<p>Les événements sont des <code>Go+</code> sans destination, et la séquence n'est pas partie du bon endroit.</p>
+<p><strong>À faire :</strong> remplis <code>Cue Destination</code>, ou passe en <code>Goto</code>.</p></div>
+
+<div class="trap"><h3>Tout est en retard du même écart</h3>
+<p>Ta main à l'enregistrement, ou la chaîne audio ou vidéo.</p>
+<p><strong>À faire :</strong> réduis l'offset. Si le retard grandit pendant le morceau, ce n'est pas l'offset : compare la version du fichier son et la cadence.</p></div>
+
+<div class="trap"><h3>Le cue en Follow part deux fois ou plus du tout</h3>
+<p><code>Playback and Record</code> a été changé après l'enregistrement.</p>
+<p><strong>À faire :</strong> reviens sur <code>Manual Events</code> et supprime les événements de Follow enregistrés.</p></div>
+
+<div class="trap"><h3>La scène passe au noir à la fin ou pendant une coupure</h3>
+<p><code>Switch Off</code> est sur <code>Playbacks Off</code>.</p>
+<p><strong>À faire :</strong> <code>Keep Playbacks</code>, et un <code>After Roll</code> de quelques secondes.</p></div>
+
+<div class="trap"><h3>Chaque événement est enregistré plusieurs fois</h3>
+<p>En session, la console master notait l'événement une fois par station. C'est corrigé en 2.5.1.1 (<a href="https://help.malighting.com/grandMA3/2.5/HTML/rn_bug_fix_version-2-5-1-1.html">manuel : notes de version</a>).</p>
+<p><strong>À faire :</strong> mets à jour, ou enregistre hors session.</p></div>
+</section>
+
+<section id="tester">
+<h2>À tester en onPC</h2>
+<p>Ces points viennent d'un raisonnement, pas d'une phrase du manuel :</p>
+<ul>
+<li>Une coupure de signal avec chaque couple <code>Auto Stop</code> et <code>Switch Off</code>. Fais-le avec un vrai câble avant le premier concert.</li>
+<li>Le départ au milieu avec <code>Assert Previous Events</code> : compare l'image avec celle d'une lecture depuis le début.</li>
+<li>Le signal qui commence 5 secondes avant l'heure du morceau : vérifie que le timecode attend bien l'heure du début.</li>
+<li>L'offset à 59 min 59,9 s : contrôle que la console garde les dixièmes.</li>
+<li>Les formats de fichiers son acceptés : la page du manuel ne les liste pas.</li>
+</ul>
+</section>
+
+<section id="exercice">
+<h2>S'entraîner</h2>
+<p>Environ deux heures en onPC, sans aucun câble : le générateur remplace le lecteur.</p>
+<div class="check"><h3>Le parcours complet</h3><ul>
+<li>Préparer un écran avec Timecode, Timecode Slots, Timecode Viewer et Clock</li>
+<li>Créer « Morning », durée 240 secondes, slot 1, offset 1 h</li>
+<li>Lancer le générateur à 1 h et voir « Morning » démarrer seul</li>
+<li>Mettre l'offset à 0 et constater que rien ne part, puis le remettre</li>
+<li>Poser les markers du morceau avec +M</li>
+<li>Enregistrer la séquence 12 en jouant au Go</li>
+<li>Corriger trois événements dans la vue Text</li>
+<li>Remplir Cue Destination sur chaque événement</li>
+<li>Protéger la piste 1 avec Rec et enregistrer les blinders</li>
+<li>Créer huit flashs avec l'ajout multiple, On et Off</li>
+<li>Ranger les flashs dans une Time Range et la copier au final</li>
+<li>Démarrer le générateur à 1 h 2 min, avec puis sans Assert Previous Events</li>
+<li>Couper le générateur en plein morceau, avec Playbacks Off puis Keep Playbacks</li>
+<li>Reprendre la main au Go après un Off du timecode</li>
+<li>Créer un deuxième morceau à 2 h et passer de l'un à l'autre</li>
+</ul></div>
+<p><button type="button" id="reset">Tout décocher</button></p>
+</section>
+
+<footer>
+<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a></p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/timecode.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+</footer>
+</main>
+</div>
+
+<script>
+// Bloc isolé : les noms ne débordent pas sur le script commun plus bas.
+{
+  const $ = id => document.getElementById(id), DUREE = 240, HEURE = 3600;
+  const evts = [[0,"1","Cue 1 Intro"],[20,"2","Cue 2 Couplet 1"],[52,"3","Cue 3 Refrain 1"],[84,"4","Cue 4 Couplet 2"],[140,"5","Cue 5 Pont"],[180,"6","Cue 6 Final"],[220,"Off","Off"]];
+  // debut : où le signal commence. ici : où il en est. En secondes dans le morceau.
+  const lire = (debut, ici, offset, assert) => {
+    const position = ici + HEURE - offset;
+    if (position<0 || position>DUREE) return {hors:true, position, etats:evts.map(()=>"attend")};
+    return {position, etats:evts.map(([t]) => t>ici ? "attend" : t>=debut ? "joue" : assert ? "repris" : "rate")};
+  };
+  const code = r => r.etats.map(e=>({joue:"j",repris:"p",rate:"x",attend:"."})[e]).join("");
+  console.assert(code(lire(0,60,HEURE,true))==="jjj....", "depuis le début");
+  console.assert(code(lire(100,120,HEURE,false))==="xxxx..." && code(lire(100,150,HEURE,true))==="ppppj..", "au milieu");
+  console.assert(lire(0,60,0,true).hors && lire(0,0,HEURE,true).position===0, "offset");
+
+  const choix = nom => document.querySelector(`[name=${nom}]:checked`).value;
+  const mn = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+  const adresse = s => [Math.floor(s/3600), Math.floor(s/60)%60, s%60, 0].map(n=>String(n).padStart(2,"0")).join(":");
+  const couleur = {joue:"#ffc95c", repris:"#63cbff", rate:"#170b50", attend:"#44339c"};
+  const x = s => 24 + s/DUREE*552;
+  const dessine = e => {
+    if (+$("ici").value < +$("debut").value) (e && e.target.id==="ici" ? $("debut") : $("ici")).value = (e && e.target.id==="ici" ? $("ici") : $("debut")).value;
+    const debut = +$("debut").value, ici = +$("ici").value, r = lire(debut, ici, +choix("offset"), choix("assert")==="oui");
+    $("o-debut").textContent = mn(debut); $("o-ici").textContent = mn(ici);
+    $("recu").textContent = adresse(HEURE+ici);
+    $("ligne").innerHTML = `<rect x="24" y="66" width="552" height="8" fill="#44339c"/>
+      <rect x="${x(debut)}" y="66" width="${x(ici)-x(debut)}" height="8" fill="#86eeb0"/>` +
+      evts.map(([t,n],i)=>`<path d="M${x(t)} 52l18 18l-18 18l-18-18z" fill="${couleur[r.etats[i]]}" stroke="#fff" stroke-width="2"/>
+        <text x="${x(t)}" y="116" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">${n}</text>`).join("") +
+      `<path d="M${x(ici)} 20V94" stroke="#86eeb0" stroke-width="4"/>`;
+    const faits = evts.filter((_,i)=>["joue","repris"].includes(r.etats[i])), suivant = evts.find(([t])=>t>ici);
+    $("etat").textContent = r.hors
+      ? `Rien ne part. La console cherche ${mn(Math.floor(r.position/60)).replace(":"," h ")} min ${r.position%60} s dans un morceau de 4 minutes.`
+      : !faits.length ? `Aucun cue n'est parti.${suivant ? ` Il faut attendre ${suivant[2]}, à ${mn(suivant[0])}.` : ""}`
+      : `${faits.at(-1)[1]==="Off" ? "La séquence est éteinte" : `En scène : ${faits.at(-1)[2]}`}.${r.etats.includes("repris") ? " Les événements d'avant ont été repris." : ""}`;
+  };
+  $("sim").addEventListener("input", dessine);
+  dessine();
+}
+
+// Le stockage peut être bloqué (navigation privée) : les cases marchent quand même.
+const CLE = "ma3-timecode-checks";
+let faits = [];
+try { faits = JSON.parse(localStorage.getItem(CLE)) || []; } catch {}
+const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch {} };
+const cases = [...document.querySelectorAll(".check li")].map(li=>{
+  const texte = li.textContent, label = document.createElement("label"),
+        box = document.createElement("input"), span = document.createElement("span");
+  box.type = "checkbox"; box.checked = faits.includes(texte); span.textContent = texte;
+  box.addEventListener("change",()=>{ faits = faits.filter(t=>t!==texte); if(box.checked) faits.push(texte); sauve(); });
+  label.append(box,span); li.replaceChildren(label);
+  return box;
+});
+document.getElementById("reset").addEventListener("click",()=>{ cases.forEach(b=>b.checked=false); faits=[]; sauve(); });
+</script>
+</body>
+</html>

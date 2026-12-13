@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grandMA3 en tournée : un show, toutes les salles</title>
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --ink:#1b1638; --soft:#5a5478;
+  --page:#fff; --wash:#f0eff8; --line:#d3d0e6;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --danger:#b3123f;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --code:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#3a22b8}
+:focus-visible{outline:3px solid #e0417c;outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
+h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+p,ul,ol,dl{max-width:70ch}
+p{margin:0 0 1rem}
+li{margin-bottom:.45rem}
+code{font:.88em/1.5 var(--code);background:var(--wash);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-left:5px solid var(--congo);padding:.8rem 1rem;margin:0 0 1rem;max-width:78ch;white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.6 var(--code)}
+pre code{background:none;padding:0;font-size:1em}
+
+/* Ouverture : le plan de feu change, la recette non */
+.hero{background:var(--congo);color:#fff;padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.hero p{font-size:1.15rem;max-width:46ch}
+.hero .small{font-size:.95rem;color:#d4cef5}
+.rig{background:var(--congo-deep);padding:1.1rem;border-radius:6px}
+.venues{display:flex;gap:.5rem;border:0;padding:0;margin:0 0 .8rem;flex-wrap:wrap}
+.venues legend{padding:0;margin-bottom:.5rem;font-size:.95rem;color:#d4cef5}
+.venues label{position:relative;cursor:pointer}
+.venues input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.venues span{display:block;padding:.5rem 1rem;border:2px solid #7466cc;border-radius:4px;font-weight:600}
+.venues input:checked+span{background:#fff;color:var(--congo);border-color:#fff}
+.venues input:focus-visible+span{outline:3px solid var(--lat);outline-offset:3px}
+.rig svg{display:block;width:100%;height:auto}
+.rig table{color:#fff;font-size:.92rem;margin:.8rem 0 0}
+.rig th,.rig td{border-color:#44339c;padding:.35rem .5rem .35rem 0}
+.rig td:first-child{white-space:nowrap}
+.rig th{color:#d4cef5}
+.rig .small{margin:.7rem 0 0}
+
+.layout{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem);display:grid;grid-template-columns:210px minmax(0,1fr);gap:4rem}
+nav{position:sticky;top:0;align-self:start;padding:3.5rem 0 2rem;max-height:100vh;overflow:auto}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--congo);text-decoration:underline}
+section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+
+.table{overflow-x:auto;margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:3px solid var(--congo);font-weight:700}
+.table table{min-width:600px;font-size:.96rem}
+.stop{border-left:5px solid var(--danger);padding:.2rem 0 .2rem 1rem;max-width:70ch;margin:1.2rem 0 1.5rem}
+.stop strong{color:var(--danger)}
+
+.trap{border-top:1px solid var(--line);padding:1.1rem 0 .4rem;max-width:78ch}
+.trap h3{margin:0 0 .4rem;font-size:1.25rem}
+.trap p{margin:0 0 .6rem}
+
+.check{border-top:5px solid var(--congo);padding-top:1rem;margin:0 0 2.5rem}
+.check h3{margin-top:0}
+.check ul{list-style:none;padding:0}
+.check label{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;padding:.3rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--congo)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+button{font:600 1rem var(--body);background:var(--congo);color:#fff;border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font-size:.95rem}
+
+@media(max-width:900px){
+  .hero-in,.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  nav{position:static;max-height:none;padding:2rem 0 0}
+  nav ol{columns:2;gap:1.5rem}
+  nav li{break-inside:avoid}
+  section{padding-top:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt}
+  .hero{background:none;color:#000;padding:0 0 1rem}
+  .hero-in,.layout{display:block;padding:0}
+  .hero .small{color:#333}
+  .rig,nav,button{display:none}
+  section{padding:1.2rem 0 0}
+  h2,h3{break-after:avoid}
+  pre,.trap,tr,.stop{break-inside:avoid}
+  .table{overflow:visible}.table table{min-width:0}
+  .check{break-before:page;font-size:12pt}
+  .check input:checked+span{text-decoration:none;color:inherit}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>Un show, toutes les salles</h1>
+      <p>En tournée, le plan de feu change tous les soirs. Si tes cues disent « les contres, en bleu, sur le public » au lieu de « les machines 201 à 212 à telles valeurs », tu adaptes les groupes et les positions, et la conduite suit.</p>
+      <p class="small">Pour grandMA3 2.5. Les bases de la console sont supposées connues. Essaie la méthode en onPC avant de l'utiliser en show.</p>
+    </div>
+    <div class="rig">
+      <fieldset class="venues">
+        <legend>Choisis la salle de ce soir</legend>
+        <label><input type="radio" name="venue" value="club"><span>Club</span></label>
+        <label><input type="radio" name="venue" value="theatre" checked><span>Théâtre</span></label>
+        <label><input type="radio" name="venue" value="festival"><span>Festival</span></label>
+      </fieldset>
+      <svg id="plot" viewBox="0 0 600 300" role="img" aria-label="Plan de feu"></svg>
+      <table>
+        <thead><tr><th scope="col">Cue «&nbsp;Refrain&nbsp;»</th><th scope="col">Couleur</th><th scope="col">Position</th><th scope="col">Machines</th></tr></thead>
+        <tbody id="recipe"></tbody>
+      </table>
+      <p class="small">Seule la dernière colonne change d'une salle à l'autre.</p>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sommaire">
+  <ol>
+    <li><a href="#fichier">Préparer le showfile</a></li>
+    <li><a href="#encoder">Encoder pour voyager</a></li>
+    <li><a href="#vite">Encoder vite</a></li>
+    <li><a href="#salle">Adapter à la salle</a></li>
+    <li><a href="#cas">Trois cas concrets</a></li>
+    <li><a href="#pieges">Les pièges</a></li>
+    <li><a href="#securite">Sécuriser le show</a></li>
+    <li><a href="#checklists">Checklists</a></li>
+    <li><a href="grandma3-recipes.html">Tuto : les recipes</a></li>
+    <li><a href="grandma3-phasers.html">Tuto : les phasers</a></li>
+    <li><a href="grandma3-matricks.html">Tuto : les MAtricks</a></li>
+    <li><a href="grandma3-presets.html">Tuto : les presets</a></li>
+    <li><a href="grandma3-cues.html">Tuto : cues et séquences</a></li>
+    <li><a href="grandma3-timecode.html">Tuto : le timecode</a></li>
+  </ol>
+</nav>
+
+<main>
+<p style="margin-top:3.5rem">Les passages suivis d'un lien « manuel » viennent de la documentation MA. Le reste relève de la méthode : garde ce qui colle à ta façon de travailler.</p>
+
+<section id="fichier" style="padding-top:1rem">
+<h2>Préparer le showfile</h2>
+<p>Une heure passée ici t'en fait gagner une à chaque date. Pars d'un fichier de base propre, et copie-le pour chaque nouveau projet.</p>
+
+<h3>Numérote par fonction</h3>
+<p>Le numéro doit te dire où est la machine et à quoi elle sert. Garde une plage à part pour le kit local : tu sauras toujours ce qui est à toi et ce qui est à la salle.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Fonction</th><th scope="col">Groupe</th><th scope="col">Kit de tournée</th><th scope="col">Kit local</th></tr></thead>
+<tbody>
+<tr><td>Face</td><td>1</td><td>101 et suivants</td><td>1101 et suivants</td></tr>
+<tr><td>Contre</td><td>2</td><td>201 et suivants</td><td>1201 et suivants</td></tr>
+<tr><td>Latéraux</td><td>3</td><td>301 et suivants</td><td>1301 et suivants</td></tr>
+<tr><td>Sol</td><td>4</td><td>401 et suivants</td><td>1401 et suivants</td></tr>
+<tr><td>Blinders, strobes</td><td>5</td><td>501 et suivants</td><td>1501 et suivants</td></tr>
+</tbody></table></div>
+
+<h3>Nomme les groupes par rôle</h3>
+<p>« Contre » restera vrai partout, alors que « Robe pont 2 » sera faux dès la deuxième date. Sélectionne toujours dans le même ordre, par exemple de jardin à cour : le groupe mémorise l'ordre de sélection et la position dans la grille, et tes effets en dépendent (<a href="https://help.malighting.com/grandMA3/2.5/HTML/group.html">manuel : Groups</a>).</p>
+
+<h3>Limite les positions</h3>
+<p>Chaque preset de position est à refaire dans chaque salle. Avec 8 à 12 positions, c'est jouable en balance. Avec 40, non. Une base solide : chant, musiciens, centre, public bas, public haut, éventail, croisé, plafond, sol, et une position de repos.</p>
+
+<h3>Fige les emplacements</h3>
+<p>Le bleu a toujours le même numéro de preset, le refrain est toujours sur le même exécuteur. Reprends les mêmes vues et les mêmes pages d'un projet à l'autre. C'est ce qui te permet de jouer sans chercher.</p>
+</section>
+
+<section id="encoder">
+<h2>Encoder pour voyager</h2>
+
+<h3>Des presets partout</h3>
+<p>Un cue qui utilise un preset garde une référence vers lui. Tu corriges le preset, tous les cues suivent (<a href="https://help.malighting.com/grandMA3/2.5/HTML/presets.html">manuel : Presets</a>). Une valeur entrée à la main dans un cue, elle, est à corriger à la main, cue par cue. Position, couleur, gobo et zoom passent donc toujours par un preset.</p>
+
+<h3>Choisir le bon mode de preset</h3>
+<p>Le résumé est ici, le détail dans <a href="grandma3-presets.html">Les presets, pas à pas</a>.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Mode</th><th scope="col">Ce qu'il stocke</th><th scope="col">Quand l'utiliser</th></tr></thead>
+<tbody>
+<tr><td><strong>Selective</strong></td><td>Une valeur propre à chaque machine</td><td>Les positions. Deux machines n'ont pas le même Pan/Tilt pour viser le même point.</td></tr>
+<tr><td><strong>Global</strong></td><td>Une valeur par type de machine</td><td>Gobos, prismes, zoom, focus : ce qui dépend du modèle.</td></tr>
+<tr><td><strong>Universal</strong></td><td>Une valeur pour toute machine qui a l'attribut</td><td>Dimmer et couleurs, pour qu'un projecteur inconnu réponde tout de suite.</td></tr>
+</tbody></table></div>
+<p>Pour une couleur universelle, la console convertit la teinte d'un système à l'autre : une couleur faite sur une LED 7 couleurs donne une teinte proche sur une RGBA (<a href="https://help.malighting.com/grandMA3/2.5/HTML/presets_create.html">manuel : Create New Presets</a>). Proche seulement : contrôle à l'œil les teintes chair et les pastels. Si une machine locale dévie, corrige-la dans le preset, jamais dans les cues.</p>
+<p>Depuis la 2.4, un preset peut être appelé en Universal quelle que soit la façon dont il a été stocké. C'est un bon dépannage quand une machine inconnue ne répond pas à un preset existant (<a href="https://help.malighting.com/grandMA3/2.5/HTML/rn_features-2-4.html">manuel : Features 2.4</a>).</p>
+
+<h3>Les recipes : le cœur de la méthode</h3>
+<p>Un cue ordinaire ne sait pas quel groupe tu as utilisé. Il retient des machines et des valeurs. Une recipe, elle, garde la référence au groupe (<a href="https://help.malighting.com/grandMA3/2.5/HTML/group.html">manuel : Groups</a>). Une ligne de recipe se lit comme une phrase :</p>
+<pre>Groupe « Contre »  +  Preset « Bleu »  +  MAtricks « Ailes »</pre>
+<p>Change le contenu du groupe, recuis, et le cue s'applique aux nouvelles machines. Le manuel recommande d'ailleurs les recipes pour les tournées (<a href="https://help.malighting.com/grandMA3/2.5/HTML/recipes.html">manuel : Recipes</a>).</p>
+<ol>
+<li>Dans la Sequence Sheet, active <code>Show Recipes</code>.</li>
+<li>Ajoute une ligne au cue avec <code>New Recipe</code>.</li>
+<li>Choisis la sélection (un groupe), puis la valeur (un preset).</li>
+<li>Ajoute au besoin un MAtricks, un fade, un delay ou une phase.</li>
+</ol>
+<p>Après un changement de kit, recuis tes séquences :</p>
+<pre><code>Cook Sequence 1 Thru 20 /MergeLowPriority</code></pre>
+<p>Cette option remplace ce qui avait été cuit, sans toucher aux valeurs entrées à la main (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_recipe.html">manuel : Cue Recipes</a>). Si des valeurs d'anciennes machines traînent encore dans les cues, <code>/Merge</code> retire d'abord tout ce qui était cuit. Il peut en revanche remplacer des valeurs manuelles : sauvegarde avant.</p>
+<div class="stop"><p><strong>Évite <code>/Overwrite</code> avec Cook.</strong> Il efface tout le contenu de la cible avant de recuire, y compris tes retouches manuelles.</p></div>
+
+<p>Regarde la couleur de la petite marmite sur le cue :</p>
+<ul>
+<li><strong>Verte</strong> : toutes les recipes standard ont cuit.</li>
+<li><strong>Violette</strong> : toutes les phaser recipes ont cuit.</li>
+<li><strong>Orange</strong> : mélange de recipes et de valeurs manuelles. Ces valeurs ne suivront pas le changement de kit.</li>
+<li><strong>Rouge</strong> : au moins une ligne n'a pas cuit. Cherche d'abord un groupe vide ou un preset que les machines ne peuvent pas utiliser.</li>
+</ul>
+
+<p><strong>Pour aller plus loin :</strong> <a href="grandma3-recipes.html">Les recipes de A à Z</a> détaille les modes, la création, la mise à jour et le dépannage.</p>
+
+<h3>Quand se passer de recipe</h3>
+<p>Un solo sur une machine précise, un cue unique, une retouche demandée cinq minutes avant l'entrée du public : stocke normalement. Note ces cues quelque part, ce sont ceux à vérifier à la main dans chaque salle.</p>
+
+<h3>Des effets qui s'adaptent</h3>
+<p>Un effet réglé machine par machine s'effondre quand on passe de 12 à 8 projecteurs. Répartis plutôt la phase sur toute la sélection, par exemple de 0 à 360, et gère les symétries avec <code>Wings</code>, <code>Group</code> et <code>Block</code> dans MAtricks. Stocke ces réglages dans le pool MAtricks pour les réutiliser (<a href="https://help.malighting.com/grandMA3/2.5/HTML/matricks.html">manuel : MAtricks</a>).</p>
+<p>Pour les mouvements, construis l'effet en valeurs <strong>relatives</strong> autour d'un preset de position. Tu corriges la position, le mouvement se recentre. Vérifie l'amplitude dans les petites salles : un grand cercle de festival finit dans les murs d'un club. La méthode complète est dans <a href="grandma3-phasers.html">Les phasers, pas à pas</a>, et les symétries dans <a href="grandma3-matricks.html">MAtricks, pas à pas</a>.</p>
+<p>Depuis la 2.4, les phasers peuvent aussi être des recipes. Depuis la 2.5, tu les crées directement avec <code>Edit Recipe</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/rn_features-2-5.html">manuel : Features 2.5</a>).</p>
+</section>
+
+<section id="vite">
+<h2>Encoder vite</h2>
+
+<h3>Du général au détail</h3>
+<ol>
+<li><strong>Écoute le morceau et note sa structure.</strong> Intro, couplet, refrain, pont, final : souvent 6 à 10 cues suffisent.</li>
+<li><strong>Pose les intensités et les couleurs</strong> de tous les morceaux. À ce stade, le show est déjà jouable.</li>
+<li><strong>Ajoute les positions.</strong></li>
+<li><strong>Ajoute les effets</strong>, en commençant par les refrains.</li>
+<li><strong>Finis par les timings et les accents.</strong></li>
+</ol>
+<p>Fais tout le set à chaque étape avant de passer à la suivante. Si le temps manque, tu as un show simple et complet, au lieu de trois morceaux parfaits et douze vides.</p>
+
+<h3>Copie, puis varie</h3>
+<p>Le deuxième refrain est une copie du premier avec un changement. Construis un morceau type avec ses recipes, duplique-le et remplace les presets.</p>
+
+<h3>Prévois une page de secours</h3>
+<p>Rappel imprévu, invité surprise, setlist chamboulée : il te faut une page pour jouer à la main. Mets-y un master par groupe, les couleurs, les positions, 4 à 6 effets, un speed master avec <code>Learn</code>, les blinders et un blackout. En festival, elle peut faire tout le show.</p>
+
+<h3>Les commandes à connaître</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Besoin</th><th scope="col">Commande ou touches</th></tr></thead>
+<tbody>
+<tr><td>Voir la machine sélectionnée</td><td><code>Highlt</code></td></tr>
+<tr><td>Parcourir la sélection une par une</td><td><code>Next</code>, <code>Prev</code>, puis <code>Set</code> pour tout reprendre</td></tr>
+<tr><td>Corriger une position</td><td><code>Update Preset 2.1</code></td></tr>
+<tr><td>Modifier un cue sans toucher aux suivants</td><td><code>Store Cue 3 /CueOnly</code></td></tr>
+<tr><td>Nettoyer les valeurs répétées</td><td><code>Unblock Sequence 2</code></td></tr>
+<tr><td>Ouvrir le menu Clone</td><td><code>MA</code> + <code>X1</code>, puis <code>Please</code></td></tr>
+<tr><td>Cuire</td><td><code>MA</code> + <code>Update</code></td></tr>
+<tr><td>Préparer un cue sans l'envoyer (2.4 et plus)</td><td><code>Prvw Sequ 1 Cue 5</code></td></tr>
+<tr><td>Sauvegarder</td><td><code>Menu</code> deux fois, rapidement</td></tr>
+</tbody></table></div>
+<p>En Preview, la sortie ne bouge pas, mais un Store ou un Update modifie bien le vrai show. Si tu changes le cue en cours, cela peut se voir sur scène.</p>
+
+<h3>Trois macros qui rendent service</h3>
+<p>Adapte les numéros à ton fichier.</p>
+<pre><code>Cook Sequence 1 Thru 20 /MergeLowPriority
+SaveShow</code></pre>
+<p>À lancer après chaque changement de groupe.</p>
+<pre><code>Fixture 1101 Thru 1199 At 50</code></pre>
+<p>Pour allumer d'un coup le kit local et repérer les absents. Fais un <code>Clear</code> ensuite.</p>
+<pre><code>Group 2
+At Preset 4.1
+At Preset 2.1</code></pre>
+<p>Un groupe, une couleur, une position : parfait pour passer les presets en revue pendant la balance.</p>
+</section>
+
+<section id="salle">
+<h2>Adapter à la salle</h2>
+<p>L'ordre compte : chaque étape s'appuie sur la précédente. Les deux premières se font avant d'arriver.</p>
+
+<h3>1. Obtenir le plan</h3>
+<p>Demande le plan de feu, la liste des machines avec leur <strong>mode DMX</strong>, le patch, les hauteurs de ponts et un fichier MVR s'il existe. Demande aussi une photo récente du gril, car les plans de salle sont souvent périmés.</p>
+
+<h3>2. Ouvrir un fichier pour la date</h3>
+<p><code>Save as</code>, avec un nom clair : <code>TOURNEE_0312_Lyon</code>. Le nom est limité à 31 caractères (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sfh_save.html">manuel : Save a Show File</a>). Le fichier maître, lui, ne part jamais d'une salle : on n'y reporte que les améliorations artistiques.</p>
+
+<h3>3. Patcher : choisir la bonne route</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Situation</th><th scope="col">Méthode</th></tr></thead>
+<tbody>
+<tr><td>Mêmes machines, autres adresses</td><td><strong>Live Patch.</strong> Adresses, inversions et offsets Pan/Tilt s'appliquent immédiatement.</td></tr>
+<tr><td>Même nombre et mêmes places, autre modèle</td><td><strong>Changer le type</strong> dans la colonne Fixture Type du patch. Groupes et cues restent en place.</td></tr>
+<tr><td>Machines locales en plus, ou nombre différent</td><td><strong>Ajouter</strong> en 1101 et suivants, puis <strong>cloner</strong>.</td></tr>
+<tr><td>Kit complet en MVR ou dans un autre show</td><td><strong>Partial Show Read</strong>, dans Menu, Show Creator.</td></tr>
+<tr><td>Deux machines qui font toujours pareil</td><td><strong>Multipatch.</strong> Attention, elles ne comptent pas dans MAtricks.</td></tr>
+</tbody></table></div>
+
+<p><strong>Changer de type.</strong> Si tu remplaces plusieurs types par un seul, change d'abord une machine, sauve le patch, puis change les autres. Sinon, des presets globaux peuvent devenir sélectifs. MA le signale dans les notes de la 1.7 (<a href="https://help.malighting.com/grandMA3/2.5/HTML/key_rn_v1_7.html">manuel : Release Notes 1.7</a>). Je n'ai pas trouvé d'indication que cette limite ait disparu, et la précaution ne coûte rien.</p>
+
+<p><strong>Cloner.</strong> Le clone recopie ce que fait une machine vers une autre, dans les séquences, groupes, presets, worlds et layouts (<a href="https://help.malighting.com/grandMA3/2.5/HTML/operate_clone_overlay.html">manuel : Clone</a>) :</p>
+<pre><code>Clone Fixture 201 Thru 206 At Fixture 1201 Thru 1206</code></pre>
+<p>La source vient en premier, la destination après <code>At</code>. Le menu s'ouvre : vérifie les paires ligne par ligne, puis <code>Clone Show</code>. Trois choix :</p>
+<ul>
+<li><strong>Low Priority Merge</strong> remplit les trous sans écraser. C'est ton choix par défaut.</li>
+<li><strong>High Priority Merge</strong> donne raison à la source en cas de conflit.</li>
+<li><strong>Overwrite</strong> remplace le contenu de la destination. À réserver aux machines que tu peux perdre.</li>
+</ul>
+<p>Si tu as moins de machines qu'en tournée, choisis les sources toi-même. Pour passer de 12 à 6, prends-en une sur deux : <code>201 + 203 + 205</code>, etc. Avec des listes inégales, la console complète la plus courte en reprenant depuis le début, et une même machine reçoit alors deux sources.</p>
+
+<p><strong>Importer par Partial Show Read.</strong> La console associe les machines d'abord par Fixture ID, puis par Channel ID, GUID et nom. C'est pour cela qu'une numérotation stable fait gagner du temps. L'opération ne s'annule pas avec Oops, vide le programmeur, et demande une console en standalone ou Idle master. Le show à importer doit avoir été sauvé dans la même version. Enfin, les phaser recipes perdent leur lien vers les shapes : contrôle-les après l'import (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sc_psr.html">manuel : Partial Show Read</a>).</p>
+
+<div class="stop"><p><strong>Ne supprime pas une machine absente.</strong> Delete dans le patch efface toute sa programmation, sans Oops possible. Retire plutôt son adresse DMX : les valeurs restent (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_remove_fixtures.html">manuel : Remove Fixtures</a>).</p></div>
+
+<h3>4. Vérifier chaque machine</h3>
+<p>Avant toute position, passe-les une par une : elle s'allume, c'est le bon numéro, elle est à la bonne place, la couleur est juste, Pan et Tilt vont dans le bon sens. Corrige les inversions dans le Live Patch, pour que tout le show en profite.</p>
+
+<h3>5. Mettre à jour les groupes</h3>
+<p>Fais entrer les machines locales dans les groupes par rôle et sors les absentes, en respectant l'ordre jardin-cour. Si tu as cloné, les groupes ont pu être complétés : vérifie leur ordre. Puis lance la macro de cuisson et cherche les marmites rouges.</p>
+
+<h3>6. Refaire les positions</h3>
+<p>Commence par celles que le public verra le plus : chant, musiciens, public. Pour chaque preset : groupe, appel du preset, <code>Highlt</code>, correction machine par machine avec <code>Next</code>, puis <code>Update</code>. Termine par les éventails, plus rapides avec Align. Si tes positions servent dans des recipes, <a href="grandma3-recipes.html#updater">recuis ensuite</a>.</p>
+<p><strong>Et les XYZ ?</strong> Si tes machines sont placées précisément en 3D, elles peuvent viser un point de l'espace ou un MArker, et un seul déplacement corrige tout. La fonction Position Calibration calcule l'emplacement réel d'une machine à partir de 3 points visés, ou de préférence 4 (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_position_fixtures.html">manuel : Position Fixtures</a>). Cela vaut le coup si tu as du temps de montage et un kit fixe. Pour un changement de plateau de 30 minutes, reste aux presets.</p>
+
+<h3>7. Passer les cues</h3>
+<p>Fais défiler tout le set, dans l'ordre. Regarde les noirs, les faces, les cues notés comme manuels et les machines qui bougent allumées. Corrige dans les presets et les groupes d'abord, dans les cues en dernier recours.</p>
+</section>
+
+<section id="cas">
+<h2>Trois cas concrets</h2>
+
+<h3>Petit club : 8 machines, une heure</h3>
+<ul>
+<li>Répartis le peu que tu as : 4 contres, 2 latéraux, 2 faces. Le contre fait l'image, la face fait voir le chant.</li>
+<li>Un groupe sans machine peut laisser un cue vide. Clone la fonction manquante sur une machine présente, ou mets-la dans les deux groupes. Dans ce cas, si deux lignes du même cue règlent le même attribut, une seule gagne.</li>
+<li>Réduis l'amplitude des mouvements et l'intensité des blinders. Le public est à trois mètres.</li>
+<li>Refais cinq positions, pas douze.</li>
+</ul>
+
+<h3>Théâtre : du temps, mais un gril figé</h3>
+<ul>
+<li>Le gros du kit est souvent en trad ou en LED fixe. Patche les circuits par fonction, en 1101 et suivants pour la face.</li>
+<li>Profite du temps disponible pour soigner les faces et les noirs, très visibles en salle assise.</li>
+<li>Demande qui pilote l'éclairage de salle et comment il se coupe. C'est la question oubliée qui retarde l'entrée du public.</li>
+<li>Active Move In Black. Les machines se replacent éteintes au lieu de balayer le décor (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_mib.html">manuel : Move In Black</a>).</li>
+</ul>
+
+<h3>Festival : 30 minutes de changement de plateau</h3>
+<ul>
+<li>Tout se joue avant. Patche et clone en onPC dès que tu reçois le plan, et contrôle le résultat en 3D.</li>
+<li>Arrive avec deux fichiers : le tien, adapté à leur kit, et une version simplifiée de ta page de secours dans leur show, si le régisseur l'accepte.</li>
+<li>Sur place, dans l'ordre : sortie DMX, faces, contres, chant, public. Puis les trois premiers morceaux.</li>
+<li>Le reste se corrige pendant le show, dans les presets.</li>
+</ul>
+<div class="stop"><p><strong>Sur la console du festival, demande avant de charger.</strong> Ton show remplace le leur. Au chargement, laisse <code>Output Stations</code> et <code>DMX Protocols</code> décochés pour garder leurs réglages de sortie (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sfh_load.html">manuel : Load a Show File</a>).</p></div>
+</section>
+
+<section id="pieges">
+<h2>Les pièges</h2>
+
+<div class="trap"><h3>Un cue corrigé a cassé les suivants</h3>
+<p>La MA3 travaille en tracking : une valeur reste active jusqu'à ce qu'une autre la remplace. Ta correction a donc continué dans les cues d'après.</p>
+<p><strong>À faire :</strong> stocke en Cue Only pour limiter la correction à un cue. Active <code>Track Sheet</code> dans la Sequence Sheet pour voir ce qui est stocké et ce qui vient d'avant, en magenta. Les autres protections sont dans le <a href="grandma3-cues.html#proteger">tuto cues</a>.</p></div>
+
+<div class="trap"><h3>Les projecteurs traversent la scène allumés</h3>
+<p>La position change pendant que le dimmer monte.</p>
+<p><strong>À faire :</strong> règle Move In Black dans les réglages de séquence. Il lui faut un vrai temps à zéro entre deux allumages.</p></div>
+
+<div class="trap"><h3>Les machines locales ne réagissent pas au show</h3>
+<p>Elles sont patchées, mais absentes des groupes, des presets ou des cues.</p>
+<p><strong>À faire :</strong> clone ou ajoute au groupe, puis recuis. Si seule la couleur manque, appelle le preset en Universal.</p></div>
+
+<div class="trap"><h3>Une machine fait n'importe quoi</h3>
+<p>Le plus souvent, le mode DMX de la machine ne correspond pas à celui du patch, ou deux adresses se chevauchent.</p>
+<p><strong>À faire :</strong> lis le mode sur l'écran du projecteur, sans te fier à la fiche technique de la salle.</p></div>
+
+<div class="trap"><h3>Le preset est corrigé, mais le cue ne bouge pas</h3>
+<p>Le cue contient une valeur manuelle, prioritaire sur la recipe. Ou bien tu as ajouté un attribut au preset après l'avoir utilisé.</p>
+<p><strong>À faire :</strong> cherche une marmite orange. Si le preset a un nouvel attribut, utilise <code>Recast Preset</code> dans son éditeur.</p></div>
+
+<div class="trap"><h3>L'effet est devenu irrégulier</h3>
+<p>Le groupe a changé de taille ou d'ordre.</p>
+<p><strong>À faire :</strong> reprends l'ordre de sélection, puis les réglages <code>Wings</code> et <code>Group</code>. Un groupe de 4 ne tombe pas juste sur 10 machines.</p></div>
+
+<div class="trap"><h3>Tout est sombre sans raison</h3>
+<p>Un group master ou le Grand Master est resté bas.</p>
+<p><strong>À faire :</strong> en 2.5, maintiens <code>Group</code> pour ouvrir la fenêtre Masters. Elle indique combien de masters ne sont pas à leur valeur par défaut.</p></div>
+
+<div class="trap"><h3>Le show ne s'ouvre pas sur l'autre console</h3>
+<p>Un show enregistré dans une version plus récente n'est pas fait pour revenir en arrière.</p>
+<p><strong>À faire :</strong> demande la version de la console locale une semaine avant, et ne mets jamais à jour un jour de show.</p></div>
+</section>
+
+<section id="securite">
+<h2>Sécuriser le show</h2>
+
+<h3>Sauvegarder</h3>
+<ul>
+<li>Sauvegarde après chaque étape réussie, et active <code>AutoSave Interval</code> dans le menu Backup.</li>
+<li>Garde trois copies : la console, une clé USB dans ta poche, et un ordinateur ou le cloud. Une deuxième clé ne coûte rien.</li>
+<li>La console garde jusqu'à 10 sauvegardes automatiques par show, dans Backup Shows (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sfh_backup.html">manuel : Backup Shows</a>). Pour un vrai retour en arrière, numérote aussi tes versions.</li>
+<li>Teste ta clé : un fichier jamais rouvert n'est pas une sauvegarde.</li>
+</ul>
+
+<h3>Console de secours</h3>
+<p>Un deuxième poste dans la même session suit le show en direct. Tous doivent avoir le même nom de session, la même Location, la même clé et la même version, sur les trois premiers nombres (<a href="https://help.malighting.com/grandMA3/2.5/HTML/network_session.html">manuel : Session</a>). Garde un réseau réservé à la lumière.</p>
+<p>Répète la panne avant la tournée. Débranche la console principale en préparation et regarde ce qui se passe vraiment. Vérifie aussi que ton matériel de secours peut sortir assez de paramètres pour ton kit.</p>
+<div class="stop"><p><strong>Attention quand une console revient en session.</strong> Si la fenêtre Session Data Merge s'ouvre, <code>Keep My Show File</code> impose le show de ce poste et efface le travail non sauvé des autres. Si tu as un doute, choisis <code>Cancel</code> et compare (<a href="https://help.malighting.com/grandMA3/2.5/HTML/network_session_join.html">manuel : Join a Session</a>).</p></div>
+
+<h3>Si ça lâche pendant le show</h3>
+<ol>
+<li>Garde une face allumée. Demande à la salle si un circuit peut s'allumer sans ta console.</li>
+<li>Si un morceau est cassé, passe sur la page de secours et joue à la main.</li>
+<li>Si une machine s'emballe, baisse-la avec un master ou fais-la couper au disjoncteur. Ne repatche pas en plein morceau.</li>
+<li>Entre deux morceaux, corrige une seule chose à la fois.</li>
+</ol>
+</section>
+
+<section id="checklists">
+<h2>Checklists</h2>
+<p>Les cases restent cochées sur cet appareil. À l'impression, chaque liste a sa page.</p>
+<p><button type="button" id="reset">Tout décocher pour la prochaine date</button></p>
+
+<div class="check"><h3>Avant le départ</h3><ul>
+<li>Plan, liste des machines, modes DMX et MVR reçus</li>
+<li>Version de la console locale connue</li>
+<li>Fichier de la date créé à partir du maître</li>
+<li>Patch et clone préparés en onPC</li>
+<li>Bibliothèques des machines inconnues présentes dans le show</li>
+<li>Show copié sur deux clés et rouvert pour contrôle</li>
+<li>Page de secours testée</li>
+</ul></div>
+
+<div class="check"><h3>À l'arrivée</h3><ul>
+<li>Kit réel comparé au plan</li>
+<li>Show de la salle sauvegardé avant de charger le mien</li>
+<li>Sortie DMX vérifiée sur chaque univers</li>
+<li>Machines testées une par une : place, mode, sens, couleur</li>
+<li>Groupes à jour, dans l'ordre jardin-cour</li>
+<li>Séquences recuites, aucune marmite rouge</li>
+<li>Positions refaites : chant, musiciens et public d'abord</li>
+<li>Sauvegarde console et clé</li>
+</ul></div>
+
+<div class="check"><h3>Avant l'ouverture des portes</h3><ul>
+<li>Tout le set passé, cue par cue</li>
+<li>Cues manuels vérifiés</li>
+<li>Blinders et strobes réglés pour cette salle</li>
+<li>Éclairage de salle : qui, comment, à quel signal</li>
+<li>Masters à leur valeur normale</li>
+<li>Programmeur vide, Highlight et Preview coupés</li>
+<li>Secours en session, ou prêt à démarrer</li>
+<li>Sauvegarde finale, puis on ne touche plus au patch</li>
+</ul></div>
+
+<div class="check"><h3>Après le show</h3><ul>
+<li>Show sauvegardé sur console, clé et ordinateur</li>
+<li>Défauts notés pendant qu'ils sont frais</li>
+<li>Améliorations artistiques reportées dans le maître</li>
+<li>Show de la salle remis en place</li>
+<li>Clé USB récupérée</li>
+<li>Plan réel de la salle archivé pour la prochaine fois</li>
+</ul></div>
+</section>
+
+<footer>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/help.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console. Les étapes peuvent différer dans une autre version.</p>
+</footer>
+</main>
+</div>
+
+<script>
+const roles = {
+  face:  {nom:"Face",     coul:"Blanc chaud", pos:"Chant",      css:"--face",   forme:"M0-9A9 9 0 1 1 0 9A9 9 0 1 1 0-9Z"},
+  contre:{nom:"Contre",   coul:"Bleu",        pos:"Public",     css:"--contre", forme:"M0-10L10 8H-10Z"},
+  lat:   {nom:"Latéraux", coul:"Rose",        pos:"Croisé",     css:"--lat",    forme:"M-8-8H8V8H-8Z"},
+  sol:   {nom:"Sol",      coul:"Vert",        pos:"Éventail",   css:"--sol",    forme:"M0-11L11 0L0 11L-11 0Z"}
+};
+// Scène vue de dessus : lointain en haut, public en bas. [nombre, début, fin, y]
+const salles = {
+  club:    {w:280, d:120, face:[2,240,360,262], contre:[4,200,400,72],  lat:2, sol:[2,250,350,108]},
+  theatre: {w:400, d:160, face:[6,160,440,278], contre:[8,140,460,48],  lat:4, sol:[4,180,420,88]},
+  festival:{w:540, d:190, face:[8,90,510,284],  contre:[14,60,540,24],  lat:8, sol:[8,90,510,62]}
+};
+const ligne = ([n,a,b,y]) => Array.from({length:n},(_,i)=>[a+(b-a)*i/(n-1),y]);
+function dessine(v){
+  const s = salles[v], x0 = 300-s.w/2, y0 = 225-s.d;
+  const pts = {face:ligne(s.face), contre:ligne(s.contre), sol:ligne(s.sol),
+    lat:Array.from({length:s.lat},(_,i)=>{
+      const parCote=s.lat/2, rang=i>>1;
+      return [i%2 ? 300+s.w/2-12 : x0+12, y0+s.d*(rang+1)/(parCote+1)+12];
+    })};
+  let svg = `<rect x="${x0}" y="${y0}" width="${s.w}" height="${s.d}" fill="#2d1c86" stroke="#7466cc" stroke-width="2"/>
+    <text x="300" y="${y0+s.d*.68}" fill="#d4cef5" font-size="15" text-anchor="middle">Scène</text>`;
+  for(const r in pts) for(const [x,y] of pts[r])
+    svg += `<path d="${roles[r].forme}" transform="translate(${x} ${y})" fill="var(${roles[r].css})"/>`;
+  const plot = document.getElementById("plot");
+  plot.innerHTML = svg;
+  plot.setAttribute("aria-label","Plan de feu : "+Object.keys(roles).map(r=>pts[r].length+" "+roles[r].nom).join(", "));
+  document.getElementById("recipe").innerHTML = Object.entries(roles).map(([r,o])=>
+    `<tr><td><svg viewBox="-12 -12 24 24" style="display:inline-block;width:1em;height:1em;vertical-align:-.1em;margin-right:.5em" aria-hidden="true"><path d="${o.forme}" fill="var(${o.css})"/></svg>${o.nom}</td><td>${o.coul}</td><td>${o.pos}</td><td><strong>${pts[r].length}</strong></td></tr>`).join("");
+}
+document.querySelectorAll("[name=venue]").forEach(i=>i.addEventListener("change",()=>dessine(i.value)));
+dessine(document.querySelector("[name=venue]:checked").value);
+
+// Le stockage peut être bloqué (navigation privée) : les cases marchent quand même.
+const CLE = "ma3-tournee-checks";
+let faits = [];
+try { faits = JSON.parse(localStorage.getItem(CLE)) || []; } catch {}
+const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch {} };
+const cases = [...document.querySelectorAll(".check li")].map(li=>{
+  const texte = li.textContent, label = document.createElement("label"),
+        box = document.createElement("input"), span = document.createElement("span");
+  box.type = "checkbox"; box.checked = faits.includes(texte); span.textContent = texte;
+  box.addEventListener("change",()=>{ faits = faits.filter(t=>t!==texte); if(box.checked) faits.push(texte); sauve(); });
+  label.append(box,span); li.replaceChildren(label);
+  return box;
+});
+document.getElementById("reset").addEventListener("click",()=>{ cases.forEach(b=>b.checked=false); faits=[]; sauve(); });
+</script>
+</body>
+</html>
