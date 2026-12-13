@@ -1,0 +1,28 @@
+# Tutoriels grandMA3
+
+Sept tutoriels en français pour grandMA3 2.5, pensés pour la tournée. Chaque page contient un simulateur pour essayer le principe avant de passer sur la console.
+
+Les bases de la console sont supposées connues.
+
+| Tutoriel | Contenu |
+|---|---|
+| [Un show, toutes les salles](grandma3-tournee.html) | Préparer un showfile qui s'adapte à chaque plan de feu, le sécuriser, checklists |
+| [Presets](grandma3-presets.html) | Absolu et relatif, modes Selective / Global / Universal, pools, mise à jour |
+| [Cues et séquences](grandma3-cues.html) | Tracking, Cue Only, temps, cue parts, Move In Black, réglages de séquence |
+| [MAtricks](grandma3-matricks.html) | Découper une sélection, étaler des valeurs, mélanger, miroir, grille |
+| [Phasers](grandma3-phasers.html) | Créer cinq effets, régler la forme et la phase, tempo, generators |
+| [Recipes](grandma3-recipes.html) | Cuisson et modes de Cook, phaser recipes, recipe presets |
+| [Timecode](grandma3-timecode.html) | Sources d'horloge, offset, enregistrement des cues, jour du concert |
+
+## Utilisation
+
+GitHub affiche le code des pages, pas les pages elles-mêmes. Pour les lire :
+
+1. Télécharge le dépôt (bouton **Code**, puis **Download ZIP**) et décompresse-le.
+2. Ouvre `grandma3-tournee.html` dans un navigateur.
+
+Garde les sept fichiers dans le même dossier : ils sont liés entre eux. Il n'y a rien à installer, et les pages fonctionnent sans connexion. Seuls les liens vers le manuel MA demandent Internet.
+
+Les cases cochées dans les listes sont mémorisées par ton navigateur, sur ton ordinateur seulement.
+
+Les simulateurs montrent le principe. Essaie toujours en onPC avant d'utiliser une méthode en show.
