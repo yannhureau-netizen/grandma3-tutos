@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grandMA3 : les worlds et les filtres pas à pas</title>
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --ink:#1b1638; --soft:#5a5478;
+  --page:#fff; --wash:#f0eff8; --line:#d3d0e6;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --danger:#b3123f;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --code:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#3a22b8}
+:focus-visible{outline:3px solid #e0417c;outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
+h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+p,ul,ol,dl{max-width:70ch}
+p{margin:0 0 1rem}
+li{margin-bottom:.45rem}
+code{font:.88em/1.5 var(--code);background:var(--wash);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-left:5px solid var(--congo);padding:.8rem 1rem;margin:0 0 1rem;max-width:78ch;white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.6 var(--code)}
+pre code{background:none;padding:0;font-size:1em}
+
+.hero a{color:#fff}
+
+.hero{background:var(--congo);color:#fff;padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.hero p{font-size:1.15rem;max-width:46ch}
+.hero .small{font-size:.95rem;color:#d4cef5}
+.rig{background:var(--congo-deep);padding:1.1rem;border-radius:6px}
+.venues{display:flex;gap:.5rem;border:0;padding:0;margin:0 0 .8rem;flex-wrap:wrap}
+.venues legend{padding:0;margin-bottom:.5rem;font-size:.95rem;color:#d4cef5}
+.venues label{position:relative;cursor:pointer}
+.venues input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.venues span{display:block;padding:.5rem 1rem;border:2px solid #7466cc;border-radius:4px;font-weight:600}
+.venues input:checked+span{background:#fff;color:var(--congo);border-color:#fff}
+.venues input:focus-visible+span{outline:3px solid var(--lat);outline-offset:3px}
+.rig svg{display:block;width:100%;height:auto}
+.rig table{color:#fff;font-size:.92rem;margin:.8rem 0 0}
+.rig th,.rig td{border-color:#44339c;padding:.35rem .5rem .35rem 0}
+.rig td:first-child{white-space:nowrap}
+.rig th{color:#d4cef5}
+.rig .small{margin:.7rem 0 0}
+
+.layout{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem);display:grid;grid-template-columns:210px minmax(0,1fr);gap:4rem}
+nav{position:sticky;top:0;align-self:start;padding:3.5rem 0 2rem;max-height:100vh;overflow:auto}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--congo);text-decoration:underline}
+section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+
+.table{overflow-x:auto;margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:3px solid var(--congo);font-weight:700}
+.table table{min-width:600px;font-size:.96rem}
+.stop{border-left:5px solid var(--danger);padding:.2rem 0 .2rem 1rem;max-width:70ch;margin:1.2rem 0 1.5rem}
+.stop strong{color:var(--danger)}
+
+.trap{border-top:1px solid var(--line);padding:1.1rem 0 .4rem;max-width:78ch}
+.trap h3{margin:0 0 .4rem;font-size:1.25rem}
+.trap p{margin:0 0 .6rem}
+
+.check{border-top:5px solid var(--congo);padding-top:1rem;margin:0 0 2.5rem}
+.check h3{margin-top:0}
+.check ul{list-style:none;padding:0}
+.check label{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;padding:.3rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--congo)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+button{font:600 1rem var(--body);background:var(--congo);color:#fff;border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font-size:.95rem}
+
+@media(max-width:900px){
+  .hero-in,.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  nav{position:static;max-height:none;padding:2rem 0 0}
+  nav ol{columns:2;gap:1.5rem}
+  nav li{break-inside:avoid}
+  section{padding-top:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt}
+  .hero{background:none;color:#000;padding:0 0 1rem}
+  .hero-in,.layout{display:block;padding:0}
+  .hero .small{color:#333}
+  .rig,nav,button{display:none}
+  section{padding:1.2rem 0 0}
+  h2,h3{break-after:avoid}
+  pre,.trap,tr,.stop{break-inside:avoid}
+  .table{overflow:visible}.table table{min-width:0}
+  .check{break-before:page;font-size:12pt}
+  .check input:checked+span{text-decoration:none;color:inherit}
+}
+
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.2rem;margin-top:1rem;font-size:.95rem}
+.reglages fieldset{grid-column:1/-1;margin:0}
+.reglages output{font-weight:700}
+.reglages input[type=range]{display:block;width:100%;height:1.6rem;accent-color:var(--face)}
+.reglages .coche{display:flex;gap:.6rem;align-items:center}
+.reglages .coche input{width:1.2rem;height:1.2rem;accent-color:var(--face)}
+@media(max-width:480px){.reglages{grid-template-columns:1fr}}
+.deux{grid-template-columns:1fr;gap:.2rem;margin-top:0}
+#message{color:#fff;font-size:1.02rem;min-height:4.6em;margin-bottom:0}
+.matrice{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;margin:.4rem 0 .6rem;font-size:.85rem}
+.matrice th,.matrice td{border:0;padding:.42rem .2rem;text-align:center;color:#fff;font-weight:600;border-radius:3px}
+.matrice thead th{color:#d4cef5}
+.matrice tbody th{text-align:left;white-space:nowrap}
+.matrice tbody th span{font-weight:400;color:#d4cef5}
+.matrice .passe{background:var(--sol);color:#170b50}
+.matrice .bloque{background:#3a2a96;color:#fff}
+.matrice .hors{background:#0f0638;color:#a79fd8;font-weight:400}
+#at{color:var(--face);font-weight:700}
+@media(max-width:480px){.matrice{font-size:.75rem}.matrice tbody th span{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="small"><a href="index.html">Accueil</a> &nbsp; <a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a></p>
+      <h1>Worlds et filtres, pas à pas</h1>
+      <p>Le world décide à quoi tu as accès. Le filtre décide ce qui passe. Bien réglés, ils t'évitent des erreurs. Oubliés, ils te font croire à une panne.</p>
+      <p class="small">Pour grandMA3 2.5. Le programmeur contient tout : 18 familles de valeurs sur six machines. Choisis un world et un filtre, et regarde ce que Store garderait.</p>
+    </div>
+    <div class="rig" id="sim">
+      <fieldset class="venues"><legend>World actif</legend>
+          <label><input type="radio" name="world" value="full" checked><span>1 Full</span></label>
+          <label><input type="radio" name="world" value="contres"><span>2 Contres</span></label>
+          <label><input type="radio" name="world" value="sans"><span>3 Sans face</span></label>
+          <label><input type="radio" name="world" value="couleur"><span>4 Couleur</span></label>
+      </fieldset>
+      <fieldset class="venues"><legend>Filtre actif <b id="at" hidden>: la touche At clignote</b></legend>
+          <label><input type="radio" name="filtre" value="all" checked><span>All</span></label>
+          <label><input type="radio" name="filtre" value="dimmer"><span>Only Dimmer</span></label>
+          <label><input type="radio" name="filtre" value="position"><span>Only Position</span></label>
+          <label><input type="radio" name="filtre" value="couleur"><span>Only Color</span></label>
+      </fieldset>
+      <table class="matrice" aria-label="Ce qui est stocké, par machine et par famille">
+        <thead><tr><th scope="col">Machine</th><th scope="col">Dimmer</th><th scope="col">Position</th><th scope="col">Couleur</th><th scope="col">Gobo</th></tr></thead>
+        <tbody id="grille"></tbody>
+      </table>
+      <p class="small" id="message" aria-live="polite"></p>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sommaire">
+  <ol>
+    <li><a href="#comprendre">Comprendre</a></li>
+    <li><a href="#besoin">En as-tu besoin ?</a></li>
+    <li><a href="#creer-world">Créer un world</a></li>
+    <li><a href="#utiliser-world">Utiliser un world</a></li>
+    <li><a href="#creer-filtre">Créer un filtre</a></li>
+    <li><a href="#utiliser-filtre">Utiliser un filtre</a></li>
+    <li><a href="#regles">Les règles d'un filtre</a></li>
+    <li><a href="#sequences">Filtrer une séquence</a></li>
+    <li><a href="#presets">Presets et recipes</a></li>
+    <li><a href="#masques">Masquer une feuille</a></li>
+    <li><a href="#deux">Travailler à deux</a></li>
+    <li><a href="#morning">Exemple : Morning</a></li>
+    <li><a href="#exemples">Douze situations</a></li>
+    <li><a href="#tournee">En tournée</a></li>
+    <li><a href="#depanner">Dépanner</a></li>
+    <li><a href="#tester">À tester en onPC</a></li>
+    <li><a href="#exercice">S'entraîner</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="comprendre">
+<h2>Comprendre</h2>
+<p>Imagine ton show comme un grand tableau. Une ligne par machine, une colonne par attribut : dimmer, pan, tilt, couleur, gobo.</p>
+<ul>
+<li>Un <strong>world</strong> est une <strong>clôture</strong>. Il dit à quelles lignes et à quelles colonnes tu as accès. Le reste ne répond plus, et disparaît de certaines fenêtres.</li>
+<li>Un <strong>filtre</strong> est une <strong>passoire</strong>. Tu as accès à tout, mais seule une partie passe quand tu stockes, rappelles ou affiches.</li>
+</ul>
+<div class="table"><table>
+<thead><tr><th scope="col"></th><th scope="col">World</th><th scope="col">Filtre</th></tr></thead>
+<tbody>
+<tr><td><strong>Contient</strong></td><td>Des machines et des attributs</td><td>Des attributs, des couches de programmation et des règles</td></tr>
+<tr><td><strong>Sert à</strong></td><td>Limiter ce que tu touches</td><td>Trier ce qui passe</td></tr>
+<tr><td><strong>Durée</strong></td><td>Jusqu'à ce que tu en changes</td><td>Une seule action, ou jusqu'à ce que tu en changes</td></tr>
+<tr><td><strong>Numéro 1</strong></td><td><code>Full</code>, tout le show</td><td><code>All</code>, tous les attributs</td></tr>
+<tr><td><strong>Touches</strong></td><td><code>Group</code> <code>Group</code></td><td><code>Group</code> <code>Group</code> <code>Group</code></td></tr>
+</tbody></table></div>
+<p>Il y a toujours un world choisi et un filtre choisi. Dans un show neuf, ce sont les numéros 1 : tout passe. Ils sont verrouillés, tu ne peux ni les modifier ni les supprimer (<a href="https://help.malighting.com/grandMA3/2.5/HTML/worldfilter.html">manuel : Worlds and Filters</a>).</p>
+
+<h3>Les deux s'additionnent</h3>
+<p>Une valeur doit franchir la clôture <strong>et</strong> la passoire :</p>
+<pre>Tout le show
+   → world « Contres »        garde les lyres du contre
+      → filtre « Only Color »   garde leur couleur
+         → ce qui est stocké</pre>
+<p>Le simulateur en haut de page montre ce croisement. Essaie le world « Couleur » avec le filtre <code>Only Dimmer</code> : il ne reste rien.</p>
+
+<h3>Ce que les deux ne sont pas</h3>
+<ul>
+<li>Un <a href="grandma3-groupes.html">groupe</a> sélectionne des machines. Il ne bloque rien.</li>
+<li>Un <a href="grandma3-patch.html#stages">stage</a> range des machines dans la 3D et le patch.</li>
+<li>Ni le world ni le filtre ne contiennent de valeurs. Les supprimer n'efface aucune machine ni aucun attribut.</li>
+</ul>
+</section>
+
+<section id="besoin">
+<h2>En as-tu besoin ?</h2>
+<p>Seul sur ta console, tu peux faire un show entier sans world. Les filtres, eux, te feront gagner du temps dès la première semaine.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Tu veux</th><th scope="col">Prends</th></tr></thead>
+<tbody>
+<tr><td>Stocker la couleur sans embarquer le dimmer</td><td>Un filtre, appelé une fois</td></tr>
+<tr><td>Partager le show avec un autre pupitreur</td><td>Un world par personne</td></tr>
+<tr><td>Ne pas toucher aux machines de la salle par erreur</td><td>Un world</td></tr>
+<tr><td>Jouer seulement les positions d'une séquence</td><td>Un filtre en sortie de séquence</td></tr>
+<tr><td>Garder un pool de presets propre</td><td>Un filtre en entrée de pool</td></tr>
+<tr><td>Ne voir que les machines sélectionnées dans la Fixture Sheet</td><td>Un masque, fait avec un filtre</td></tr>
+<tr><td>Sélectionner les contres</td><td>Un groupe</td></tr>
+<tr><td>Une machine sur deux</td><td>Les <a href="grandma3-matricks.html">MAtricks</a></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="creer-world">
+<h2>Créer un world</h2>
+<p>Un world se stocke depuis le programmeur. Il regarde deux choses : ta <strong>sélection</strong>, et tes <strong>attributs actifs</strong>.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Sélection</th><th scope="col">Attributs actifs</th><th scope="col">Le world contient</th></tr></thead>
+<tbody>
+<tr><td>Les contres</td><td>Aucun</td><td>Les contres, tous leurs attributs</td></tr>
+<tr><td>Les contres</td><td>Dimmer</td><td>Les contres, dimmer seulement</td></tr>
+<tr><td>Aucune</td><td>Pan et tilt</td><td>Toutes les machines, pan et tilt seulement</td></tr>
+</tbody></table></div>
+<p>Les valeurs n'ont pas d'importance : 10 % ou 100 % de dimmer donnent le même world (<a href="https://help.malighting.com/grandMA3/2.5/HTML/worldfilter_world_create.html">manuel : Create a World</a>).</p>
+
+<h3>Un world de machines</h3>
+<ol>
+<li>Choisis le world 1.</li>
+<li><code>ClearAll</code>. C'est l'étape qui évite les surprises : un attribut oublié dans le programmeur limiterait le world.</li>
+<li>Sélectionne :
+<pre><code>Group "Contres"</code></pre></li>
+<li>Stocke et nomme :
+<pre><code>Store World 2 "Contres"</code></pre></li>
+<li>Touche le world 2. La Fixture Sheet ne montre plus que les contres.</li>
+</ol>
+
+<h3>Un world d'attributs</h3>
+<ol>
+<li>Choisis le world 1, puis <code>ClearAll</code>.</li>
+<li>Sélectionne quelques lyres et bouge leur pan et leur tilt.</li>
+<li>Appuie <strong>une seule fois</strong> sur <code>Clear</code>. La sélection part, les valeurs restent.</li>
+<li>Stocke :
+<pre><code>Store World 5 "Positions"</code></pre></li>
+</ol>
+<p>Tu as maintenant toutes les machines, mais seulement leur position. Pratique le jour où tu refais les positions : impossible de toucher une couleur par accident.</p>
+
+<h3>Les sous-machines : Normal ou Strict</h3>
+<p>Une barre LED a des cellules. Dans les réglages du world, le champ <code>Selection</code> décide si elles suivent :</p>
+<ul>
+<li><code>Normal</code>, par défaut : les sous-machines entrent avec leur machine, même si tu ne les avais pas sélectionnées.</li>
+<li><code>Strict</code> : seulement ce que tu avais sélectionné.</li>
+</ul>
+<pre><code>Store World 6 Property "Selection" "Strict"</code></pre>
+<p>Si tu changes ce réglage sur le world actif, rien ne bouge tout de suite. Va sur un autre world, puis reviens.</p>
+</section>
+
+<section id="utiliser-world">
+<h2>Utiliser un world</h2>
+
+<h3>Entrer et sortir</h3>
+<p>Touche le world dans le pool, ou tape :</p>
+<pre><code>World 2</code></pre>
+<p>Pour sortir :</p>
+<pre><code>World 1</code></pre>
+<p>Mets le world 1 sur un bouton que tu vois toujours. C'est ta porte de sortie.</p>
+
+<h3>Savoir où tu es</h3>
+<ul>
+<li>Le world actif a un <strong>cadre jaune</strong> dans le pool.</li>
+<li>Hors du world 1, une icône de world apparaît dans la barre de titre des fenêtres concernées.</li>
+<li>La ligne de commande peut aussi afficher le numéro du world, selon les réglages du Status Center.</li>
+</ul>
+
+<h3>Le modifier</h3>
+<ol>
+<li><code>Edit</code>, puis touche le world.</li>
+<li>Change la sélection ou les attributs actifs.</li>
+<li><code>Update</code>, touche le world, et confirme avec <code>OK</code>.</li>
+</ol>
+<p>Au clavier, tu peux aussi ajouter, retirer ou remplacer avec une sélection :</p>
+<pre><code>Store World 2 /Merge</code></pre>
+<pre><code>Store World 2 /Remove</code></pre>
+<pre><code>Store World 2 /Overwrite</code></pre>
+
+<h3>Le supprimer</h3>
+<pre><code>Delete World 2</code></pre>
+<p>Les machines et leurs valeurs ne risquent rien. Mais si le world servait de filtre à une séquence ou à un pool de presets, ce filtre saute aussi : la séquence peut se remettre à jouer des valeurs que tu bloquais. <code>Oops</code> ramène tout.</p>
+<div class="stop"><p><strong>Supprimer le world où tu te trouves ne t'en fait pas sortir.</strong> Tu restes enfermé dans un world qui n'existe plus, jusqu'à ce que tu en choisisses un autre. Touche d'abord le world 1.</p></div>
+
+<h3>Le world master</h3>
+<p>Un world a son propre fader, qui limite l'intensité de ses machines. Tu le trouves dans <code>Masters</code>, onglet <code>World Masters</code>. Appui long sur <code>Group</code> pour ouvrir la fenêtre.</p>
+<ul>
+<li>Le master du world 1 est lié au grand master. Les deux ont toujours la même valeur.</li>
+<li>Le bouton <code>All Full</code> remet tous les world masters à 100.</li>
+<li>Les boutons font <code>Full</code> et <code>Zero</code>, ou <code>Flash</code> et <code>Black</code>.</li>
+</ul>
+<p>Il ressemble au <a href="grandma3-groupes.html#masters">group master</a>, avec moins de réglages : pas de modes <code>Positive</code> ou <code>Additive</code>. Je préfère le group master pour doser, et le world master pour couper un ensemble entier (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ws_masters_window.html">manuel : Masters Window</a>).</p>
+</section>
+
+<section id="creer-filtre">
+<h2>Créer un filtre</h2>
+<p>Un show neuf en a déjà sept : <code>All</code>, <code>Prog Only</code>, <code>Only Dimmer</code>, <code>Only Position</code>, <code>Only Color</code>, <code>Selection Only</code> et <code>Parked Only</code>. Regarde-les avant d'en créer.</p>
+
+<h3>Avec la fenêtre At Filter</h3>
+<p>C'est la façon la plus visuelle. La fenêtre montre tous les attributs. Jaune, ça passe. Éteint, c'est bloqué.</p>
+<ol>
+<li>Ouvre la fenêtre <code>At Filter</code>, ou appuie longuement sur son icône dans la barre de contrôle.</li>
+<li>Touche <code>Select None</code>, puis rallume ce que tu veux garder.</li>
+<li>Une touche dans la colonne <code>Feature Groups</code> change toute la famille d'un coup.</li>
+<li>Stocke dans une case vide du pool :
+<pre><code>Store Filter 11 "Couleur et gobo"</code></pre></li>
+<li>Touche <code>Select All</code> pour remettre l'At Filter à plat.</li>
+</ol>
+<p>Source : <a href="https://help.malighting.com/grandMA3/2.5/HTML/worldfilter_at_filter.html">manuel : At Filter Window</a>.</p>
+
+<h3>Avec l'éditeur</h3>
+<p>Édite une case vide du pool. À gauche, les <strong>règles</strong>. À droite, les attributs. L'éditeur sait faire plus que l'At Filter : il peut trier par machine, par stage ou par adresse (<a href="https://help.malighting.com/grandMA3/2.5/HTML/worldfilter_filter_create.html">manuel : Create a Filter</a>).</p>
+
+<h3>À partir d'un groupe</h3>
+<p>Pour un filtre qui ne laisse passer que les contres :</p>
+<pre><code>Assign Group 2 At Filter 12</code></pre>
+<p>Le filtre garde un lien vers le groupe, sous la forme d'une règle <code>Used In Object</code>. Un world, un preset ou une séquence s'assigne de la même façon.</p>
+</section>
+
+<section id="utiliser-filtre">
+<h2>Utiliser un filtre</h2>
+
+<h3>Call ou Select</h3>
+<p>C'est la différence la plus utile de cette page.</p>
+<div class="table"><table>
+<thead><tr><th scope="col"></th><th scope="col">Call</th><th scope="col">Select</th></tr></thead>
+<tbody>
+<tr><td><strong>Durée</strong></td><td>La prochaine action seulement</td><td>Jusqu'à ce que tu en changes</td></tr>
+<tr><td><strong>Cadre</strong></td><td>Jaune, il pulse</td><td>Jaune, fixe</td></tr>
+<tr><td><strong>Commande</strong></td><td><code>Call Filter 5</code></td><td><code>Select Filter 5</code></td></tr>
+<tr><td><strong>Risque</strong></td><td>Presque aucun</td><td>L'oublier</td></tr>
+</tbody></table></div>
+<p>Un filtre appelé sert pour <code>Store</code>, <code>Update</code>, <code>At</code> ou <code>Clone</code>, puis s'en va. Dans les réglages du pool, <code>Action</code> choisit ce que fait le doigt. La valeur d'origine est <code>Call</code>. Je la laisse ainsi.</p>
+
+<h3>L'exemple de tous les jours</h3>
+<p>Tu as fait une belle image. Tu veux en garder seulement la couleur dans le cue 4 :</p>
+<ol>
+<li>Touche le filtre <code>Only Color</code>. Son cadre pulse.</li>
+<li>Stocke :
+<pre><code>Store Cue 4 Sequence 12 /Merge</code></pre></li>
+<li>Le filtre repart tout seul. Le dimmer et la position sont restés dans le programmeur, pas dans le cue.</li>
+</ol>
+
+<h3>Le signal d'alarme : At clignote</h3>
+<p>Quand un autre filtre que le numéro 1 est actif, la touche <code>At</code> <strong>clignote</strong>. Si ta console refuse une valeur ou stocke à moitié, regarde cette touche en premier. Pour revenir à la normale :</p>
+<pre><code>Select Filter 1</code></pre>
+
+<h3>Ce que l'At Filter laisse passer quand même</h3>
+<p>Le filtre vaut pour les valeurs que tu appliques dans le programmeur, pas seulement pour le stockage. Deux exceptions : les <strong>encodeurs</strong> et la <strong>molette de dimmer</strong> l'ignorent. Tu peux donc tourner une couleur à l'encodeur avec <code>Only Dimmer</code> actif, et constater ensuite qu'elle n'a pas été stockée (<a href="https://help.malighting.com/grandMA3/2.5/HTML/key_rn_v2_0.html">notes de version 2.0</a>).</p>
+
+<h3>Les couches de programmation</h3>
+<p>Un filtre peut aussi trier les couches : valeurs absolues, relatives, fade, delay, et les autres. Exemple : stocker un mouvement relatif sans sa base absolue. Cela marche pour stocker, mais <strong>pas</strong> pour les masques ni pour les filtres d'entrée et de sortie. Les couches sont expliquées dans le <a href="grandma3-presets.html#couches">tuto presets</a>.</p>
+</section>
+
+<section id="regles">
+<h2>Les règles d'un filtre</h2>
+<p>Un filtre simple a une seule règle : <code>Attributes</code>. Tu peux en ajouter avec <code>Insert New Filter Rule</code>.</p>
+
+<h3>Statique ou dynamique</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Famille</th><th scope="col">Se base sur</th><th scope="col">Exemples de règles</th><th scope="col">Utilisable pour</th></tr></thead>
+<tbody>
+<tr><td><strong>Statique</strong></td><td>Ce que sont les machines</td><td><code>Attributes</code>, <code>Fixture Layer &amp; Class</code>, <code>ID Type</code>, <code>Name</code>, <code>Patch</code>, <code>Stage</code>, <code>DMX Mode</code>, <code>Used In Object</code></td><td>Tout</td></tr>
+<tr><td><strong>Dynamique</strong></td><td>Ce qu'elles font maintenant</td><td><code>Selected</code>, <code>IfProgrammer</code>, <code>IfOutput</code>, <code>IfActive</code>, <code>Parked</code>, <code>Live</code>, <code>MIB</code></td><td><strong>Les masques d'affichage seulement</strong></td></tr>
+</tbody></table></div>
+<p>Une icône dans la case du pool signale un filtre dynamique. Si ton filtre est grisé au moment de l'assigner à une séquence, c'est la raison.</p>
+
+<h3>Et, ou, inverse</h3>
+<ul>
+<li>Dans un même <code>Ruleset</code>, les règles se cumulent : il faut les remplir <strong>toutes</strong>.</li>
+<li>Entre deux <code>Ruleset</code>, il suffit d'en remplir <strong>un</strong>.</li>
+<li><code>Invert</code> sur <code>Yes</code> retourne la règle : tout, sauf ça.</li>
+</ul>
+<p>Deux exemples :</p>
+<pre>Ruleset 1
+  ├─ Stage : Salle
+  └─ Attributes : Dimmer
+Résultat : le dimmer des machines de la salle
+
+Ruleset 1 ─ Stage : Salle
+Ruleset 2 ─ Attributes : Dimmer
+Résultat : tout ce qui est de la salle, plus tous les dimmers</pre>
+<p>Attention à deux règles <code>Attributes</code> dans le même ruleset : seul ce qu'elles ont en commun passe. Position et gobo, puis gobo et couleur, donnent gobo.</p>
+</section>
+
+<section id="sequences">
+<h2>Filtrer une séquence</h2>
+<p>Une séquence a deux portes. Chacune accepte un filtre ou un world :</p>
+<pre>programmeur  →  [ Input Filter ]  →  séquence  →  [ Output Filter ]  →  scène</pre>
+<div class="table"><table>
+<thead><tr><th scope="col">Porte</th><th scope="col">Décide</th><th scope="col">Les données bloquées</th></tr></thead>
+<tbody>
+<tr><td><code>Input Filter</code></td><td>Ce qui peut être stocké</td><td>N'entrent jamais. Elles sont perdues si tu vides le programmeur</td></tr>
+<tr><td><code>Output Filter</code></td><td>Ce qui peut sortir</td><td>Restent dans les cues. Enlève le filtre et elles reviennent</td></tr>
+</tbody></table></div>
+<p>Je préfère presque toujours le filtre de <strong>sortie</strong>, parce qu'il ne perd rien.</p>
+
+<h3>Poser un filtre de sortie</h3>
+<ol>
+<li>Ouvre les réglages de la séquence.</li>
+<li>Touche <code>Output Filter</code>.</li>
+<li>Choisis l'onglet <code>Filter</code> ou <code>World</code>, puis l'objet.</li>
+<li>Pour l'enlever : <code>Empty</code>.</li>
+</ol>
+<p>Une petite icône apparaît sur la case de la séquence dans le pool. Le filtre appartient à la séquence, pas à l'executor : si elle est sur trois executors, les trois sont filtrés (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_sequence_settings.html">manuel : Sequence Settings</a>).</p>
+
+<h3>Deux pupitreurs, une séquence</h3>
+<p>Pour jouer les mêmes cues avec deux filtres différents, crée deux séquences qui <strong>partagent leurs données</strong> :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Séquence</th><th scope="col">Input Filter</th><th scope="col">Output Filter</th><th scope="col">Qui</th></tr></thead>
+<tbody>
+<tr><td>12 « Morning lumière »</td><td>World « Lumière »</td><td>World « Lumière »</td><td>Toi</td></tr>
+<tr><td>13 « Morning vidéo »</td><td>World « Vidéo »</td><td>World « Vidéo »</td><td>Ton collègue</td></tr>
+</tbody></table></div>
+<p>Chacun avance à son rythme pendant les répétitions. Supprimer un cue d'un côté le supprime des deux. À la fin, enlève les filtres et garde une seule séquence (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_sequence.html">manuel : Shared Data</a>).</p>
+
+<h3>Protéger un cue avec un Break</h3>
+<p>La cellule <code>Break</code> accepte aussi un filtre ou un world. Avec <code>Only Dimmer</code>, ton noir reste noir même si tu ajoutes des machines avant lui. Le filtre doit être statique. Tout est dans le <a href="grandma3-cues.html#proteger">tuto cues</a>.</p>
+</section>
+
+<section id="presets">
+<h2>Filtrer presets et recipes</h2>
+
+<h3>Les pools de presets</h3>
+<p>Les pools Color, Position et les autres ont déjà un filtre : leur famille. Les pools All n'en ont pas, ils gardent tout. Tu peux leur en donner un.</p>
+<ol>
+<li>Ouvre les réglages du pool de presets.</li>
+<li><code>Input Filter</code>, puis choisis ton filtre.</li>
+</ol>
+<p>Pour un seul preset, en commande :</p>
+<pre><code>Assign World 5 At Preset 2.4</code></pre>
+<p>Pour passer outre une fois :</p>
+<pre><code>Store Preset 1.3 /InputFilter "No"</code></pre>
+<p>Cette option existe aussi dans la fenêtre de stockage et pour <code>Update</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/presets_create.html">manuel : Create New Presets</a>).</p>
+
+<h3>Les recipes</h3>
+<p>Chaque ligne de recipe a une colonne <code>Filter</code>. Elle accepte un filtre ou un world. Exemple : le preset « Chant » contient position et zoom, et tu ne veux que la position dans ce cue. Mets <code>Only Position</code> sur la ligne.</p>
+<p>Un world actif a aussi un effet : quand tu cuis une recipe dans le programmeur, seules les machines du world sont cuites. Au stockage, tout est cuit, world ou pas (<a href="https://help.malighting.com/grandMA3/2.5/HTML/recipe-sheet.html">manuel : Recipes</a>). La suite est dans le <a href="grandma3-recipes.html">tuto recipes</a>.</p>
+</section>
+
+<section id="masques">
+<h2>Masquer une feuille</h2>
+<p>Un <strong>masque</strong> ne bloque rien. Il cache des lignes et des colonnes dans une fenêtre, pour que tu trouves plus vite. Il existe dans la Fixture Sheet, la Content Sheet et la Track Sheet (<a href="https://help.malighting.com/grandMA3/2.5/HTML/worldfilter_filter_rules.html">manuel : Sheet Masking</a>).</p>
+<ol>
+<li>Dans la Fixture Sheet, touche <code>MA</code> en haut à gauche, puis <code>Mask Buttons</code>.</li>
+<li>Active <code>Mask Toolbar</code>. Une rangée de boutons apparaît dans la feuille.</li>
+<li>Touche une case vide, par exemple <code>Mask 3</code>.</li>
+<li>Choisis <code>Filter</code>, puis <code>Parked Only</code>.</li>
+<li>Ferme, et touche le bouton. Jaune, le masque est actif.</li>
+</ol>
+<p>Un seul masque à la fois : en toucher un autre coupe le premier.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Masque</th><th scope="col">Répond à</th></tr></thead>
+<tbody>
+<tr><td><code>Selection Only</code></td><td>Que font mes machines sélectionnées ?</td></tr>
+<tr><td><code>Prog Only</code></td><td>Qu'est-ce que je suis sur le point de stocker ?</td></tr>
+<tr><td><code>Parked Only</code></td><td>Qu'est-ce que j'ai oublié de libérer ?</td></tr>
+<tr><td>Règle <code>IfOutput</code></td><td>Qu'est-ce qui est allumé ?</td></tr>
+<tr><td>Règle <code>Changed</code>, dans la Track Sheet</td><td>Quels cues changent vraiment quelque chose ?</td></tr>
+</tbody></table></div>
+<p><code>Prog Only</code> est celui que j'utiliserais le plus : un coup d'œil avant chaque <code>Store</code>.</p>
+</section>
+
+<section id="deux">
+<h2>Travailler à deux</h2>
+<p>C'est l'usage pour lequel les worlds existent. Exemple : toi à la lumière, un collègue à la vidéo.</p>
+<ol>
+<li><strong>Deux utilisateurs, deux profils.</strong> Le profil contient le programmeur. Avec le même profil, vous partagez la sélection et les valeurs, et vous vous gênez (<a href="https://help.malighting.com/grandMA3/2.5/HTML/user_create.html">manuel : Create User</a>).</li>
+<li><strong>Deux worlds.</strong> « Lumière » et « Vidéo », sans machine en commun.</li>
+<li><strong>Chacun entre dans le sien.</strong></li>
+<li><strong>Verrouillez les deux worlds</strong>, pour qu'un <code>Store</code> malheureux ne les change pas :
+<pre><code>Lock World 2 Thru 3</code></pre></li>
+<li><strong>Décidez qui stocke quoi.</strong> Deux worlds peuvent écrire dans la même séquence. Les valeurs se complètent, puisque les machines sont différentes.</li>
+</ol>
+<div class="stop"><p><strong>Un world n'est pas un mot de passe.</strong> Ton collègue peut toucher le world 1 et retrouver tout le show. C'est une protection contre l'erreur. Pour restreindre vraiment un utilisateur, règle ses droits, le champ <code>Rights</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/user_settings.html">manuel : User Settings</a>).</p></div>
+<p>Et un world ne protège pas les objets. Rien n'indique dans le manuel qu'il empêche de supprimer un cue, un groupe ou un preset. Pour ça, il y a <code>Lock</code>.</p>
+</section>
+
+<section id="morning">
+<h2>Exemple complet : « Morning »</h2>
+<p>Kit : 6 faces, 8 lyres au contre, 6 latéraux, 4 blinders, plus un kit de salle en 1101 et suivants. Quinze minutes de préparation.</p>
+
+<h3>Les worlds</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Numéro</th><th scope="col">Nom</th><th scope="col">Sélection</th><th scope="col">Pour</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Full</td><td>Tout</td><td>La sortie de secours</td></tr>
+<tr><td>2</td><td>Tournée</td><td><code>Group 1 Thru 5</code></td><td>Programmer sans toucher au kit local</td></tr>
+<tr><td>3</td><td>Salle</td><td><code>SelectFixtures Stage 2</code></td><td>Contrôler le kit local le matin</td></tr>
+<tr><td>4</td><td>Sans blinders</td><td><code>Group 1 Thru 4</code></td><td>Travailler quand l'équipe est sur scène</td></tr>
+<tr><td>5</td><td>Positions</td><td>Pan et tilt, sans sélection</td><td>Refaire les positions</td></tr>
+</tbody></table></div>
+
+<h3>Les filtres</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Numéro</th><th scope="col">Nom</th><th scope="col">Laisse passer</th><th scope="col">Pour</th></tr></thead>
+<tbody>
+<tr><td>1 à 7</td><td>Ceux d'origine</td><td></td><td>Les laisser à leur place</td></tr>
+<tr><td>11</td><td>Couleur et gobo</td><td>Couleur, gobo</td><td>Changer l'ambiance sans bouger les lyres</td></tr>
+<tr><td>12</td><td>Sans dimmer</td><td>Tout sauf le dimmer</td><td>Préparer dans le noir</td></tr>
+<tr><td>13</td><td>Sans position</td><td>Tout sauf la position</td><td>Recopier une image vers un autre morceau</td></tr>
+</tbody></table></div>
+
+<h3>Dans le morceau</h3>
+<ol>
+<li>Entre dans le world 2 « Tournée ».</li>
+<li>Fais l'image du couplet et stocke le cue 2 de la séquence 12.</li>
+<li>Le refrain garde les positions du couplet : change couleur et dimmer, puis appelle le filtre 13 avant de stocker le cue 3. Aucune position ne s'y glisse, le tracking s'en charge.</li>
+<li>Pose <code>Only Dimmer</code> en <code>Break</code> sur le noir final.</li>
+<li>Reviens au world 1 et au filtre 1 avant de jouer.</li>
+</ol>
+</section>
+
+<section id="exemples">
+<h2>Douze situations</h2>
+
+<div class="trap"><h3>1. Reprendre la couleur d'un autre cue</h3>
+<p>Choisis la séquence 12, sélectionne tes machines, appelle <code>Only Color</code>, puis :</p>
+<pre><code>At Cue 5</code></pre>
+<p>Tes machines prennent la couleur du cue 5, et gardent leur position et leur dimmer.</p></div>
+
+<div class="trap"><h3>2. Refaire toutes les positions dans une nouvelle salle</h3>
+<p>Entre dans le world « Positions ». Tu peux bouger les lyres et mettre à jour, la couleur et le dimmer sont hors de portée. Comme tu ne peux pas les allumer depuis ce world, lance d'abord un cue lumineux.</p></div>
+
+<div class="trap"><h3>3. Rejouer une séquence sans ses lumières</h3>
+<p>Filtre 12 « Sans dimmer » en <code>Output Filter</code>. Les lyres bougent et changent de couleur dans le noir. Idéal pour vérifier les mouvements pendant qu'un autre travaille.</p></div>
+
+<div class="trap"><h3>4. Couper le kit local d'un coup</h3>
+<p>Assigne le world « Salle » à un fader. Il limite l'intensité de toutes ses machines, quel que soit le cue en cours.</p></div>
+
+<div class="trap"><h3>5. Cloner seulement les positions</h3>
+<p>Le menu Clone a un bouton <code>Filters</code>. Choisis <code>Only Position</code> : la nouvelle lyre vise comme l'ancienne, mais garde ses propres couleurs.</p></div>
+
+<div class="trap"><h3>6. Un executor pour la couleur, un autre pour la position</h3>
+<p>Deux séquences qui partagent leurs données, l'une filtrée en couleur, l'autre en position. Tu peux changer de couleur sans que les lyres bougent.</p></div>
+
+<div class="trap"><h3>7. Les techniciens sont sur scène</h3>
+<p>Entre dans le world « Sans blinders » pour programmer. Tu ne peux plus les allumer depuis le programmeur. Un cue déjà stocké, lui, peut encore les lancer : baisse aussi leur master.</p></div>
+
+<div class="trap"><h3>8. Un pool All qui ne garde que les effets de couleur</h3>
+<p>Donne-lui <code>Only Color</code> en <code>Input Filter</code>. Plus besoin d'y penser à chaque stockage.</p></div>
+
+<div class="trap"><h3>9. Stocker un cue avec une seule machine de plus</h3>
+<p>Ici, pas besoin de filtre. Sélectionne la machine et restocke sa valeur avec <code>/Merge</code>. Un filtre trie des colonnes mieux que des lignes.</p></div>
+
+<div class="trap"><h3>10. Ne voir que la salle dans le patch</h3>
+<p>Crée un filtre avec la règle <code>Stage</code> et choisis le stage « Salle ». Dans le patch, active <code>Split View</code>, onglet <code>Filters</code> : tes filtres sont à gauche. Touche le tien.</p></div>
+
+<div class="trap"><h3>11. Cacher les machines utilitaires dans un layout</h3>
+<p>Un filtre qui bloque certains <code>ID Type</code>, assigné au layout, les retire de la vue. Elles restent dans le show.</p></div>
+
+<div class="trap"><h3>12. Un bouton par mode de travail</h3>
+<p>Assigne un world ou un filtre à un bouton de vue. Une touche, et tu changes de zone de travail. Mets « Full » juste à côté.</p></div>
+</section>
+
+<section id="tournee">
+<h2>En tournée</h2>
+<p>Un world retient des machines. Change le kit, et il garde l'ancienne liste. Vérifie-le en même temps que tes groupes :</p>
+<ol>
+<li><strong>Passe au world 1 et au filtre 1</strong> avant de patcher.</li>
+<li><strong>Refais les groupes</strong> (<a href="grandma3-groupes.html#tournee">tuto groupes</a>).</li>
+<li><strong>Refais les worlds à partir des groupes</strong> :
+<pre><code>Group 1 Thru 5</code></pre>
+<pre><code>Store World 2 /Overwrite</code></pre></li>
+<li><strong>Contrôle les filtres de séquence</strong>. Un world oublié en <code>Output Filter</code> rend muettes les machines du soir.</li>
+<li><strong>Remonte les world masters</strong> avec <code>All Full</code>.</li>
+</ol>
+<p>Ma règle : si tu n'as pas besoin d'un world, n'en mets pas. Chaque world en plus est une chose de plus à mettre à jour dans chaque salle. Les filtres d'attributs, eux, voyagent sans problème : une couleur reste une couleur.</p>
+<p>Avant l'ouverture des portes, trois contrôles : world 1, filtre 1, touche <code>At</code> qui ne clignote pas. Ajoute-les à ta liste du <a href="grandma3-tournee.html#checklists">tuto tournée</a>.</p>
+</section>
+
+<section id="depanner">
+<h2>Dépanner</h2>
+
+<div class="trap"><h3>Des machines ont disparu de la Fixture Sheet</h3>
+<p>Un world ou un masque est actif.</p>
+<p><strong>À faire :</strong> <code>World 1</code>. Si rien ne change, coupe le bouton jaune de la barre des masques.</p></div>
+
+<div class="trap"><h3>La touche At clignote</h3>
+<p>Un filtre est choisi ou appelé.</p>
+<p><strong>À faire :</strong> <code>Select Filter 1</code>.</p></div>
+
+<div class="trap"><h3>Mon cue n'a pas tout gardé</h3>
+<p>Trois suspects, dans cet ordre : le filtre actif, le world actif, l'<code>Input Filter</code> de la séquence.</p>
+<p><strong>À faire :</strong> ne vide pas le programmeur. Enlève le filtre et restocke avec <code>/Merge</code>.</p></div>
+
+<div class="trap"><h3>La séquence joue, mais une partie ne sort pas</h3>
+<p>Elle a un <code>Output Filter</code>. Regarde l'icône sur sa case.</p>
+<p><strong>À faire :</strong> réglages de la séquence, <code>Output Filter</code>, <code>Empty</code>.</p></div>
+
+<div class="trap"><h3>Un preset montre un carré rouge</h3>
+<p>Le world actif ne contient pas les machines ou les attributs dont il a besoin.</p>
+<p><strong>À faire :</strong> passe au world 1 et regarde si le carré change.</p></div>
+
+<div class="trap"><h3>Mon world n'a que le dimmer</h3>
+<p>Un dimmer était actif dans le programmeur quand tu l'as stocké.</p>
+<p><strong>À faire :</strong> <code>World 1</code>, <code>ClearAll</code>, resélectionne, puis <code>/Overwrite</code>.</p></div>
+
+<div class="trap"><h3>Mon filtre est grisé ou écrit en rouge</h3>
+<p>Il contient une règle dynamique. Il ne peut servir qu'à masquer.</p>
+<p><strong>À faire :</strong> remplace la règle, par exemple <code>Selected</code> par <code>Used In Object</code> avec un groupe.</p></div>
+
+<div class="trap"><h3>Toute une zone est faible</h3>
+<p>Un world master est resté bas.</p>
+<p><strong>À faire :</strong> <code>Masters</code>, onglet <code>World Masters</code>, <code>All Full</code>.</p></div>
+
+<div class="trap"><h3>J'ai supprimé le world et rien n'est revenu</h3>
+<p>Tu es encore dedans.</p>
+<p><strong>À faire :</strong> choisis le world 1.</p></div>
+
+<div class="trap"><h3>Mes anciens filtres importés sont incomplets</h3>
+<p>Les filtres exportés en 2.2.5.2 ou avant perdent leurs informations de patch à l'import.</p>
+<p><strong>À faire :</strong> refais ces règles à la main, ou passe d'abord par un show en 2.2.5.2.</p></div>
+</section>
+
+<section id="tester">
+<h2>À tester en onPC</h2>
+<p>Ces points viennent d'un raisonnement ou ne sont pas détaillés dans le manuel :</p>
+<ul>
+<li>Un cue lancé pendant que tu es dans un petit world : joue-t-il toutes ses machines ? Le manuel ne parle que du programmeur, donc je pense que oui. Vérifie avant de compter dessus.</li>
+<li>Des valeurs actives dans le programmeur quand tu changes de world : sont-elles encore stockées si leurs machines n'y sont pas ?</li>
+<li>Le world actif suit-il l'utilisateur quand il change de console ?</li>
+<li>Un world qui contient une machine supprimée du patch.</li>
+<li>La situation 1 : <code>At Cue</code> avec un filtre appelé.</li>
+<li>Un filtre lié à un groupe : suit-il le groupe quand tu changes son contenu, même posé sur une séquence ?</li>
+<li>Un world master et un group master baissés sur la même machine.</li>
+</ul>
+</section>
+
+<section id="exercice">
+<h2>S'entraîner</h2>
+<p>Environ une heure en onPC, avec une vingtaine de lyres, une Fixture Sheet, et les pools World et Filter à l'écran.</p>
+<div class="check"><h3>Le parcours complet</h3><ul>
+<li>Créer un world « Contres » et regarder la Fixture Sheet changer</li>
+<li>Essayer de sélectionner une machine hors du world</li>
+<li>Créer un world « Positions » sans sélection</li>
+<li>Revenir au world 1</li>
+<li>Appeler Only Color, stocker un cue et vérifier son contenu</li>
+<li>Choisir Only Dimmer avec Select et voir At clignoter</li>
+<li>Tourner une couleur à l'encodeur avec ce filtre, puis stocker</li>
+<li>Créer un filtre « Sans dimmer » avec la fenêtre At Filter</li>
+<li>Le poser en Output Filter, jouer la séquence, puis l'enlever</li>
+<li>Afficher la barre des masques et utiliser Prog Only</li>
+<li>Créer un filtre à partir d'un groupe avec Assign</li>
+<li>Combiner deux règles dans un ruleset, puis dans deux rulesets</li>
+<li>Baisser un world master, puis le remonter avec All Full</li>
+<li>Lancer un cue depuis un petit world et noter ce qui sort</li>
+<li>Supprimer un world en étant dedans, puis en sortir</li>
+</ul></div>
+<p><button type="button" id="reset">Tout décocher</button></p>
+</section>
+
+<footer>
+<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a></p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/worldfilter.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+</footer>
+</main>
+</div>
+
+<script>
+// Bloc isolé : les noms ne débordent pas sur le script commun plus bas.
+{
+  const $ = id => document.getElementById(id);
+  const FAMILLES = ["Dimmer","Position","Couleur","Gobo"];
+  // Numéro, rôle, familles que la machine possède.
+  const MACHINES = [[101,"Face",[0,2]],[102,"Face",[0,2]],[201,"Contre",[0,1,2,3]],[202,"Contre",[0,1,2,3]],[301,"Latéral",[0,1,2]],[302,"Latéral",[0,1,2]]];
+  const WORLDS = {full:()=>true, contres:m=>m[1]==="Contre", couleur:(m,f)=>f===2, sans:m=>m[1]!=="Face"};
+  const FILTRES = {all:()=>true, dimmer:f=>f===0, position:f=>f===1, couleur:f=>f===2};
+
+  const etat = (m, f, w, p) => !m[2].includes(f) ? "absent" : !WORLDS[w](m,f) ? "hors" : !FILTRES[p](f) ? "bloque" : "passe";
+  const compte = (w, p, e) => MACHINES.flatMap(m => FAMILLES.map((_,f) => etat(m,f,w,p))).filter(x => x===e).length;
+  console.assert(compte("full","all","passe")===18 && compte("contres","dimmer","passe")===2 && compte("couleur","dimmer","passe")===0, "croisement world et filtre");
+
+  const choix = nom => document.querySelector(`[name=${nom}]:checked`).value;
+  const DIT = {absent:["","n'existe pas"], hors:["hors world","hors du world"], bloque:["reste","bloqué par le filtre"], passe:["stocké","stocké"]};
+  const peindre = () => {
+    const w = choix("world"), p = choix("filtre"), n = e => compte(w,p,e);
+    $("grille").innerHTML = MACHINES.map(m => `<tr><th scope="row">${m[0]} <span>${m[1]}</span></th>${FAMILLES.map((_,f) => {
+      const e = etat(m,f,w,p); return `<td class="${e}" aria-label="${DIT[e][1]}">${DIT[e][0]}</td>`; }).join("")}</tr>`).join("");
+    $("at").hidden = p==="all";
+    $("message").textContent = n("passe")===0 ? "Rien n'est stocké : le world et le filtre n'ont rien en commun."
+      : n("passe")===18 ? "World 1 et filtre 1 : tout est stocké."
+      : `${n("passe")} valeurs stockées sur 18.${n("hors") ? ` ${n("hors")} hors du world : tu n'y as pas accès.` : ""}${n("bloque") ? ` ${n("bloque")} arrêtées par le filtre : elles restent dans le programmeur.` : ""}`;
+  };
+  $("sim").addEventListener("change", peindre); peindre();
+}
+
+// Le stockage peut être bloqué (navigation privée) : les cases marchent quand même.
+const CLE = "ma3-worlds-checks";
+let faits = [];
+try { faits = JSON.parse(localStorage.getItem(CLE)) || []; } catch {}
+const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch {} };
+const cases = [...document.querySelectorAll(".check li")].map(li=>{
+  const texte = li.textContent, label = document.createElement("label"),
+        box = document.createElement("input"), span = document.createElement("span");
+  box.type = "checkbox"; box.checked = faits.includes(texte); span.textContent = texte;
+  box.addEventListener("change",()=>{ faits = faits.filter(t=>t!==texte); if(box.checked) faits.push(texte); sauve(); });
+  label.append(box,span); li.replaceChildren(label);
+  return box;
+});
+document.getElementById("reset").addEventListener("click",()=>{ cases.forEach(b=>b.checked=false); faits=[]; sauve(); });
+</script>
+</body>
+</html>

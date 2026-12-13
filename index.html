@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tutos grandMA3 en français</title>
-<meta name="description" content="Dix tutos grandMA3 2.5 en français, avec simulateurs : patch, groupes, presets, cues, layouts, MAtricks, phasers, recipes, timecode et préparation de tournée.">
+<meta name="description" content="Onze tutos grandMA3 2.5 en français, avec simulateurs : patch, groupes, presets, cues, layouts, MAtricks, phasers, recipes, worlds et filtres, timecode et préparation de tournée.">
 <meta property="og:title" content="Tutos grandMA3 en français">
-<meta property="og:description" content="Dix tutos avec simulateurs, du patch au show de tournée.">
+<meta property="og:description" content="Onze tutos avec simulateurs, du patch au show de tournée.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#170b50">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2321126b'/%3E%3Cpath d='M13 7h6l8 19H5z' fill='%23ffc95c'/%3E%3C/svg%3E">
@@ -59,7 +59,7 @@ footer p{max-width:70ch;margin:0 0 .6rem}
   <div class="bord titre">
     <div>
       <h1>La grandMA3, cue par cue</h1>
-      <p>Dix tutos en français, avec un simulateur dans chacun. Pars du premier, ou va droit à ce qui te manque.</p>
+      <p>Onze tutos en français, avec un simulateur dans chacun. Pars du premier, ou va droit à ce qui te manque.</p>
     </div>
     <button type="button" id="go" aria-label="Go+, aperçu du tuto suivant">Go+</button>
     <p class="encours" id="encours" aria-live="polite"></p>
@@ -76,8 +76,9 @@ footer p{max-width:70ch;margin:0 0 .6rem}
     <li style="--teinte:var(--sol)"><a href="grandma3-matricks.html"><span class="no">6</span><strong>MAtricks</strong><span class="quoi">Un sur deux, par paires, en miroir&nbsp;: découper une sélection</span></a></li>
     <li style="--teinte:var(--contre)"><a href="grandma3-phasers.html"><span class="no">7</span><strong>Phasers</strong><span class="quoi">Créer des effets, les décaler, les caler sur le tempo</span></a></li>
     <li style="--teinte:var(--face)"><a href="grandma3-recipes.html"><span class="no">8</span><strong>Recipes</strong><span class="quoi">Décrire un résultat, et le recuire quand le kit change</span></a></li>
-    <li style="--teinte:var(--lat)"><a href="grandma3-timecode.html"><span class="no">9</span><strong>Timecode</strong><span class="quoi">Laisser la musique lancer les cues, et garder un plan B</span></a></li>
-    <li style="--teinte:var(--sol)"><a href="grandma3-tournee.html"><span class="no">10</span><strong>Un show, toutes les salles</strong><span class="quoi">Tout réunir pour partir en tournée, avec les checklists</span></a></li>
+    <li style="--teinte:var(--sol)"><a href="grandma3-worlds.html"><span class="no">9</span><strong>Worlds et filtres</strong><span class="quoi">Limiter ce que tu touches, trier ce que tu stockes</span></a></li>
+    <li style="--teinte:var(--lat)"><a href="grandma3-timecode.html"><span class="no">10</span><strong>Timecode</strong><span class="quoi">Laisser la musique lancer les cues, et garder un plan B</span></a></li>
+    <li style="--teinte:var(--sol)"><a href="grandma3-tournee.html"><span class="no">11</span><strong>Un show, toutes les salles</strong><span class="quoi">Tout réunir pour partir en tournée, avec les checklists</span></a></li>
   </ol>
 </main>
 
@@ -99,6 +100,7 @@ const tableaux = [
   {texte:"une lyre sur deux.", f:i => [place(i), i%2 ? .05 : 1, VERT]},
   {texte:"le même mouvement, décalé d'une lyre à l'autre.", bouge:true, f:(i,t) => [place(i)+.13*Math.sin(t*1.7-i*Math.PI/4), 1, BLEU]},
   {texte:"deux groupes, un preset chacun.", f:i => i<2||i>5 ? [1-place(i), .8, BLEU] : [place(i), 1, JAUNE]},
+  {texte:"quatre lyres dans le world, les autres hors de portée.", f:i => [place(i), i>1&&i<6 ? 1 : .08, VERT]},
   {texte:"un départ à chaque temps, à 120 BPM.", bouge:true, f:(i,t) => [place(i), Math.max(.06, 1-((t*2-i)%N+N)%N/3), ROSE]},
   {texte:"le même show, ouvert sur toute la salle.", f:i => [place(i)+(place(i)-.5)*.75, 1, [BLEU,ROSE,JAUNE,VERT][i%4]]}
 ];
