@@ -305,6 +305,21 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <p>Les machines et leurs valeurs ne risquent rien. Mais si le world servait de filtre à une séquence ou à un pool de presets, ce filtre saute aussi : la séquence peut se remettre à jouer des valeurs que tu bloquais. <code>Oops</code> ramène tout.</p>
 <div class="stop"><p><strong>Supprimer le world où tu te trouves ne t'en fait pas sortir.</strong> Tu restes enfermé dans un world qui n'existe plus, jusqu'à ce que tu en choisisses un autre. Touche d'abord le world 1.</p></div>
 
+<h3 id="supprimer">Supprimer dans un world</h3>
+<p><code>Delete</code> passe lui aussi par le world et le filtre actifs. Il n'enlève que ce à quoi tu as accès.</p>
+<p>Exemple : tu es dans le world 2 « Contres » et tu tapes :</p>
+<pre><code>Delete Sequence 12</code></pre>
+<div class="table"><table>
+<thead><tr><th scope="col">World actif</th><th scope="col">Ce qui part</th><th scope="col">Ce qui reste</th></tr></thead>
+<tbody>
+<tr><td>2 « Contres »</td><td>Les contres, dans tous les cues</td><td>La séquence, avec la face, les latéraux et les blinders</td></tr>
+<tr><td>1 « Full », filtre 1</td><td>Toute la séquence</td><td>Rien</td></tr>
+</tbody></table></div>
+<p>C'est un <strong>outil</strong> quand tu veux retirer une machine de toute une séquence : fais un world avec elle seule, entre dedans, supprime la séquence, puis reviens au world 1.</p>
+<p>C'est un <strong>piège</strong> quand tu l'oublies : tu crois avoir supprimé la séquence, et tu l'as seulement abîmée. <code>Oops</code> tout de suite.</p>
+<p>Le filtre agit de la même façon. Avec <code>Only Color</code> actif, un <code>Delete</code> ne devrait enlever que la couleur. Avant de supprimer pour de bon, vérifie : <strong>world 1, filtre 1</strong>.</p>
+<p>Sources : le <a href="https://help.malighting.com/grandMA3/2.0/HTML/worldfilter_use.html">manuel 2.0 : Use a World or Filter</a>, et une <a href="https://forum.malighting.com/forum/thread/68025-remove-fixture-from-a-sequence/">réponse du forum MA</a> pour la séquence. Je n'ai pas retrouvé cette règle dans le manuel 2.5 : essaie-la sur une copie du show.</p>
+
 <h3>Le world master</h3>
 <p>Un world a son propre fader, qui limite l'intensité de ses machines. Tu le trouves dans <code>Masters</code>, onglet <code>World Masters</code>. Appui long sur <code>Group</code> pour ouvrir la fenêtre.</p>
 <ul>
@@ -496,7 +511,7 @@ Résultat : tout ce qui est de la salle, plus tous les dimmers</pre>
 <li><strong>Décidez qui stocke quoi.</strong> Deux worlds peuvent écrire dans la même séquence. Les valeurs se complètent, puisque les machines sont différentes.</li>
 </ol>
 <div class="stop"><p><strong>Un world n'est pas un mot de passe.</strong> Ton collègue peut toucher le world 1 et retrouver tout le show. C'est une protection contre l'erreur. Pour restreindre vraiment un utilisateur, règle ses droits, le champ <code>Rights</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/user_settings.html">manuel : User Settings</a>).</p></div>
-<p>Et un world ne protège pas les objets. Rien n'indique dans le manuel qu'il empêche de supprimer un cue, un groupe ou un preset. Pour ça, il y a <code>Lock</code>.</p>
+<p>Le world protège quand même les données de l'autre. Si ton collègue supprime une séquence depuis « Vidéo », tes machines devraient y rester (<a href="#supprimer">supprimer dans un world</a>). Pour les groupes, je n'ai rien trouvé dans le manuel : protège-les avec <code>Lock</code>.</p>
 </section>
 
 <section id="morning">
@@ -627,6 +642,10 @@ Résultat : tout ce qui est de la salle, plus tous les dimmers</pre>
 <p>Un world master est resté bas.</p>
 <p><strong>À faire :</strong> <code>Masters</code>, onglet <code>World Masters</code>, <code>All Full</code>.</p></div>
 
+<div class="trap"><h3>Je supprime une séquence et elle reste là</h3>
+<p>Un world ou un filtre est actif. Seules les données auxquelles tu as accès sont parties.</p>
+<p><strong>À faire :</strong> <code>Oops</code> si tu voulais la garder. Sinon, <code>World 1</code>, <code>Select Filter 1</code>, puis supprime à nouveau.</p></div>
+
 <div class="trap"><h3>J'ai supprimé le world et rien n'est revenu</h3>
 <p>Tu es encore dedans.</p>
 <p><strong>À faire :</strong> choisis le world 1.</p></div>
@@ -640,6 +659,7 @@ Résultat : tout ce qui est de la salle, plus tous les dimmers</pre>
 <h2>À tester en onPC</h2>
 <p>Ces points viennent d'un raisonnement ou ne sont pas détaillés dans le manuel :</p>
 <ul>
+<li><code>Delete</code> dans un petit world, en 2.5 et sur une copie du show : essaie avec une séquence, un cue et un preset. Refais l'essai avec le filtre <code>Only Color</code>.</li>
 <li>Un cue lancé pendant que tu es dans un petit world : joue-t-il toutes ses machines ? Le manuel ne parle que du programmeur, donc je pense que oui. Vérifie avant de compter dessus.</li>
 <li>Des valeurs actives dans le programmeur quand tu changes de world : sont-elles encore stockées si leurs machines n'y sont pas ?</li>
 <li>Le world actif suit-il l'utilisateur quand il change de console ?</li>
