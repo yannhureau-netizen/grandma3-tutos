@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grandMA3 : les groupes pas à pas</title>
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --ink:#1b1638; --soft:#5a5478;
+  --page:#fff; --wash:#f0eff8; --line:#d3d0e6;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --danger:#b3123f;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --code:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#3a22b8}
+:focus-visible{outline:3px solid #e0417c;outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
+h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+p,ul,ol,dl{max-width:70ch}
+p{margin:0 0 1rem}
+li{margin-bottom:.45rem}
+code{font:.88em/1.5 var(--code);background:var(--wash);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-left:5px solid var(--congo);padding:.8rem 1rem;margin:0 0 1rem;max-width:78ch;white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.6 var(--code)}
+pre code{background:none;padding:0;font-size:1em}
+
+.hero a{color:#fff}
+
+.hero{background:var(--congo);color:#fff;padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.hero p{font-size:1.15rem;max-width:46ch}
+.hero .small{font-size:.95rem;color:#d4cef5}
+.rig{background:var(--congo-deep);padding:1.1rem;border-radius:6px}
+.venues{display:flex;gap:.5rem;border:0;padding:0;margin:0 0 .8rem;flex-wrap:wrap}
+.venues legend{padding:0;margin-bottom:.5rem;font-size:.95rem;color:#d4cef5}
+.venues label{position:relative;cursor:pointer}
+.venues input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.venues span{display:block;padding:.5rem 1rem;border:2px solid #7466cc;border-radius:4px;font-weight:600}
+.venues input:checked+span{background:#fff;color:var(--congo);border-color:#fff}
+.venues input:focus-visible+span{outline:3px solid var(--lat);outline-offset:3px}
+.rig svg{display:block;width:100%;height:auto}
+.rig table{color:#fff;font-size:.92rem;margin:.8rem 0 0}
+.rig th,.rig td{border-color:#44339c;padding:.35rem .5rem .35rem 0}
+.rig td:first-child{white-space:nowrap}
+.rig th{color:#d4cef5}
+.rig .small{margin:.7rem 0 0}
+
+.layout{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem);display:grid;grid-template-columns:210px minmax(0,1fr);gap:4rem}
+nav{position:sticky;top:0;align-self:start;padding:3.5rem 0 2rem;max-height:100vh;overflow:auto}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--congo);text-decoration:underline}
+section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+
+.table{overflow-x:auto;margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:3px solid var(--congo);font-weight:700}
+.table table{min-width:600px;font-size:.96rem}
+.stop{border-left:5px solid var(--danger);padding:.2rem 0 .2rem 1rem;max-width:70ch;margin:1.2rem 0 1.5rem}
+.stop strong{color:var(--danger)}
+
+.trap{border-top:1px solid var(--line);padding:1.1rem 0 .4rem;max-width:78ch}
+.trap h3{margin:0 0 .4rem;font-size:1.25rem}
+.trap p{margin:0 0 .6rem}
+
+.check{border-top:5px solid var(--congo);padding-top:1rem;margin:0 0 2.5rem}
+.check h3{margin-top:0}
+.check ul{list-style:none;padding:0}
+.check label{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;padding:.3rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--congo)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+button{font:600 1rem var(--body);background:var(--congo);color:#fff;border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font-size:.95rem}
+
+@media(max-width:900px){
+  .hero-in,.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  nav{position:static;max-height:none;padding:2rem 0 0}
+  nav ol{columns:2;gap:1.5rem}
+  nav li{break-inside:avoid}
+  section{padding-top:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt}
+  .hero{background:none;color:#000;padding:0 0 1rem}
+  .hero-in,.layout{display:block;padding:0}
+  .hero .small{color:#333}
+  .rig,nav,button{display:none}
+  section{padding:1.2rem 0 0}
+  h2,h3{break-after:avoid}
+  pre,.trap,tr,.stop{break-inside:avoid}
+  .table{overflow:visible}.table table{min-width:0}
+  .check{break-before:page;font-size:12pt}
+  .check input:checked+span{text-decoration:none;color:inherit}
+}
+
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.2rem;margin-top:1rem;font-size:.95rem}
+.reglages fieldset{grid-column:1/-1;margin:0}
+.reglages output{font-weight:700}
+.reglages input[type=range]{display:block;width:100%;height:1.6rem;accent-color:var(--face)}
+.reglages .coche{display:flex;gap:.6rem;align-items:center}
+.reglages .coche input{width:1.2rem;height:1.2rem;accent-color:var(--face)}
+@media(max-width:480px){.reglages{grid-template-columns:1fr}}
+.deux{grid-template-columns:1fr;gap:.2rem;margin-top:0}
+#pont{touch-action:manipulation;cursor:pointer;margin-top:.6rem;background:#0f0638;border-radius:4px}
+#pont g:focus{outline:none}
+#pont g:focus-visible circle{stroke:var(--lat);stroke-width:4}
+#contenu{color:#ffe94a;font-weight:700}
+#message{color:#fff;font-size:1.02rem;min-height:3.2em}
+.rig button{background:transparent;color:#fff;border:2px solid #7466cc;padding:.5rem .9rem}
+.rig button:hover{border-color:#fff}
+.touches{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .8rem}
+#sim-master{margin:1rem 0 1.5rem;color:#fff}
+.fad{display:block;color:#fff;margin-bottom:.8rem}
+.fad input{width:100%;max-width:26rem;accent-color:var(--contre)}
+.sortie{font-size:1.25rem;font-weight:700;color:var(--face)}
+#pourquoi{color:#d4cef5;min-height:3em}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="small"><a href="index.html">Accueil</a> &nbsp; <a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a></p>
+      <h1>Les groupes, pas à pas</h1>
+      <p>Un groupe retient des machines, mais aussi leur ordre. C'est lui qui décide si ta vague traverse la scène ou saute dans tous les sens.</p>
+      <p class="small">Pour grandMA3 2.5. Compose ton groupe en touchant les lyres, puis applique un effet. Les numéros jaunes montrent l'ordre.</p>
+    </div>
+    <div class="rig" id="sim">
+      <div class="touches">
+        <button type="button" data-ordre="jardin">Jardin à cour</button>
+        <button type="button" data-ordre="centre">Centre</button>
+        <button type="button" data-ordre="hasard">Au hasard</button>
+        <button type="button" data-ordre="vide">Vider</button>
+      </div>
+      <fieldset class="venues"><legend>Ce que tu appliques au groupe</legend>
+          <label><input type="radio" name="effet" value="degrade" checked><span>0 Thru 100</span></label>
+          <label><input type="radio" name="effet" value="impair"><span>Un sur deux</span></label>
+          <label><input type="radio" name="effet" value="vague"><span>Vague</span></label>
+      </fieldset>
+      <svg id="pont" viewBox="0 0 600 262" role="group" aria-label="Huit lyres sur un pont, de jardin à cour"></svg>
+      <p class="small" id="contenu"></p>
+      <p class="small" id="message" aria-live="polite"></p>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sommaire">
+  <ol>
+    <li><a href="#comprendre">Comprendre</a></li>
+    <li><a href="#creer">Créer un groupe</a></li>
+    <li><a href="#ordre">L'ordre et la grille</a></li>
+    <li><a href="#selectionner">Combiner les groupes</a></li>
+    <li><a href="#modifier">Modifier un groupe</a></li>
+    <li><a href="#masters">Le group master</a></li>
+    <li><a href="#recipes">Groupes et recipes</a></li>
+    <li><a href="#organiser">Organiser le pool</a></li>
+    <li><a href="#auto">Créer en série</a></li>
+    <li><a href="#voisins">Groupe, world, layout</a></li>
+    <li><a href="#morning">Exemple : Morning</a></li>
+    <li><a href="#exemples">Douze situations</a></li>
+    <li><a href="#tournee">En tournée</a></li>
+    <li><a href="#depanner">Dépanner</a></li>
+    <li><a href="#tester">À tester en onPC</a></li>
+    <li><a href="#exercice">S'entraîner</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="comprendre">
+<h2>Comprendre</h2>
+<p>Un <strong>groupe</strong> est une sélection rangée dans une case. Tu touches la case, et les machines sont sélectionnées. Il contient trois choses (<a href="https://help.malighting.com/grandMA3/2.5/HTML/group_create.html">manuel : Create New Groups</a>) :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Dans le groupe</th><th scope="col">Exemple</th><th scope="col">Sert à</th></tr></thead>
+<tbody>
+<tr><td><strong>Les machines</strong></td><td>201 à 208</td><td>Savoir qui répond</td></tr>
+<tr><td><strong>L'ordre</strong></td><td>201 d'abord, 208 en dernier</td><td>Savoir dans quel sens part un effet</td></tr>
+<tr><td><strong>La place dans la grille</strong></td><td>Deux rangées de quatre</td><td>Travailler en largeur et en hauteur</td></tr>
+</tbody></table></div>
+<div class="stop"><p><strong>Un groupe ne contient aucune valeur.</strong> Ni couleur, ni niveau, ni position. Pour ça, il y a les <a href="grandma3-presets.html">presets</a>.</p></div>
+
+<h3>Deux façons de ranger les mêmes machines</h3>
+<p>« Contres » et « Contres depuis le centre » ont les mêmes huit lyres, dans un ordre différent. Une couleur unie donne le même résultat. Un dégradé ou une vague donne deux effets différents. Essaie dans le simulateur en haut de page.</p>
+
+<h3>Le cue oublie le groupe</h3>
+<p>C'est le point à retenir. Tu touches « Contres », tu mets du bleu, tu stockes un cue. Le cue retient « 201 à 208 en bleu ». Il ne sait pas que tu es passé par un groupe.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Tu ajoutes la 209 au groupe « Contres »</th><th scope="col">La 209 est bleue ?</th></tr></thead>
+<tbody>
+<tr><td>Cue ordinaire</td><td>Non. Il faut refaire ou cloner</td></tr>
+<tr><td>Preset ordinaire</td><td>Le groupe n'y change rien</td></tr>
+<tr><td>Cue avec une <a href="grandma3-recipes.html">recipe</a></td><td>Oui, après une nouvelle cuisson</td></tr>
+<tr><td>Bouton de <a href="grandma3-layouts.html">layout</a></td><td>Il sélectionne la 209 tout de suite</td></tr>
+</tbody></table></div>
+<p>Seules les recipes gardent un lien vers le groupe (<a href="https://help.malighting.com/grandMA3/2.5/HTML/group.html">manuel : Groups</a>).</p>
+</section>
+
+<section id="creer">
+<h2>Créer un groupe</h2>
+<ol>
+<li>Ouvre le pool <code>Groups</code>.</li>
+<li><code>ClearAll</code>, pour partir d'une sélection vide.</li>
+<li>Sélectionne les machines <strong>dans l'ordre</strong>, de jardin à cour.</li>
+<li>Appuie sur <code>Store</code>, puis touche une case vide.</li>
+<li>Donne un nom.</li>
+</ol>
+<p>En commandes :</p>
+<pre><code>Fixture 201 Thru 208</code></pre>
+<pre><code>Store Group 2 "Contres"</code></pre>
+<p><code>Store Group</code> sans numéro prend la première case libre.</p>
+
+<h3>Contrôler l'ordre en deux secondes</h3>
+<p>Ne fais pas confiance à l'écran. Touche le groupe, puis :</p>
+<pre><code>At 0 Thru 100</code></pre>
+<p>Le niveau doit monter régulièrement d'un côté à l'autre. S'il saute, l'ordre est mauvais. Termine par <code>ClearAll</code>.</p>
+
+<h3>Les erreurs à la création</h3>
+<ul>
+<li><strong>Une machine en trop.</strong> Une ancienne sélection traînait. D'où le <code>ClearAll</code> du début.</li>
+<li><strong>La moitié des machines.</strong> Un réglage <a href="grandma3-matricks.html">MAtricks</a> ou la touche <code>Next</code> était actif. Reviens à la sélection complète avant de stocker.</li>
+<li><strong>Un ordre bizarre.</strong> Les machines ont été prises au lasso dans la 3D ou une par une.</li>
+</ul>
+</section>
+
+<section id="ordre">
+<h2>L'ordre et la grille</h2>
+<p>La fenêtre <code>Selection Grid</code> montre ta sélection sous forme de cases. X va de gauche à droite, Y de haut en bas. C'est cette grille que le groupe mémorise, pas la position en scène (<a href="https://help.malighting.com/grandMA3/2.5/HTML/operate_selection.html">manuel : Selection Grid</a>).</p>
+
+<h3>En ligne ou en grille</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">12 lyres sur 2 ponts</th><th scope="col">Une ligne de 12</th><th scope="col">2 rangées de 6</th></tr></thead>
+<tbody>
+<tr><td>Une vague</td><td>Elle parcourt un pont, puis l'autre</td><td>Les deux ponts font la même en même temps</td></tr>
+<tr><td>Un sur deux</td><td>Sur les douze</td><td>Par colonne</td></tr>
+<tr><td>Ouvrir du bas vers le haut</td><td>Impossible</td><td>Facile, en Y</td></tr>
+</tbody></table></div>
+<p>Je fais les deux : « Lyres ligne » et « Lyres grille ». Deux cases dans le pool, et le choix se fait au toucher.</p>
+
+<h3>Faire une grille de 2 rangées</h3>
+<ol>
+<li><code>ClearAll</code>.</li>
+<li>Place le curseur sur la première rangée et sélectionne le premier pont :
+<pre><code>Grid 0/0</code></pre>
+<pre><code>Fixture 201 Thru 206</code></pre></li>
+<li>Place le curseur sur la rangée suivante et ajoute le deuxième pont :
+<pre><code>Grid 0/1</code></pre>
+<pre><code>+ Fixture 301 Thru 306</code></pre></li>
+<li>Vérifie : deux rangées de six, bien alignées.</li>
+<li>Stocke le groupe.</li>
+</ol>
+<p>Autre chemin : définis d'abord la zone avec <code>Grid 0/0 Thru 5/1</code>, puis sélectionne les douze machines. Ou prends-les au lasso dans un <a href="grandma3-layouts.html#jouer">layout</a> réglé en <code>2D Grid</code>.</p>
+
+<h3>Les outils qui corrigent</h3>
+<p>Active la barre d'outils dans les réglages de la fenêtre, ou tape la commande (<a href="https://help.malighting.com/grandMA3/2.5/HTML/selection-grid-tool-bar.html">manuel : Selection Grid Tool Bar</a>) :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">But</th><th scope="col">Commande</th></tr></thead>
+<tbody>
+<tr><td>Tout sur une ligne, par numéro</td><td><code>Grid "Linearize" "Numerical"</code></td></tr>
+<tr><td>Tout sur une ligne, rangée par rangée</td><td><code>Grid "Linearize" "LeftToRight"</code></td></tr>
+<tr><td>Inverser jardin et cour</td><td><code>Grid "Flip" "X"</code></td></tr>
+<tr><td>Échanger lignes et colonnes</td><td><code>Grid "Transpose"</code></td></tr>
+<tr><td>Enlever les trous</td><td><code>Grid "RemoveGaps"</code></td></tr>
+<tr><td>Revenir au bord de la grille</td><td><code>Grid "RemoveOffset"</code></td></tr>
+<tr><td>Rendre symétrique</td><td><code>Grid "MakeSymmetrical"</code></td></tr>
+<tr><td>Garder un ordre fait avec MAtricks</td><td><code>Grid "UseMatricksPositions"</code></td></tr>
+</tbody></table></div>
+<p>Pour déplacer une seule machine, allume <code>Setup</code> dans la barre de titre, glisse sa case, puis éteins <code>Setup</code>. <strong>Restocke ensuite le groupe</strong>, sinon rien n'est gardé.</p>
+
+<h3>Laisser des trous exprès</h3>
+<p>Ton pont a huit accroches, mais la 5 est vide. Si tu laisses le trou dans la grille, la vague garde son rythme et passe un temps dans le vide. Si tu l'enlèves, les sept machines s'enchaînent sans pause.</p>
+<p>Le bouton <code>Preserve GridPositions</code> décide si les trous sont gardés au stockage. Éteint, il les supprime.</p>
+</section>
+
+<section id="selectionner">
+<h2>Combiner les groupes</h2>
+<p>Peu de groupes bien choisis suffisent, parce qu'ils se combinent.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Tu veux</th><th scope="col">Commande</th></tr></thead>
+<tbody>
+<tr><td>Contres et latéraux</td><td><code>Group 2 + 3</code></td></tr>
+<tr><td>Contres, sauf la 204 en panne</td><td><code>Group 2 - Fixture 204</code></td></tr>
+<tr><td>Ce qui est à la fois dans 3 et dans 5</td><td><code>Group 3 If Group 5</code></td></tr>
+<tr><td>Dans ma sélection, seulement les contres</td><td><code>If Group 2</code></td></tr>
+<tr><td>Tout, sauf la face</td><td><code>Group 1 Thru 5 - Group 1</code></td></tr>
+<tr><td>Ajouter une machine à ma sélection</td><td><code>+ Fixture 301</code></td></tr>
+</tbody></table></div>
+<p><code>If</code> est l'outil le moins connu et le plus utile. Avec « Robe » et « Contres », <code>Group 21 If Group 2</code> donne les Robe du fond, sans créer un groupe de plus.</p>
+
+<h3>L'ordre compte encore</h3>
+<p>Toucher « Contres » puis « Latéraux » place les latéraux <strong>après</strong> les contres dans la grille. Dans l'autre sens, l'effet commence par les côtés. Où ils se posent dépend de <code>Move Grid Cursor</code> :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Le groupe suivant va</th></tr></thead>
+<tbody>
+<tr><td><code>Append X</code></td><td>À la suite, sur la même ligne</td></tr>
+<tr><td><code>New Line</code></td><td>Sur la ligne du dessous</td></tr>
+<tr><td><code>None</code></td><td>Là où est resté le curseur</td></tr>
+</tbody></table></div>
+<p>Ce réglage existe pour toute la console et pour chaque groupe. Avec <code>New Line</code>, touche trois ponts l'un après l'autre et tu obtiens une grille de trois rangées, sans taper une commande.</p>
+</section>
+
+<section id="modifier">
+<h2>Modifier un groupe</h2>
+
+<h3>Ajouter une machine</h3>
+<ol>
+<li>Sélectionne la nouvelle machine.</li>
+<li><code>Store</code>, puis touche le groupe.</li>
+<li>Choisis <code>Merge</code>.</li>
+</ol>
+<p>Par défaut, <code>Grid Merge Mode</code> est sur <code>Append X</code> : la machine arrive <strong>au bout</strong>. C'est parfait si elle est accrochée tout à cour. Si elle est au milieu du pont, l'ordre devient faux et tes effets aussi.</p>
+
+<h3>Ajouter une machine au milieu</h3>
+<p>Refais l'ordre complet et remplace :</p>
+<pre><code>Fixture 201 Thru 204 + 209 + 205 Thru 208</code></pre>
+<pre><code>Store Group 2 /Overwrite</code></pre>
+<p>Remplacer le contenu garde le groupe et son numéro. C'est bien plus sûr que de le supprimer pour le recréer.</p>
+
+<h3>Les trois choix au stockage</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Choix</th><th scope="col">Effet</th><th scope="col">Quand</th></tr></thead>
+<tbody>
+<tr><td><code>Merge</code></td><td>Ajoute la sélection</td><td>Une machine de plus, en bout de ligne</td></tr>
+<tr><td><code>Overwrite</code></td><td>Remplace tout</td><td>Nouvel ordre, nouveau kit</td></tr>
+<tr><td><code>Remove</code></td><td>Retire la sélection</td><td>Machine absente ce soir</td></tr>
+</tbody></table></div>
+
+<h3>Ouvrir le groupe pour le corriger</h3>
+<ol>
+<li><code>Edit</code>, puis touche le groupe. Le cadre de la Fixture Sheet et de la Selection Grid devient vert.</li>
+<li>Ajoute des machines, ou appuie sur <code>-</code> puis touche celles à retirer.</li>
+<li><code>Update</code>, puis <code>OK</code>.</li>
+</ol>
+<p>Tant que le cadre est vert, tu travailles dans le groupe (<a href="https://help.malighting.com/grandMA3/2.5/HTML/group_edit.html">manuel : Edit Groups</a>).</p>
+
+<h3>Supprimer, déplacer, verrouiller</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Geste</th><th scope="col">Conséquence</th></tr></thead>
+<tbody>
+<tr><td><code>Delete Group 12</code></td><td>Les recipes qui l'utilisent n'ont plus de sélection. <code>Oops</code> les répare</td></tr>
+<tr><td><code>Move Group 12 At 22</code></td><td>Change de case. Si la case est prise, l'ancien groupe est poussé plus loin</td></tr>
+<tr><td><code>Copy Group 2 At 12</code></td><td>Une copie à modifier, par exemple pour un autre ordre</td></tr>
+<tr><td><code>Lock Group 2</code></td><td>Plus modifiable, mais toujours utilisable</td></tr>
+</tbody></table></div>
+<p>Avant de supprimer, ouvre <code>Edit Setting</code> et touche <code>List References</code> : tu vois qui utilise ce groupe (<a href="https://help.malighting.com/grandMA3/2.5/HTML/group_delete.html">manuel : Delete Groups</a>).</p>
+</section>
+
+<section id="masters">
+<h2>Le group master</h2>
+<p>Un groupe peut devenir un fader qui règle la lumière de ses machines. C'est le meilleur outil pour doser un concert : « un peu moins de contres » devient un seul geste.</p>
+
+<h3>Le mettre sur un fader</h3>
+<ol>
+<li>Appuie deux fois sur <code>Edit</code>, puis touche le groupe. La fenêtre de réglages s'ouvre.</li>
+<li>Choisis un <code>Mode</code>.</li>
+<li>Assigne-le :
+<pre><code>Assign Group 2 At Page 1.201</code></pre></li>
+<li>Vérifie que le fader est en haut.</li>
+</ol>
+
+<h3>Les quatre modes</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Mode</th><th scope="col">Ce qu'il fait</th><th scope="col">Si deux groupes ont la même machine</th></tr></thead>
+<tbody>
+<tr><td><code>Positive</code></td><td>Limite</td><td>Le fader <strong>le plus haut</strong> gagne</td></tr>
+<tr><td><code>Negative</code></td><td>Limite</td><td>Le fader <strong>le plus bas</strong> gagne, même contre un Positive</td></tr>
+<tr><td><code>Scaling</code></td><td>Multiplie</td><td>Les deux se multiplient</td></tr>
+<tr><td><code>Additive</code></td><td><strong>Ajoute</strong> de la lumière</td><td>Le plus haut gagne, cues compris</td></tr>
+</tbody></table></div>
+<p>Source : <a href="https://help.malighting.com/grandMA3/2.5/HTML/group_master.html">manuel : Group Master</a>.</p>
+
+<h3>Essaie avec deux faders</h3>
+<p>Une lyre à 100 % est dans deux groupes : « Contres » et « Tout ».</p>
+<div class="rig clair" id="sim-master">
+  <fieldset class="venues"><legend>Modes</legend>
+    <label><input type="radio" name="modes" value="PP" checked><span>Deux Positive</span></label>
+    <label><input type="radio" name="modes" value="PN"><span>Positive et Negative</span></label>
+    <label><input type="radio" name="modes" value="NN"><span>Deux Negative</span></label>
+    <label><input type="radio" name="modes" value="SS"><span>Deux Scaling</span></label>
+  </fieldset>
+  <label class="small fad"><span id="nomA"></span> : <output id="valA"></output><br><input type="range" id="fadA" min="0" max="100" value="30"></label>
+  <label class="small fad"><span id="nomB"></span> : <output id="valB"></output><br><input type="range" id="fadB" min="0" max="100" value="100"></label>
+  <p class="sortie" aria-live="polite">La lyre sort à <output id="sortie"></output></p>
+  <p class="small" id="pourquoi"></p>
+</div>
+
+<h3>Lequel choisir</h3>
+<ul>
+<li><strong>Groupes sans machine commune :</strong> <code>Positive</code> suffit.</li>
+<li><strong>Groupes qui se recouvrent :</strong> <code>Negative</code>. Baisser un fader baisse toujours quelque chose.</li>
+<li><strong>Pour doser finement par-dessus un show :</strong> <code>Scaling</code>. Les proportions entre machines restent.</li>
+<li><strong>Face de secours ou lumière de discours :</strong> <code>Additive</code>. Il monte la lumière même si le cue est noir.</li>
+</ul>
+<div class="stop"><p><strong>Un Additive se range à zéro.</strong> Les trois autres se rangent à 100. Si tu les mélanges sur une page, sépare-les et change leur couleur. Un Additive poussé par erreur allume tout le groupe.</p></div>
+
+<h3>Surveiller les masters</h3>
+<p>Maintiens la touche <code>Group</code> : la fenêtre <code>Masters</code> s'ouvre sur tes group masters. Un chiffre vert comme <code>1/4</code> dit qu'un master sur quatre n'est pas à sa valeur de départ (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ws_masters_window.html">manuel : Masters Window</a>). Prends l'habitude d'y jeter un œil avant chaque show.</p>
+<p>Pour tout remettre en haut :</p>
+<pre><code>FaderMaster Group * At 100 /Type "Positive"</code></pre>
+<p>Refais-la avec <code>"Negative"</code> et <code>"Scaling"</code>. <strong>Jamais avec <code>"Additive"</code></strong> : tout s'allumerait à fond.</p>
+
+<h3>Le piège de l'executor vidé</h3>
+<p>Le master des contres est à 20, et tu supprimes l'executor. Les contres restent bloqués à 20 : le groupe existe toujours, avec son niveau. Remonte le fader avant de vider l'executor, ou passe le <code>Mode</code> sur <code>None</code>.</p>
+</section>
+
+<section id="recipes">
+<h2>Groupes et recipes</h2>
+<p>C'est ici que les groupes deviennent puissants. Une ligne de recipe garde le groupe, pas la liste des machines :</p>
+<pre>Groupe « Contres »  +  Preset « Bleu »  =  cue 4</pre>
+<ol>
+<li>Tu changes le contenu du groupe « Contres ».</li>
+<li>Tu recuis la séquence :
+<pre><code>Cook Sequence 12 /MergeLowPriority</code></pre></li>
+<li>Tous les cues qui utilisent « Contres » s'adaptent.</li>
+</ol>
+<p>L'étape 2 est obligatoire. Tant que tu n'as pas recuit, le cue joue l'ancien groupe. Les détails sont dans le <a href="grandma3-recipes.html#updater">tuto recipes</a>.</p>
+
+<h3>Le groupe vide</h3>
+<p>Dans une petite salle, il n'y a pas de latéraux. Ne supprime pas le groupe : les recipes perdraient leur sélection. Retire les machines, ou mets-y celles qui prennent le rôle. Une ligne dont le groupe est vide ne cuit rien et se signale en rouge.</p>
+
+<h3>Créer un groupe depuis une recipe</h3>
+<p>Dans la colonne <code>Selection</code> d'une recipe, <code>New with Selection</code> crée un groupe avec ta sélection et l'utilise aussitôt. Pense à le nommer, sinon ton pool se remplit de cases anonymes.</p>
+</section>
+
+<section id="organiser">
+<h2>Organiser le pool</h2>
+<p>Je range le pool par rangées de dix. Chaque rangée répond à une question différente.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Cases</th><th scope="col">Famille</th><th scope="col">Exemples</th></tr></thead>
+<tbody>
+<tr><td>1 à 10</td><td><strong>Rôle</strong></td><td>Face, Contres, Latéraux, Sol, Blinders</td></tr>
+<tr><td>11 à 20</td><td><strong>Ordre ou grille</strong></td><td>Contres centre, Lyres grille, Lyres ligne</td></tr>
+<tr><td>21 à 30</td><td><strong>Modèle</strong></td><td>Robe, Wash, LED</td></tr>
+<tr><td>31 à 40</td><td><strong>Endroit</strong></td><td>Pont fond, Pont face, Jardin, Cour</td></tr>
+<tr><td>41 à 50</td><td><strong>Service</strong></td><td>Tout, Public, Salle, Fumée</td></tr>
+</tbody></table></div>
+<p>Pour les cues et les recipes, prends <strong>seulement la première rangée</strong>. Les modèles et les endroits changent d'une salle à l'autre. Les rôles, non.</p>
+
+<h3>Un bon nom</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">À éviter</th><th scope="col">Mieux</th><th scope="col">Pourquoi</th></tr></thead>
+<tbody>
+<tr><td>MegaPointe US</td><td>Contres</td><td>Le modèle change demain</td></tr>
+<tr><td>Groupe 14</td><td>Contres centre</td><td>Dit l'ordre</td></tr>
+<tr><td>Lyres 2</td><td>Lyres grille</td><td>Dit la différence</td></tr>
+<tr><td>201-208</td><td>Contres</td><td>Les numéros se voient ailleurs</td></tr>
+</tbody></table></div>
+
+<h3>Une couleur par rôle</h3>
+<p>Donne une appearance à chaque rôle, et la même dans le pool, sur les faders et dans tes layouts. Pour une série :</p>
+<pre><code>Assign Appearance 2 At Group 2 + 12 + 13</code></pre>
+<p>L'œil trouve la couleur avant de lire le nom. Garde le rouge pour ce qui peut éblouir le public.</p>
+
+<h3>Combien de groupes</h3>
+<p>Une quinzaine suffit pour un show de tournée. Au-delà de quarante, tu cherches au lieu de jouer. Avant d'en créer un, demande-toi si <code>If</code>, <code>-</code> ou les MAtricks ne font pas déjà le travail. « Un sur deux » n'a pas besoin de groupe : c'est un réglage MAtricks.</p>
+</section>
+
+<section id="auto">
+<h2>Créer des groupes en série</h2>
+<p>La commande <code>AutoCreate</code> fabrique des groupes à partir du patch ou de ta sélection (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_autocreate.html">manuel : AutoCreate</a>).</p>
+<div class="table"><table>
+<thead><tr><th scope="col">But</th><th scope="col">Commande</th></tr></thead>
+<tbody>
+<tr><td>Un groupe par machine sélectionnée, à partir de la case 101</td><td><code>AutoCreate Selection At Group 101</code></td></tr>
+<tr><td>Un groupe par machine, de 201 à 208</td><td><code>AutoCreate Fixture 201 Thru 208 At Group 101</code></td></tr>
+<tr><td>Toutes les machines d'un même type</td><td><code>AutoCreate FixtureType 10 At Group 21</code></td></tr>
+<tr><td>Pairs et impairs d'un type</td><td><code>AutoCreate FixtureType 13 At Group 23 /OddEven</code></td></tr>
+<tr><td>Toutes les machines d'une classe du patch</td><td><code>AutoCreate FixtureClass "Salle" At Group 31</code></td></tr>
+</tbody></table></div>
+<p>Le même outil existe au doigt : <code>Menu</code>, <code>Show Creator</code>, <code>Create Groups</code>. Il propose <code>/All</code> pour un groupe commun, et <code>/Single</code> pour un groupe par machine.</p>
+<p>Deux précautions :</p>
+<ul>
+<li>Les MAtricks actifs sont pris en compte. Remets-les à zéro avant, sauf si c'est voulu.</li>
+<li>L'ordre suit le patch ou la sélection, pas la scène. Contrôle avec <code>At 0 Thru 100</code>.</li>
+</ul>
+<p>Les classes et les layers se préparent dans le <a href="grandma3-patch.html#gros">tuto patch</a>.</p>
+</section>
+
+<section id="voisins">
+<h2>Groupe, world, layout ou MAtricks</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Outil</th><th scope="col">Répond à</th><th scope="col">Exemple</th></tr></thead>
+<tbody>
+<tr><td><strong>Groupe</strong></td><td>Qui je sélectionne</td><td>Les contres</td></tr>
+<tr><td><strong><a href="grandma3-matricks.html">MAtricks</a></strong></td><td>Comment je découpe cette sélection</td><td>Un sur deux, en ailes</td></tr>
+<tr><td><strong>World</strong></td><td>À quoi j'ai le droit de toucher</td><td>Le deuxième pupitreur n'a que la vidéo</td></tr>
+<tr><td><strong><a href="grandma3-layouts.html">Layout</a></strong></td><td>Où je vois et je touche</td><td>Le plan de feu</td></tr>
+<tr><td><strong>Grouping fixture</strong></td><td>Comment le patch est replié</td><td>Un mur de 100 panneaux</td></tr>
+</tbody></table></div>
+<p>Un <strong>world</strong> est un filtre : ce qui n'y est pas devient intouchable, et peut disparaître des fenêtres. Un groupe ne bloque rien. Si la moitié de tes machines ne répond plus, regarde si un autre world que le 1 est actif (<a href="https://help.malighting.com/grandMA3/2.5/HTML/worldfilter.html">manuel : Worlds and Filters</a>).</p>
+</section>
+
+<section id="morning">
+<h2>Exemple complet : le kit de « Morning »</h2>
+<p>Kit : 6 faces, 8 lyres au contre, 6 wash en latéral (3 à jardin, 3 à cour), 4 blinders. Vingt minutes.</p>
+
+<h3>1. Les rôles</h3>
+<pre><code>Fixture 101 Thru 106</code></pre>
+<pre><code>Store Group 1 "Face"</code></pre>
+<pre><code>Fixture 201 Thru 208</code></pre>
+<pre><code>Store Group 2 "Contres"</code></pre>
+<p>Même chose pour les latéraux, 301 à 306, en case 3, et les blinders, 501 à 504, en case 5. Fais <code>ClearAll</code> entre chaque.</p>
+
+<h3>2. Les variantes d'ordre</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Case</th><th scope="col">Nom</th><th scope="col">Sélection</th></tr></thead>
+<tbody>
+<tr><td>12</td><td>Contres centre</td><td><code>Fixture 204 + 205 + 203 + 206 + 202 + 207 + 201 + 208</code></td></tr>
+<tr><td>13</td><td>Latéraux grille</td><td>Jardin sur la rangée 0, cour sur la rangée 1</td></tr>
+<tr><td>14</td><td>Lyres et wash</td><td><code>Group 2 + 3</code></td></tr>
+</tbody></table></div>
+
+<h3>3. Les masters</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Fader</th><th scope="col">Groupe</th><th scope="col">Mode</th><th scope="col">Usage dans le morceau</th></tr></thead>
+<tbody>
+<tr><td>201</td><td>Face</td><td><code>Scaling</code></td><td>Suivre la lumière du chanteur</td></tr>
+<tr><td>202</td><td>Contres</td><td><code>Scaling</code></td><td>Baisser pendant le couplet</td></tr>
+<tr><td>203</td><td>Latéraux</td><td><code>Scaling</code></td><td>Équilibrer avec la vidéo</td></tr>
+<tr><td>205</td><td>Blinders</td><td><code>Negative</code></td><td>Limite à 70 si le public est près</td></tr>
+</tbody></table></div>
+
+<h3>4. Le contrôle</h3>
+<ol>
+<li>Chaque groupe, un par un : <code>At 0 Thru 100</code>.</li>
+<li>Chaque fader : monte, descends, et reviens à 100.</li>
+<li><code>ClearAll</code>, puis verrouille les quatre rôles :
+<pre><code>Lock Group 1 Thru 3 + 5</code></pre></li>
+</ol>
+<p>La suite, les cues du morceau, est dans le <a href="grandma3-cues.html">tuto cues</a>.</p>
+</section>
+
+<section id="exemples">
+<h2>Douze situations</h2>
+
+<div class="trap"><h3>1. Une vague qui s'ouvre du centre</h3>
+<p>Touche « Contres centre » et appelle ta vague. La 204 part, puis la 205, puis les côtés un par un. Avec <code>XWings 2</code> sur « Contres », les deux moitiés partent exactement ensemble : compare les deux.</p></div>
+
+<div class="trap"><h3>2. La 204 tombe en panne avant le show</h3>
+<p>Ne touche pas au groupe si la réparation est prévue pour demain. La vague aura un trou, mais tout le reste tient. Si la machine ne revient pas, utilise <code>Remove</code>, puis recuis.</p></div>
+
+<div class="trap"><h3>3. Deux lyres de plus au contre</h3>
+<p>Elles sont aux extrémités. Nouvel ordre : 209, 201 à 208, 210. Remplace le groupe avec <code>/Overwrite</code>, puis recuis. Les effets s'étalent tout seuls sur dix machines.</p></div>
+
+<div class="trap"><h3>4. « Baisse un peu les contres »</h3>
+<p>Un group master à 80. Ne touche pas aux cues. À la fin de la balance, si le réglage convient à tous les morceaux, reporte-le dans le preset de dimmer et remets le fader à 100.</p></div>
+
+<div class="trap"><h3>5. Un discours non prévu</h3>
+<p>Un groupe « Discours » avec deux faces, en <code>Additive</code>, à zéro. Monte le fader : la lumière arrive, quel que soit le cue en cours.</p></div>
+
+<div class="trap"><h3>6. Jardin et cour en miroir</h3>
+<p>Dans « Contres », range 201 à 204 de gauche à droite sur la rangée 0, et 208 à 205 sur la rangée 1. Chaque colonne contient une paire symétrique. Un étalement en X traite alors les deux côtés pareil.</p></div>
+
+<div class="trap"><h3>7. Les cellules d'une barre LED</h3>
+<p>Le point après le numéro prend les sous-machines : <code>Fixture 401 Thru 406.</code> Stocke « Barres cellules » à côté de « Barres ». Tu choisis au toucher si l'effet passe par barre ou par cellule.</p></div>
+
+<div class="trap"><h3>8. Tout, sauf la face</h3>
+<p>Pour un noir qui garde le chanteur : sélectionne <code>Group 2 Thru 5</code>, puis <code>At 0</code>. Pas de nouveau groupe.</p></div>
+
+<div class="trap"><h3>9. Trouver les oubliées</h3>
+<p>Sélectionne toutes les machines, puis retire tes rôles :</p>
+<pre><code>Fixture Thru - Group 1 Thru 5</code></pre>
+<p>Ce qui reste n'est dans aucun rôle. Ce sont les machines qui seront noires ce soir.</p></div>
+
+<div class="trap"><h3>10. Une seule machine, très souvent</h3>
+<p>Le projecteur du batteur mérite sa case : « Batterie ». Un groupe d'une seule machine est normal, et ton cue survivra au changement de numéro s'il passe par une recipe.</p></div>
+
+<div class="trap"><h3>11. Montrer seulement les contres</h3>
+<p>Sélectionne le groupe, puis <code>Solo</code>. Tout le reste s'éteint. Appuie encore pour revenir. Les machines réglées sur <code>Master React None</code> dans le patch ne suivent pas.</p></div>
+
+<div class="trap"><h3>12. Un invité prend la console</h3>
+<p>Verrouille tes groupes et donne-lui une rangée à part, à partir de 101. Il peut utiliser les tiens et modifier les siens.</p></div>
+</section>
+
+<section id="tournee">
+<h2>En tournée</h2>
+<p>Les groupes par rôle sont la charnière entre ton show et la salle. Le show parle aux groupes, et toi, tu remplis les groupes.</p>
+<ol>
+<li><strong>Patche</strong> le kit du soir (<a href="grandma3-patch.html">tuto patch</a>).</li>
+<li><strong>Refais les rôles</strong> un par un, avec <code>/Overwrite</code>, de jardin à cour.</li>
+<li><strong>Refais les variantes</strong> d'ordre et de grille. On les oublie toujours.</li>
+<li><strong>Contrôle</strong> chaque groupe avec <code>At 0 Thru 100</code>.</li>
+<li><strong>Cherche les oubliées</strong> avec la situation 9.</li>
+<li><strong>Recuis</strong> les presets, puis les séquences.</li>
+<li><strong>Mets à jour</strong> les positions.</li>
+</ol>
+<div class="table"><table>
+<thead><tr><th scope="col">Ce soir</th><th scope="col">Groupe « Contres »</th></tr></thead>
+<tbody>
+<tr><td>Ton kit complet</td><td>201 à 208</td></tr>
+<tr><td>Contres de la salle</td><td>1201 à 1212</td></tr>
+<tr><td>Les deux mélangés</td><td>1201, 201 à 208, 1202, selon leur place sur le pont</td></tr>
+<tr><td>Rien au contre</td><td>Deux machines du pont milieu</td></tr>
+</tbody></table></div>
+<p>Le déroulé complet de la journée est dans le <a href="grandma3-tournee.html">tuto tournée</a>.</p>
+</section>
+
+<section id="depanner">
+<h2>Dépanner</h2>
+
+<div class="trap"><h3>L'effet part dans le mauvais sens</h3>
+<p>Le groupe a été sélectionné de cour à jardin.</p>
+<p><strong>À faire :</strong> touche le groupe, <code>Grid "Flip" "X"</code>, puis restocke avec <code>/Overwrite</code>.</p></div>
+
+<div class="trap"><h3>Deux machines font toujours la même chose</h3>
+<p>Elles sont dans la même colonne de la grille.</p>
+<p><strong>À faire :</strong> ouvre la Selection Grid, puis <code>Grid "Linearize" "LeftToRight"</code>, et restocke.</p></div>
+
+<div class="trap"><h3>La vague fait une pause au milieu</h3>
+<p>Il y a un trou dans la grille.</p>
+<p><strong>À faire :</strong> <code>Grid "RemoveGaps"</code>, puis restocke.</p></div>
+
+<div class="trap"><h3>J'ai changé le groupe, le cue n'a pas bougé</h3>
+<p>Le cue est ordinaire, ou la recipe n'a pas été recuite.</p>
+<p><strong>À faire :</strong> recuis. Si rien ne change, le cue n'a pas de recipe : clone les machines, ou refais-le.</p></div>
+
+<div class="trap"><h3>Des machines restent faibles ou noires</h3>
+<p>Un group master est resté bas, parfois sans fader visible.</p>
+<p><strong>À faire :</strong> maintiens <code>Group</code> et regarde les chiffres verts des onglets.</p></div>
+
+<div class="trap"><h3>Je baisse le master et rien ne change</h3>
+<p>Les machines sont aussi dans un autre groupe en <code>Positive</code>, resté à 100. Le plus haut gagne.</p>
+<p><strong>À faire :</strong> passe les deux en <code>Negative</code> ou en <code>Scaling</code>.</p></div>
+
+<div class="trap"><h3>Des machines s'allument toutes seules</h3>
+<p>Un master <code>Additive</code> n'est pas à zéro.</p>
+<p><strong>À faire :</strong> dans la fenêtre Masters, touche <code>All Additive Zero</code>.</p></div>
+
+<div class="trap"><h3>Le deuxième groupe se mélange au premier</h3>
+<p>Le curseur de la grille n'a pas avancé.</p>
+<p><strong>À faire :</strong> mets <code>Move Grid Cursor</code> sur <code>Append X</code> ou <code>New Line</code>.</p></div>
+
+<div class="trap"><h3>Impossible de modifier le groupe</h3>
+<p><strong>À faire :</strong> cherche le cadenas, puis <code>Unlock Group 2</code>.</p></div>
+</section>
+
+<section id="tester">
+<h2>À tester en onPC</h2>
+<p>Ces points viennent d'un raisonnement ou ne sont pas détaillés dans le manuel :</p>
+<ul>
+<li>Une machine à 50 % avec un master <code>Positive</code> à 50 : reste-t-elle à 50, ou descend-elle à 25 ? Le manuel ne donne que l'exemple à 100 %.</li>
+<li>Un <code>Scaling</code> et un <code>Negative</code> sur la même machine.</li>
+<li><code>Group 2 + 3</code> en une seule commande : les deux groupes se placent-ils comme au toucher ?</li>
+<li>Deux machines posées sur la même case de la grille.</li>
+<li>Le mode donné par défaut à un groupe quand tu l'assignes à un executor.</li>
+<li>Le niveau d'un master qui passe de <code>Scaling</code> à <code>Additive</code> : repart-il à zéro ? Essaie d'abord avec le grand master en bas.</li>
+</ul>
+</section>
+
+<section id="exercice">
+<h2>S'entraîner</h2>
+<p>Environ une heure et demie en onPC, avec une vingtaine de lyres patchées et la 3D ouverte.</p>
+<div class="check"><h3>Le parcours complet</h3><ul>
+<li>Créer Face, Contres et Latéraux, de jardin à cour</li>
+<li>Contrôler chaque groupe avec At 0 Thru 100</li>
+<li>Créer Contres centre et comparer la même vague sur les deux</li>
+<li>Ranger douze lyres en deux rangées et stocker Lyres grille</li>
+<li>Inverser un groupe avec Flip X et le restocker</li>
+<li>Faire un trou dans la grille, regarder la vague, puis l'enlever</li>
+<li>Ajouter une machine en bout avec Merge</li>
+<li>Ajouter une machine au milieu avec Overwrite</li>
+<li>Retirer une machine avec Edit, moins et Update</li>
+<li>Utiliser If pour croiser deux groupes</li>
+<li>Changer un groupe, recuire et voir le cue suivre</li>
+<li>Mettre deux groupes qui se recouvrent en Positive, puis en Negative</li>
+<li>Monter un Additive pendant un noir, puis le remettre à zéro</li>
+<li>Créer un groupe par machine avec AutoCreate</li>
+<li>Trouver les machines qui ne sont dans aucun rôle</li>
+</ul></div>
+<p><button type="button" id="reset">Tout décocher</button></p>
+</section>
+
+<footer>
+<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a></p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/group.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+</footer>
+</main>
+</div>
+
+<script>
+// Bloc isolé : les noms ne débordent pas sur le script commun plus bas.
+{
+  const $ = id => document.getElementById(id), svg = $("pont");
+  const NB = 8, calme = matchMedia("(prefers-reduced-motion:reduce)");
+  const ORDRES = {jardin:[0,1,2,3,4,5,6,7], centre:[3,4,2,5,1,6,0,7], hasard:[5,0,7,2,4,1,6,3]};
+  let ordre = [...ORDRES.jardin], image = 0;
+
+  // Niveau d'une lyre selon son rang dans la sélection, jamais selon sa place en scène.
+  const niveau = (rang, n, effet, t) =>
+    effet==="degrade" ? (n>1 ? 100*rang/(n-1) : 100)
+    : effet==="impair" ? (rang%2 ? 0 : 100)
+    : 50+50*Math.cos(2*Math.PI*(t-rang/n));
+  console.assert(niveau(0,8,"degrade")===0 && niveau(7,8,"degrade")===100 && Math.round(niveau(1,8,"degrade"))===14, "dégradé");
+  console.assert(niveau(0,8,"vague",0)===100 && Math.round(niveau(4,8,"vague",0))===0, "vague");
+
+  const choix = nom => document.querySelector(`[name=${nom}]:checked`).value;
+  const X = i => 45+i*73;
+  svg.innerHTML = `<rect x="0" y="12" width="600" height="8" fill="#7466cc"/>` + Array.from({length:NB}, (_,i) =>
+    `<g data-i="${i}" tabindex="0" role="button"><rect x="${X(i)-34}" y="0" width="68" height="262" fill="transparent"/>
+     <polygon points="${X(i)-9},52 ${X(i)+9},52 ${X(i)+32},190 ${X(i)-32},190" fill="#63cbff"/>
+     <rect x="${X(i)-14}" y="20" width="28" height="32" rx="4" stroke="#7466cc" stroke-width="2" fill="#0d0533"/>
+     <text class="niv" x="${X(i)}" y="212" text-anchor="middle" font-size="17" fill="#fff"></text>
+     <circle cx="${X(i)}" cy="240" r="16"/><text class="rang" x="${X(i)}" y="246" text-anchor="middle" font-size="17" font-weight="700" fill="#170b50"></text></g>`).join("");
+  const lyres = [...svg.querySelectorAll("g")];
+
+  const peindre = ms => {
+    const effet = choix("effet"), t = calme.matches ? 0 : ms/3000;
+    lyres.forEach((g,i) => {
+      const r = ordre.indexOf(i), v = r<0 ? 0 : niveau(r, ordre.length, effet, t);
+      g.querySelector("polygon").setAttribute("opacity", .05+.9*v/100);
+      g.querySelector(".niv").textContent = r<0 || effet==="vague" ? "" : `${Math.round(v)}`;
+    });
+    image = effet==="vague" && ordre.length && !calme.matches ? requestAnimationFrame(peindre) : 0;
+  };
+  const jour = () => {
+    lyres.forEach((g,i) => {
+      const r = ordre.indexOf(i);
+      g.querySelector("rect:last-of-type").setAttribute("stroke", r<0 ? "#7466cc" : "#ffe94a");
+      g.querySelector("circle").setAttribute("fill", r<0 ? "#2c1b85" : "#ffe94a");
+      g.querySelector(".rang").textContent = r<0 ? "" : r+1;
+      g.setAttribute("aria-label", `Lyre 20${i+1}, ${r<0 ? "pas dans le groupe" : `numéro ${r+1} dans l'ordre`}`);
+    });
+    const cle = Object.keys(ORDRES).find(k => ORDRES[k].join()===ordre.join());
+    $("contenu").textContent = ordre.length ? `Groupe 2 : ${ordre.map(i=>`20${i+1}`).join(", ")}` : "Groupe 2 : vide";
+    $("message").textContent = !ordre.length ? "Touche les lyres, dans l'ordre que tu veux."
+      : cle==="jardin" ? "De jardin à cour : l'effet traverse la scène."
+      : cle==="centre" ? "Du centre vers les côtés : mêmes lyres, autre effet."
+      : cle==="hasard" ? "Prises au hasard : l'effet saute partout. C'est le groupe à refaire."
+      : `Ton ordre : ${ordre.length} lyre${ordre.length>1?"s":""}. L'effet suit les numéros jaunes.`;
+    cancelAnimationFrame(image); peindre(performance.now());
+  };
+  const touche = g => { const i = +g.dataset.i; ordre = ordre.includes(i) ? ordre.filter(x=>x!==i) : [...ordre,i]; jour(); };
+  svg.addEventListener("click", e => { const g = e.target.closest("g"); if (g) touche(g); });
+  svg.addEventListener("keydown", e => { if (e.key==="Enter" || e.key===" ") { e.preventDefault(); touche(e.target.closest("g")); } });
+  document.querySelectorAll("[data-ordre]").forEach(b => b.addEventListener("click", () => { ordre = [...(ORDRES[b.dataset.ordre] || [])]; jour(); }));
+  document.querySelectorAll("[name=effet]").forEach(r => r.addEventListener("change", jour));
+  jour();
+
+  // Deux group masters sur une lyre à 100 %, d'après les exemples du manuel.
+  const masters = {
+    PP:["Positive","Positive",Math.max,"Deux Positive : le fader le plus haut gagne. Baisser un seul fader ne suffit pas."],
+    PN:["Positive","Negative",Math.min,"Le Negative passe devant quand il est plus bas. Sinon, c'est le Positive qui limite."],
+    NN:["Negative","Negative",Math.min,"Deux Negative : le fader le plus bas gagne."],
+    SS:["Scaling","Scaling",(a,b)=>a*b/100,"Deux Scaling : les niveaux se multiplient."]
+  };
+  console.assert(masters.PN[2](80,60)===60 && masters.PN[2](80,100)===80 && masters.SS[2](80,60)===48, "exemples du manuel");
+  const regle = () => {
+    const [a,b,f,txt] = masters[choix("modes")], x = +$("fadA").value, y = +$("fadB").value;
+    $("nomA").textContent = `Contres, ${a}`; $("nomB").textContent = `Tout, ${b}`;
+    $("valA").textContent = x; $("valB").textContent = y;
+    $("sortie").textContent = `${Math.round(f(x,y))} %`; $("pourquoi").textContent = txt;
+  };
+  $("sim-master").addEventListener("input", regle); regle();
+}
+
+// Le stockage peut être bloqué (navigation privée) : les cases marchent quand même.
+const CLE = "ma3-groupes-checks";
+let faits = [];
+try { faits = JSON.parse(localStorage.getItem(CLE)) || []; } catch {}
+const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch {} };
+const cases = [...document.querySelectorAll(".check li")].map(li=>{
+  const texte = li.textContent, label = document.createElement("label"),
+        box = document.createElement("input"), span = document.createElement("span");
+  box.type = "checkbox"; box.checked = faits.includes(texte); span.textContent = texte;
+  box.addEventListener("change",()=>{ faits = faits.filter(t=>t!==texte); if(box.checked) faits.push(texte); sauve(); });
+  label.append(box,span); li.replaceChildren(label);
+  return box;
+});
+document.getElementById("reset").addEventListener("click",()=>{ cases.forEach(b=>b.checked=false); faits=[]; sauve(); });
+</script>
+</body>
+</html>
