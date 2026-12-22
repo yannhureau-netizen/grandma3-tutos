@@ -23,6 +23,7 @@ h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
 h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
 h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
 h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+h4{font-family:var(--head);font-size:1.15rem;font-weight:700;line-height:1.2;margin:1.5rem 0 .4rem}
 p,ul,ol,dl{max-width:70ch}
 p{margin:0 0 1rem}
 li{margin-bottom:.45rem}
@@ -95,7 +96,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
   .hero .small{color:#333}
   .rig,nav,button{display:none}
   section{padding:1.2rem 0 0}
-  h2,h3{break-after:avoid}
+  h2,h3,h4{break-after:avoid}
   pre,.trap,tr,.stop{break-inside:avoid}
   .table{overflow:visible}.table table{min-width:0}
   .check{break-before:page;font-size:12pt}
@@ -248,7 +249,34 @@ Machines par univers    = 512 ÷ canaux, arrondi en dessous</pre>
 <p>La dernière lyre occupe 2.441 à 2.479. Il reste 33 canaux : pas assez pour une treizième. Le dernier wash finit en 3.299, donc l'univers 3 garde de la place pour la machine ajoutée au dernier moment.</p>
 
 <h3>Choisir les numéros</h3>
-<p>Donne une centaine par famille : 100 pour la face, 200 pour les contres, 300 pour les latéraux, 400 pour le sol, 500 pour les blinders. Numérote de jardin à cour, vu de la salle. Les machines locales prennent le même numéro plus mille : 1201 pour un contre de la salle. La règle complète est dans le <a href="grandma3-tournee.html">tuto tournée</a>.</p>
+<p>Il y a plusieurs façons de faire. En voici deux exemples. Choisis ta méthode au début du show et garde-la : le <code>FID</code> se donne à la création de la machine. Dans tous les cas, numérote de jardin à cour, vu de la salle.</p>
+
+<h4>Par rôle</h4>
+<p>Donne une centaine par rôle : 100 pour la face, 200 pour les contres, 300 pour les latéraux, 400 pour le sol, 500 pour les blinders. C'est la méthode des exemples de cette page. La règle complète est dans le <a href="grandma3-tournee.html">tuto tournée</a>.</p>
+
+<h4>Par type de machine et par pont</h4>
+<p>La centaine donne le type : 100 pour les spots, 200 pour les beams, 300 pour les wash, 400 pour les strobes (Color STRIKE M, JDC1, Atomic…). Continue avec 500, 600 et la suite pour tes autres types de machines. Dans chaque centaine, la dizaine donne l'endroit, dans l'ordre des ponts :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Endroit</th><th scope="col">Spots</th><th scope="col">Beams</th><th scope="col">Wash</th><th scope="col">Strobes</th></tr></thead>
+<tbody>
+<tr><td><strong>Sol</strong></td><td>101 à 110</td><td>201 à 210</td><td>301 à 310</td><td>401 à 410</td></tr>
+<tr><td><strong>Pont 1</strong></td><td>111 à 120</td><td>211 à 220</td><td>311 à 320</td><td>411 à 420</td></tr>
+<tr><td><strong>Pont 2</strong></td><td>121 à 130</td><td>221 à 230</td><td>321 à 330</td><td>421 à 430</td></tr>
+<tr><td><strong>Pont 3</strong></td><td>131 à 140</td><td>231 à 240</td><td>331 à 340</td><td>431 à 440</td></tr>
+</tbody></table></div>
+<p>Le numéro se lit alors sans plan : 223 est le troisième beam du pont 2. S'il n'y a que six spots au pont 1, ils vont de 111 à 116, et les numéros 117 à 120 restent libres. Le pont 2 commence toujours à 121.</p>
+<p>Pour appeler tous les spots, puis tout le pont 2 :</p>
+<pre><code>Fixture 101 Thru 200
+Fixture 121 Thru 130 + 221 Thru 230 + 321 Thru 330 + 421 Thru 430</code></pre>
+<p>Cette méthode a deux limites :</p>
+<ul>
+<li>Elle marche jusqu'à dix machines du même type par endroit. Si un pont en porte plus, donne-lui deux dizaines et décale les ponts suivants, pour tous les types. Une centaine contient le sol et neuf ponts.</li>
+<li>Le numéro dépend de l'accroche. Si un spot du pont 1 passe au pont 2 dans une autre salle, il garde son numéro, et la dizaine ne dit plus où il est.</li>
+</ul>
+
+<h4>Laquelle prendre ?</h4>
+<p>Par type et par pont, tu retrouves vite une machine au clavier quand ton accroche reste la même. Par rôle, le numéro reste juste même si les ponts changent d'une salle à l'autre.</p>
+<p>Avec l'une ou l'autre, les machines locales prennent le même numéro plus mille : 1201 pour un contre de la salle en numérotation par rôle, 1121 pour un spot local au pont 2 dans l'autre.</p>
 </section>
 
 <section id="ajouter">
