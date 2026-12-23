@@ -124,7 +124,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <header class="hero">
   <div class="hero-in">
     <div>
-      <p class="small"><a href="index.html">Accueil</a> &nbsp; <a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a></p>
+      <p class="small"><a href="index.html">Accueil</a> &nbsp; <a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a> &nbsp; <a href="grandma3-feuilles.html">Tuto Sequence Sheet</a></p>
       <h1>Cues et séquences, pas à pas</h1>
       <p>Un cue n'enregistre pas une image complète, il enregistre ce qui change. Tout le reste continue depuis les cues d'avant. Quand tu as compris ça, tu peux corriger un show sans peur.</p>
       <p class="small">Pour grandMA3 2.5. Dans ce tableau, les lyres sont éteintes du cue 2 au cue 4. Allume-les en rouge dans un cue, et regarde ce qui arrive aux suivants.</p>
@@ -214,12 +214,12 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <thead><tr><th scope="col">Couleur</th><th scope="col">Sens</th></tr></thead>
 <tbody>
 <tr><td><strong>Magenta</strong></td><td>La valeur vient d'un cue précédent. Rien n'est stocké ici.</td></tr>
-<tr><td><strong>Blanc</strong></td><td>La valeur est stockée dans ce cue.</td></tr>
-<tr><td><strong>Cyan</strong></td><td>Dimmer stocké, plus haut que dans le cue précédent.</td></tr>
+<tr><td><strong>Cyan</strong></td><td>Nouvelle valeur, stockée dans ce cue. Pour un dimmer : plus haute que dans le cue précédent.</td></tr>
+<tr><td><strong>Blanc</strong></td><td>Valeur stockée dans ce cue, mais identique à celle d'avant.</td></tr>
 <tr><td><strong>Vert</strong></td><td>Dimmer stocké, plus bas que dans le cue précédent.</td></tr>
 <tr><td><strong>Fond vert d'eau</strong></td><td>La machine se prépare dans le noir.</td></tr>
 </tbody></table></div>
-<p>Une valeur blanche identique à celle du cue d'avant est dite <strong>bloquée</strong> : elle ne change rien à l'image, mais elle arrête toute correction venue d'avant.</p>
+<p>Une valeur blanche est dite <strong>bloquée</strong> : elle ne change rien à l'image, mais elle arrête toute correction venue d'avant.</p>
 
 <h3>Les colonnes à garder visibles</h3>
 <div class="table"><table>
@@ -234,7 +234,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <tr><td><code>Command</code></td><td>Commande lancée par le cue</td></tr>
 <tr><td><code>Note</code></td><td>Ton pense-bête : « attendre la fin du solo »</td></tr>
 </tbody></table></div>
-<p>Pour voir le contenu d'un seul cue, machine par machine, ouvre la <code>Content Sheet</code>. Elle peut suivre le cue en cours ou rester sur celui que tu choisis.</p>
+<p>Pour voir le contenu d'un seul cue, machine par machine, ouvre la <code>Content Sheet</code>. Elle peut suivre le cue en cours ou rester sur celui que tu choisis. Toutes les colonnes, les réglages et le rangement des deux feuilles sont dans le <a href="grandma3-feuilles.html">tuto Sequence Sheet et Content Sheet</a>.</p>
 </section>
 
 <section id="creer">
@@ -336,7 +336,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 
 <h3>Cue Only</h3>
 <pre><code>Store Cue 3 /CueOnly</code></pre>
-<p>La console écrit l'ancienne image dans le cue suivant pour le protéger (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_tracking_cue-only.html">manuel : Cue Only</a>). Tu trouveras donc de nouvelles valeurs blanches au cue 4 : c'est normal.</p>
+<p>La console écrit l'ancienne image dans le cue suivant pour le protéger (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_tracking_cue-only.html">manuel : Cue Only</a>). Tu trouveras donc de nouvelles valeurs stockées au cue 4 : c'est normal.</p>
 <p>Si tu ajoutes une machine qui n'était encore dans aucun cue, la console n'a pas d'ancienne valeur à remettre. Cette option la ramène à sa valeur par défaut au cue suivant :</p>
 <pre><code>Store Cue 3 /CueOnly "OnDefaultNew"</code></pre>
 
@@ -771,7 +771,7 @@ Store Cue 6 "Final" CueFade 0/1</code></pre>
 </section>
 
 <footer>
-<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a></p>
+<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a> &nbsp; <a href="grandma3-feuilles.html">Tuto Sequence Sheet</a></p>
 <p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_sequence.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
 </footer>
 </main>

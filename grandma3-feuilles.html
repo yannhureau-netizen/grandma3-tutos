@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grandMA3 : Sequence Sheet et Content Sheet pas à pas</title>
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --ink:#1b1638; --soft:#5a5478;
+  --page:#fff; --wash:#f0eff8; --line:#d3d0e6;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --danger:#b3123f;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --code:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#3a22b8}
+:focus-visible{outline:3px solid #e0417c;outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
+h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+p,ul,ol,dl{max-width:70ch}
+p{margin:0 0 1rem}
+li{margin-bottom:.45rem}
+code{font:.88em/1.5 var(--code);background:var(--wash);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-left:5px solid var(--congo);padding:.8rem 1rem;margin:0 0 1rem;max-width:78ch;white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.6 var(--code)}
+pre code{background:none;padding:0;font-size:1em}
+
+.hero a{color:#fff}
+
+.hero{background:var(--congo);color:#fff;padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.hero p{font-size:1.15rem;max-width:46ch}
+.hero .small{font-size:.95rem;color:#d4cef5}
+.rig{background:var(--congo-deep);padding:1.1rem;border-radius:6px}
+.venues{display:flex;gap:.5rem;border:0;padding:0;margin:0 0 .8rem;flex-wrap:wrap}
+.venues legend{padding:0;margin-bottom:.5rem;font-size:.95rem;color:#d4cef5}
+.venues label{position:relative;cursor:pointer}
+.venues input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.venues span{display:block;padding:.5rem 1rem;border:2px solid #7466cc;border-radius:4px;font-weight:600}
+.venues input:checked+span{background:#fff;color:var(--congo);border-color:#fff}
+.venues input:focus-visible+span{outline:3px solid var(--lat);outline-offset:3px}
+.rig svg{display:block;width:100%;height:auto}
+.rig table{color:#fff;font-size:.92rem;margin:.8rem 0 0}
+.rig th,.rig td{border-color:#44339c;padding:.35rem .5rem .35rem 0}
+.rig td:first-child{white-space:nowrap}
+.rig th{color:#d4cef5}
+.rig .small{margin:.7rem 0 0}
+
+.layout{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem);display:grid;grid-template-columns:210px minmax(0,1fr);gap:4rem}
+nav{position:sticky;top:0;align-self:start;padding:3.5rem 0 2rem;max-height:100vh;overflow:auto}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--congo);text-decoration:underline}
+section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+
+.table{overflow-x:auto;margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:3px solid var(--congo);font-weight:700}
+.table table{min-width:600px;font-size:.96rem}
+.stop{border-left:5px solid var(--danger);padding:.2rem 0 .2rem 1rem;max-width:70ch;margin:1.2rem 0 1.5rem}
+.stop strong{color:var(--danger)}
+
+.trap{border-top:1px solid var(--line);padding:1.1rem 0 .4rem;max-width:78ch}
+.trap h3{margin:0 0 .4rem;font-size:1.25rem}
+.trap p{margin:0 0 .6rem}
+
+.check{border-top:5px solid var(--congo);padding-top:1rem;margin:0 0 2.5rem}
+.check h3{margin-top:0}
+.check ul{list-style:none;padding:0}
+.check label{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;padding:.3rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--congo)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+button{font:600 1rem var(--body);background:var(--congo);color:#fff;border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font-size:.95rem}
+
+@media(max-width:900px){
+  .hero-in,.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  nav{position:static;max-height:none;padding:2rem 0 0}
+  nav ol{columns:2;gap:1.5rem}
+  nav li{break-inside:avoid}
+  section{padding-top:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt}
+  .hero{background:none;color:#000;padding:0 0 1rem}
+  .hero-in,.layout{display:block;padding:0}
+  .hero .small{color:#333}
+  .rig,nav,button{display:none}
+  section{padding:1.2rem 0 0}
+  h2,h3{break-after:avoid}
+  pre,.trap,tr,.stop{break-inside:avoid}
+  .table{overflow:visible}.table table{min-width:0}
+  .check{break-before:page;font-size:12pt}
+  .check input:checked+span{text-decoration:none;color:inherit}
+}
+
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.2rem;margin-top:1rem;font-size:.95rem}
+.reglages fieldset{grid-column:1/-1;margin:0}
+.reglages output{font-weight:700}
+.reglages input[type=range]{display:block;width:100%;height:1.6rem;accent-color:var(--face)}
+.reglages .coche{display:flex;gap:.6rem;align-items:center}
+.reglages .coche input{width:1.2rem;height:1.2rem;accent-color:var(--face)}
+@media(max-width:480px){.reglages{grid-template-columns:1fr}}
+.deux{grid-template-columns:1fr;gap:.2rem;margin-top:0}
+.feuille{overflow-x:auto}
+.rig .feuille th,.rig .feuille td{padding:.4rem .6rem .4rem 0;white-space:nowrap}
+.rig .feuille td{font-weight:700}
+.rig .feuille td.suivi{color:#ff8fe0;font-weight:400;font-style:italic}
+@media(max-width:480px){.rig .feuille table{font-size:.82rem}}
+.barre{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.8rem}
+.barre.bas{border-top:1px solid #7466cc;margin-top:1.1rem;padding-top:1rem}
+#go{background:var(--sol);color:var(--congo-deep);font-weight:800}
+.rig .venues{margin-bottom:.5rem}
+.rig .venues span{padding:.35rem .75rem}
+.rig .feuille{margin-bottom:.4rem}
+.rig .feuille table{margin-top:.3rem}
+.rig .feuille th[scope=row]{color:#fff;font-weight:600;padding-right:1rem}
+.rig .feuille td{font-variant-numeric:tabular-nums}
+.rig .feuille .encours>*{border-top:2px solid var(--sol);border-bottom:2px solid var(--sol)}
+.rig .feuille .encours>:first-child{border-left:2px solid var(--sol);padding-left:.4rem}
+.rig .feuille .encours>:last-child{border-right:2px solid var(--sol)}
+.rig .nouveau{color:var(--contre)}.rig .descend{color:var(--sol)}.rig .bloque{color:#fff}.rig .suivi{color:#ff8fe0}
+.legende span{margin-right:.6rem;font-weight:600}
+[hidden]{display:none!important}
+.ecrans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:2rem;margin:1rem 0 1.5rem}
+figure{margin:0}
+.ecran{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(3.4rem,auto));gap:4px;background:var(--congo-deep);padding:8px;border-radius:6px}
+.ecran div{background:#44339c;color:#fff;padding:.5rem .6rem;font-size:.82rem;line-height:1.35;border-radius:2px;overflow-wrap:anywhere}
+.ecran b{display:block}
+.ecran .seq{background:var(--contre);color:var(--congo-deep)}
+.ecran .cont{background:var(--face);color:var(--congo-deep)}
+figcaption{margin-top:.6rem;font-size:.96rem}
+@media print{.ecran,.ecran div{background:none!important;color:#000!important;border:1px solid #000}figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="small"><a href="index.html">Accueil</a> &nbsp; <a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a></p>
+      <h1>Sequence Sheet et Content Sheet, pas à pas</h1>
+      <p>La première montre tous tes cues, la seconde ouvre un cue et montre ce qu'il y a dedans. Bien réglées et bien rangées à l'écran, elles te disent en deux secondes où est une valeur et d'où elle vient.</p>
+      <p class="small">Pour grandMA3 2.5. Appuie sur Go+ et regarde les deux feuilles se suivre. Une valeur est bloquée dans ce morceau&nbsp;: passe en Track Sheet et trouve-la.</p>
+    </div>
+    <div class="rig" id="sim">
+      <div class="barre"><strong>Sequence 12 «&nbsp;Morning&nbsp;»</strong><button type="button" id="go">Go+</button></div>
+      <fieldset class="venues"><legend>Colonnes de la Sequence Sheet</legend>
+        <label><input type="radio" name="colonnes" value="concert" checked><span>Concert</span></label>
+        <label><input type="radio" name="colonnes" value="temps"><span>Temps</span></label>
+        <label><input type="radio" name="colonnes" value="track"><span>Track Sheet</span></label>
+      </fieldset>
+      <div class="feuille" tabindex="0" role="region" aria-label="Sequence Sheet"><table id="seq"></table></div>
+      <div class="barre bas"><strong id="titre-contenu"></strong></div>
+      <fieldset class="venues"><legend>Cue Mode de la Content Sheet</legend>
+        <label><input type="radio" name="cuemode" value="previous"><span>Previous</span></label>
+        <label><input type="radio" name="cuemode" value="current" checked><span>Current</span></label>
+        <label><input type="radio" name="cuemode" value="next"><span>Next</span></label>
+        <label><input type="radio" name="cuemode" value="manual"><span>Manual</span></label>
+      </fieldset>
+      <fieldset class="venues" id="choix-manuel" hidden><legend>Cue affiché</legend></fieldset>
+      <div class="reglages deux"><label class="coche"><input type="checkbox" id="suivies" checked> Show Tracked</label></div>
+      <div class="feuille" tabindex="0" role="region" aria-label="Content Sheet"><table id="contenu"></table></div>
+      <p class="small" id="message" aria-live="polite"></p>
+      <p class="small legende"><span class="nouveau">Cyan&nbsp;: nouvelle valeur.</span> <span class="descend">Vert&nbsp;: dimmer qui baisse.</span> <span class="suivi">Magenta&nbsp;: vient d'avant.</span> <span class="bloque">Blanc&nbsp;: bloquée.</span></p>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sommaire">
+  <ol>
+    <li><a href="#comprendre">Quelle feuille ouvrir</a></li>
+    <li><a href="#ouvrir">Ouvrir et lier</a></li>
+    <li><a href="#sequence">Lire la Sequence Sheet</a></li>
+    <li><a href="#colonnes">Toutes les colonnes</a></li>
+    <li><a href="#track">La Track Sheet</a></li>
+    <li><a href="#content">La Content Sheet</a></li>
+    <li><a href="#editer">Corriger dans la feuille</a></li>
+    <li><a href="#ranger-colonnes">Ranger les colonnes</a></li>
+    <li><a href="#barre">La barre de titre</a></li>
+    <li><a href="#masques">Masquer le superflu</a></li>
+    <li><a href="#vues">Ranger l'écran</a></li>
+    <li><a href="#ranger-sequence">Ranger la séquence</a></li>
+    <li><a href="#exemples">Dix situations</a></li>
+    <li><a href="#depanner">Dépanner</a></li>
+    <li><a href="#tester">À tester en onPC</a></li>
+    <li><a href="#exercice">S'entraîner</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="comprendre">
+<h2>Quelle feuille ouvrir</h2>
+<p>Trois fenêtres montrent des valeurs, et on les confond facilement. Pars de ta question&nbsp;:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Ta question</th><th scope="col">Fenêtre</th><th scope="col">Lignes</th><th scope="col">Colonnes</th></tr></thead>
+<tbody>
+<tr><td>Quand part le cue, et en combien de temps&nbsp;?</td><td><code>Sequence Sheet</code></td><td>Cues et parts</td><td>Réglages du cue</td></tr>
+<tr><td>Comment une valeur évolue d'un cue à l'autre&nbsp;?</td><td><code>Sequence Sheet</code> avec <code>Track Sheet</code></td><td>Cues et parts</td><td>Réglages, puis attributs des machines</td></tr>
+<tr><td>Qu'y a-t-il dans ce cue&nbsp;?</td><td><code>Content Sheet</code></td><td>Machines</td><td>Attributs</td></tr>
+<tr><td>Que font mes machines maintenant, toutes séquences et programmeur compris&nbsp;?</td><td><code>Fixture Sheet</code></td><td>Machines</td><td>Attributs</td></tr>
+</tbody></table></div>
+<p>La Track Sheet et la Content Sheet montrent les mêmes données. La première suit une machine sur tout le morceau, la seconde compare toutes les machines dans un seul cue (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_content_sheet.html">manuel&nbsp;: Content Sheet</a>).</p>
+<p>Le tracking est supposé compris. Sinon, commence par le <a href="grandma3-cues.html#tracking">tuto cues</a>.</p>
+</section>
+
+<section id="ouvrir">
+<h2>Ouvrir et lier les feuilles</h2>
+<ol>
+<li>Touche une zone vide de l'écran, ou dessine un rectangle avec le doigt pour choisir la taille.</li>
+<li>Dans <code>Common</code>, touche <code>Sequence Sheet</code>.</li>
+<li>Recommence à côté avec <code>Content Sheet</code>.</li>
+</ol>
+<p>Pour un simple coup d'œil, édite une séquence dans le pool&nbsp;: sa feuille s'ouvre en fenêtre temporaire (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_sequence_sheet.html">manuel&nbsp;: Sequence Sheet</a>).</p>
+
+<h3>Link Type&nbsp;: quelle séquence s'affiche</h3>
+<p>Touche le logo <code>MA</code> de la fenêtre, puis cherche <code>Link Type</code>. Ce réglage existe dans les deux feuilles.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Link Type</th><th scope="col">La feuille montre</th><th scope="col">À choisir pour</th></tr></thead>
+<tbody>
+<tr><td><code>Selected</code></td><td>La séquence sélectionnée</td><td>Programmer&nbsp;: tu vois l'endroit où <code>Store Cue</code> va écrire</td></tr>
+<tr><td><code>LastGo</code></td><td>La dernière séquence que tu as lancée</td><td>Jouer&nbsp;: la feuille change de morceau avec toi</td></tr>
+<tr><td><code>Fixed</code></td><td>Toujours la même, choisie dans <code>Fixed Target</code></td><td>Garder à l'œil la face ou le timecode</td></tr>
+</tbody></table></div>
+<p>Pour fixer une séquence plus vite&nbsp;: <code>Assign Sequence 12</code>, puis touche la barre de titre de la feuille.</p>
+<div class="stop"><p><strong>Donne le même <code>Link Type</code> aux deux feuilles.</strong> Avec une feuille en <code>Selected</code> et l'autre en <code>LastGo</code>, tu peux lire les cues d'un morceau et le contenu d'un autre. Le numéro de séquence est dans la barre de titre&nbsp;: vérifie-le avant de corriger.</p></div>
+
+<h3>Empêcher les effets de voler la feuille</h3>
+<p>En <code>LastGo</code>, lancer un flash ou une couleur affiche cette séquence à la place du morceau. Pour chaque séquence d'effet, ouvre ses réglages, section <code>Protect</code>, et coupe <code>Include Link Last Go</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_sequence_settings.html">manuel&nbsp;: Sequence Settings</a>).</p>
+<p><code>LastGo</code> ne regarde que ton profil utilisateur. Un collègue qui joue avec un autre profil ne fait pas bouger ta feuille.</p>
+</section>
+
+<section id="sequence">
+<h2>Lire la Sequence Sheet</h2>
+<p>Un cue par ligne, avec ses parts en dessous si tu les déplies avec la flèche. Avant les valeurs, regarde les signes&nbsp;:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Tu vois</th><th scope="col">Ça veut dire</th></tr></thead>
+<tbody>
+<tr><td>Un cadre vert</td><td>Le cue en cours</td></tr>
+<tr><td>Des barres qui avancent</td><td>Un fade ou un delay est en train de se faire</td></tr>
+<tr><td>Une cellule grise</td><td>Modifiable</td></tr>
+<tr><td>Une cellule noire</td><td>Pas modifiable&nbsp;: calculée, ou sans objet ici</td></tr>
+<tr><td><code>cmd</code> en bas à droite du nom</td><td>Le cue lance une commande valide et active</td></tr>
+<tr><td>Une petite marmite</td><td>Le cue contient des lignes de <a href="grandma3-recipes.html">recipe</a>. Elle ne dit pas si elles sont cuites</td></tr>
+<tr><td><code>UL</code> dans <code>Lock</code></td><td>Tu as verrouillé ce cue. <code>PL</code> est un verrou de la console, qu'on n'enlève pas</td></tr>
+<tr><td>Une ligne blanche horizontale</td><td>Un <code>Release</code> ou un <code>Break</code> arrête le tracking ici</td></tr>
+<tr><td>Du jaune dans l'en-tête, des points d'exclamation dans les cellules</td><td>Un réglage plus fort écrase la colonne&nbsp;: <code>Executor Time</code>, crossfade à la main, MIB forcé ou <code>Cue Command</code> forcé</td></tr>
+</tbody></table></div>
+<p>Ce dernier signe explique beaucoup de fades «&nbsp;faux&nbsp;». La valeur stockée est toujours là, elle n'est pas utilisée pour l'instant.</p>
+
+<h3>Régler les temps aux encodeurs</h3>
+<p>Touche la feuille pour lui donner le focus. La barre d'encodeurs passe sur les réglages du cue sélectionné&nbsp;: un anneau par temps, et plusieurs pages en haut à gauche. Tu ajustes un fade sans ouvrir de cellule.</p>
+
+<h3>Ce que la feuille peut ajouter en bas</h3>
+<ul>
+<li><code>Show Notes</code> affiche la note du cue, modifiable sur place.</li>
+<li><code>Show Recipes</code> affiche ses lignes de recipe. Une barre grise sépare les deux zones, et tu peux la faire glisser.</li>
+</ul>
+<p>Les deux sont dans l'onglet <code>Mask</code> des réglages. Activer les notes coupe les recipes (<a href="https://help.malighting.com/grandMA3/2.5/HTML/notes_cues.html">manuel&nbsp;: Notes in Cues</a>).</p>
+</section>
+
+<section id="colonnes">
+<h2>Toutes les colonnes, par famille</h2>
+<p>La feuille en propose plus de quarante. Voici à quoi elles servent, et quand les afficher.</p>
+
+<h3>Identité</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Colonne</th><th scope="col">Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>Lock</code></td><td>Protège le contenu et les réglages du cue</td></tr>
+<tr><td><code>No</code>, <code>Part</code>, <code>Name</code></td><td>Numéro, part, nom</td></tr>
+<tr><td><code>Note</code></td><td>Texte libre, sur plusieurs lignes</td></tr>
+<tr><td><code>Appearance</code></td><td>Couleur ou image du cue</td></tr>
+<tr><td><code>Tags</code></td><td>Étiquettes pour relier des objets entre eux</td></tr>
+</tbody></table></div>
+
+<h3>Départ</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Colonne</th><th scope="col">Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>Trig Type</code></td><td><code>Go</code>, <code>Time</code>, <code>Follow</code>, <code>Sound</code> ou <code>BPM</code></td></tr>
+<tr><td><code>Trig Time</code></td><td>L'attente. Ne compte qu'avec <code>Time</code> et <code>Follow</code></td></tr>
+<tr><td><code>Trig Sound</code></td><td>La zone de fréquences écoutée, avec <code>Sound</code></td></tr>
+<tr><td><code>Command</code>, <code>Command Delay</code></td><td>Commande lancée par le cue, et son retard</td></tr>
+<tr><td><code>Command Enabled</code></td><td>Coupe la commande sans l'effacer. Pratique en répétition</td></tr>
+</tbody></table></div>
+
+<h3>Temps</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Colonne</th><th scope="col">Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>CueIn Fade</code>, <code>CueIn Delay</code></td><td>Dimmers qui montent, et tous les attributs qui glissent</td></tr>
+<tr><td><code>CueOut Fade</code>, <code>CueOut Delay</code></td><td>Dimmers qui descendent. Suivent la montée si tu ne mets rien</td></tr>
+<tr><td><code>Snap Delay</code></td><td>Attente des attributs qui sautent, comme un gobo</td></tr>
+<tr><td><code>Position Fade</code>, <code>Color Fade</code>…</td><td>Un fade et un delay par famille d'attributs</td></tr>
+<tr><td><code>Duration</code></td><td>Durée totale, retards compris. C'est elle qu'attend un <code>Follow</code></td></tr>
+<tr><td><code>Indiv Fade</code>, <code>Indiv Delay</code>, <code>Indiv Duration</code></td><td>Temps stockés machine par machine. Lecture seule</td></tr>
+<tr><td><code>Individual Timing</code></td><td><code>Default</code>&nbsp;: les temps individuels passent devant. <code>Normalized</code>&nbsp;: ils sont ramenés au temps du cue</td></tr>
+<tr><td><code>Transition</code></td><td>La courbe du fade</td></tr>
+</tbody></table></div>
+<p>Avec <code>Condensed Timing</code>, les quatre temps du cue tiennent en deux colonnes&nbsp;: <code>0/1.5</code> se lit montée 0, descente 1,5.</p>
+
+<h3>Tracking et priorité</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Colonne</th><th scope="col">Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>Release</code></td><td>Lâche les valeurs qui viennent d'avant</td></tr>
+<tr><td><code>Break</code></td><td>Arrête les corrections futures, selon un filtre ou un world</td></tr>
+<tr><td><code>Tracking Distance</code></td><td>Nombre de cues que la valeur traverse. Vide&nbsp;: jusqu'au prochain changement</td></tr>
+<tr><td><code>Assert</code></td><td>Reprend la main sur une autre séquence, même pour les valeurs suivies</td></tr>
+<tr><td><code>Allow Duplicates</code></td><td>Autorise le même attribut dans plusieurs parts</td></tr>
+</tbody></table></div>
+
+<h3>Move In Black et phasers</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Colonne</th><th scope="col">Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>MIB Mode</code>, <code>MIB Target</code></td><td>Quand les machines se préparent dans le noir</td></tr>
+<tr><td><code>MIB Preference</code></td><td>Note de 0 à 100&nbsp;: ce cue est-il un bon moment pour bouger&nbsp;?</td></tr>
+<tr><td><code>MIB Fade</code>, <code>MIB Delay</code>, <code>MIB MultiStep</code></td><td>Vitesse, attente, et sort des phasers</td></tr>
+<tr><td><code>Speed Master</code>, <code>Speed Scale</code>, <code>Sync</code></td><td>Tempo du cue. Passe avant celui de la séquence</td></tr>
+<tr><td><code>Morph</code>, <code>Delay To Phase</code></td><td>Passage d'un phaser à l'autre</td></tr>
+</tbody></table></div>
+<p>Le détail est dans le tuto <a href="grandma3-cues.html#mib">Move In Black</a> et dans le <a href="grandma3-phasers.html#tempo">tuto phasers</a>.</p>
+</section>
+
+<section id="track">
+<h2>La Track Sheet</h2>
+<p><code>Track Sheet</code> ajoute les attributs à droite des réglages. Lis une colonne de haut en bas&nbsp;: c'est l'histoire d'un attribut dans le morceau.</p>
+
+<h3>Les couleurs du texte</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Couleur</th><th scope="col">Sens</th><th scope="col">Si tu corriges un cue d'avant</th></tr></thead>
+<tbody>
+<tr><td><strong>Cyan</strong></td><td>Nouvelle valeur, stockée ici. Pour un dimmer&nbsp;: plus haute qu'avant</td><td>Elle ne bouge pas</td></tr>
+<tr><td><strong>Vert</strong></td><td>Nouveau dimmer, plus bas qu'avant. Réservé aux dimmers</td><td>Elle ne bouge pas</td></tr>
+<tr><td><strong>Magenta</strong></td><td>Rien n'est stocké ici, la valeur vient d'avant</td><td>Elle suit</td></tr>
+<tr><td><strong>Blanc</strong></td><td>Stockée ici, mais identique à celle d'avant&nbsp;: bloquée</td><td>Elle ne bouge pas, et la correction s'arrête là</td></tr>
+<tr><td><strong>Noir sur vert d'eau</strong></td><td>La machine a fini son Move In Black</td><td></td></tr>
+</tbody></table></div>
+<p>Ce sont les couleurs du thème d'origine (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ws_colors_system.html">manuel&nbsp;: System Colors</a>). Dans le simulateur, la valeur bloquée est la face du cue 4&nbsp;: 70, alors qu'elle était déjà à 70 depuis le cue 2.</p>
+
+<h3>Les traits au-dessus des valeurs</h3>
+<p>Une barre épaisse signale une valeur stockée dans le cue, un trait fin une valeur suivie. Leur couleur dit de quoi il s'agit (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ws_colors_markers.html">manuel&nbsp;: Colored Indicators</a>)&nbsp;:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Trait</th><th scope="col">Contenu</th></tr></thead>
+<tbody>
+<tr><td>Cyan clair</td><td>Valeur absolue qui vient d'un preset</td></tr>
+<tr><td>Cyan foncé</td><td>Valeur relative qui vient d'un preset</td></tr>
+<tr><td>Violet</td><td>Phaser</td></tr>
+<tr><td>Vert</td><td>Fade individuel</td></tr>
+<tr><td>Orange</td><td>Delay individuel</td></tr>
+</tbody></table></div>
+<p>Un petit repère vert dans le coin en haut à droite est autre chose&nbsp;: la valeur vient d'une recipe.</p>
+<p>Le trait cyan est utile avant une tournée. Une position qui n'en a pas est une valeur brute&nbsp;: elle ne suivra pas quand tu referas tes <a href="grandma3-presets.html">presets</a>.</p>
+
+<h3>Les réglages qui la rendent lisible</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Effet</th><th scope="col">Mon conseil</th></tr></thead>
+<tbody>
+<tr><td><code>Fixture Sort</code></td><td>Les machines sélectionnées passent en premier</td><td>On</td></tr>
+<tr><td><code>Feature Sort</code></td><td>La famille d'attributs choisie passe en premier</td><td>On</td></tr>
+<tr><td><code>Preset</code></td><td>Affiche le numéro, le nom ou la valeur, seuls ou combinés</td><td>Le nom&nbsp;: «&nbsp;Chant&nbsp;» se lit mieux que 32,4</td></tr>
+<tr><td><code>Merge Cells</code></td><td>Une seule cellule pour des valeurs voisines égales</td><td><code>Feature</code>, si tu as beaucoup de couleurs</td></tr>
+<tr><td><code>Layer Toolbar</code></td><td>Boutons pour voir les fades, delays et autres couches</td><td>On pour les temps individuels</td></tr>
+<tr><td><code>Show Steps</code></td><td>Montre les étapes des phasers</td><td>Off, sauf pour déboguer un effet</td></tr>
+<tr><td><code>Transpose</code></td><td>Échange lignes et colonnes</td><td>À essayer sur un écran en hauteur</td></tr>
+</tbody></table></div>
+<p>Un cue replié montre toutes ses parts sur une ligne. Un petit texte en bas à droite de la valeur dit de quelle part elle vient.</p>
+</section>
+
+<section id="content">
+<h2>La Content Sheet</h2>
+<p>Elle ressemble à la Fixture Sheet, mais n'affiche que ce que contient un cue. Sa barre de titre donne le numéro de la séquence et du cue.</p>
+
+<h3>Cue Mode&nbsp;: quel cue s'affiche</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Cue Mode</th><th scope="col">Montre</th><th scope="col">Sert à</th></tr></thead>
+<tbody>
+<tr><td><code>Current Cue</code></td><td>Le cue en cours</td><td>Comprendre ce que tu vois en scène</td></tr>
+<tr><td><code>Next Cue</code></td><td>Ce que fera ton prochain Go, ou le cue chargé avec <code>Load</code></td><td>Jouer un show que tu connais mal</td></tr>
+<tr><td><code>Previous Cue</code></td><td>Le dernier cue joué avant, même si tu as sauté</td><td>«&nbsp;C'était mieux avant&nbsp;»</td></tr>
+<tr><td><code>Manual</code></td><td>Le cue que tu touches dans une liste à gauche</td><td>Corriger sans rien lancer</td></tr>
+</tbody></table></div>
+<p>En <code>Manual</code>, la liste a deux repères&nbsp;: cadre vert pour le cue en cours, fond bleu pour celui que tu regardes. Vérifie le bleu avant de corriger.</p>
+
+<h3>Show Tracked&nbsp;: le tri le plus utile</h3>
+<ul>
+<li><strong>On</strong>&nbsp;: l'image complète, avec ce qui vient des cues précédents.</li>
+<li><strong>Off</strong>&nbsp;: seulement ce que ce cue stocke. S'il reste beaucoup de valeurs dans un cue qui devait changer une couleur, le programmeur était plein quand tu as stocké.</li>
+</ul>
+
+<h3>Les parts</h3>
+<p>Par défaut, tout est mélangé et la part est écrite dans un coin de la cellule. Avec <code>Show Parts</code>, chaque part a son cadre, et une coche pour la cacher. En <code>Manual</code>, toucher un numéro de part dans la liste masque les autres.</p>
+<p>Un <code>DUP</code> rouge signale que le même attribut est stocké aussi dans une autre part. C'est la part au numéro le plus haut qui gagne. Si tu ne l'as pas voulu, nettoie.</p>
+
+<h3>Sheet Mode&nbsp;: la forme du tableau</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Mode</th><th scope="col">Forme</th><th scope="col">Pour</th></tr></thead>
+<tbody>
+<tr><td><code>Fixture</code></td><td>Machines en lignes, attributs en colonnes</td><td>Le réglage courant</td></tr>
+<tr><td><code>Channel</code></td><td>Une tuile par machine, avec son dimmer</td><td>Beaucoup de gradateurs</td></tr>
+<tr><td><code>Dimmer+</code></td><td>Tuiles avec le dimmer et la famille choisie</td><td>Vérifier toutes les positions d'un coup</td></tr>
+<tr><td><code>Sheet/Filter</code></td><td>Tuiles avec tous les attributs, sauf filtre</td><td>Un petit kit</td></tr>
+</tbody></table></div>
+
+<h3>S'en servir pour sélectionner</h3>
+<p>Active <code>Fixture Select</code>&nbsp;: toucher un nom ou un numéro sélectionne la machine. Tu vois dans la feuille que la 204 est restée bleue, tu la touches, tu la corriges. Plus besoin de chercher son numéro.</p>
+<p>Avec <code>Fixture Graphics</code> en <code>Simple</code>, un carré devant chaque nom montre la couleur et le niveau. Un intrus se repère sans lire un chiffre.</p>
+</section>
+
+<section id="editer">
+<h2>Corriger dans la feuille</h2>
+<p>Track Sheet et Content Sheet acceptent toutes les deux les corrections. Tu n'as pas besoin de lancer le cue, ni de remplir le programmeur.</p>
+
+<h3>Exemple&nbsp;: la face à 60 au lieu de 70</h3>
+<ol>
+<li>Regarde le bouton <code>Cue Only</code> dans la barre de titre. Coupé, la correction suit dans les cues d'après. Allumé, elle s'arrête à ce que tu modifies.</li>
+<li>Dans la Track Sheet, glisse le doigt sur les dimmers de la face, à la ligne du cue 2.</li>
+<li>Touche la feuille avec deux doigts, ou fais un clic droit à la souris. Le calculateur s'ouvre.</li>
+<li>Tape 60, puis <code>Please</code>.</li>
+<li>Regarde en dessous&nbsp;: les valeurs magenta suivent, jusqu'à la première valeur stockée. Ici, le cue 4 reste à 70 parce qu'il est bloqué.</li>
+</ol>
+<div class="stop"><p><strong>La correction est écrite tout de suite dans le cue.</strong> Il n'y a pas de <code>Store</code> pour réfléchir. Si le cue est en scène, le public peut la voir. En cas d'erreur, <code>Oops</code>.</p></div>
+
+<h3>Jusqu'où va la correction</h3>
+<p>À gauche du pavé, deux menus élargissent ton geste (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ws_calculator.html#track_sheet_calculator">manuel&nbsp;: Track Sheet Calculator</a>)&nbsp;:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Menu</th><th scope="col">Choix</th><th scope="col">Touche</th></tr></thead>
+<tbody>
+<tr><td rowspan="4"><code>Destination Attribute(s)</code><br>en largeur</td><td><code>Selection</code></td><td>Les cellules choisies</td></tr>
+<tr><td><code>Feature</code></td><td>Toute la famille, sur les mêmes machines</td></tr>
+<tr><td><code>Activation Group</code></td><td>Les attributs qui s'activent ensemble, comme Pan et Tilt</td></tr>
+<tr><td><code>All Fixtures</code></td><td>Tous les attributs de toutes les machines de la part</td></tr>
+<tr><td rowspan="3"><code>Apply to</code><br>en hauteur</td><td><code>Selected Part(s)</code></td><td>Les parts choisies</td></tr>
+<tr><td><code>All Parts in sel. Cue(s)</code></td><td>Toutes les parts de ces cues</td></tr>
+<tr><td><code>All Cues/Parts</code></td><td>Toute la séquence</td></tr>
+</tbody></table></div>
+<div class="stop"><p><strong>Lis ces deux menus à chaque fois.</strong> <code>All Fixtures</code> avec <code>All Cues/Parts</code> réécrit le morceau entier.</p></div>
+
+<h3>Les boutons Specials</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Action</th><th scope="col">Résultat dans la feuille</th></tr></thead>
+<tbody>
+<tr><td><code>Remove</code></td><td>La valeur s'en va, celle d'avant revient en magenta</td></tr>
+<tr><td><code>Release</code></td><td>La séquence cesse de contrôler l'attribut à partir d'ici</td></tr>
+<tr><td><code>Block</code></td><td>Une valeur suivie devient stockée, donc blanche</td></tr>
+<tr><td><code>Unblock</code></td><td>Une valeur bloquée redevient magenta</td></tr>
+<tr><td>Extraire le preset</td><td>Le lien est coupé, les valeurs restent. Le cue ne suivra plus le preset</td></tr>
+</tbody></table></div>
+<p>L'onglet <code>Presets</code> du même calculateur fait l'inverse&nbsp;: il remplace une valeur brute par un preset. C'est le moyen de rattraper un cue stocké à la main.</p>
+</section>
+
+<section id="ranger-colonnes">
+<h2>Ranger les colonnes</h2>
+<p>Un <strong>column set</strong> retient quelles colonnes sont visibles, et dans quel ordre. Fais-en un par tâche, et change selon le moment (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ws_ui_adjustable_columns.html">manuel&nbsp;: Adjustable Columns</a>).</p>
+
+<h3>Créer un column set</h3>
+<ol>
+<li>Dans la Sequence Sheet, touche <code>MA</code>, puis l'onglet <code>Columns</code>.</li>
+<li>Touche <code>New</code>. Le nouveau set copie celui qui est affiché.</li>
+<li>Touche <code>Set All Invisible</code>. C'est plus rapide que de couper trente colonnes.</li>
+<li>Remets <code>Yes</code> dans <code>Visible</code> pour celles que tu veux.</li>
+<li>Sélectionne une colonne et monte-la avec les flèches.</li>
+<li><code>Label</code>, tape le nom, <code>Please</code>.</li>
+</ol>
+<p>Une ligne blanche coupe la liste en deux&nbsp;: une colonne ne passe pas de l'autre côté. Pour tout remettre, <code>Reset Order</code>.</p>
+
+<h3>Quatre sets pour commencer</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Nom</th><th scope="col">Colonnes, dans l'ordre</th><th scope="col">Quand</th></tr></thead>
+<tbody>
+<tr><td><strong>Concert</strong></td><td>No, Name, Trig Type, Trig Time, Duration, Note</td><td>Devant le public. Rien à modifier, tout à lire</td></tr>
+<tr><td><strong>Temps</strong></td><td>No, Part, Name, Trig Type, Trig Time, CueIn Fade, CueIn Delay, CueOut Fade, CueOut Delay, Snap Delay, Position Fade, Duration</td><td>En répétition, pour caler les passages</td></tr>
+<tr><td><strong>Contenu</strong></td><td>No, Part, Name, Release, Break, puis les attributs</td><td>Avec Track Sheet, pour laisser la place aux valeurs</td></tr>
+<tr><td><strong>Contrôle</strong></td><td>No, Name, Lock, MIB Mode, MIB Target, Assert, Command, Command Enabled, Indiv Fade, Indiv Delay</td><td>Avant de partir&nbsp;: tout ce qui surprend en concert</td></tr>
+</tbody></table></div>
+<p>Ces listes sont mes choix. Retire une colonne que tu n'as pas regardée depuis deux répétitions.</p>
+
+<h3>Ranger au doigt</h3>
+<p>Pour la Track Sheet et la Content Sheet, tu peux aussi agir sur les en-têtes&nbsp;:</p>
+<ul>
+<li><strong>Déplacer&nbsp;:</strong> garde le doigt sur un en-tête jusqu'à voir une ligne rouge, puis glisse. Les zones rouge foncé sont interdites.</li>
+<li><strong>Cacher&nbsp;:</strong> fais défiler l'en-tête à deux doigts, et touche dans les trois secondes la roue dentée qui apparaît en haut à gauche. Choisis <code>Enter Column Editing</code>, touche les colonnes à griser, puis <code>Leave Column Editing</code>.</li>
+<li><strong>Tout retrouver&nbsp;:</strong> même chemin, puis <code>Reset Column Filter</code> et <code>Reset Column Order</code>.</li>
+</ul>
+<p>Une icône en haut à droite de la fenêtre rappelle qu'une colonne est cachée. Cherche-la avant de croire qu'une valeur a disparu.</p>
+</section>
+
+<section id="barre">
+<h2>La barre de titre</h2>
+<p>Les réglages que tu changes souvent doivent être à un doigt. Tu choisis lesquels ont leur bouton (<a href="https://help.malighting.com/grandMA3/2.5/HTML/wvm_title_bar_configuration.html">manuel&nbsp;: Title Bar Configuration</a>).</p>
+<ol>
+<li>Touche <code>MA</code>, puis active <code>Edit Title Bar</code>.</li>
+<li>Dans chaque onglet, mets sur <code>Yes</code> les réglages à afficher. Le chiffre donne leur place, comptée depuis la droite.</li>
+<li>L'onglet <code>Title Buttons</code> liste les boutons. Monte ou descends-les avec les flèches.</li>
+</ol>
+<div class="table"><table>
+<thead><tr><th scope="col">Feuille</th><th scope="col">Boutons que je mettrais</th></tr></thead>
+<tbody>
+<tr><td>Sequence Sheet</td><td><code>Columns</code>, <code>Track Sheet</code>, <code>Cue Only</code>, <code>Link Type</code>, <code>Show Recipes</code>, <code>Settings</code></td></tr>
+<tr><td>Content Sheet</td><td><code>Cue Mode</code>, <code>Show Tracked</code>, <code>Show Parts</code>, <code>Cue Only</code>, <code>Link Type</code></td></tr>
+</tbody></table></div>
+<p><code>Cue Only</code> dans la barre est le plus important&nbsp;: tu vois son état avant de corriger. Dans la Sequence Sheet, il n'apparaît que quand <code>Track Sheet</code> est actif.</p>
+<p><code>Settings</code> ouvre les réglages de la séquence. Le logo <code>MA</code> ouvre ceux de la fenêtre.</p>
+</section>
+
+<section id="masques">
+<h2>Masquer le superflu</h2>
+<p>Avec 80 machines, la Track Sheet a des centaines de colonnes. Un masque n'en garde que quelques-unes, sans rien changer au show. La mise en place est dans le <a href="grandma3-worlds.html#masques">tuto worlds et filtres</a>. Ici, tu en as besoin de cinq&nbsp;:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Masque</th><th scope="col">Dans la feuille</th><th scope="col">Répond à</th></tr></thead>
+<tbody>
+<tr><td><code>Selection Only</code>, déjà en place</td><td>Les deux</td><td>Que font ces machines&nbsp;?</td></tr>
+<tr><td>Règle <code>Changed</code></td><td>Track Sheet</td><td>Quels cues changent vraiment quelque chose&nbsp;? Les autres lignes disparaissent</td></tr>
+<tr><td>Règle <code>Fade &amp; Delay</code></td><td>Les deux</td><td>Où sont mes temps individuels&nbsp;?</td></tr>
+<tr><td>Règle <code>Multi Step</code></td><td>Les deux</td><td>Où sont les phasers&nbsp;?</td></tr>
+<tr><td>Règle <code>MIB</code></td><td>Track Sheet</td><td>Qui se prépare dans le noir, et quand&nbsp;?</td></tr>
+</tbody></table></div>
+<p>Pour créer un masque&nbsp;: édite une case vide du pool <code>Filters</code>, touche <code>Insert New Filter Rule</code>, choisis la règle et donne un nom (<a href="https://help.malighting.com/grandMA3/2.5/HTML/worldfilter_filter_create.html">manuel&nbsp;: Filter Rules</a>). Dans la Sequence Sheet, la <code>Mask Toolbar</code> ne s'affiche qu'avec <code>Track Sheet</code>.</p>
+<p>Un masque actif est jaune. Coupe-le quand tu as fini, sinon tu liras une feuille incomplète une heure plus tard.</p>
+</section>
+
+<section id="vues">
+<h2>Ranger l'écran</h2>
+<p>La console a deux tiroirs pour garder ton rangement&nbsp;:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Tiroir</th><th scope="col">Garde</th><th scope="col">Où</th></tr></thead>
+<tbody>
+<tr><td><strong>Preference</strong></td><td>Les réglages d'une fenêtre</td><td>Boutons <code>Save</code> et <code>Load</code>, en haut des réglages de la fenêtre</td></tr>
+<tr><td><strong>View</strong></td><td>La disposition des fenêtres, sur un ou plusieurs écrans</td><td>Pool <code>Views</code> et boutons de vue</td></tr>
+</tbody></table></div>
+<p>La première preference enregistrée est chargée dans chaque nouvelle fenêtre du même type (<a href="https://help.malighting.com/grandMA3/2.5/HTML/wvm_add_window.html">manuel&nbsp;: Add Window</a>). Enregistre donc ta feuille de programmation en premier. Les preferences sont dans ton profil utilisateur&nbsp;: exporte-le et tu les retrouves dans un autre show (<a href="https://help.malighting.com/grandMA3/2.5/HTML/wvm_settings.html">manuel&nbsp;: Common Window Settings</a>).</p>
+
+<h3>Déplacer et agrandir</h3>
+<ul>
+<li>Glisse la barre de titre pour déplacer la fenêtre, le coin en bas à droite pour la redimensionner.</li>
+<li>Touche deux fois la barre de titre&nbsp;: elle prend toute la place libre.</li>
+<li>Les fenêtres ne se chevauchent pas. Réduis l'une avant d'agrandir l'autre (<a href="https://help.malighting.com/grandMA3/2.5/HTML/wvm_rearrange.html">manuel&nbsp;: Rearrange Windows</a>).</li>
+</ul>
+
+<h3>Quatre écrans prêts à copier</h3>
+<div class="ecrans">
+<figure>
+  <div class="ecran" style="grid-template-areas:'f f f p' 'f f f p' 's s s p' 's s s p'">
+    <div style="grid-area:f"><b>Fixture Sheet</b>Prog Only</div>
+    <div class="seq" style="grid-area:s"><b>Sequence Sheet</b>Selected, Track Sheet, set «&nbsp;Contenu&nbsp;»</div>
+    <div style="grid-area:p"><b>Pools</b>Groups, Presets</div>
+  </div>
+  <figcaption><strong>Programmer.</strong> En haut, ce que tu vas stocker. En bas, l'endroit où ça va. Après chaque <code>Store</code>, la nouvelle ligne se remplit sous tes yeux.</figcaption>
+</figure>
+<figure>
+  <div class="ecran" style="grid-template-areas:'s s s s' 's s s s' 'c c c w' 'c c c w'">
+    <div class="seq" style="grid-area:s"><b>Sequence Sheet</b>Selected, Track Sheet, masque Changed</div>
+    <div class="cont" style="grid-area:c"><b>Content Sheet</b>Selected, Manual, Show Tracked Off</div>
+    <div style="grid-area:w"><b>Pools</b>Filters, Worlds</div>
+  </div>
+  <figcaption><strong>Nettoyer.</strong> Tu repères une anomalie en haut, tu ouvres le cue en bas et tu corriges sans rien lancer.</figcaption>
+</figure>
+<figure>
+  <div class="ecran" style="grid-template-areas:'s s s c' 's s s c' 's s s c' 'x x x x'">
+    <div class="seq" style="grid-area:s"><b>Sequence Sheet</b>LastGo, set «&nbsp;Concert&nbsp;», Show Notes, Auto Scroll, Font Size 24</div>
+    <div class="cont" style="grid-area:c"><b>Content Sheet</b>LastGo, Next Cue</div>
+    <div style="grid-area:x"><b>Playbacks</b></div>
+  </div>
+  <figcaption><strong>Jouer.</strong> Le cue en cours et sa note en grand, le contenu du prochain à droite. <code>Track Sheet</code> coupé, pour ne rien modifier par accident.</figcaption>
+</figure>
+<figure>
+  <div class="ecran" style="grid-template-areas:'s s s s' 's s s s' 'c c p p' 'c c p p'">
+    <div class="seq" style="grid-area:s"><b>Sequence Sheet</b>Selected, set «&nbsp;Temps&nbsp;»</div>
+    <div class="cont" style="grid-area:c"><b>Content Sheet</b>Selected, Current Cue</div>
+    <div style="grid-area:p"><b>Pools</b>Groups, Presets</div>
+  </div>
+  <figcaption><strong>Un seul écran, en onPC.</strong> Tu bascules <code>Track Sheet</code> depuis la barre de titre quand tu veux voir les valeurs.</figcaption>
+</figure>
+</div>
+
+<h3>Enregistrer les vues</h3>
+<ol>
+<li>Dispose et règle tes fenêtres.</li>
+<li>Garde le doigt sur un bouton de vue jusqu'à la fenêtre d'options.</li>
+<li>Coche les écrans à inclure, nomme la vue, <code>OK</code>.</li>
+</ol>
+<p>Ou en une ligne, pour les écrans 1 et 2 (<a href="https://help.malighting.com/grandMA3/2.5/HTML/wvm_store_recall.html">manuel&nbsp;: Store and Recall Views</a>)&nbsp;:</p>
+<pre><code>Store View 15 "Concert" /Screen "1,2"</code></pre>
+<p>Si tu changes un réglage plus tard, stocke la vue à nouveau par-dessus. Sinon l'ancien rangement revient au prochain appel.</p>
+</section>
+
+<section id="ranger-sequence">
+<h2>Ranger la séquence elle-même</h2>
+<p>Une feuille bien réglée ne sauve pas une séquence en désordre. Fais ce ménage morceau par morceau, une fois l'écriture finie.</p>
+<ol>
+<li><strong>Copie d'abord.</strong> <code>Copy Sequence 12 At 112</code>. Tu travailles sur la 12, la 112 est ta sauvegarde.</li>
+<li><strong>Nomme chaque cue</strong> avec le moment du morceau&nbsp;: «&nbsp;Refrain 2&nbsp;», «&nbsp;Solo guitare&nbsp;». Les virgules, points et guillemets sont refusés dans les noms.
+<pre><code>Label Cue 3 "Refrain 1"</code></pre></li>
+<li><strong>Écris une note</strong> là où le départ n'est pas évident&nbsp;: «&nbsp;sur la caisse claire, pas sur le chant&nbsp;». <code>Shift</code> et <code>Please</code> passe à la ligne. Avec <code>Line Height</code> sur <code>Auto</code>, la ligne s'agrandit toute seule.</li>
+<li><strong>Donne une couleur par type de moment.</strong> Édite la cellule <code>Appearance</code>&nbsp;: bleu pour les couplets, ambre pour les refrains, gris pour les enchaînements automatiques. Règle ensuite <code>CuePart Appearance</code> sur <code>Num+Name</code>, pour que la couleur n'envahisse pas les valeurs.</li>
+<li><strong>Range les parts.</strong> Même numéro, même rôle dans tous les cues&nbsp;: par exemple 0 pour la face et les contres, 1 pour les lyres, 2 pour la vidéo. Nomme-les aussi.</li>
+<li><strong>Débloque.</strong> Regarde les blancs, garde ceux que tu voulais, puis&nbsp;:
+<pre><code>Unblock Sequence 12</code></pre>
+Pour un seul cue et une seule famille&nbsp;:
+<pre><code>Unblock Cue 5 If Fixture 4 FeatureGroup "Position" EndIf</code></pre></li>
+<li><strong>Renumérote en dernier.</strong> Sélectionne les numéros au lasso, <code>Edit</code>, touche la sélection et tape le premier numéro. L'ordre des cues ne change pas. Relis ensuite les macros et les commandes de cue qui citent un numéro.</li>
+<li><strong>Verrouille</strong> quand le morceau est validé, avec <code>Lock Sequence</code> dans ses réglages. Il se joue toujours. Pour protéger un seul cue, utilise sa colonne <code>Lock</code>.</li>
+</ol>
+<div class="stop"><p><strong><code>Unblock</code> enlève tous les blocages de ce qu'il vise,</strong> y compris ceux posés exprès devant un noir. Avant de le lancer sur une séquence entière, remplace-les par un <a href="grandma3-cues.html#proteger"><code>Break</code></a>.</p></div>
+</section>
+
+<section id="exemples">
+<h2>Dix situations</h2>
+
+<div class="trap"><h3>1. «&nbsp;Pourquoi c'est rouge au couplet 2&nbsp;?&nbsp;»</h3>
+<p>Track Sheet, sélectionne une machine, masque <code>Selection Only</code>. Au couplet 2, la couleur est magenta&nbsp;: remonte la colonne jusqu'au premier texte cyan. C'est là que le rouge est stocké.</p></div>
+
+<div class="trap"><h3>2. Ma correction s'arrête au cue 4</h3>
+<p>Descends la colonne&nbsp;: la face est blanche au cue 4. Édite-la, <code>Specials</code>, <code>Remove</code>. Elle redevient magenta et prend la nouvelle valeur.</p></div>
+
+<div class="trap"><h3>3. Vérifier un cue sans l'envoyer</h3>
+<p>Content Sheet en <code>Manual</code>, touche le cue dans la liste. Tu peux lire et corriger le final pendant que le couplet est en scène.</p></div>
+
+<div class="trap"><h3>4. Un cue contient beaucoup trop de choses</h3>
+<p>Content Sheet, <code>Show Tracked</code> coupé. Les valeurs blanches sont inutiles&nbsp;: <code>Destination Attribute(s)</code> sur <code>All Fixtures</code>, <code>Apply to</code> sur <code>Selected Part(s)</code>, puis <code>Specials</code> et <code>Unblock</code>.</p></div>
+
+<div class="trap"><h3>5. Trouver les positions stockées sans preset</h3>
+<p>Track Sheet, réglage <code>Preset</code> sur le nom. Les cellules qui affichent encore un chiffre sont des valeurs brutes. Sélectionne-les, ouvre le calculateur et choisis le preset dans l'onglet <code>Presets</code>.</p></div>
+
+<div class="trap"><h3>6. Un Follow qui part trop tard</h3>
+<p>Set «&nbsp;Temps&nbsp;». Compare <code>Duration</code> et les fades du cue précédent. Si la durée est plus longue, un temps de famille ou un temps individuel traîne&nbsp;: <code>Position Fade</code>, <code>Indiv Fade</code> et <code>Indiv Delay</code> donnent le coupable.</p></div>
+
+<div class="trap"><h3>7. Les lyres bougent à vue</h3>
+<p>Track Sheet, dimmer et position des lyres côte à côte. Cherche le vert d'eau entre l'extinction et l'allumage. S'il n'y en a pas, le dimmer n'est pas à zéro ou MIB est coupé.</p></div>
+
+<div class="trap"><h3>8. Le refrain 2 ne ressemble pas au refrain 1</h3>
+<p>Ouvre deux Content Sheets côte à côte, toutes les deux en <code>Manual</code>, l'une sur le cue 3, l'autre sur le cue 7. Garde <code>Show Tracked</code> actif&nbsp;: tu compares des images complètes.</p></div>
+
+<div class="trap"><h3>9. Tester la commande d'un cue</h3>
+<p>Active <code>Show Command Test</code>, onglet <code>Mask</code>. Une icône de lecture apparaît dans les cellules <code>Command</code>. Elle exécute vraiment la commande, sans lancer le cue&nbsp;: si elle part vers la scène, préviens le plateau.</p></div>
+
+<div class="trap"><h3>10. Remplacer quelqu'un au pied levé</h3>
+<p>Vue «&nbsp;Jouer&nbsp;», notes visibles, <code>Countdown</code> sur <code>Duration</code> pour voir le temps qui reste dans un fade. La Content Sheet en <code>Next Cue</code> te dit ce qui va s'allumer avant que tu appuies.</p></div>
+</section>
+
+<section id="depanner">
+<h2>Dépanner</h2>
+
+<div class="trap"><h3>Il manque des colonnes ou des machines</h3>
+<p>Quatre causes possibles&nbsp;: un masque actif, une colonne cachée, un autre column set, ou un world.</p>
+<p><strong>À faire&nbsp;:</strong> coupe le bouton jaune de la <code>Mask Toolbar</code>, cherche l'icône de colonne cachée en haut à droite, vérifie <code>Columns</code>, puis lis la barre de titre&nbsp;: le nom d'un world y apparaît s'il est différent du world 1.</p></div>
+
+<div class="trap"><h3>La colonne que je veux n'est pas dans l'éditeur</h3>
+<p>L'éditeur ne propose que les colonnes déjà affichées au moins une fois dans cette feuille.</p>
+<p><strong>À faire&nbsp;:</strong> active <code>Track Sheet</code> une première fois, puis rouvre l'onglet <code>Columns</code>.</p></div>
+
+<div class="trap"><h3>La feuille montre un autre morceau</h3>
+<p>Elle est en <code>LastGo</code> et tu viens de lancer un effet, ou elle est en <code>Fixed</code>.</p>
+<p><strong>À faire&nbsp;:</strong> regarde <code>Link Type</code>, et coupe <code>Include Link Last Go</code> sur les séquences d'effet.</p></div>
+
+<div class="trap"><h3>La Content Sheet ne suit plus la scène</h3>
+<p>Elle est restée en <code>Manual</code>.</p>
+<p><strong>À faire&nbsp;:</strong> repasse en <code>Current Cue</code>.</p></div>
+
+<div class="trap"><h3>La Content Sheet est presque vide</h3>
+<p><code>Show Tracked</code> est coupé, ou le cadre d'une part est décoché.</p>
+<p><strong>À faire&nbsp;:</strong> réactive <code>Show Tracked</code>, puis contrôle les coches avec <code>Show Parts</code>.</p></div>
+
+<div class="trap"><h3>Une correction dans la feuille a changé la suite</h3>
+<p><code>Cue Only</code> était coupé, ou <code>Apply to</code> visait plusieurs cues.</p>
+<p><strong>À faire&nbsp;:</strong> <code>Oops</code>, puis règle les deux avant de recommencer.</p></div>
+
+<div class="trap"><h3>Impossible de modifier une cellule</h3>
+<p>Elle est noire, ou bien le cue ou la séquence est verrouillé.</p>
+<p><strong>À faire&nbsp;:</strong> regarde <code>UL</code> dans la colonne <code>Lock</code>, puis <code>Lock Sequence</code> dans les réglages de la séquence.</p></div>
+
+<div class="trap"><h3>Le temps affiché n'est pas celui que je vois</h3>
+<p>L'en-tête est jaune&nbsp;: <code>Executor Time</code> ou un crossfade à la main remplace le temps du cue.</p>
+<p><strong>À faire&nbsp;:</strong> éteins l'<code>Executor Time</code>, ou coupe <code>Use Executor Time</code> sur la séquence.</p></div>
+</section>
+
+<section id="tester">
+<h2>À tester en onPC</h2>
+<p>Le manuel ne tranche pas ces points, ou je les ai déduits&nbsp;:</p>
+<ul>
+<li>Le nom exact du bouton qui extrait un preset dans le calculateur, et la place de <code>Block</code> à côté de <code>Unblock</code>.</li>
+<li>Rappeler une vue&nbsp;: vérifie que chaque feuille retrouve son column set et ses masques. Le manuel le confirme pour la barre de titre et conseille les vues pour garder l'ordre des colonnes.</li>
+<li>Deux Content Sheets en <code>Manual</code>&nbsp;: vérifie que chacune garde bien son propre cue.</li>
+<li>Le masque <code>Changed</code> après un <code>Unblock</code>&nbsp;: les lignes sans changement devraient disparaître.</li>
+<li>Les pages du manuel sur la Content Sheet et sur Update sont datées de la version 2.4. Un bouton peut avoir changé de place en 2.5.</li>
+</ul>
+</section>
+
+<section id="exercice">
+<h2>S'entraîner</h2>
+<p>Environ une heure et demie en onPC, avec la séquence «&nbsp;Morning&nbsp;» du <a href="grandma3-cues.html#morceau">tuto cues</a>.</p>
+<div class="check"><h3>Lire et corriger</h3><ul>
+<li>Ouvrir les deux feuilles côte à côte, toutes les deux en Selected</li>
+<li>Jouer le morceau avec la Content Sheet en Current Cue, puis en Next Cue</li>
+<li>Comparer un cue avec Show Tracked actif, puis coupé</li>
+<li>Retrouver en Track Sheet une valeur cyan, une verte, une magenta</li>
+<li>Bloquer exprès la face au cue 4, passer le cue 2 à 60, constater, puis débloquer</li>
+<li>Modifier la même valeur avec Cue Only coupé, puis Oops, puis avec Cue Only actif</li>
+<li>Remplacer une valeur brute par un preset depuis le calculateur</li>
+</ul></div>
+<div class="check"><h3>Ranger</h3><ul>
+<li>Créer les column sets Concert, Temps, Contenu et Contrôle</li>
+<li>Mettre Columns, Track Sheet et Cue Only dans la barre de titre</li>
+<li>Créer un masque avec la règle Changed et l'essayer en Track Sheet</li>
+<li>Enregistrer la feuille de programmation comme première preference, puis ouvrir une feuille neuve</li>
+<li>Stocker les vues Programmer, Nettoyer et Jouer sur trois boutons</li>
+<li>Donner un nom, une note et une couleur à chaque cue</li>
+<li>Couper Include Link Last Go sur une séquence d'effet et vérifier que la feuille ne bouge plus</li>
+<li>Verrouiller la séquence, puis essayer de la modifier</li>
+</ul></div>
+<p><button type="button" id="reset">Tout décocher</button></p>
+</section>
+
+<footer>
+<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a></p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_sequence_sheet.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+</footer>
+</main>
+</div>
+
+<script>
+// Bloc isolé : les noms ne débordent pas sur le script commun plus bas.
+{
+  const $ = id => document.getElementById(id);
+  const machines = ["Face","Contres","Lyres","Blinders"], attributs = ["Dimmer","Couleur","Position"];
+  // Clé : machine puis attribut. Une valeur absente vient du cue d'avant.
+  const cues = [
+    {no:"1",   nom:"Intro",     trig:"Go",     entree:"4", sortie:"",    duree:"4",   note:"Noir salle",           v:{"10":60,"11":"bleu","20":0}},
+    {no:"2",   nom:"Couplet 1", trig:"Go",     entree:"2", sortie:"",    duree:"2",   note:"Première phrase",      v:{"00":70}},
+    {no:"3",   nom:"Refrain 1", trig:"Go",     entree:"0", sortie:"1.5", duree:"1.5", note:"Sur la caisse claire", v:{"10":100,"11":"ambre","20":100,"22":"Public"}},
+    {no:"3.5", nom:"Retombée",  trig:"Follow", entree:"3", sortie:"",    duree:"3",   note:"",                     v:{"20":60}},
+    {no:"4",   nom:"Couplet 2", trig:"Go",     entree:"2", sortie:"",    duree:"2",   note:"Fin du refrain",       v:{"00":70,"10":60,"11":"bleu","20":0}},
+    {no:"5",   nom:"Pont",      trig:"Go",     entree:"3", sortie:"",    duree:"3",   note:"Guitare seule",        v:{"00":30,"20":80,"22":"Batterie"}},
+    {no:"6",   nom:"Final",     trig:"Go",     entree:"0", sortie:"1",   duree:"1",   note:"Après le break",       v:{"00":80,"10":100,"11":"ambre","20":100,"22":"Public","30":100}}
+  ];
+  const etats = []; cues.forEach((c,i) => etats.push({...etats[i-1], ...c.v}));
+  const genre = (i,k) => {
+    const v = etats[i][k], avant = etats[i-1]?.[k];
+    return v===undefined ? "vide" : !(k in cues[i].v) ? "suivi" : v===avant ? "bloque" : k[1]==="0" && v<avant ? "descend" : "nouveau";
+  };
+  const cles = [...new Set(cues.flatMap(c => Object.keys(c.v)))].sort();
+  console.assert(cues.flatMap((c,i) => cles.filter(k => genre(i,k)==="bloque").map(k => c.no+k)).join()==="400", "une seule valeur bloquée : la face au cue 4");
+  console.assert(genre(3,"10")==="suivi" && genre(3,"20")==="descend" && genre(6,"11")==="nouveau" && genre(0,"00")==="vide", "couleurs");
+
+  const sets = {
+    concert: [["Trig Type","trig"],["Duration","duree"],["Note","note"]],
+    temps: [["Trig Type","trig"],["CueIn Fade","entree"],["CueOut Fade","sortie"],["Duration","duree"]]
+  };
+  let actif = 1, precedent = 0, manuel = 6;
+  const coche = nom => document.querySelector(`[name=${nom}]:checked`).value;
+  const entete = noms => `<thead><tr>${noms.map(n => `<th scope="col">${n}</th>`).join("")}</tr></thead>`;
+  const cellule = (i,k) => `<td class="${genre(i,k)}">${etats[i][k] ?? ""}</td>`;
+
+  const dessine = () => {
+    const set = coche("colonnes"), mode = coche("cuemode"), suivies = $("suivies").checked;
+    const vu = {previous:precedent, current:actif, next:(actif+1)%cues.length, manual:manuel}[mode];
+    $("choix-manuel").hidden = mode!=="manual";
+    const titres = set==="track" ? cles.map(k => `${machines[k[0]]} ${attributs[k[1]]}`) : sets[set].map(c => c[0]);
+    $("seq").innerHTML = entete(["No","Name",...titres]) + "<tbody>" + cues.map((c,i) =>
+      `<tr class="${i===actif?"encours":""}"${i===actif?' aria-current="true"':""}><td>${c.no}</td><th scope="row">${c.nom}</th>` +
+      (set==="track" ? cles.map(k => cellule(i,k)) : sets[set].map(([,champ]) => `<td>${c[champ]}</td>`)).join("") + "</tr>").join("") + "</tbody>";
+    $("contenu").innerHTML = entete(["Machine",...attributs]) + "<tbody>" + machines.map((m,a) =>
+      `<tr><th scope="row">${m}</th>` + attributs.map((_,b) => suivies || genre(vu,`${a}${b}`)!=="suivi" ? cellule(vu,`${a}${b}`) : "<td></td>").join("") + "</tr>").join("") + "</tbody>";
+    $("titre-contenu").textContent = `Content Sheet, cue ${cues[vu].no} « ${cues[vu].nom} »`;
+    const stockees = Object.keys(cues[vu].v).length, venues = Object.keys(etats[vu]).length - stockees;
+    $("message").textContent = `Cue ${cues[actif].no} en scène. Le cue ${cues[vu].no} stocke ${stockees} valeur${stockees>1?"s":""}, ${venues} vien${venues>1?"nent":"t"} d'avant.` +
+      (cues[actif].trig==="Follow" ? " Sur la console, ce cue en Follow part tout seul." : "");
+  };
+  $("choix-manuel").insertAdjacentHTML("beforeend", cues.map((c,i) => `<label><input type="radio" name="manuel" value="${i}"${i===manuel?" checked":""}><span>${c.no}</span></label>`).join(""));
+  $("sim").addEventListener("input", () => { manuel = +coche("manuel"); dessine(); });
+  $("go").addEventListener("click", () => { precedent = actif; actif = (actif+1)%cues.length; dessine(); });
+  dessine();
+}
+
+// Le stockage peut être bloqué (navigation privée) : les cases marchent quand même.
+const CLE = "ma3-feuilles-checks";
+let faits = [];
+try { faits = JSON.parse(localStorage.getItem(CLE)) || []; } catch {}
+const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch {} };
+const cases = [...document.querySelectorAll(".check li")].map(li=>{
+  const texte = li.textContent, label = document.createElement("label"),
+        box = document.createElement("input"), span = document.createElement("span");
+  box.type = "checkbox"; box.checked = faits.includes(texte); span.textContent = texte;
+  box.addEventListener("change",()=>{ faits = faits.filter(t=>t!==texte); if(box.checked) faits.push(texte); sauve(); });
+  label.append(box,span); li.replaceChildren(label);
+  return box;
+});
+document.getElementById("reset").addEventListener("click",()=>{ cases.forEach(b=>b.checked=false); faits=[]; sauve(); });
+</script>
+</body>
+</html>

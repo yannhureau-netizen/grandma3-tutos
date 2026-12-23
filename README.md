@@ -1,6 +1,6 @@
 # Tutoriels grandMA3
 
-Douze tutoriels en français pour grandMA3 2.5, pensés pour la tournée. Chaque page contient un simulateur pour essayer le principe avant de passer sur la console.
+Treize tutoriels en français pour grandMA3 2.5, pensés pour la tournée. Chaque page contient un simulateur pour essayer le principe avant de passer sur la console.
 
 Les bases de la console sont supposées connues.
 
@@ -11,6 +11,7 @@ Les bases de la console sont supposées connues.
 | [Groupes](grandma3-groupes.html) | Ordre et grille, combinaisons, group masters, recipes, organisation du pool |
 | [Presets](grandma3-presets.html) | Absolu et relatif, modes Selective / Global / Universal, pools, mise à jour |
 | [Cues et séquences](grandma3-cues.html) | Tracking, Cue Only, temps, cue parts, Move In Black, réglages de séquence |
+| [Sequence Sheet et Content Sheet](grandma3-feuilles.html) | Lire et corriger les cues, colonnes, masques, barre de titre, vues, ménage d'une séquence |
 | [Layouts](grandma3-layouts.html) | Plan de feu, page de jeu, lasso et Selection Grid, images, Web Remote |
 | [MAtricks](grandma3-matricks.html) | Découper une sélection, étaler des valeurs, mélanger, miroir, grille |
 | [Phasers](grandma3-phasers.html) | Créer cinq effets, régler la forme et la phase, tempo, generators |
