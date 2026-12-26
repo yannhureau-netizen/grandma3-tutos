@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grandMA3 : la Selection Grid et GridStore pas à pas</title>
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --ink:#1b1638; --soft:#5a5478;
+  --page:#fff; --wash:#f0eff8; --line:#d3d0e6;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --danger:#b3123f;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --code:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#3a22b8}
+:focus-visible{outline:3px solid #e0417c;outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
+h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+p,ul,ol,dl{max-width:70ch}
+p{margin:0 0 1rem}
+li{margin-bottom:.45rem}
+code{font:.88em/1.5 var(--code);background:var(--wash);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-left:5px solid var(--congo);padding:.8rem 1rem;margin:0 0 1rem;max-width:78ch;white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.6 var(--code)}
+pre code{background:none;padding:0;font-size:1em}
+
+.hero a{color:#fff}
+
+.hero{background:var(--congo);color:#fff;padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.hero p{font-size:1.15rem;max-width:46ch}
+.hero .small{font-size:.95rem;color:#d4cef5}
+.rig{background:var(--congo-deep);padding:1.1rem;border-radius:6px}
+.venues{display:flex;gap:.5rem;border:0;padding:0;margin:0 0 .8rem;flex-wrap:wrap}
+.venues legend{padding:0;margin-bottom:.5rem;font-size:.95rem;color:#d4cef5}
+.venues label{position:relative;cursor:pointer}
+.venues input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.venues span{display:block;padding:.5rem 1rem;border:2px solid #7466cc;border-radius:4px;font-weight:600}
+.venues input:checked+span{background:#fff;color:var(--congo);border-color:#fff}
+.venues input:focus-visible+span{outline:3px solid var(--lat);outline-offset:3px}
+.rig svg{display:block;width:100%;height:auto}
+.rig table{color:#fff;font-size:.92rem;margin:.8rem 0 0}
+.rig th,.rig td{border-color:#44339c;padding:.35rem .5rem .35rem 0}
+.rig td:first-child{white-space:nowrap}
+.rig th{color:#d4cef5}
+.rig .small{margin:.7rem 0 0}
+
+.layout{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem);display:grid;grid-template-columns:210px minmax(0,1fr);gap:4rem}
+nav{position:sticky;top:0;align-self:start;padding:3.5rem 0 2rem;max-height:100vh;overflow:auto}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--congo);text-decoration:underline}
+section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+
+.table{overflow-x:auto;margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:3px solid var(--congo);font-weight:700}
+.table table{min-width:600px;font-size:.96rem}
+.stop{border-left:5px solid var(--danger);padding:.2rem 0 .2rem 1rem;max-width:70ch;margin:1.2rem 0 1.5rem}
+.stop strong{color:var(--danger)}
+
+.trap{border-top:1px solid var(--line);padding:1.1rem 0 .4rem;max-width:78ch}
+.trap h3{margin:0 0 .4rem;font-size:1.25rem}
+.trap p{margin:0 0 .6rem}
+
+.check{border-top:5px solid var(--congo);padding-top:1rem;margin:0 0 2.5rem}
+.check h3{margin-top:0}
+.check ul{list-style:none;padding:0}
+.check label{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;padding:.3rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--congo)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+button{font:600 1rem var(--body);background:var(--congo);color:#fff;border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font-size:.95rem}
+
+@media(max-width:900px){
+  .hero-in,.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  nav{position:static;max-height:none;padding:2rem 0 0}
+  nav ol{columns:2;gap:1.5rem}
+  nav li{break-inside:avoid}
+  section{padding-top:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt}
+  .hero{background:none;color:#000;padding:0 0 1rem}
+  .hero-in,.layout{display:block;padding:0}
+  .hero .small{color:#333}
+  .rig,nav,button{display:none}
+  section{padding:1.2rem 0 0}
+  h2,h3{break-after:avoid}
+  pre,.trap,tr,.stop{break-inside:avoid}
+  .table{overflow:visible}.table table{min-width:0}
+  .check{break-before:page;font-size:12pt}
+  .check input:checked+span{text-decoration:none;color:inherit}
+}
+
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.2rem;margin-top:1rem;font-size:.95rem}
+.reglages fieldset{grid-column:1/-1;margin:0}
+.reglages output{font-weight:700}
+.reglages input[type=range]{display:block;width:100%;height:1.6rem;accent-color:var(--face)}
+.reglages .coche{display:flex;gap:.6rem;align-items:center}
+.reglages .coche input{width:1.2rem;height:1.2rem;accent-color:var(--face)}
+@media(max-width:480px){.reglages{grid-template-columns:1fr}}
+.deux{grid-template-columns:1fr;gap:.2rem;margin-top:0}
+#vue{margin-top:.2rem;background:#0f0638;border-radius:4px}
+#commande{font:700 1rem var(--code);color:#ffe94a;min-height:1.6em;overflow-wrap:anywhere}
+#message{color:#fff;font-size:1.02rem;min-height:3.2em}
+.rig button{background:transparent;color:#fff;border:2px solid #7466cc;padding:.45rem .7rem;font-size:.92rem}
+.rig button:hover{border-color:#fff}
+.rig button[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.touches{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 0}
+.mini{display:block;width:104px;height:auto}
+#outils-table td:nth-child(n+3),#outils-table th:nth-child(n+3){width:120px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="small"><a href="index.html">Accueil</a> &nbsp; <a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a> &nbsp; <a href="grandma3-feuilles.html">Tuto Sequence Sheet</a></p>
+      <h1>Selection Grid et GridStore</h1>
+      <p>La console ne sait pas où tes machines sont accrochées. Pour faire courir un effet, elle regarde leur case dans une grille.</p>
+      <p class="small">Pour grandMA3 2.5. Applique un outil : les machines changent de case en bas, et la vague change sur les ponts en haut. Les machines, elles, n'ont pas bougé.</p>
+    </div>
+    <div class="rig" id="sim">
+      <fieldset class="venues"><legend>Au départ</legend>
+          <label><input type="radio" name="depart" value="ponts" checked><span>Deux rangées</span></label>
+          <label><input type="radio" name="depart" value="ligne"><span>Une ligne</span></label>
+          <label><input type="radio" name="depart" value="trou"><span>Avec un trou</span></label>
+          <label><input type="radio" name="depart" value="decale"><span>Décalée</span></label>
+      </fieldset>
+      <fieldset class="venues"><legend>Ce que tu appliques</legend>
+          <label><input type="radio" name="effet" value="vx" checked><span>Vague en X</span></label>
+          <label><input type="radio" name="effet" value="vy"><span>Vague en Y</span></label>
+          <label><input type="radio" name="effet" value="degrade"><span>0 Thru 100 en X</span></label>
+      </fieldset>
+      <svg id="vue" viewBox="0 0 600 512" role="img" aria-label="Huit lyres sur deux ponts, et leur place dans la Selection Grid"></svg>
+      <p class="small" id="commande"></p>
+      <p class="small" id="message" aria-live="polite"></p>
+      <div class="touches" id="boutons" role="group" aria-label="Outils de la grille"></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sommaire">
+  <ol>
+    <li><a href="#comprendre">Comprendre</a></li>
+    <li><a href="#fenetre">La fenêtre et le curseur</a></li>
+    <li><a href="#remplir">Remplir la grille</a></li>
+    <li><a href="#outils">Tous les outils</a></li>
+    <li><a href="#valeurs">Étaler en X, Y ou Z</a></li>
+    <li><a href="#garder">Garder la grille</a></li>
+    <li><a href="#gridstore">GridStore, pas à pas</a></li>
+    <li><a href="#exemples">Six exemples</a></li>
+    <li><a href="#depanner">Dépanner</a></li>
+    <li><a href="#tester">À tester en onPC</a></li>
+    <li><a href="#exercice">S'entraîner</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="comprendre">
+<h2>Comprendre</h2>
+<p>La <strong>Selection Grid</strong> est une fenêtre pleine de cases. Chaque machine sélectionnée occupe une case. La console s'en sert pour les MAtricks, les phasers, les plages comme <code>0 Thru 100</code> et l'ordre de sélection (<a href="https://help.malighting.com/grandMA3/2.5/HTML/operate_selection.html">manuel : Selection Grid</a>).</p>
+<p>Cette place n'est pas la position en scène. Deux lyres à dix mètres l'une de l'autre peuvent être voisines dans la grille. C'est toi qui décides.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Axe</th><th scope="col">Direction dans la grille</th><th scope="col">Usage courant</th></tr></thead>
+<tbody>
+<tr><td><strong>X</strong></td><td>De gauche à droite</td><td>Jardin à cour</td></tr>
+<tr><td><strong>Y</strong></td><td>De haut en bas</td><td>Un pont par rangée</td></tr>
+<tr><td><strong>Z</strong></td><td>En profondeur</td><td>Un étage, un anneau, un deuxième décor</td></tr>
+</tbody></table></div>
+
+<h3>Deux choses qui portent presque le même nom</h3>
+<div class="table"><table>
+<thead><tr><th scope="col"></th><th scope="col">Ce que tu ranges</th><th scope="col">Où c'est gardé</th></tr></thead>
+<tbody>
+<tr><td><strong>La grille</strong></td><td>Tes machines, les unes par rapport aux autres</td><td>Dans un groupe, un preset ou un cue</td></tr>
+<tr><td><strong>GridStore</strong></td><td>Les cellules à l'intérieur d'une machine</td><td>Dans le type de machine</td></tr>
+</tbody></table></div>
+<p>Une cellule est un pixel, un segment ou un anneau. Le manuel parle de <em>subfixture</em>, une sous-machine.</p>
+</section>
+
+<section id="fenetre">
+<h2>La fenêtre et le curseur</h2>
+<p>Touche un espace vide de l'écran et ajoute la fenêtre <code>Selection Grid</code>. Tu peux aussi toucher <code>Selection</code> dans la barre des encodeurs : une version temporaire s'ouvre.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Ce que tu vois</th><th scope="col">Ce que ça veut dire</th></tr></thead>
+<tbody>
+<tr><td>Case bleue</td><td>Le curseur : la prochaine machine arrive ici</td></tr>
+<tr><td>Cadre blanc</td><td>L'origine, la case 0/0/0</td></tr>
+<tr><td>Cadre vert</td><td>Le contour de ta sélection</td></tr>
+<tr><td>Cadre vert foncé</td><td><code>Rx</code>, <code>Ry</code> ou <code>Rz</code> est actif dans les MAtricks</td></tr>
+<tr><td>Lignes rouges</td><td>Le centre de la sélection</td></tr>
+<tr><td>Cadres orange foncé</td><td>Tu es en mode <code>Setup</code></td></tr>
+</tbody></table></div>
+
+<h3>Se déplacer dans la vue</h3>
+<ul>
+<li>Un doigt fait tourner la grille. Deux doigts la déplacent.</li>
+<li>Pince pour zoomer, ou utilise la molette.</li>
+<li>Perdu ? Un bouton de la barre de titre recadre sur les machines et le curseur.</li>
+</ul>
+
+<h3>Placer le curseur</h3>
+<p>Touche une case, utilise les flèches du clavier, ou tape la commande. Sur la console, le raccourci est <code>MA</code> + <code>X3</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_grid.html">manuel : Grid</a>).</p>
+<pre><code>Grid 2/1</code></pre>
+<p>Colonne 2, rangée 1. On compte à partir de zéro, donc c'est la troisième colonne et la deuxième rangée. Un troisième chiffre donne la profondeur.</p>
+
+<h3>Prendre plusieurs cases</h3>
+<p>Définis une zone, puis sélectionne : les machines la remplissent.</p>
+<pre><code>Grid 0/0 Thru 5/1</code></pre>
+<p>À la main : touche le premier coin, tiens <code>MA</code>, touche le coin opposé.</p>
+
+<h3>Où va le curseur ensuite</h3>
+<p>Le bouton <code>Move Grid Cursor</code> règle ce qui se passe après chaque sélection.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Le curseur</th><th scope="col">Pour</th></tr></thead>
+<tbody>
+<tr><td><code>None</code></td><td>Ne bouge pas</td><td>Placer chaque paquet toi-même</td></tr>
+<tr><td><code>Append X</code></td><td>Va à la prochaine case libre en X</td><td>Une longue ligne</td></tr>
+<tr><td><code>New Line</code></td><td>Revient à X 0, rangée suivante</td><td>Un pont par rangée</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="remplir">
+<h2>Remplir la grille</h2>
+<p>Quatre chemins mènent au même résultat. Prends le plus rapide selon ton implantation.</p>
+
+<h3>1. Au clavier, rangée par rangée</h3>
+<p>Le plus sûr quand tes numéros suivent les ponts.</p>
+<pre><code>ClearAll
+Grid 0/0
+Fixture 201 Thru 206
+Grid 0/1
++ Fixture 301 Thru 306</code></pre>
+<p>Avec <code>New Line</code>, tu peux te passer des commandes <code>Grid</code> : la console descend toute seule.</p>
+
+<h3>2. À la main, avec Setup</h3>
+<p>Pour déplacer une ou deux machines, ou dessiner une forme (<a href="https://help.malighting.com/grandMA3/2.5/HTML/selection-grid-window-settings.html">manuel : Selection Grid Setup Mode</a>).</p>
+<ol>
+<li>Sélectionne tes machines.</li>
+<li>Allume <code>Setup</code> dans la barre de titre.</li>
+<li>Touche une machine, ou prends-en plusieurs au lasso.</li>
+<li>Tiens et glisse jusqu'à la bonne case.</li>
+<li>Éteins <code>Setup</code>. Tant qu'il est allumé, un voyant jaune clignote sur <code>Selection</code>.</li>
+</ol>
+<p>Une machine peut aller dans une case négative, à gauche ou au-dessus de l'origine.</p>
+
+<h3>3. Au lasso dans un layout</h3>
+<p>Mets <code>Selection Mode</code> sur <code>2D Grid</code> et entoure les machines. La grille reprend le dessin du layout. Le détail est dans le <a href="grandma3-layouts.html#jouer">tuto layouts</a>.</p>
+
+<h3>4. Depuis la 3D</h3>
+<p>Utile pour une implantation irrégulière, si ta 3D est juste (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_3d_viewer.html">manuel : 3D Viewer</a>).</p>
+<ul>
+<li><strong>Tu as déjà une sélection :</strong> l'outil <code>3D view to Selection Grid</code> range les machines comme tu les vois.</li>
+<li><strong>Tu pars de zéro :</strong> fais un lasso en mode <code>2D Grid</code>. Le premier mouvement du doigt compte.</li>
+</ul>
+<div class="table"><table>
+<thead><tr><th scope="col">Début du lasso</th><th scope="col">Couleur</th><th scope="col">Mode</th><th scope="col">La console regarde</th></tr></thead>
+<tbody>
+<tr><td>Horizontal ou vertical</td><td>Vert</td><td>Planar</td><td>La vraie position des machines</td></tr>
+<tr><td>En diagonale</td><td>Cyan</td><td>Perspective</td><td>Ce que voit la caméra</td></tr>
+<tr><td>Mode <code>Linearize</code></td><td>Jaune</td><td>Linéaire</td><td>Une seule ligne, dans le sens du lasso</td></tr>
+</tbody></table></div>
+<p>En perspective, la déformation de la caméra peut décaler les machines. Le manuel conseille une caméra 2D pour l'éviter. En commande :</p>
+<pre><code>Grid "Planar" Camera 1</code></pre>
+<pre><code>Grid "Perspective" Camera 1</code></pre>
+<div class="stop"><p><strong>Pas avec les cellules :</strong> ces deux commandes ne marchent pas si des sous-machines sont sélectionnées. C'est une limite connue du manuel.</p></div>
+</section>
+
+<section id="outils">
+<h2>Tous les outils</h2>
+<p>Allume <code>Tool Bar</code> dans les réglages de la fenêtre, en touchant le logo MA. Chaque bouton a sa commande, pratique dans une macro (<a href="https://help.malighting.com/grandMA3/2.5/HTML/selection-grid-tool-bar.html">manuel : Selection Grid Tool Bar</a>).</p>
+<div class="table" id="outils-table"><table>
+<thead><tr><th scope="col">Outil</th><th scope="col">Commande</th><th scope="col">Avant</th><th scope="col">Après</th></tr></thead>
+<tbody>
+<tr><td><strong>Linearize Numerical</strong><br>Une seule ligne, par numéro de machine</td><td><code>Grid "Linearize" "Numerical"</code></td><td><span data-mini="numerical" data-etat="avant"></span></td><td><span data-mini="numerical" data-etat="apres"></span></td></tr>
+<tr><td><strong>Linearize Left to Right</strong><br>Une seule ligne, rangée après rangée</td><td><code>Grid "Linearize" "LeftToRight"</code></td><td><span data-mini="lefttoright" data-etat="avant"></span></td><td><span data-mini="lefttoright" data-etat="apres"></span></td></tr>
+<tr><td><strong>Linearize Top to Bottom</strong><br>Une seule ligne, colonne après colonne</td><td><code>Grid "Linearize" "TopToBottom"</code></td><td><span data-mini="toptobottom" data-etat="avant"></span></td><td><span data-mini="toptobottom" data-etat="apres"></span></td></tr>
+<tr><td><strong>Transpose</strong><br>Échange lignes et colonnes</td><td><code>Grid "Transpose"</code></td><td><span data-mini="transpose" data-etat="avant"></span></td><td><span data-mini="transpose" data-etat="apres"></span></td></tr>
+<tr><td><strong>Flip X</strong><br>Inverse la gauche et la droite</td><td><code>Grid "Flip" "X"</code></td><td><span data-mini="flipx" data-etat="avant"></span></td><td><span data-mini="flipx" data-etat="apres"></span></td></tr>
+<tr><td><strong>Flip Y</strong><br>Inverse le haut et le bas</td><td><code>Grid "Flip" "Y"</code></td><td><span data-mini="flipy" data-etat="avant"></span></td><td><span data-mini="flipy" data-etat="apres"></span></td></tr>
+<tr><td><strong>Rotate Right</strong><br>Tourne d'un quart de tour, sens horaire</td><td><code>Grid "Rotate" "Right"</code></td><td><span data-mini="right" data-etat="avant"></span></td><td><span data-mini="right" data-etat="apres"></span></td></tr>
+<tr><td><strong>Rotate Left</strong><br>Tourne d'un quart de tour, sens inverse</td><td><code>Grid "Rotate" "Left"</code></td><td><span data-mini="left" data-etat="avant"></span></td><td><span data-mini="left" data-etat="apres"></span></td></tr>
+<tr><td><strong>Remove Gaps</strong><br>Enlève les trous entre les machines</td><td><code>Grid "RemoveGaps"</code></td><td><span data-mini="gaps" data-etat="avant"></span></td><td><span data-mini="gaps" data-etat="apres"></span></td></tr>
+<tr><td><strong>Remove Offset</strong><br>Ramène le tout à l'origine 0/0</td><td><code>Grid "RemoveOffset"</code></td><td><span data-mini="offset" data-etat="avant"></span></td><td><span data-mini="offset" data-etat="apres"></span></td></tr>
+<tr><td><strong>Align Left</strong><br>Cale les rangées à gauche</td><td><code>Grid "Align" "Left"</code></td><td><span data-mini="aleft" data-etat="avant"></span></td><td><span data-mini="aleft" data-etat="apres"></span></td></tr>
+<tr><td><strong>Align Center</strong><br>Centre les rangées</td><td><code>Grid "Align" "Center"</code></td><td><span data-mini="acenter" data-etat="avant"></span></td><td><span data-mini="acenter" data-etat="apres"></span></td></tr>
+<tr><td><strong>Align Right</strong><br>Cale les rangées à droite</td><td><code>Grid "Align" "Right"</code></td><td><span data-mini="aright" data-etat="avant"></span></td><td><span data-mini="aright" data-etat="apres"></span></td></tr>
+<tr><td><strong>Multiply</strong><br>Écarte les machines en X. Un autre chiffre que 2 marche aussi</td><td><code>Grid "Multiply" 2</code></td><td><span data-mini="x2" data-etat="avant"></span></td><td><span data-mini="x2" data-etat="apres"></span></td></tr>
+<tr><td><strong>Divide</strong><br>Resserre les machines en X</td><td><code>Grid "Divide" 2</code></td><td><span data-mini="d2" data-etat="avant"></span></td><td><span data-mini="d2" data-etat="apres"></span></td></tr>
+</tbody></table></div>
+<p>Deux autres outils n'ont pas de dessin ici :</p>
+<ul>
+<li><code>Grid "MakeSymmetrical"</code> rend la sélection symétrique. Le manuel ne détaille pas le calcul : regarde le résultat avant de stocker.</li>
+<li><code>Grid "UseMatricksPositions"</code> garde la place donnée par les MAtricks, puis remet les MAtricks à zéro. Mets <code>XWidth</code> à 6 sur 18 machines, tape la commande, et tu as trois rangées de six.</li>
+</ul>
+
+<h3>Quel outil pour quel problème</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Tu constates</th><th scope="col">Outil</th></tr></thead>
+<tbody>
+<tr><td>L'effet part de cour au lieu de jardin</td><td><code>Flip</code> <code>X</code></td></tr>
+<tr><td>L'effet suit les ponts, tu le veux en travers</td><td><code>Transpose</code></td></tr>
+<tr><td>L'effet marque une pause</td><td><code>RemoveGaps</code></td></tr>
+<tr><td>L'effet saute dans tous les sens</td><td><code>Linearize</code> <code>Numerical</code>, si les numéros suivent le plan</td></tr>
+<tr><td>Tu veux intercaler un autre groupe</td><td><code>Multiply</code> 2, puis place le second dans les cases libres</td></tr>
+</tbody></table></div>
+<div class="stop"><p><strong>Rien n'est gardé tout seul.</strong> Un outil ne change que ta sélection du moment. Restocke le groupe après.</p></div>
+</section>
+
+<section id="valeurs">
+<h2>Étaler en X, Y ou Z</h2>
+<p>Une plage avance de colonne en colonne. Deux machines dans la même colonne reçoivent la même valeur, même sur deux rangées.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">8 lyres, At 0 Thru 100</th><th scope="col">Résultat</th></tr></thead>
+<tbody>
+<tr><td>Une ligne de 8</td><td>Huit niveaux différents</td></tr>
+<tr><td>Deux rangées de 4</td><td>Quatre niveaux, identiques sur les deux ponts</td></tr>
+<tr><td>Une colonne de 8</td><td>Rien à étaler en X : passe par l'axe Y</td></tr>
+</tbody></table></div>
+
+<h3>Rx, Ry, Rz</h3>
+<p>Ces boutons de la fenêtre MAtricks s'appellent <strong>Align Range</strong>. <code>Rx</code> éteint, la plage couvre toute la largeur de la grille. <code>Rx</code> allumé, chaque rangée fait son propre 0 à 100.</p>
+<p>La différence se voit quand les rangées n'ont pas la même longueur, par exemple 8 machines devant et 4 derrière. Sur des rangées bien alignées et de même taille, elle ne se voit pas. La suite est dans le <a href="grandma3-matricks.html#grille">tuto MAtricks</a>, et les vagues sont dans le <a href="grandma3-phasers.html#grille">tuto phasers</a>.</p>
+</section>
+
+<section id="garder">
+<h2>Garder la grille</h2>
+<p>La grille se range avec la sélection, dans un groupe, un preset ou un autre objet. Le plus simple est le groupe :</p>
+<pre><code>Store Group 12 "Lyres grille"</code></pre>
+<p>Fais-en deux : « Lyres ligne » et « Lyres grille ». Les mêmes machines, deux façons de bouger. Tu choisis en touchant la case.</p>
+
+<h3>Garder ou enlever les trous</h3>
+<p>Regarde <code>Preserve GridPositions</code> dans la barre de titre avant de stocker.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Preserve GridPositions</th><th scope="col">Au stockage</th></tr></thead>
+<tbody>
+<tr><td>Allumé</td><td>Les trous et le décalage restent</td></tr>
+<tr><td>Éteint</td><td>Tout est resserré et ramené à l'origine</td></tr>
+</tbody></table></div>
+<p>Il s'allume quand tu places le curseur ailleurs que sur 0/0/0.</p>
+
+<h3>Ajouter des machines à un groupe rangé</h3>
+<p>Avec <code>Merge</code>, le réglage <code>Grid Merge Mode</code> décide de la place des nouvelles (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ok_gridmergemode.html">manuel : GridMergeMode</a>).</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Valeur</th><th scope="col">Les nouvelles machines vont</th></tr></thead>
+<tbody>
+<tr><td><code>AppendX</code>, par défaut</td><td>À la suite, en X</td></tr>
+<tr><td><code>Off</code></td><td>À la case où elles sont dans ta grille du moment</td></tr>
+</tbody></table></div>
+<p>Pour ajouter un troisième pont sous les deux premiers :</p>
+<pre><code>ClearAll
+Grid 0/2
+Fixture 401 Thru 406
+Store Group 12 /Merge /GridMergeMode "Off"</code></pre>
+<p>Avec <code>AppendX</code>, ce pont irait à droite des deux autres, et ta vague s'allongerait.</p>
+
+<h3>Un cue déjà stocké ne change pas</h3>
+<p>Ranger le groupe autrement ne refait pas tes anciens cues. Seules les <a href="grandma3-recipes.html">recipes</a> gardent un lien vers le groupe, après une nouvelle cuisson.</p>
+</section>
+
+<section id="gridstore">
+<h2>GridStore, pas à pas</h2>
+<p>Une barre LED, un wash à anneaux ou un strobe à segments contient plusieurs cellules. Leur disposition vient du type de machine. Si elle est bonne, tu n'as rien à faire. Si elle est fausse, une vague saute d'un pixel à l'autre.</p>
+<p><code>GridStore</code> corrige ça une fois pour toutes les machines de ce type dans ton show (<a href="https://help.malighting.com/grandMA3/2.5/HTML/gridstore-function.html">manuel : GridStore Function</a>).</p>
+
+<h3>Vérifier d'abord</h3>
+<ol>
+<li>Sélectionne une seule machine, puis appuie sur <code>Down</code>. Ses cellules apparaissent dans la grille.</li>
+<li>Tape <code>At 0 Thru 100</code> et regarde la vraie machine, ou la 3D.</li>
+<li>Le dégradé est régulier : arrête-toi là. Il saute : continue.</li>
+</ol>
+
+<h3>Corriger et enregistrer</h3>
+<ol>
+<li>Sauve une copie du show.</li>
+<li>Garde les cellules de cette seule machine sélectionnées.</li>
+<li>Allume <code>Setup</code> dans la Selection Grid.</li>
+<li>Glisse chaque cellule à sa place, comme sur la machine vue de face.</li>
+<li>Éteins <code>Setup</code>.</li>
+<li>Tape la commande, puis <code>Please</code> :
+<pre><code>GridStore</code></pre></li>
+<li>Contrôle : <code>ClearAll</code>, sélectionne une <strong>autre</strong> machine du même type, <code>Down</code>. Ses cellules doivent être bien rangées.</li>
+</ol>
+<p>Le manuel donne deux exemples : un GLP JDC2 IP en mode <code>M4 - Segment 12-24</code>, et un Robe Spiider en <code>Mode4</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_gridstore.html">manuel : GridStore</a>).</p>
+<p>Certaines machines ont plusieurs étages. Sur le JDC2, le manuel sélectionne la partie <code>1.3</code>, puis appuie sur <code>Down</code> pour atteindre ses segments.</p>
+
+<h3>Une machine à l'envers des autres</h3>
+<p>Même barre LED, une au sol et une accrochée : le type est bon, c'est l'orientation qui change. N'utilise pas <code>GridStore</code>, il toucherait les deux. Dans le patch, les colonnes <code>Grid</code> se règlent machine par machine (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_add_fixtures.html">manuel : Add Fixtures to the Show</a>) :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Colonnes</th><th scope="col">Effet sur les cellules</th></tr></thead>
+<tbody>
+<tr><td><code>RotX</code>, <code>RotY</code>, <code>RotZ</code></td><td>Les tournent</td></tr>
+<tr><td><code>InvX</code>, <code>InvY</code>, <code>InvZ</code></td><td>Les inversent</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th scope="col">Le problème</th><th scope="col">La solution</th></tr></thead>
+<tbody>
+<tr><td>Toutes les machines du type sont fausses</td><td><code>GridStore</code></td></tr>
+<tr><td>Une seule est accrochée dans un autre sens</td><td>Les colonnes <code>Grid</code> du patch</td></tr>
+<tr><td>Les cellules sont bonnes, mais les machines sont dans le désordre</td><td>Un groupe</td></tr>
+</tbody></table></div>
+
+<h3>Le retrouver au show suivant</h3>
+<p>Le manuel dit que la disposition est enregistrée dans le type de machine <strong>du show</strong>. La bibliothèque de la console n'est donc pas changée. Pour l'emporter, exporte le type au format grandMA3 : <code>Patch</code>, <code>Fixture Types</code>, <code>Export</code>, <code>User</code>. C'est ma déduction, à vérifier en onPC. Tu peux y ranger tes presets au passage : voir <a href="grandma3-presets.html#retrouver">Retrouver ses presets à chaque show</a>.</p>
+
+<h3>L'autre chemin</h3>
+<p>L'éditeur de type a les mêmes réglages en chiffres. Dans les géométries, passe <code>Grid Auto</code> sur Manual, puis remplis <code>Grid X</code>, <code>Grid Y</code> et <code>Grid Z</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ft_insert_geometries.html">manuel : Insert Geometries</a>). C'est plus précis, mais plus long.</p>
+</section>
+
+<section id="exemples">
+<h2>Six exemples</h2>
+
+<h3>1. Trois ponts de six</h3>
+<p>Mets <code>Move Grid Cursor</code> sur <code>New Line</code>, touche tes trois groupes de pont l'un après l'autre, puis stocke « Ponts grille ». Une vague en X traverse les trois ensemble. En Y, elle va du fond à la face.</p>
+
+<h3>2. Un pont numéroté à l'envers</h3>
+<p>Le kit local va de cour à jardin. Sélectionne ce pont seul, <code>Grid "Flip" "X"</code>, et restocke son groupe. Tu n'as pas touché au patch.</p>
+
+<h3>3. Un cercle de huit lyres</h3>
+<p>Ne dessine pas le cercle dans la grille. Sélectionne les lyres dans le sens horaire, sur une seule ligne. Une phase de <code>0 Thru 360</code> fait alors le tour, et la dernière rejoint la première.</p>
+
+<h3>4. Un mur de washs</h3>
+<p>Six rangs de douze : définis la zone, sélectionne tout, puis stocke.</p>
+<pre><code>ClearAll
+Grid 0/0 Thru 11/5
+Fixture 101 Thru 172
+Store Group 50 "Mur"</code></pre>
+<p>Contrôle le coin haut gauche et le coin bas droit avec <code>Highlight</code>. Ce groupe sert aussi au <a href="grandma3-bitmap.html#grille">tuto bitmap</a>.</p>
+
+<h3>5. Une place vide sur le pont</h3>
+<p>L'accroche 5 est vide. Sélectionne les quatre premières, place le curseur en <code>Grid 5/0</code>, ajoute les suivantes. Garde <code>Preserve GridPositions</code> allumé. La vague traverse le vide au même rythme.</p>
+
+<h3>6. Six barres LED côte à côte</h3>
+<p>Range d'abord les barres, puis appuie sur <code>Down</code>. Avec un <code>0 Thru 100</code>, le dégradé doit traverser les six barres sans revenir en arrière. S'il recommence à chaque barre, regarde <code>Rx</code> et la disposition des cellules. Stocke ensuite un groupe « Barres cellules » à côté de « Barres ».</p>
+</section>
+
+<section id="depanner">
+<h2>Dépanner</h2>
+<div class="trap"><h3>Ma grille a disparu</h3>
+<p>Tu as vidé la sélection sans la stocker, ou sélectionné les machines par leurs numéros.</p>
+<p><strong>À faire :</strong> rappelle le groupe, pas les numéros. S'il n'est pas bon non plus, refais la grille et restocke.</p></div>
+
+<div class="trap"><h3>Les trous ne sont plus là</h3>
+<p><code>Preserve GridPositions</code> était éteint au stockage.</p>
+<p><strong>À faire :</strong> refais les trous, allume-le, puis stocke avec <code>/Overwrite</code>.</p></div>
+
+<div class="trap"><h3>Mes machines arrivent loin à droite</h3>
+<p>Le curseur était resté au bout, ou <code>Append X</code> est actif.</p>
+<p><strong>À faire :</strong> <code>ClearAll</code>, <code>Grid 0/0</code>, puis recommence. Ou <code>Grid "RemoveOffset"</code>.</p></div>
+
+<div class="trap"><h3>Deux ponts font la même chose</h3>
+<p>C'est normal : ils partagent les mêmes colonnes.</p>
+<p><strong>À faire :</strong> <code>Grid "Linearize" "LeftToRight"</code> pour une vague qui passe d'un pont à l'autre.</p></div>
+
+<div class="trap"><h3>La grille montre autre chose que ma sélection</h3>
+<p>Un réglage MAtricks est actif, et la fenêtre affiche le résultat.</p>
+<p><strong>À faire :</strong> remets les MAtricks à zéro, ou éteins <code>MAtricks Transformation</code> dans les réglages de la fenêtre.</p></div>
+
+<div class="trap"><h3>GridStore n'a rien changé</h3>
+<p>Tu avais sélectionné la machine entière, pas ses cellules.</p>
+<p><strong>À faire :</strong> appuie sur <code>Down</code>, vérifie que les cellules sont dans la grille, puis retape la commande. Si un ancien groupe de cellules reste faux, refais-le : il a peut-être gardé son ancienne grille.</p></div>
+</section>
+
+<section id="tester">
+<h2>À tester en onPC</h2>
+<p>Le manuel ne tranche pas ces points. Je n'ai rien testé sur console.</p>
+<ul>
+<li><strong>GridStore et les anciens groupes :</strong> un groupe de cellules stocké avant la commande change-t-il ?</li>
+<li><strong>GridStore et l'export :</strong> la disposition revient-elle après un export en <code>User</code> et un import dans un show vide ?</li>
+<li><strong>GridStore et les modes :</strong> la correction vaut-elle pour un autre mode DMX de la même machine ?</li>
+<li><strong>Align et RemoveGaps</strong> sur des rangées inégales : compare avec les dessins du tableau, qui sont ma lecture du manuel.</li>
+<li><strong>Divide</strong> quand une machine est sur une colonne impaire : où va-t-elle ?</li>
+<li><strong>La profondeur :</strong> écris toujours le troisième chiffre si tu utilises Z. Le manuel dit qu'on peut l'omettre dans un cas, mais son texte n'est pas clair.</li>
+</ul>
+</section>
+
+<section id="exercice">
+<h2>S'entraîner</h2>
+<p>Une heure en onPC, avec douze lyres sur deux ponts et trois machines à cellules.</p>
+<div class="check"><h3>Le parcours complet</h3><ul>
+<li>Ouvrir la Selection Grid et trouver l'origine et le curseur</li>
+<li>Ranger deux ponts de six avec Grid 0/0 et Grid 0/1</li>
+<li>Refaire la même grille avec New Line</li>
+<li>Refaire la même grille avec une zone Grid 0/0 Thru 5/1</li>
+<li>Stocker Lyres ligne et Lyres grille, et comparer la même vague</li>
+<li>Essayer Transpose, Flip et Rotate, et prévoir le résultat avant</li>
+<li>Faire un trou, stocker avec puis sans Preserve GridPositions</li>
+<li>Déplacer une machine avec Setup et restocker le groupe</li>
+<li>Remplir la grille depuis la 3D, en Planar puis en Perspective</li>
+<li>Ajouter un troisième pont avec GridMergeMode Off</li>
+<li>Comparer Rx éteint et allumé sur deux rangées inégales</li>
+<li>Ouvrir les cellules d'une machine avec Down et contrôler le dégradé</li>
+<li>Déranger ses cellules, taper GridStore, contrôler sur une autre machine</li>
+<li>Exporter ce type et l'importer dans un show vide</li>
+</ul></div>
+<p><button type="button" id="reset">Tout décocher</button></p>
+</section>
+
+<footer>
+<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a> &nbsp; <a href="grandma3-feuilles.html">Tuto Sequence Sheet</a></p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/operate_selection.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+</footer>
+</main>
+</div>
+
+<script>
+// Bloc isolé : les noms ne débordent pas sur le script commun plus bas.
+{
+  const $ = id => document.getElementById(id), calme = matchMedia("(prefers-reduced-motion:reduce)");
+  const COL = 12, RANG = 8;
+  const NOMS = [201,202,203,204,301,302,303,304];
+  // Une grille = une case [x,y] par machine, dans l'ordre des numéros.
+  const DEPARTS = {
+    ponts:[[0,0],[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[3,1]],
+    ligne:[0,1,2,3,4,5,6,7].map(x=>[x,0]),
+    trou:[[0,0],[1,0],[3,0],[4,0],[0,1],[1,1],[3,1],[4,1]],
+    decale:[[3,2],[4,2],[5,2],[6,2],[3,3],[4,3],[5,3],[6,3]]
+  };
+  const bornes = g => { const x = g.map(c=>c[0]), y = g.map(c=>c[1]); return [Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)]; };
+  const enLigne = tri => g => { const o = g.map((_,i)=>i).sort((a,b)=>tri(g[a],g[b]) || a-b), r = []; o.forEach((i,n)=>r[i]=[n,0]); return r; };
+  const serre = (g,a) => { const pris = [...new Set(g.map(c=>c[a]))].sort((p,q)=>p-q); return v => pris[0]+pris.indexOf(v); };
+  const caler = part => g => { const [x0,,x1] = bornes(g); return g.map(([x,y]) => {
+    const r = g.filter(c=>c[1]===y).map(c=>c[0]), a = Math.min(...r), b = Math.max(...r);
+    return [x-a+x0+Math.floor((x1-x0-(b-a))*part), y]; }); };
+  const avec = f => g => { const b = bornes(g); return g.map(([x,y])=>f(x,y,b)); };
+  const OUTILS = {
+    transpose:['"Transpose"', avec((x,y)=>[y,x]), "Les rangées deviennent des colonnes."],
+    flipx:['"Flip" "X"', avec((x,y,[a,,c])=>[a+c-x,y]), "La gauche et la droite sont échangées. En X, l'effet part dans l'autre sens."],
+    flipy:['"Flip" "Y"', avec((x,y,[,b,,d])=>[x,b+d-y]), "Le haut et le bas sont échangés. Un effet en X ne voit pas la différence."],
+    right:['"Rotate" "Right"', avec((x,y,[a,b,,d])=>[a+d-y,b+x-a]), "Un quart de tour dans le sens horaire."],
+    left:['"Rotate" "Left"', avec((x,y,[a,b,c])=>[a+y-b,b+c-x]), "Un quart de tour dans l'autre sens."],
+    numerical:['"Linearize" "Numerical"', enLigne(()=>0), "Une ligne, par numéro. L'effet finit un pont avant de passer à l'autre."],
+    lefttoright:['"Linearize" "LeftToRight"', enLigne((p,q)=>p[1]-q[1]||p[0]-q[0]), "Une ligne, rangée après rangée."],
+    toptobottom:['"Linearize" "TopToBottom"', enLigne((p,q)=>p[0]-q[0]||p[1]-q[1]), "Une ligne, colonne après colonne. Depuis deux rangées, l'effet alterne entre les ponts."],
+    gaps:['"RemoveGaps"', g => { const X = serre(g,0), Y = serre(g,1); return g.map(([x,y])=>[X(x),Y(y)]); }, "Les cases vides entre les machines sont enlevées."],
+    offset:['"RemoveOffset"', avec((x,y,[a,b])=>[x-a,y-b]), "Le tout revient sur l'origine. L'effet ne change pas."],
+    x2:['"Multiply" 2', avec((x,y)=>[x*2,y]), "Une colonne libre entre deux machines : la place d'un autre groupe."],
+    d2:['"Divide" 2', avec((x,y)=>[x/2,y]), "Les machines se resserrent en X."],
+    aleft:['"Align" "Left"', caler(0)], acenter:['"Align" "Center"', caler(.5)], aright:['"Align" "Right"', caler(1)]
+  };
+  // Niveau d'après la case, jamais d'après la place en scène.
+  const niveau = ([x,y], [a,b,c,d], effet, t) =>
+    effet==="degrade" ? (c>a ? 100*(x-a)/(c-a) : 100)
+    : 50+50*Math.cos(2*Math.PI*(t-(effet==="vx" ? (x-a)/(c-a+1) : (y-b)/(d-b+1))));
+
+  const texte = g => g.map(c=>c.join("/")).join(" "), op = (n,g) => texte(OUTILS[n][1](g)), P = DEPARTS.ponts;
+  console.assert(op("transpose",P)==="0/0 0/1 0/2 0/3 1/0 1/1 1/2 1/3", "transpose");
+  console.assert(op("right",P)==="1/0 1/1 1/2 1/3 0/0 0/1 0/2 0/3", "rotation horaire");
+  console.assert(texte(OUTILS.left[1](OUTILS.right[1](DEPARTS.decale)))===texte(DEPARTS.decale), "aller-retour");
+  console.assert(op("lefttoright",P)===texte(DEPARTS.ligne) && op("toptobottom",P)==="0/0 2/0 4/0 6/0 1/0 3/0 5/0 7/0", "linearize");
+  console.assert(op("gaps",DEPARTS.trou)===texte(P) && op("offset",DEPARTS.decale)===texte(P), "trous et décalage");
+
+  let grille = DEPARTS.ponts, image = 0;
+  const choix = nom => document.querySelector(`[name=${nom}]:checked`).value;
+  const X = i => 105+(i%4)*130, Y = i => i<4 ? 24 : 104, C = 46, GX = 24, GY = 224, PAS = 34;
+  $("vue").innerHTML =
+    `<text x="14" y="16" font-size="15" fill="#d4cef5">Sur scène</text>`
+    + [24,104].map(y=>`<rect x="60" y="${y}" width="480" height="7" fill="#7466cc"/>`).join("")
+    + NOMS.map((n,i)=>`<polygon data-f="${i}" points="${X(i)-7},${Y(i)+24} ${X(i)+7},${Y(i)+24} ${X(i)+30},${Y(i)+72} ${X(i)-30},${Y(i)+72}" fill="#63cbff"/>
+      <rect x="${X(i)-23}" y="${Y(i)+3}" width="46" height="22" rx="4" fill="#0d0533" stroke="#7466cc"/>
+      <text x="${X(i)}" y="${Y(i)+19}" text-anchor="middle" font-size="15" fill="#fff">${n}</text>`).join("")
+    + `<text x="14" y="${GY-14}" font-size="15" fill="#d4cef5">Dans la Selection Grid</text>`
+    + Array.from({length:COL*RANG},(_,k)=>`<rect x="${GX+(k%COL)*C}" y="${GY+Math.floor(k/COL)*PAS}" width="${C}" height="${PAS}" fill="none" stroke="#33237f"/>`).join("")
+    + `<rect x="${GX}" y="${GY}" width="${C}" height="${PAS}" fill="none" stroke="#fff" stroke-width="2"/>`
+    + NOMS.map((n,i)=>`<g data-c="${i}"><rect width="${C-6}" height="${PAS-6}" x="3" y="3" rx="3" stroke="#ffe94a" stroke-width="1.5"/><text x="${C/2}" y="${PAS/2+5}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${n}</text></g>`).join("");
+  const faisceaux = [...$("vue").querySelectorAll("[data-f]")], blocs = [...$("vue").querySelectorAll("[data-c]")];
+
+  const peindre = ms => {
+    const effet = choix("effet"), t = calme.matches ? 0 : ms/3200, b = bornes(grille);
+    grille.forEach((c,i) => {
+      const v = niveau(c,b,effet,t)/100;
+      faisceaux[i].setAttribute("opacity", .06+.9*v);
+      // Fond de case : du violet sombre au bleu moyen, le numéro blanc reste lisible.
+      blocs[i].firstChild.setAttribute("fill", `rgb(${[28,16,84].map((d,k)=>Math.round(d+([20,104,160][k]-d)*v)).join()})`);
+    });
+    image = effet!=="degrade" && !calme.matches ? requestAnimationFrame(peindre) : 0;
+  };
+  // Raison pour laquelle un outil sortirait du cadre du simulateur, ou rien.
+  const refus = n => {
+    if (n==="d2" && grille.some(c=>c[0]%2)) return "Divide : une machine est sur une colonne impaire. Fais d'abord Multiply. Le résultat exact sur la console est à tester.";
+    const [,,c,d] = bornes(OUTILS[n][1](grille));
+    return c>=COL || d>=RANG ? "Le résultat sortirait du petit cadre de ce simulateur. La vraie grille, elle, va plus loin." : "";
+  };
+  const jour = (cmd, msg) => {
+    grille.forEach(([x,y],i)=>blocs[i].setAttribute("transform",`translate(${GX+x*C} ${GY+y*PAS})`));
+    const [a,b,c,d] = bornes(grille), effet = choix("effet"), un = effet==="vy" ? b===d : a===c;
+    $("commande").textContent = cmd;
+    $("message").textContent = `${msg} ${un ? `Une seule ${effet==="vy" ? "rangée" : "colonne"} : tout le monde fait la même chose.` : ""}`;
+    boutons.forEach(k=>k.setAttribute("aria-disabled", !!refus(k.dataset.outil)));
+    cancelAnimationFrame(image); peindre(performance.now());
+  };
+  const boutons = [["transpose","Transpose"],["flipx","Flip X"],["flipy","Flip Y"],["right","Rotate Right"],["left","Rotate Left"],["numerical","Linearize Numerical"],["lefttoright","Linearize LeftToRight"],["toptobottom","Linearize TopToBottom"],["gaps","RemoveGaps"],["offset","RemoveOffset"],["x2","Multiply 2"],["d2","Divide 2"]].map(([n,nom]) => {
+    const k = document.createElement("button"); k.type = "button"; k.textContent = nom; k.dataset.outil = n;
+    k.addEventListener("click", () => {
+      const non = refus(n); if (non) { $("message").textContent = non; return; }
+      grille = OUTILS[n][1](grille); jour(`Grid ${OUTILS[n][0]}`, OUTILS[n][2]);
+    });
+    $("boutons").append(k); return k;
+  });
+  const DIT = {ponts:"Deux rangées : en X, les deux ponts font la même chose.", ligne:"Une ligne : en X, l'effet finit le premier pont, puis passe au second.", trou:"Une colonne vide : en X, l'effet la compte comme une place.", decale:"Même disposition, loin de l'origine, en blanc."};
+  const depart = () => { grille = DEPARTS[choix("depart")]; jour("", DIT[choix("depart")]); };
+  // Au clic aussi : retoucher le départ déjà choisi remet la grille à zéro.
+  document.querySelectorAll("[name=depart]").forEach(r=>r.addEventListener("click",depart));
+  document.querySelectorAll("[name=effet]").forEach(r=>r.addEventListener("change",()=>jour($("commande").textContent, "La grille n'a pas changé, seulement l'effet.")));
+  depart();
+
+  // Petits dessins avant / après du tableau, calculés par les mêmes fonctions.
+  const R = [[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]], INEGAL = [[0,0],[1,0],[2,0],[3,0],[1,1],[2,1]];
+  const MODELES = {numerical:[[2,0],[0,0],[1,0],[0,1],[2,1],[1,1]], gaps:[[0,0],[1,0],[3,0],[0,1],[1,1],[3,1]], offset:R.map(([x,y])=>[x+2,y+1]),
+    aleft:INEGAL, aright:INEGAL, acenter:[[0,0],[1,0],[2,0],[3,0],[0,1],[1,1]], x2:R, d2:R.map(([x,y])=>[x*2,y])};
+  document.querySelectorAll("[data-mini]").forEach(s => {
+    const n = s.dataset.mini, avant = MODELES[n] || R, g = s.dataset.etat==="avant" ? avant : OUTILS[n][1](avant);
+    s.innerHTML = `<svg class="mini" viewBox="-1 -1 122 62" role="img" aria-label="${s.dataset.etat==="avant" ? "Avant" : "Après"} : ${g.map((c,i)=>`machine ${i+1} en ${c.join("/")}`).join(", ")}">`
+      + Array.from({length:18},(_,k)=>`<rect x="${k%6*20}" y="${Math.floor(k/6)*20}" width="20" height="20" fill="none" stroke="#d3d0e6"/>`).join("")
+      + g.map(([x,y],i)=>`<rect x="${x*20+1}" y="${y*20+1}" width="18" height="18" fill="#21126b"/><text x="${x*20+10}" y="${y*20+15}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${i+1}</text>`).join("") + "</svg>";
+  });
+}
+
+// Le stockage peut être bloqué (navigation privée) : les cases marchent quand même.
+const CLE = "ma3-grid-checks";
+let faits = [];
+try { faits = JSON.parse(localStorage.getItem(CLE)) || []; } catch {}
+const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch {} };
+const cases = [...document.querySelectorAll(".check li")].map(li=>{
+  const texte = li.textContent, label = document.createElement("label"),
+        box = document.createElement("input"), span = document.createElement("span");
+  box.type = "checkbox"; box.checked = faits.includes(texte); span.textContent = texte;
+  box.addEventListener("change",()=>{ faits = faits.filter(t=>t!==texte); if(box.checked) faits.push(texte); sauve(); });
+  label.append(box,span); li.replaceChildren(label);
+  return box;
+});
+document.getElementById("reset").addEventListener("click",()=>{ cases.forEach(b=>b.checked=false); faits=[]; sauve(); });
+</script>
+</body>
+</html>

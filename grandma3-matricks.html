@@ -120,7 +120,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <header class="hero">
   <div class="hero-in">
     <div>
-      <p class="small"><a href="index.html">Accueil</a> &nbsp; <a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a> &nbsp; <a href="grandma3-feuilles.html">Tuto Sequence Sheet</a></p>
+      <p class="small"><a href="index.html">Accueil</a> &nbsp; <a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-grid.html">Tuto Selection Grid</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a> &nbsp; <a href="grandma3-feuilles.html">Tuto Sequence Sheet</a></p>
       <h1>MAtricks, pas à pas</h1>
       <p>MAtricks découpe ta sélection sans que tu aies à la refaire. Un sur deux, par paires, des bords vers le centre : tu règles le découpage, puis tu étales une valeur dessus.</p>
       <p class="small">Pour grandMA3 2.5. Change un réglage, puis touche Next pour parcourir les positions, comme sur la console.</p>
@@ -340,11 +340,13 @@ MAtricks "XShuffle" 4</code></pre>
 </tbody></table></div>
 <p>Les mêmes outils sont dans la barre à gauche de la fenêtre (<a href="https://help.malighting.com/grandMA3/2.5/HTML/selection-grid-tool-bar.html">manuel : Selection Grid Tool Bar</a>). Garde les cases vides si elles représentent un vrai trou sur le pont : la vague mettra le temps de le traverser.</p>
 
+<p>Tous les outils, avec un dessin avant et après, sont dans le <a href="grandma3-grid.html#outils">tuto Selection Grid</a>.</p>
+
 <h3>Rx, Ry, Rz</h3>
 <p>Ces boutons disent sur quoi étaler la plage. <code>Rx</code> éteint, <code>At 0 Thru 100</code> s'étale sur toute la largeur de la grille. <code>Rx</code> allumé, chaque ligne fait son propre 0 à 100. La différence se voit quand les lignes sont décalées ou de longueurs différentes. Si elles sont bien alignées, chaque colonne a la même valeur dans les deux cas. Pour donner une valeur à chaque machine, mets-les sur une seule ligne, comme dans <a href="grandma3-phasers.html#grille">l'exemple des 24 lyres</a>. Le cadre de la sélection devient vert foncé quand un de ces boutons est actif : c'est le premier endroit à regarder si une plage semble fausse.</p>
 
 <h3>Les machines à pixels</h3>
-<p>Sélectionne une barre LED et appuie sur <code>Down</code> : tu passes à ses pixels, rangés comme dans la machine. Ce niveau a ses propres MAtricks. <code>Up</code> revient aux machines entières.</p>
+<p>Sélectionne une barre LED et appuie sur <code>Down</code> : tu passes à ses pixels, rangés comme dans la machine. Ce niveau a ses propres MAtricks. <code>Up</code> revient aux machines entières. Si les pixels sont mal rangés, <a href="grandma3-grid.html#gridstore">GridStore</a> les corrige pour toutes les machines du type.</p>
 </section>
 
 <section id="ranger">
@@ -485,7 +487,7 @@ Call MAtricks 1</code></pre>
 </section>
 
 <footer>
-<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a> &nbsp; <a href="grandma3-feuilles.html">Tuto Sequence Sheet</a></p>
+<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-grid.html">Tuto Selection Grid</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a> &nbsp; <a href="grandma3-feuilles.html">Tuto Sequence Sheet</a></p>
 <p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/matricks.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
 </footer>
 </main>
