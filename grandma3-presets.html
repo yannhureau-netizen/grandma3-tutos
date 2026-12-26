@@ -164,6 +164,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
     <li><a href="#modifier">Modifier, mettre à jour</a></li>
     <li><a href="#speciaux">Les presets spéciaux</a></li>
     <li><a href="#base">Une base à construire</a></li>
+    <li><a href="#retrouver">Les retrouver partout</a></li>
     <li><a href="#tournee">En tournée</a></li>
     <li><a href="#depanner">Dépanner</a></li>
     <li><a href="#exercice">S'entraîner</a></li>
@@ -529,6 +530,68 @@ At Preset 2.1</code></pre>
 </ul>
 </section>
 
+<section id="retrouver">
+<h2>Retrouver ses presets à chaque show</h2>
+<p>Tu peux ranger tes presets dans le type de machine lui-même. Au show suivant, tu importes ce type, tu patches, et tes couleurs, gobos et zooms habituels reviennent. Le manuel le recommande comme une bonne habitude (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sc_fixture_type_presets.html">manuel : Store Presets to Fixture Types</a>).</p>
+
+<h3>1. Ranger les presets dans le type</h3>
+<ol>
+<li>Donne un nom à chaque preset. Ceux qui n'en ont pas ne sont pas pris.</li>
+<li>Ouvre <code>Menu</code>, <code>Show Creator</code>, <code>Store Presets to FT</code>.</li>
+<li>À gauche, choisis les familles : couleur, gobo, beam…</li>
+<li>À droite, choisis les types de machines.</li>
+<li>Touche <code>AutoStore Presets</code>, puis <code>Merge</code> ou <code>Overwrite</code>.</li>
+</ol>
+<p>Pour choisir les presets un par un, active <code>Advanced</code> dans la barre de titre. Tu vois alors ton pool à gauche, et à droite ce que le type contient déjà.</p>
+<p>En commande, tous les presets d'un type, puis seulement les couleurs (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_autostore.html">manuel : AutoStore</a>) :</p>
+<pre><code>AutoStore FixtureType "Mac Aura XB"
+AutoStore Preset 4.1 Thru At FixtureType "Mac Aura XB" /Merge</code></pre>
+<div class="stop"><p><strong>Overwrite ou Merge :</strong> <code>Overwrite</code> remplace les presets déjà rangés dans la famille choisie. Prends <code>Merge</code> si le type vient d'un autre show et contient déjà ton travail.</p></div>
+
+<h3>2. Emporter le type de machine</h3>
+<ol>
+<li>Dans le patch, ouvre <code>Fixture Types</code> et touche le type.</li>
+<li><code>Export</code>. Dans la barre de titre, touche <code>Internal</code> pour choisir ta clé.</li>
+<li>Choisis <code>User</code>, le format grandMA3. Donne un nom clair, avec le mode et la date.</li>
+<li>Touche <code>Export</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ft_export.html">manuel : Export Fixture Types</a>).</li>
+</ol>
+<div class="stop"><p><strong>Pas en GDTF :</strong> ce format ne transporte pas les presets rangés dans le type. Ils ne voyagent qu'au format grandMA3.</p></div>
+
+<h3>3. Les retrouver dans le nouveau show</h3>
+<ol>
+<li>Dans le patch, <code>Fixture Types</code>, <code>Import</code>, et prends <strong>ton</strong> fichier, pas celui de la bibliothèque.</li>
+<li>Patche tes machines avec ce type.</li>
+<li>Ouvre <code>Menu</code>, <code>Show Creator</code>, <code>Create Presets from FT</code>. À gauche, tu ne vois que les types qui contiennent des presets.</li>
+<li>Choisis le type, puis les familles à droite.</li>
+<li>Touche <code>AutoCreate Presets</code>, puis <code>Merge</code> ou <code>Overwrite</code>.</li>
+</ol>
+<p>Sans destination précise, un preset peut être créé dans un preset existant du même nom (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sc_autocreate_groups.html">manuel : Create Presets from Fixture Types</a>). Si ton show a déjà un « Bleu », active <code>Advanced</code> et touche une case vide du pool avant de lancer.</p>
+
+<h3>Quoi ranger</h3>
+<p>Mon tri, à adapter à ta façon de travailler :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Presets</th><th scope="col">À ranger ?</th><th scope="col">Pourquoi</th></tr></thead>
+<tbody>
+<tr><td>Couleurs de base, gobos, prismes, zooms</td><td>Oui</td><td>Ils dépendent du modèle, pas de la salle</td></tr>
+<tr><td>Focus des gobos</td><td>Oui, comme départ</td><td>Il change avec la distance : à revoir sur place</td></tr>
+<tr><td>Positions</td><td>Non</td><td>Elles sont à refaire dans chaque salle</td></tr>
+<tr><td>Phasers</td><td>Non</td><td>Le type ne garde qu'une valeur par attribut</td></tr>
+<tr><td>Presets All qui mélangent couleur, zoom et gobo</td><td>Non</td><td>Les attributs de familles différentes sont perdus à l'import</td></tr>
+</tbody></table></div>
+<p>Range des presets en Global ou en Universal, comme le demande le manuel. Une correction faite pour un seul projecteur n'a rien à y faire.</p>
+
+<h3>Garder le fichier à jour</h3>
+<ul>
+<li>Le rangement est une copie. Si tu corriges un preset dans ton show, relance <code>AutoStore</code> et exporte à nouveau.</li>
+<li>Range et retrouve tes presets dans le <strong>même mode DMX</strong> : la console les liste par type et par mode.</li>
+<li>Un type exporté d'une version plus récente que celle de ta console peut être mal importé.</li>
+</ul>
+
+<h3>Pour emporter plus que des presets</h3>
+<p>Si tu veux aussi les groupes, les layouts et les séquences, pars d'un show modèle, ou passe par <code>Partial Show Read</code> (<a href="grandma3-tournee.html#salle">tuto tournée</a>). Les presets rangés dans les types servent surtout quand le show est neuf et que tu connais déjà les machines.</p>
+<p>Je n'ai pas testé ces étapes sur console. Fais un aller-retour complet en onPC, avec un seul type, avant de compter dessus.</p>
+</section>
+
 <section id="tournee">
 <h2>En tournée</h2>
 
@@ -549,9 +612,6 @@ At Preset 2.1</code></pre>
 <li>Vérifie le focus des gobos, qui change avec la distance.</li>
 <li>Joue trois cues de morceaux différents pour confirmer.</li>
 </ol>
-
-<h3>Emporter ses presets dans un autre show</h3>
-<p>Tu peux les ranger dans les types de machines, puis les recréer dans un autre fichier : <code>Menu</code>, <code>Show Creator</code>, <code>Store Presets to FT</code>. Utilise des presets nommés, en Global ou en Universal. Un preset qui mélange plusieurs familles perd ces attributs à l'import (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sc_fixture_type_presets.html">manuel : Store Presets to Fixture Types</a>).</p>
 </section>
 
 <section id="depanner">
@@ -588,6 +648,10 @@ At Preset 2.1</code></pre>
 <div class="trap"><h3>Un preset affiche un avertissement ou un signe infini</h3>
 <p>La chaîne de presets est trop longue, ou deux recipes s'appellent l'une l'autre.</p>
 <p><strong>À faire :</strong> <code>ListReference</code> sur le preset, puis casse la boucle.</p></div>
+
+<div class="trap"><h3>Mon type n'apparaît pas dans Create Presets from FT</h3>
+<p>Il ne contient aucun preset : les presets n'avaient pas de nom, l'export était en GDTF, ou les machines sont patchées avec le type de la bibliothèque.</p>
+<p><strong>À faire :</strong> importe ton fichier au format grandMA3 et patche avec lui. Voir <a href="#retrouver">Retrouver ses presets</a>.</p></div>
 </section>
 
 <section id="exercice">
@@ -607,6 +671,8 @@ At Preset 2.1</code></pre>
 <li>Créer un MAgic bleu, magenta, jaune et l'appeler sur dix machines</li>
 <li>Ajouter une machine d'un nouveau type et la faire répondre aux presets</li>
 <li>ListReference sur un preset, le supprimer, regarder les cues, puis Oops</li>
+<li>Ranger cinq couleurs nommées dans un type et l'exporter au format grandMA3</li>
+<li>Importer ce type dans un show vide et y recréer les couleurs</li>
 </ul></div>
 <p><button type="button" id="reset">Tout décocher</button></p>
 </section>
