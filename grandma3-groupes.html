@@ -58,6 +58,8 @@ nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font
 nav a:hover{color:var(--congo);text-decoration:underline}
 section{padding:3.5rem 0 1rem;scroll-margin-top:0}
 h3[id]{scroll-margin-top:1rem}
+.nw,.nw code{white-space:nowrap;overflow-wrap:normal}
+.signe{width:1.5rem;height:1.5rem;padding:.25rem;background:#26262c;border-radius:4px;fill:none;stroke:#fff;stroke-width:3;vertical-align:middle;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .retour{display:inline-block;padding:.15rem 0}
 
 .table{overflow-x:auto;margin:0 0 1.5rem}
@@ -345,6 +347,29 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </ol>
 <p>Tant que le cadre est vert, tu travailles dans le groupe (<a href="https://help.malighting.com/grandMA3/2.5/HTML/group_edit.html">manuel : Edit Groups</a>).</p>
 
+<h3 id="autres-reglages">Les autres réglages de la fenêtre</h3>
+<p>La fenêtre qui s'ouvre avec <code>Edit Setting</code> ne contient pas seulement le mode, expliqué dans <a href="#modes-detail">Les cinq modes en détail</a>.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">En français</th><th scope="col">À quoi il sert</th></tr></thead>
+<tbody>
+<tr><td><code>Name</code>, <code>Scribble</code></td><td>Nom, dessin à la main</td><td>Reconnaître la case dans le pool</td></tr>
+<tr><td><code>Appearance</code></td><td>Apparence</td><td>Donner une couleur ou une image à la case</td></tr>
+<tr><td><code>Tags</code>, <code>Note</code></td><td>Étiquettes, note</td><td>Classer le groupe et garder une remarque</td></tr>
+<tr><td><code>Lock</code></td><td>Verrou</td><td>Empêcher de modifier les réglages et le contenu. Le groupe reste utilisable pour sélectionner et dans les recipes.</td></tr>
+<tr><td><code>Move Grid Cursor</code></td><td>Déplacement du curseur de la grille</td><td>Choisir où va le curseur après l'appel du groupe</td></tr>
+<tr><td><code>Edit Content</code></td><td>Modifier le contenu</td><td>Changer les machines et leur place dans la grille, puis valider avec <code>Update</code></td></tr>
+<tr><td><code>List References</code></td><td>Liste des références</td><td>Voir quels objets utilisent ce groupe</td></tr>
+</tbody></table></div>
+<p>Source : <a href="https://help.malighting.com/grandMA3/2.5/HTML/group_edit.html">manuel : Edit Groups</a>.</p>
+<p><strong>Move Grid Cursor</strong> change la façon dont le groupe suivant se place dans la Selection Grid :</p>
+<ul>
+<li><code>&lt;Linked&gt;</code> (lié) : le groupe suit le réglage de ton profil utilisateur.</li>
+<li><code>Append X</code> (ajouter en X) : le curseur va sur la case libre suivante. Le groupe suivant se place au bout de la ligne.</li>
+<li><code>New Line</code> (nouvelle ligne) : le curseur revient à gauche, une ligne plus bas. Le groupe suivant forme une deuxième rangée.</li>
+<li><code>None</code> (aucun) : le curseur ne bouge pas.</li>
+</ul>
+<p>Sources : <a href="https://help.malighting.com/grandMA3/2.5/HTML/operate_selection.html">manuel : Selection Grid</a> et <a href="https://help.malighting.com/grandMA3/2.5/HTML/key_rn_v2_0.html">manuel : Release Notes 2.0</a>. Les effets sur la grille sont dessinés dans le <a href="grandma3-grid.html">tuto Selection Grid</a>.</p>
+
 <h3>Supprimer, déplacer, verrouiller</h3>
 <div class="table"><table>
 <thead><tr><th scope="col">Geste</th><th scope="col">Conséquence</th></tr></thead>
@@ -361,25 +386,85 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <h2>Le group master</h2>
 <p>Un groupe peut devenir un fader qui règle la lumière de ses machines. C'est le meilleur outil pour doser un concert : « un peu moins de contres » devient un seul geste.</p>
 
+<h3 id="ouvrir-reglages">Ouvrir les réglages du groupe</h3>
+<p>Le mode se choisit dans la fenêtre <code>Edit Group</code>, celle des réglages du groupe. Tu peux l'ouvrir de trois façons :</p>
+<ul>
+<li>Appuie deux fois sur <code>Edit</code>, puis touche le groupe.</li>
+<li>Fais glisser le doigt hors de la case du groupe pour ouvrir son menu, puis choisis <code>Edit Setting</code> (modifier les réglages).</li>
+<li>Tape la commande :
+<pre><code>EditSetting Group 2</code></pre></li>
+</ul>
+<p>Le réglage <code>Mode</code> se trouve dans la colonne <code>Settings</code> (réglages). Le fader <code>Master</code>, à droite de la fenêtre, règle le niveau du groupe, même s'il n'est sur aucun executor (<a href="https://help.malighting.com/grandMA3/2.5/HTML/group_edit.html">manuel : Edit Groups</a>).</p>
+<p>Pour changer le mode sans ouvrir la fenêtre :</p>
+<pre><code>Set Group 2 Property "Mode" "Negative"</code></pre>
+<p>Écris le nom du mode avec sa majuscule : le manuel précise que <code>"positive"</code> échoue et que <code>"Positive"</code> fonctionne.</p>
+
 <h3 id="p-le-mettre-sur-un-fader">Le mettre sur un fader</h3>
 <ol>
-<li>Appuie deux fois sur <code>Edit</code>, puis touche le groupe. La fenêtre de réglages s'ouvre.</li>
-<li>Choisis un <code>Mode</code>.</li>
+<li><a href="#ouvrir-reglages">Ouvre les réglages du groupe</a> et choisis un <code>Mode</code>.</li>
 <li>Assigne-le :
 <pre><code>Assign Group 2 At Page 1.201</code></pre></li>
 <li>Vérifie que le fader est en haut.</li>
 </ol>
 
-<h3 id="p-les-quatre-modes">Les quatre modes</h3>
+<h3 id="p-les-quatre-modes">Les cinq modes en résumé</h3>
 <div class="table"><table>
-<thead><tr><th scope="col">Mode</th><th scope="col">Ce qu'il fait</th><th scope="col">Si deux groupes ont la même machine</th></tr></thead>
+<thead><tr><th scope="col">Mode</th><th scope="col">Signe dans la case</th><th scope="col">Ce qu'il fait</th><th scope="col">Si deux groupes ont la même machine</th></tr></thead>
 <tbody>
-<tr><td><code>Positive</code></td><td>Limite</td><td>Le fader <strong>le plus haut</strong> gagne</td></tr>
-<tr><td><code>Negative</code></td><td>Limite</td><td>Le fader <strong>le plus bas</strong> gagne, même contre un Positive</td></tr>
-<tr><td><code>Scaling</code></td><td>Multiplie</td><td>Les deux se multiplient</td></tr>
-<tr><td><code>Additive</code></td><td><strong>Ajoute</strong> de la lumière</td><td>Le plus haut gagne, cues compris</td></tr>
+<tr><td class="nw"><code>None</code></td><td class="nw">Aucun</td><td>Rien : le groupe sert seulement à sélectionner</td><td>Sans effet</td></tr>
+<tr><td class="nw"><code>Positive</code></td><td class="nw"><svg class="signe" viewBox="0 0 16 16" role="img" aria-label="Signe : plus"><path d="M8 2v12M2 8h12"/></svg> Un plus</td><td>Limite</td><td>Le fader <strong>le plus haut</strong> gagne</td></tr>
+<tr><td class="nw"><code>Negative</code></td><td class="nw"><svg class="signe" viewBox="0 0 16 16" role="img" aria-label="Signe : moins"><path d="M2 8h12"/></svg> Un moins</td><td>Limite</td><td>Le fader <strong>le plus bas</strong> gagne, même contre un Positive</td></tr>
+<tr><td class="nw"><code>Scaling</code></td><td class="nw"><svg class="signe" viewBox="0 0 16 16" role="img" aria-label="Signe : croix"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg> Une croix</td><td>Multiplie</td><td>Les deux se multiplient</td></tr>
+<tr><td class="nw"><code>Additive</code></td><td class="nw"><svg class="signe" viewBox="0 0 16 16" role="img" aria-label="Signe : rond plein"><circle cx="8" cy="8" r="5.5" fill="#fff" stroke="none"/></svg> Un rond plein</td><td><strong>Ajoute</strong> de la lumière</td><td>Le plus haut gagne, cues compris</td></tr>
 </tbody></table></div>
 <p>Source : <a href="https://help.malighting.com/grandMA3/2.5/HTML/group_master.html">manuel : Group Master</a>.</p>
+
+<h3 id="signes-case">Lire la case du groupe</h3>
+<p>Le signe du mode s'affiche en petit dans le coin supérieur droit de la case, dans le pool des groupes. Tu retrouves le même signe en haut de chaque master dans la fenêtre <code>Masters</code>.</p>
+<div class="stop"><p><strong>Le signe plus n'ajoute pas de lumière.</strong> Il désigne le mode <code>Positive</code>, qui limite. Le mode qui ajoute de la lumière est <code>Additive</code>, et son signe est le rond.</p></div>
+<p>D'autres repères peuvent apparaître dans la même case :</p>
+<ul>
+<li><strong>Une barre horizontale en bas, avec un pourcentage :</strong> c'est le niveau du master. Sur la capture du manuel, un groupe en <code>Negative</code> affiche <code>50.0%</code>. Les cases sans mode n'ont pas de barre.</li>
+<li><strong>Une flèche cyan qui descend vers un trait :</strong> le groupe est utilisé ailleurs, par exemple dans une recipe ou un layout. Cette flèche ne dépend pas du mode. <code>List References</code> te dit où il sert.</li>
+<li><strong>Un petit cadenas orange :</strong> tu as verrouillé le groupe avec <code>Lock</code>.</li>
+</ul>
+<p>Sources : <a href="https://help.malighting.com/grandMA3/2.5/HTML/group_master.html">manuel : Group Master</a>, <a href="https://help.malighting.com/grandMA3/2.5/HTML/key_rn_v1_7.html">manuel : Release Notes 1.7</a> et <a href="https://help.malighting.com/grandMA3/2.5/HTML/wvm_pool_lock_unlock.html">manuel : Lock and Unlock Pool Objects</a>.</p>
+
+<h3 id="modes-detail">Les cinq modes en détail</h3>
+<p>Dans les exemples, la machine reçoit une valeur de dimmer de ton cue, et le groupe a un fader.</p>
+<div class="trap"><h3 id="mode-none">None : aucun master</h3>
+<p><strong>Dans la case :</strong> aucun signe de mode et aucune barre de niveau.</p>
+<p>Le groupe reste une simple sélection. Il ne règle aucun niveau, et il n'apparaît pas dans la fenêtre <code>Masters</code>.</p>
+<p><strong>Quand le choisir :</strong> pour tous les groupes que tu utilises seulement pour encoder, comme «&nbsp;Contres pairs&nbsp;» ou «&nbsp;Lyres jardin&nbsp;». Tu évites ainsi un fader oublié en bas.</p></div>
+<div class="trap"><h3 id="mode-positive">Positive : le plus haut gagne</h3>
+<p><strong>Dans la case :</strong> <svg class="signe" viewBox="0 0 16 16" role="img" aria-label="Signe : plus"><path d="M8 2v12M2 8h12"/></svg> un signe plus.</p>
+<p>Le fader limite la lumière des machines du groupe. Si une machine appartient à deux groupes en <code>Positive</code>, le fader le plus haut l'emporte. Ce principe s'appelle HTP, «&nbsp;le plus haut a la priorité&nbsp;».</p>
+<p><strong>Exemple :</strong> une lyre à 100&nbsp;% est dans «&nbsp;Contres&nbsp;» à 30 et dans «&nbsp;Tout&nbsp;» à 80. Elle sort à 80&nbsp;%.</p>
+<p><strong>Quand le choisir :</strong> pour des groupes qui n'ont aucune machine en commun, comme la face, les contres et les latéraux.</p>
+<p><strong>Le piège :</strong> si la machine est aussi dans un autre groupe en <code>Positive</code> resté à 100, tu baisses ton fader et rien ne change.</p>
+<p><strong>Position de repos :</strong> 100.</p></div>
+<div class="trap"><h3 id="mode-negative">Negative : le plus bas gagne</h3>
+<p><strong>Dans la case :</strong> <svg class="signe" viewBox="0 0 16 16" role="img" aria-label="Signe : moins"><path d="M2 8h12"/></svg> un signe moins.</p>
+<p>Le fader limite aussi la lumière, mais c'est le plus bas qui l'emporte. Ce principe s'appelle LoTP, «&nbsp;le plus bas a la priorité&nbsp;». Un <code>Negative</code> passe avant un <code>Positive</code>.</p>
+<p><strong>Exemple du manuel :</strong> une machine à 100&nbsp;% est dans un groupe <code>Positive</code> à 80 et dans un groupe <code>Negative</code> à 60. Elle sort à 60&nbsp;%. Si tu montes le <code>Negative</code>, elle s'arrête à 80&nbsp;%, car la limite du <code>Positive</code> prend le relais.</p>
+<p><strong>Quand le choisir :</strong> quand les groupes se recouvrent, par exemple «&nbsp;Contres&nbsp;» et «&nbsp;Tout&nbsp;». Un fader à zéro éteint alors ses machines, quoi que fassent les autres groupes en <code>Positive</code> ou en <code>Negative</code>.</p>
+<p><strong>Le piège :</strong> un seul fader oublié en bas suffit à garder une machine sombre, et les autres faders ne peuvent pas la remonter.</p>
+<p><strong>Position de repos :</strong> 100.</p></div>
+<div class="trap"><h3 id="mode-scaling">Scaling : les niveaux se multiplient</h3>
+<p><strong>Dans la case :</strong> <svg class="signe" viewBox="0 0 16 16" role="img" aria-label="Signe : croix"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg> une croix, comme le signe de la multiplication.</p>
+<p>Le fader agit comme un pourcentage appliqué à la valeur de chaque machine. Les écarts entre les machines gardent donc les mêmes proportions.</p>
+<p><strong>Exemples du manuel :</strong> une machine à 50&nbsp;% avec un master à 50 sort à 25&nbsp;%. Une machine à 100&nbsp;%, dans deux groupes en <code>Scaling</code> réglés à 60 et à 80, sort à 48&nbsp;%.</p>
+<p><strong>Quand le choisir :</strong> pour doser une famille de projecteurs par-dessus une conduite déjà équilibrée. Un tableau avec des contres à 80 et à 40 devient, avec le master à 50, un tableau à 40 et à 20.</p>
+<p><strong>Le piège :</strong> les baisses se cumulent vite. Avec deux faders à 50, il ne reste qu'un quart de la lumière.</p>
+<p><strong>Position de repos :</strong> 100.</p></div>
+<div class="trap"><h3 id="mode-additive">Additive : il ajoute de la lumière</h3>
+<p><strong>Dans la case :</strong> <svg class="signe" viewBox="0 0 16 16" role="img" aria-label="Signe : rond plein"><circle cx="8" cy="8" r="5.5" fill="#fff" stroke="none"/></svg> un petit rond plein.</p>
+<p>Ce fader ne limite rien. Il envoie son propre niveau, et la console garde le plus haut entre ce niveau, tes cues et ton programmeur.</p>
+<p><strong>Exemple :</strong> ta face est à 40&nbsp;% dans le cue. Avec le fader à 30, elle reste à 40&nbsp;%. Avec le fader à 70, elle monte à 70&nbsp;%. Si le cue est noir, elle sort au niveau du fader.</p>
+<p><strong>Quand le choisir :</strong> pour une lumière qui doit marcher à tout moment, comme une face de secours ou une lumière de discours.</p>
+<p><strong>Le piège :</strong> il ne peut pas baisser une machine. Et le bouton <code>All Additive Full</code> de la fenêtre <code>Masters</code> allume d'un coup toutes les machines de ces groupes à 100&nbsp;%.</p>
+<p><strong>Position de repos :</strong> 0.</p></div>
+<p>Les exemples signalés «&nbsp;du manuel&nbsp;» viennent de <a href="https://help.malighting.com/grandMA3/2.5/HTML/group_master.html">manuel : Group Master</a>. J'ai calculé les autres à partir de la même règle.</p>
 
 <h3 id="p-essaie-avec-deux-faders">Essaie avec deux faders</h3>
 <p>Une lyre à 100 % est dans deux groupes : « Contres » et « Tout ».</p>
@@ -404,6 +489,14 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <li><strong>Face de secours ou lumière de discours :</strong> <code>Additive</code>. Il monte la lumière même si le cue est noir.</li>
 </ul>
 <div class="stop"><p><strong>Un Additive se range à zéro.</strong> Les trois autres se rangent à 100. Si tu les mélanges sur une page, sépare-les et change leur couleur. Un Additive poussé par erreur allume tout le groupe.</p></div>
+
+<h3 id="modes-autres">Ce qui agit aussi sur le résultat</h3>
+<ul>
+<li><strong>Le grand master et les world masters</strong> limitent eux aussi l'intensité, en plus de tes groupes (<a href="https://help.malighting.com/grandMA3/2.5/HTML/dmx_priorities.html">manuel : DMX Priorities</a>).</li>
+<li><strong>Highlight, Lowlight et Solo</strong> peuvent mal fonctionner si un master <code>Positive</code>, <code>Negative</code> ou <code>Scaling</code> agit sur les machines sélectionnées. Si une machine reste sombre en Highlight, regarde d'abord ses masters (<a href="https://help.malighting.com/grandMA3/2.5/HTML/highlight_lowlight_solo.html">manuel : Highlight, Lowlight, Solo</a>).</li>
+<li><strong>Le réglage <code>Master React</code> du patch</strong> (réaction aux masters) décide si une machine obéit aux masters. Sur <code>None</code>, elle ignore les group masters et le grand master. Sur <code>Group</code>, un master <code>Additive</code> n'est pas limité par le grand master (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_add_fixtures.html">manuel : Add Fixtures</a>). Le détail est dans le <a href="grandma3-patch.html">tuto patch</a>.</li>
+</ul>
+<p>La Fixture Sheet te montre les machines concernées. Un fond rose clair signale un master <code>Positive</code>, <code>Negative</code> ou <code>Scaling</code>. Un repère lavande au-dessus de la case <code>IDType</code> signale un <code>Additive</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ws_colors_markers.html">manuel : Colored Indicators</a>).</p>
 
 <h3>Surveiller les masters</h3>
 <p>Maintiens la touche <code>Group</code> : la fenêtre <code>Masters</code> s'ouvre sur tes group masters. Un chiffre vert comme <code>1/4</code> dit qu'un master sur quatre n'est pas à sa valeur de départ (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ws_masters_window.html">manuel : Masters Window</a>). Prends l'habitude d'y jeter un œil avant chaque show.</p>
@@ -650,12 +743,14 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <h2>À tester en onPC</h2>
 <p>Ces points viennent d'un raisonnement ou ne sont pas détaillés dans le manuel :</p>
 <ul>
-<li>Une machine à 50 % avec un master <code>Positive</code> à 50 : reste-t-elle à 50, ou descend-elle à 25 ? Le manuel ne donne que l'exemple à 100 %. <a class="retour" href="#p-les-quatre-modes">Voir « Les quatre modes »</a></li>
-<li>Un <code>Scaling</code> et un <code>Negative</code> sur la même machine. <a class="retour" href="#p-essaie-avec-deux-faders">Voir « Essaie avec deux faders »</a></li>
+<li>Une machine à 50 % avec un master <code>Positive</code> à 50 : reste-t-elle à 50, ou descend-elle à 25 ? Le manuel ne donne que l'exemple à 100 %. <a class="retour" href="#mode-positive">Voir « Positive : le plus haut gagne »</a></li>
+<li>La barre de niveau dans la case : reste-t-elle affichée quand le master est à sa position de repos ? Le manuel dit seulement qu'elle apparaît « quand c'est utile ». <a class="retour" href="#signes-case">Voir « Lire la case du groupe »</a></li>
+<li>Un <code>Scaling</code> et un <code>Negative</code> sur la même machine. <a class="retour" href="#mode-scaling">Voir « Scaling : les niveaux se multiplient »</a></li>
 <li><code>Group 2 + 3</code> en une seule commande : les deux groupes se placent-ils comme au toucher ? <a class="retour" href="#selectionner">Voir « Combiner les groupes »</a></li>
 <li>Deux machines posées sur la même case de la grille. <a class="retour" href="#p-deux-machines-font-toujours-la-meme-chos">Voir « Deux machines font toujours la même chose »</a></li>
 <li>Le mode donné par défaut à un groupe quand tu l'assignes à un executor. <a class="retour" href="#p-le-mettre-sur-un-fader">Voir « Le mettre sur un fader »</a></li>
-<li>Le niveau d'un master qui passe de <code>Scaling</code> à <code>Additive</code> : repart-il à zéro ? Essaie d'abord avec le grand master en bas. <a class="retour" href="#p-lequel-choisir">Voir « Lequel choisir »</a></li>
+<li>Le niveau d'un master qui passe de <code>Scaling</code> à <code>Additive</code> : repart-il à zéro ? Essaie d'abord avec le grand master en bas. <a class="retour" href="#mode-additive">Voir « Additive : il ajoute de la lumière »</a></li>
+<li>Un master à 20 dont tu passes le <code>Mode</code> sur <code>None</code> : la lumière remonte-t-elle d'un coup, et que devient son niveau quand tu remets l'ancien mode ? <a class="retour" href="#mode-none">Voir « None : aucun master »</a></li>
 </ul>
 </section>
 
