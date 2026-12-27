@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grandMA3 : le Partial Show Read (PSR) pas à pas</title>
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --ink:#1b1638; --soft:#5a5478;
+  --page:#fff; --wash:#f0eff8; --line:#d3d0e6;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --danger:#b3123f;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --code:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#3a22b8}
+:focus-visible{outline:3px solid #e0417c;outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
+h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+p,ul,ol,dl{max-width:70ch}
+p{margin:0 0 1rem}
+li{margin-bottom:.45rem}
+code{font:.88em/1.5 var(--code);background:var(--wash);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-left:5px solid var(--congo);padding:.8rem 1rem;margin:0 0 1rem;max-width:78ch;white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.6 var(--code)}
+pre code{background:none;padding:0;font-size:1em}
+
+.hero a{color:#fff}
+
+.hero{background:var(--congo);color:#fff;padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.hero p{font-size:1.15rem;max-width:46ch}
+.hero .small{font-size:.95rem;color:#d4cef5}
+.rig{background:var(--congo-deep);padding:1.1rem;border-radius:6px}
+.venues{display:flex;gap:.5rem;border:0;padding:0;margin:0 0 .8rem;flex-wrap:wrap}
+.venues legend{padding:0;margin-bottom:.5rem;font-size:.95rem;color:#d4cef5}
+.venues label{position:relative;cursor:pointer}
+.venues input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.venues span{display:block;padding:.5rem 1rem;border:2px solid #7466cc;border-radius:4px;font-weight:600}
+.venues input:checked+span{background:#fff;color:var(--congo);border-color:#fff}
+.venues input:focus-visible+span{outline:3px solid var(--lat);outline-offset:3px}
+.rig svg{display:block;width:100%;height:auto}
+.rig table{color:#fff;font-size:.92rem;margin:.8rem 0 0}
+.rig th,.rig td{border-color:#44339c;padding:.35rem .5rem .35rem 0}
+.rig td:first-child{white-space:nowrap}
+.rig th{color:#d4cef5}
+.rig .small{margin:.7rem 0 0}
+
+.layout{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem);display:grid;grid-template-columns:210px minmax(0,1fr);gap:4rem}
+nav{position:sticky;top:0;align-self:start;padding:3.5rem 0 2rem;max-height:100vh;overflow:auto}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--congo);text-decoration:underline}
+section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+
+.table{overflow-x:auto;margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:3px solid var(--congo);font-weight:700}
+.table table{min-width:600px;font-size:.96rem}
+.stop{border-left:5px solid var(--danger);padding:.2rem 0 .2rem 1rem;max-width:70ch;margin:1.2rem 0 1.5rem}
+.stop strong{color:var(--danger)}
+
+.trap{border-top:1px solid var(--line);padding:1.1rem 0 .4rem;max-width:78ch}
+.trap h3{margin:0 0 .4rem;font-size:1.25rem}
+.trap p{margin:0 0 .6rem}
+
+.check{border-top:5px solid var(--congo);padding-top:1rem;margin:0 0 2.5rem}
+.check h3{margin-top:0}
+.check ul{list-style:none;padding:0}
+.check label{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;padding:.3rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--congo)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+button{font:600 1rem var(--body);background:var(--congo);color:#fff;border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font-size:.95rem}
+
+@media(max-width:900px){
+  .hero-in,.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  nav{position:static;max-height:none;padding:2rem 0 0}
+  nav ol{columns:2;gap:1.5rem}
+  nav li{break-inside:avoid}
+  section{padding-top:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt}
+  .hero{background:none;color:#000;padding:0 0 1rem}
+  .hero-in,.layout{display:block;padding:0}
+  .hero .small{color:#333}
+  .rig,nav,button{display:none}
+  section{padding:1.2rem 0 0}
+  h2,h3{break-after:avoid}
+  pre,.trap,tr,.stop{break-inside:avoid}
+  .table{overflow:visible}.table table{min-width:0}
+  .check{break-before:page;font-size:12pt}
+  .check input:checked+span{text-decoration:none;color:inherit}
+}
+
+.reglages{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.2rem;margin-top:1rem;font-size:.95rem}
+.reglages fieldset{grid-column:1/-1;margin:0}
+.reglages output{font-weight:700}
+.reglages input[type=range]{display:block;width:100%;height:1.6rem;accent-color:var(--face)}
+.reglages .coche{display:flex;gap:.6rem;align-items:center}
+.reglages .coche input{width:1.2rem;height:1.2rem;accent-color:var(--face)}
+@media(max-width:480px){.reglages{grid-template-columns:1fr}}
+.deux{grid-template-columns:1fr;gap:.2rem;margin-top:0}
+.rig table.face{width:100%;margin:0;table-layout:fixed}
+.rig .face th,.rig .face td{border:0;padding:.2rem .25rem}
+.rig .face td:first-child{white-space:normal}
+.rig .face button{width:100%;text-align:left;font-size:.95rem;padding:.45rem .6rem;background:#0f0638;border:2px solid #44339c;color:#d4cef5}
+.rig .face button[aria-pressed=true]{background:#1c6b43;border-color:var(--sol);color:#fff}
+.rig .face .vide{display:block;padding:.45rem .6rem;color:#a99fe0}
+.touches{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .8rem}
+.touches button{background:transparent;color:#fff;border:2px solid #7466cc;padding:.45rem .7rem;font-size:.92rem}
+.touches button:hover{border-color:#fff}
+.coche{display:flex;gap:.6rem;align-items:flex-start;margin:.8rem 0;font-size:.95rem}
+.coche input{flex:none;width:1.3rem;height:1.3rem;margin:.1rem 0 0;accent-color:var(--face)}
+#bilan{list-style:none;padding:0;margin:.6rem 0 0;min-height:8.4em;font-size:.98rem}
+#bilan li{margin:0 0 .25rem}
+#bilan .perdu{color:#ffb3c9;font-weight:700}
+#message{color:#fff;font-size:1.02rem;min-height:3.2em}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="small"><a href="index.html">Accueil</a> &nbsp; <a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-grid.html">Tuto Selection Grid</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a> &nbsp; <a href="grandma3-feuilles.html">Tuto Sequence Sheet</a></p>
+      <h1>Le PSR, pas à pas</h1>
+      <p>Partial Show Read : prendre des presets, un morceau ou un kit dans un autre show, sans perdre le tien.</p>
+      <p class="small">Pour grandMA3 2.5. À gauche, l'autre show. À droite, le tien. Les cases vertes restent. Touche un bouton, puis lis ce que tu perds.</p>
+    </div>
+    <div class="rig" id="sim">
+      <div class="touches" role="group" aria-label="Boutons du menu Prepare">
+        <button type="button" data-tout="psr">Use PSR Only</button>
+        <button type="button" data-tout="local">Use Local Only</button>
+        <button type="button" data-tout="mergePsr">Merge PSR</button>
+        <button type="button" data-tout="mergeLocal">Merge Local</button>
+      </div>
+      <table class="face">
+        <thead><tr><th scope="col">L'autre show (PSR)</th><th scope="col">Ton show (Local)</th></tr></thead>
+        <tbody id="lignes"></tbody>
+      </table>
+      <label class="coche"><input type="checkbox" id="separer"><span>Garder les deux 102 : <code style="color:#170b50">GUID</code> sur <code style="color:#170b50">New</code>, et 1102 pour celle de gauche</span></label>
+      <p class="small" id="message" aria-live="polite"></p>
+      <ul id="bilan"></ul>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sommaire">
+  <ol>
+    <li><a href="#comprendre">Comprendre</a></li>
+    <li><a href="#choisir">PSR ou autre chose ?</a></li>
+    <li><a href="#avant">Avant de commencer</a></li>
+    <li><a href="#prepare">Prepare : les machines</a></li>
+    <li><a href="#import">Import : le contenu</a></li>
+    <li><a href="#mvr">Importer un MVR</a></li>
+    <li><a href="#exemples">Quatre exemples</a></li>
+    <li><a href="#controler">Contrôler après</a></li>
+    <li><a href="#depanner">Dépanner</a></li>
+    <li><a href="#tester">À tester en onPC</a></li>
+    <li><a href="#exercice">S'entraîner</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="comprendre">
+<h2>Comprendre</h2>
+<p>Le <strong>Partial Show Read</strong>, ou PSR, ouvre un autre show à côté du tien et en copie une partie. Ton show reste chargé pendant tout ce temps (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sc_psr.html">manuel : Partial Show Read</a>).</p>
+<p>Trois mots reviennent dans les menus :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Mot</th><th scope="col">Sens</th></tr></thead>
+<tbody>
+<tr><td><strong>PSR</strong></td><td>L'autre show, celui où tu te sers. Toujours à gauche</td></tr>
+<tr><td><strong>Local</strong></td><td>Ton show, celui qui est chargé. Toujours à droite</td></tr>
+<tr><td><strong>Matched</strong></td><td>Deux machines sur la même ligne : la console considère que c'est la même</td></tr>
+</tbody></table></div>
+
+<h3>Deux étapes, deux questions</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Menu</th><th scope="col">Question</th><th scope="col">Ce que tu risques</th></tr></thead>
+<tbody>
+<tr><td><strong>Prepare</strong></td><td>Quelles machines dans le patch final ?</td><td>Remplacer ou retirer des machines</td></tr>
+<tr><td><strong>Import</strong></td><td>Quels objets, et dans quelles cases ?</td><td>Mélanger un objet avec un des tiens</td></tr>
+</tbody></table></div>
+<p>L'association des machines sert aussi à la deuxième étape. Si la 101 de l'autre show est en face de ta 101, ses couleurs et ses positions iront à ta 101. Une mauvaise association envoie donc les valeurs à la mauvaise machine.</p>
+</section>
+
+<section id="choisir">
+<h2>PSR ou autre chose ?</h2>
+<p>Le PSR est puissant, mais long. Pour une petite chose, il y a souvent plus simple.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Tu veux</th><th scope="col">Utilise</th></tr></thead>
+<tbody>
+<tr><td>Des macros, des vues, un profil utilisateur, des images</td><td><code>Show Creator</code>, <code>Export</code> puis <code>Import</code></td></tr>
+<tr><td>Tes couleurs et tes gobos sur une machine que tu connais</td><td><a href="grandma3-presets.html#retrouver">Les presets rangés dans le type</a></td></tr>
+<tr><td>Commencer un nouveau projet avec tes habitudes</td><td>Une copie de ton show modèle</td></tr>
+<tr><td>Donner la programmation d'une machine à une autre, dans le même show</td><td><a href="grandma3-tournee.html#salle">Clone</a></td></tr>
+<tr><td>Des séquences, des presets ou des groupes liés à d'autres machines</td><td><strong>PSR</strong></td></tr>
+<tr><td>Des machines, avec leur adresse ou leur place</td><td><strong>PSR</strong></td></tr>
+<tr><td>Un plan MVR venu du bureau d'études</td><td><strong>PSR</strong>, onglet MVR</td></tr>
+</tbody></table></div>
+<p>L'export simple passe par le même <code>Show Creator</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/import-export.html">manuel : Import / Export</a>). Il ne propose pas de faire correspondre deux patchs différents. C'est la force du PSR.</p>
+</section>
+
+<section id="avant">
+<h2>Avant de commencer</h2>
+<div class="stop"><p><strong>Pas d'Oops.</strong> Un PSR ne s'annule pas. Ta seule marche arrière est une copie du show.</p></div>
+<ol>
+<li><strong>Sauve ton show sous un nouveau nom</strong>, sur la console et sur une clé.</li>
+<li><strong>Mets l'autre show dans la même version.</strong> S'il vient d'une version plus ancienne, ouvre une copie dans ta version, sauve-la, puis reprends ton show. Attention : une fois sauvé, il ne s'ouvre plus dans l'ancienne.</li>
+<li><strong>Passe la console en <code>Standalone</code> ou <code>Idle master</code>.</strong> Si tu es connecté à d'autres consoles, quitte d'abord la session avec <code>LeaveSession</code>.</li>
+<li><strong>Stocke ce qui est dans le programmeur.</strong> Il est vidé à l'entrée du menu <code>Import</code>.</li>
+<li><strong>Note ce que tu viens chercher.</strong> Une liste courte évite de tout cocher.</li>
+</ol>
+<p>Ne fais jamais ça pendant les balances, ni sur ta seule console en plein montage. En onPC, tu peux préparer le fichier la veille.</p>
+</section>
+
+<section id="prepare">
+<h2>Prepare : les machines</h2>
+<ol>
+<li><code>Menu</code>, <code>Show Creator</code>, <code>Partial Show Read</code>, en bas à gauche.</li>
+<li>Touche <code>Show</code>, choisis le disque dans la barre de titre, puis le fichier.</li>
+<li>Touche <code>Select</code>.</li>
+<li>La console propose de renommer ton show. Donne un nouveau nom et touche <code>Rename</code>.</li>
+</ol>
+<p>Le menu <code>Prepare</code> s'ouvre avec les deux patchs face à face.</p>
+
+<h3>Comment la console associe les machines</h3>
+<p>Elle essaie dans cet ordre :</p>
+<ol>
+<li>le Fixture ID</li>
+<li>le Channel ID</li>
+<li>le GUID, un identifiant caché que la console donne à chaque machine</li>
+<li>le nom</li>
+</ol>
+<p>Le numéro passe en premier. Deux shows numérotés de la même façon s'associent presque seuls. Deux shows sans rapport s'associent aussi, et c'est le piège : ta 101 est un spot, la leur est un blinder, et les voilà sur la même ligne.</p>
+
+<h3>Choisir qui reste</h3>
+<p>Une ligne verte sera dans le patch final. Sur une même ligne, tu ne peux garder qu'un côté. Trois boutons, entre les deux listes, prennent la sélection, prennent celle d'en face, ou la retirent.</p>
+<p>En bas, quatre raccourcis (<a href="https://help.malighting.com/grandMA3/2.5/HTML/key_rn_v2_1.html">notes de la version 2.1</a>) :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Bouton</th><th scope="col">Machines associées</th><th scope="col">Seulement chez eux</th><th scope="col">Seulement chez toi</th></tr></thead>
+<tbody>
+<tr><td><code>Use Local Only</code></td><td>La tienne</td><td>Non</td><td>Gardée</td></tr>
+<tr><td><code>Merge PSR</code></td><td>La tienne</td><td>Ajoutée</td><td>Gardée</td></tr>
+<tr><td><code>Merge Local</code></td><td><strong>La leur</strong></td><td>Ajoutée</td><td>Gardée</td></tr>
+<tr><td><code>Use PSR Only</code></td><td><strong>La leur</strong></td><td>Ajoutée</td><td><strong>Perdue</strong></td></tr>
+</tbody></table></div>
+<p>Les noms trompent. <code>Merge PSR</code> veut dire « ajoute les leurs à mon patch ». <code>Merge Local</code> veut dire « ajoute les miennes au leur ». Pour protéger ton show, retiens les deux premiers.</p>
+<div class="stop"><p><strong>Enlève les filtres d'abord.</strong> Si la liste est filtrée, ces boutons n'agissent que sur les lignes affichées. Touche <code>Reset Filters</code>.</p></div>
+
+<h3>Corriger une association</h3>
+<p>Tu peux modifier les cellules de gauche : <code>Stage</code>, <code>FixtureID</code>, <code>IDType</code> et <code>CID</code>. Le texte modifié devient cyan. Ton patch, à droite, ne bouge pas.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Le problème</th><th scope="col">La correction, à gauche</th></tr></thead>
+<tbody>
+<tr><td>C'est la même machine, avec un autre numéro</td><td>Mets ton numéro dans <code>FixtureID</code></td></tr>
+<tr><td>Deux machines différentes ont le même numéro, et tu veux les deux</td><td>Touche la cellule <code>GUID</code>, choisis <code>New</code>, puis donne un numéro libre</td></tr>
+<tr><td>Même place, mais un autre modèle</td><td>Touche la cellule <code>Fixture Type</code> et choisis ton modèle</td></tr>
+<tr><td>Tu ne trouves pas les conflits</td><td>Filtre <code>Match Type</code> sur <code>Conflicted</code>, puis enlève le filtre</td></tr>
+</tbody></table></div>
+
+<h3>Prendre seulement l'adresse ou la place</h3>
+<p>Les adresses DMX, les positions et les rotations se prennent à part. Pratique quand le show de la salle a la bonne 3D et que le tien a la bonne programmation.</p>
+<ul>
+<li><code>Use PSR Patch Column</code> : reprend leurs adresses.</li>
+<li><code>Use PSR Position/Rotation Columns</code> : reprend leurs places en 3D.</li>
+</ul>
+
+<h3>Lire le résumé</h3>
+<p>Touche <code>Proceed</code>. Une fenêtre compte les machines prises de chaque côté, associées, remplacées, <strong>supprimées</strong> et laissées de côté. Si tu ne venais pas toucher au patch, remplacées et supprimées doivent être à zéro. Sinon, <code>Cancel</code>.</p>
+</section>
+
+<section id="import">
+<h2>Import : le contenu</h2>
+<p>Trois colonnes : l'autre show à gauche, ce que tu as choisi au milieu, tes pools à droite.</p>
+<ol>
+<li>Déplie l'arbre à gauche et coche ce que tu veux.</li>
+<li>Regarde ce que la console a coché en plus.</li>
+<li>Au milieu, choisis la case d'arrivée de chaque objet.</li>
+<li>Touche <code>Import</code>.</li>
+<li>Recommence avec un autre pool si besoin. <code>Cleanup</code> cache ce qui est déjà importé.</li>
+</ol>
+
+<h3>Les coches</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Coche</th><th scope="col">Sens</th></tr></thead>
+<tbody>
+<tr><td>Jaune</td><td>Tu l'as choisi</td></tr>
+<tr><td>Violette</td><td>Ajouté par la console, car un objet choisi en a besoin</td></tr>
+<tr><td>Grise</td><td>Une partie du contenu est choisie</td></tr>
+</tbody></table></div>
+<p>Tu coches une apparence, et son image se coche en violet. Une séquence peut amener beaucoup de monde : lis la liste du milieu avant d'importer.</p>
+
+<h3>Les barres de couleur</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Couleur</th><th scope="col">L'objet de l'autre show est</th></tr></thead>
+<tbody>
+<tr><td>Vert</td><td>Plus récent que le tien</td></tr>
+<tr><td>Rouge</td><td>Plus ancien que le tien</td></tr>
+<tr><td>Orange</td><td>Un mélange des deux, à l'intérieur</td></tr>
+</tbody></table></div>
+<p>Vert ne veut pas dire meilleur. C'est une date, rien d'autre.</p>
+
+<h3>Import Index : la case d'arrivée</h3>
+<p>C'est la colonne la plus importante. Modifie la cellule, ou touche une case dans tes pools à droite. Un cadre orange montre où l'objet va arriver.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Import Index</th><th scope="col">Ce qui se passe</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;Auto&gt;</code></td><td>L'objet existe dans les deux shows : il est <strong>fusionné</strong> avec le tien</td></tr>
+<tr><td>Un numéro libre</td><td>L'objet arrive à côté des tiens</td></tr>
+<tr><td>Un numéro occupé</td><td>À éviter : vérifie toujours le cadre orange</td></tr>
+</tbody></table></div>
+<p><code>&lt;Auto&gt;</code> convient quand les deux fichiers viennent du même show, par exemple ta version et celle de ton assistant. Entre deux shows sans rapport, choisis des cases vides. Garde une plage pour ça, par exemple à partir de 1001.</p>
+
+<h3>Importer dans un data pool à part</h3>
+<p>Un data pool est un jeu complet de pools : groupes, presets, séquences. C'est la façon la plus propre d'accueillir le show de quelqu'un d'autre, car rien ne se mélange.</p>
+<ol>
+<li>À gauche, coche un data pool autre que celui par défaut.</li>
+<li>Touche son parent, <code>DataPools</code>. À droite, tu vois maintenant les tiens.</li>
+<li>Touche une case à droite et confirme avec <code>OK</code>. Un nouveau data pool est créé.</li>
+<li>Touche <code>Import</code>.</li>
+</ol>
+<p>Le manuel décrit ce chemin pour les data pools qui ne sont pas celui par défaut.</p>
+
+<h3>Ce qui ne passe pas</h3>
+<ul>
+<li>Le lien entre une phaser recipe et sa shape est coupé.</li>
+<li>Une shape verrouillée ne peut pas être écrasée (<a href="https://help.malighting.com/grandMA3/2.5/HTML/rn_features-2-5.html">manuel : nouveautés 2.5</a>).</li>
+<li>Le world 1 et le filtre 1 ne s'importent pas.</li>
+<li>Les apparences personnelles données aux machines sont perdues.</li>
+</ul>
+<div class="stop"><p><strong>Ne change pas de menu en route.</strong> Revenir à l'onglet <code>Show</code> ou modifier ton patch ferme le PSR. Termine l'import, puis va corriger.</p></div>
+</section>
+
+<section id="mvr">
+<h2>Importer un MVR</h2>
+<p>Un fichier MVR vient d'un logiciel de plan ou d'un visualiseur. Il contient les machines, leur place et parfois leur adresse, mais aucune programmation (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_mvr.html">manuel : My Virtual Rig</a>).</p>
+<ol>
+<li><code>Partial Show Read</code>, puis <code>MVR</code> en haut à droite.</li>
+<li>Choisis <code>User</code>, puis ton fichier.</li>
+<li>À droite, coche ce que tu veux. Les machines et les Group Objects sont déjà cochés.</li>
+<li><code>Select</code>, puis renomme ton show.</li>
+<li>Le menu <code>Prepare</code> fonctionne comme pour un show. <code>Use MVR Only</code> et <code>Merge MVR</code> remplacent les boutons PSR.</li>
+<li>Touche <code>Finish</code>, lis le résumé, puis <code>OK</code>.</li>
+</ol>
+<p>Un nouveau plan arrive en cours de projet ? Tes machines sont déjà programmées. Ne prends que les colonnes de position : <code>Use MVR Position/Rotation Columns</code>. Et demande au bureau d'études de garder tes numéros, c'est ce qui fait gagner le plus de temps.</p>
+<p>Un MVR vide aussi le programmeur.</p>
+</section>
+
+<section id="exemples">
+<h2>Quatre exemples</h2>
+
+<h3>1. Reprendre tes presets et tes layouts</h3>
+<p>Même kit, mêmes numéros, nouveau show.</p>
+<ol>
+<li>Charge le nouveau show et ouvre l'ancien en PSR.</li>
+<li><code>Use Local Only</code> : ton patch ne bouge pas.</li>
+<li>Résumé : zéro remplacée, zéro supprimée.</li>
+<li>Coche les pools de presets, puis les layouts.</li>
+<li>Le show est neuf : garde les mêmes numéros de cases.</li>
+<li>Appelle un preset par pool et regarde les machines.</li>
+</ol>
+
+<h3>2. Ramener un morceau programmé à la maison</h3>
+<p>Tu as programmé « Morning » en onPC sur une copie du show. Entre-temps, le show de tournée a changé.</p>
+<ol>
+<li>Charge le show de tournée, le vrai. Ouvre la copie en PSR.</li>
+<li><code>Use Local Only</code>.</li>
+<li>Coche seulement la séquence « Morning ».</li>
+<li>Regarde les coches violettes. Si un preset partagé est là, la fusion peut changer tes autres morceaux.</li>
+<li>Mets la séquence dans une case vide, pas sur <code>&lt;Auto&gt;</code>.</li>
+<li>Joue-la en entier, puis place-la sur ton executor.</li>
+</ol>
+<p>Un preset « Chant » corrigé en tournée ne doit pas être remplacé par celui de la maison. Regarde sa barre : si elle est rouge, le leur est plus vieux que le tien.</p>
+
+<h3>3. Jouer ton show sur le kit du festival</h3>
+<p>Le festival te donne son show, patché et testé.</p>
+<ol>
+<li>Charge le show du festival. Ouvre le tien en PSR.</li>
+<li>À gauche, mets leurs numéros sur tes machines : ta 201 devient la 11 si la 11 fait le même travail. Elles passent sur la même ligne.</li>
+<li><code>Use Local Only</code> : leur patch, leurs adresses et leur 3D restent.</li>
+<li>Importe tes séquences, groupes et presets dans des cases vides.</li>
+<li>Refais les positions. Elles viennent de ta salle, pas de la leur.</li>
+</ol>
+<p>Si tu as plus de machines qu'eux, les tiennes sans partenaire ne jouent pas. L'autre sens existe aussi : ton show chargé, leur kit ajouté avec <code>Merge PSR</code>, puis <a href="grandma3-tournee.html#salle">Clone</a>. Prends ce chemin si tu tiens à garder tes écrans et tes exécuteurs.</p>
+
+<h3>4. Récupérer une séquence effacée</h3>
+<p>Elle est dans la sauvegarde d'hier, et tu as beaucoup travaillé depuis.</p>
+<ol>
+<li>Ouvre la sauvegarde d'hier en PSR.</li>
+<li><code>Use Local Only</code>.</li>
+<li>Coche la séquence, et place-la à son ancien numéro, qui est libre.</li>
+<li>Décoche si tu peux les presets violets que tu as corrigés depuis.</li>
+<li>Remets la séquence sur son executor.</li>
+</ol>
+<p>Pour un seul cue abîmé, importe la vieille séquence ailleurs et recopie le cue. Tu ne risques pas de toucher aux bons.</p>
+</section>
+
+<section id="controler">
+<h2>Contrôler après</h2>
+<ul>
+<li><strong>Le patch :</strong> compte tes machines, cherche les adresses en double.</li>
+<li><strong>Les machines sans numéro :</strong> si deux machines voulaient le même CID, la console en a mis une dans le type <code>PSR</code>. Cherche-les (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_psr.html">manuel : PSR</a>) : <pre><code>PSR Thru</code></pre></li>
+<li><strong>Les groupes :</strong> l'ordre et la grille, avec <code>At 0 Thru 100</code>.</li>
+<li><strong>Les phasers :</strong> joue chaque effet. Les recipes ont perdu leurs shapes.</li>
+<li><strong>Les séquences :</strong> ouvre-les, compte les cues, regarde les temps.</li>
+<li><strong>Les macros et les commandes de cue :</strong> elles visent peut-être un ancien numéro.</li>
+<li><strong>Le timecode :</strong> vérifie que chaque piste lance la bonne séquence.</li>
+</ul>
+<p>Quand tout est bon, sauve sous un nom clair, par exemple <code>TOURNEE_APRES_PSR</code>. Garde la copie d'avant jusqu'à la fin de la semaine.</p>
+</section>
+
+<section id="depanner">
+<h2>Dépanner</h2>
+<div class="trap"><h3>L'autre show n'est pas dans la liste</h3>
+<p>Il a été sauvé dans une autre version, ou il est sur un autre disque.</p>
+<p><strong>À faire :</strong> change de disque dans la barre de titre. Sinon, ouvre une copie dans ta version et sauve-la.</p></div>
+
+<div class="trap"><h3>Le PSR refuse de démarrer</h3>
+<p>La console est en session avec d'autres.</p>
+<p><strong>À faire :</strong> quitte la session pour passer en Standalone, puis recommence.</p></div>
+
+<div class="trap"><h3>Mes couleurs sont arrivées sur les mauvaises machines</h3>
+<p>Les numéros étaient les mêmes, pas les machines.</p>
+<p><strong>À faire :</strong> reviens à ta copie. Corrige les <code>FixtureID</code> à gauche, ou sépare les lignes avec <code>GUID</code> et <code>New</code>.</p></div>
+
+<div class="trap"><h3>Des machines à moi ont disparu</h3>
+<p>Tu as utilisé <code>Use PSR Only</code>, ou un raccourci avec un filtre actif.</p>
+<p><strong>À faire :</strong> reviens à ta copie. Lis le résumé avant <code>OK</code>.</p></div>
+
+<div class="trap"><h3>Mes presets ont changé</h3>
+<p>Ils étaient sur <code>&lt;Auto&gt;</code> et ont été fusionnés avec ceux de l'autre show.</p>
+<p><strong>À faire :</strong> reviens à ta copie et importe dans des cases vides.</p></div>
+
+<div class="trap"><h3>La séquence est arrivée sans ses cues</h3>
+<p>Avant la 2.5, une séquence verrouillée s'importait vide.</p>
+<p><strong>À faire :</strong> mets la console à jour, ou déverrouille la séquence dans l'autre show avant.</p></div>
+
+<h3>Des bugs corrigés en 2.5</h3>
+<p>Si tu tournes avec une version plus ancienne, méfie-toi (<a href="https://help.malighting.com/grandMA3/2.5/HTML/rn_bugfixes-2-5.html">manuel : corrections de la 2.5</a>) :</p>
+<ul>
+<li>une séquence verrouillée arrivait sans aucun cue ;</li>
+<li>des cues pouvaient se perdre quand leurs dates étaient différentes ;</li>
+<li>des variables du show pouvaient perdre leur nom ;</li>
+<li>un show avec un type de machine abîmé pouvait bloquer le logiciel, au point de devoir le réinstaller.</li>
+</ul>
+</section>
+
+<section id="tester">
+<h2>À tester en onPC</h2>
+<p>Je n'ai rien testé sur console. La page PSR du manuel 2.5 porte encore la mention « Version 2.4 », donc un détail peut avoir changé.</p>
+<ul>
+<li><strong>Au départ de Prepare :</strong> quelles lignes sont déjà vertes ? Le simulateur suppose que ce sont les tiennes.</li>
+<li><strong>Use Local Only et association :</strong> les valeurs vont-elles bien aux machines d'en face, même quand tu gardes les tiennes ? L'exemple 3 repose là-dessus.</li>
+<li><strong>Machine sans partenaire :</strong> que deviennent ses valeurs dans une séquence importée ?</li>
+<li><strong>Case occupée :</strong> la console remplace, fusionne ou demande ?</li>
+<li><strong>Coches violettes :</strong> peux-tu les enlever une par une, et que devient l'objet qui en avait besoin ?</li>
+<li><strong>Data pool par défaut :</strong> peut-on l'importer en entier dans un nouveau data pool ?</li>
+<li><strong>PSR Thru :</strong> le manuel montre seulement la sélection d'un numéro, comme <code>PSR 2</code>.</li>
+</ul>
+</section>
+
+<section id="exercice">
+<h2>S'entraîner</h2>
+<p>Une heure en onPC, avec deux copies du même petit show. Dans la deuxième, change des numéros, ajoute deux machines et programme une séquence.</p>
+<div class="check"><h3>Le parcours complet</h3><ul>
+<li>Sauver une copie du show avant de commencer</li>
+<li>Ouvrir le deuxième show en PSR et renommer le premier</li>
+<li>Trouver les machines associées avec le filtre Matched</li>
+<li>Essayer les quatre boutons et lire le résumé à chaque fois, puis Cancel</li>
+<li>Poser un filtre, toucher Merge PSR et voir ce qui a changé</li>
+<li>Corriger un FixtureID pour associer deux machines</li>
+<li>Garder deux machines de même numéro avec GUID sur New</li>
+<li>Importer une seule séquence dans une case vide</li>
+<li>Repérer les coches violettes et dire pourquoi elles sont là</li>
+<li>Importer un preset sur Auto et comparer avant et après</li>
+<li>Importer un data pool entier à part</li>
+<li>Prendre seulement les positions de l'autre patch</li>
+<li>Récupérer une séquence effacée depuis une sauvegarde</li>
+<li>Contrôler les groupes, les phasers et les temps après l'import</li>
+</ul></div>
+<p><button type="button" id="reset">Tout décocher</button></p>
+</section>
+
+<footer>
+<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-grid.html">Tuto Selection Grid</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a> &nbsp; <a href="grandma3-feuilles.html">Tuto Sequence Sheet</a></p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/sc_psr.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+</footer>
+</main>
+</div>
+
+<script>
+// Bloc isolé : les noms ne débordent pas sur le script commun plus bas.
+{
+  const $ = id => document.getElementById(id);
+  // Une ligne = [machine de l'autre show, machine du tien]. null : personne en face.
+  const base = () => [["101 Spot","101 Spot"],["102 Beam","102 Spot"],["201 Wash","201 Wash"],["401 Strobe",null],["402 Strobe",null],[null,"301 Blinder"],[null,"302 Blinder"]];
+  const separe = () => { const l = base(); l.splice(1,1,[null,"102 Spot"]); l.splice(4,0,["1102 Beam",null]); return l; };
+  // Règles des quatre boutons, d'après les notes de la version 2.1. Rend 0 (PSR), 1 (Local) ou null.
+  const REGLES = {
+    psr:([p]) => p ? 0 : null,
+    local:([,l]) => l ? 1 : null,
+    mergePsr:([,l]) => l ? 1 : 0,
+    mergeLocal:([p]) => p ? 0 : 1
+  };
+  const DIT = {
+    psr:"Seulement les machines de l'autre show. Tes blinders ne sont plus dans le patch.",
+    local:"Ton patch ne change pas. C'est le choix sûr quand tu viens chercher des séquences ou des presets.",
+    mergePsr:"Ton patch, plus leurs strobes. Sur les lignes associées, tes machines restent.",
+    mergeLocal:"Leur patch, plus tes blinders. Sur les lignes associées, ce sont leurs machines qui passent."
+  };
+  const bilan = (lignes, garde) => {
+    const r = {fin:[],arrive:[],remplace:[],perdu:[],laisse:[]};
+    lignes.forEach(([p,l],i) => {
+      const g = garde[i];
+      if (g!==null) r.fin.push(lignes[i][g]);
+      if (g===0) (l ? r.remplace : r.arrive).push(l ? `${l} par ${p}` : p);
+      else if (g===null && l) r.perdu.push(l);
+      if (p && g!==0 && (!l || g===null)) r.laisse.push(p);
+    });
+    return r;
+  };
+  const essai = n => bilan(base(), base().map(REGLES[n]));
+  console.assert(essai("local").fin.length===5 && !essai("local").perdu.length && !essai("local").remplace.length, "local");
+  console.assert(essai("psr").perdu.length===2 && essai("psr").fin.length===5, "psr");
+  console.assert(essai("mergePsr").fin.length===7 && !essai("mergePsr").remplace.length, "merge psr");
+  console.assert(essai("mergeLocal").fin.length===7 && essai("mergeLocal").remplace.length===3, "merge local");
+
+  let lignes = base(), garde = lignes.map(REGLES.local);
+  const jour = msg => {
+    $("lignes").replaceChildren(...lignes.map((duo,i) => {
+      const tr = document.createElement("tr");
+      duo.forEach((nom,cote) => {
+        const td = document.createElement("td");
+        if (nom) {
+          const b = document.createElement("button");
+          b.type = "button"; b.textContent = nom; b.id = `m${i}-${cote}`;
+          b.setAttribute("aria-pressed", garde[i]===cote);
+          b.setAttribute("aria-label", `${nom}, ${cote ? "ton show" : "l'autre show"}`);
+          b.addEventListener("click", () => {
+            garde[i] = garde[i]===cote ? null : cote;
+            jour(garde[i]===null ? `${nom} est retirée du patch final.` : duo[0]&&duo[1] ? "Une seule machine par ligne : celle d'en face est laissée." : `${nom} sera dans le patch final.`);
+            $(`m${i}-${cote}`).focus();   // la ligne vient d'être redessinée
+          });
+          td.append(b);
+        } else { const s = document.createElement("span"); s.className = "vide"; s.textContent = "personne"; td.append(s); }
+        tr.append(td);
+      });
+      return tr;
+    }));
+    const r = bilan(lignes, garde), ligne = (t,l,c="") => l.length ? `<li class="${c}">${t} : ${l.join(", ")}</li>` : "";
+    $("message").textContent = msg;
+    $("bilan").innerHTML = `<li><strong>Patch final : ${r.fin.length} machines</strong></li>` + ligne("Ajoutées",r.arrive) + ligne("Remplacées",r.remplace,"perdu") + ligne("Supprimées de ton show",r.perdu,"perdu") + ligne("Laissées dans l'autre show",r.laisse);
+  };
+  document.querySelectorAll("[data-tout]").forEach(b => b.addEventListener("click", () => { garde = lignes.map(REGLES[b.dataset.tout]); jour(DIT[b.dataset.tout]); }));
+  $("separer").addEventListener("change", e => {
+    lignes = e.target.checked ? separe() : base(); garde = lignes.map(REGLES[e.target.checked ? "mergePsr" : "local"]);
+    jour(e.target.checked ? "Les deux 102 ont chacune leur ligne. Avec Merge PSR, tu gardes ton spot et leur beam." : DIT.local);
+  });
+  jour("Au départ, ton patch est gardé. Touche un bouton, ou une machine.");
+}
+
+// Le stockage peut être bloqué (navigation privée) : les cases marchent quand même.
+const CLE = "ma3-psr-checks";
+let faits = [];
+try { faits = JSON.parse(localStorage.getItem(CLE)) || []; } catch {}
+const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch {} };
+const cases = [...document.querySelectorAll(".check li")].map(li=>{
+  const texte = li.textContent, label = document.createElement("label"),
+        box = document.createElement("input"), span = document.createElement("span");
+  box.type = "checkbox"; box.checked = faits.includes(texte); span.textContent = texte;
+  box.addEventListener("change",()=>{ faits = faits.filter(t=>t!==texte); if(box.checked) faits.push(texte); sauve(); });
+  label.append(box,span); li.replaceChildren(label);
+  return box;
+});
+document.getElementById("reset").addEventListener("click",()=>{ cases.forEach(b=>b.checked=false); faits=[]; sauve(); });
+</script>
+</body>
+</html>

@@ -154,6 +154,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
     <li><a href="grandma3-worlds.html">Tuto : worlds et filtres</a></li>
     <li><a href="grandma3-bitmap.html">Tuto : bitmap et NDI</a></li>
     <li><a href="grandma3-feuilles.html">Tuto : Sequence Sheet et Content Sheet</a></li>
+    <li><a href="grandma3-psr.html">Tuto : le PSR</a></li>
   </ol>
 </nav>
 
@@ -320,7 +321,7 @@ At Preset 2.1</code></pre>
 </ul>
 <p>Si tu as moins de machines qu'en tournée, choisis les sources toi-même. Pour passer de 12 à 6, prends-en une sur deux : <code>201 + 203 + 205</code>, etc. Avec des listes inégales, la console complète la plus courte en reprenant depuis le début, et une même machine reçoit alors deux sources.</p>
 
-<p><strong>Importer par Partial Show Read.</strong> La console associe les machines d'abord par Fixture ID, puis par Channel ID, GUID et nom. C'est pour cela qu'une numérotation stable fait gagner du temps. L'opération ne s'annule pas avec Oops, vide le programmeur, et demande une console en standalone ou Idle master. Le show à importer doit avoir été sauvé dans la même version. Enfin, les phaser recipes perdent leur lien vers les shapes : contrôle-les après l'import (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sc_psr.html">manuel : Partial Show Read</a>).</p>
+<p><strong>Importer par Partial Show Read.</strong> La console associe les machines d'abord par Fixture ID, puis par Channel ID, GUID et nom. C'est pour cela qu'une numérotation stable fait gagner du temps. L'opération ne s'annule pas avec Oops, vide le programmeur, et demande une console en standalone ou Idle master. Le show à importer doit avoir été sauvé dans la même version. Enfin, les phaser recipes perdent leur lien vers les shapes : contrôle-les après l'import (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sc_psr.html">manuel : Partial Show Read</a>). Les deux menus, les quatre boutons et le cas du kit de festival sont expliqués dans le <a href="grandma3-psr.html">tuto PSR</a>.</p>
 
 <div class="stop"><p><strong>Ne supprime pas une machine absente.</strong> Delete dans le patch efface toute sa programmation, sans Oops possible. Retire plutôt son adresse DMX : les valeurs restent (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_remove_fixtures.html">manuel : Remove Fixtures</a>).</p></div>
 

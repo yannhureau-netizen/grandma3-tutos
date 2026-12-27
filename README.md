@@ -1,6 +1,6 @@
 # Tutoriels grandMA3
 
-Quatorze tutoriels en français pour grandMA3 2.5, pensés pour la tournée. Chaque page contient un simulateur pour essayer le principe avant de passer sur la console.
+Quinze tutoriels en français pour grandMA3 2.5, pensés pour la tournée. Chaque page contient un simulateur pour essayer le principe avant de passer sur la console.
 
 Les bases de la console sont supposées connues.
 
@@ -20,6 +20,7 @@ Les bases de la console sont supposées connues.
 | [Recipes](grandma3-recipes.html) | Cuisson et modes de Cook, phaser recipes, recipe presets |
 | [Worlds et filtres](grandma3-worlds.html) | Accès aux machines, At Filter, filtres de séquence et de preset, masques, travail à deux |
 | [Timecode](grandma3-timecode.html) | Sources d'horloge, offset, enregistrement des cues, jour du concert |
+| [Partial Show Read (PSR)](grandma3-psr.html) | Associer deux patchs, choisir ce qui reste, importer des objets, MVR, contrôles |
 
 ## Utilisation
 
