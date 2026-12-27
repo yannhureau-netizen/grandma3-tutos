@@ -57,6 +57,8 @@ nav ol{list-style:none;padding:0;margin:0}
 nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
 nav a:hover{color:var(--congo);text-decoration:underline}
 section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+h3[id]{scroll-margin-top:1rem}
+.retour{display:inline-block;padding:.15rem 0}
 
 .table{overflow-x:auto;margin:0 0 1.5rem}
 table{border-collapse:collapse;width:100%;text-align:left}
@@ -430,7 +432,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </tbody></table></div>
 <div class="stop"><p><strong>Le déclencheur se règle sur le cue qui part,</strong> pas sur celui d'avant. Pour que le 6 suive le 5, c'est la ligne du 6 que tu édites.</p></div>
 
-<h3>Un cue qui lance autre chose</h3>
+<h3 id="p-un-cue-qui-lance-autre-chose">Un cue qui lance autre chose</h3>
 <p>La colonne <code>Command</code> accepte une commande. Exemple : le refrain lance un effet rangé dans la séquence 40.</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Cue</th><th scope="col">Command</th></tr></thead>
@@ -562,7 +564,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <p>L'erreur classique est de copier un refrain en <code>Content</code>. Il arrive sans la face, qui venait du cue 2 (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_copy.html">manuel : Copy Cues</a>).</p>
 <p>Coche aussi <code>Cue Only</code> si la copie arrive au milieu d'une séquence, pour protéger la suite.</p>
 
-<h3>Supprimer</h3>
+<h3 id="p-supprimer">Supprimer</h3>
 <p>Supprimer un cue retire ses changements, donc la suite peut bouger.</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Delete Values</th><th scope="col">Exemple : tu supprimes le cue 3, qui passait les contres en rouge</th></tr></thead>
@@ -573,7 +575,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <div class="stop"><p><strong>Avant de supprimer, regarde ton world et ton filtre.</strong> <code>Delete</code> n'enlève que ce à quoi tu as accès. Depuis le world « Contres », <code>Delete Cue 3</code> ne devrait retirer que les contres : le cue reste, avec les autres machines. Pour supprimer le cue entier, passe au world 1 et au filtre 1. Le détail et les sources sont dans le <a href="grandma3-worlds.html#supprimer">tuto worlds et filtres</a>.</p></div>
 <p><code>Store</code> et <code>Update</code> suivent la même règle : ils ne touchent que ce qui passe le world et le filtre (<a href="https://help.malighting.com/grandMA3/2.5/HTML/worldfilter.html">manuel : Worlds and Filters</a>). Si une correction n'est prise qu'à moitié, vérifie ça en premier.</p>
 
-<h3>Renuméroter</h3>
+<h3 id="p-renumeroter">Renuméroter</h3>
 <p>Dans la Sequence Sheet, sélectionne les numéros au lasso, appuie sur <code>Edit</code>, touche la sélection et tape le nouveau numéro. La renumérotation ne change pas l'ordre des cues (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_renumber.html">manuel : Renumber Cues</a>). Pour déplacer un cue, fais une copie en <code>Status</code>, contrôle-la, puis supprime l'original en <code>Cue Only</code>.</p>
 
 <h3>Faire le ménage</h3>
@@ -654,7 +656,7 @@ Store Cue 6 "Final" CueFade 0/1</code></pre>
 <pre><code>Store Cue 3 /Remove</code></pre>
 <p>Il reprend sa valeur du cue 2. Pour l'éteindre, stocke plutôt 0.</p></div>
 
-<div class="trap"><h3>5. Glisser un noir d'une seconde avant le final</h3>
+<div class="trap"><h3 id="p-5-glisser-un-noir-d-une-seconde-avant-le">5. Glisser un noir d'une seconde avant le final</h3>
 <p>Mets tous les dimmers à 0 et stocke un cue entre les deux, en Cue Only :</p>
 <pre><code>Store Cue 5.5 "Noir" CueFade 0 /CueOnly</code></pre>
 <p>Sur le cue 6, mets <code>Time</code> et 1 seconde. Un Go lance le noir, le final arrive seul.</p></div>
@@ -663,7 +665,7 @@ Store Cue 6 "Final" CueFade 0/1</code></pre>
 <pre><code>Copy Cue 3 At 7</code></pre>
 <p>Choisis <code>Status</code>. Pour que les deux restent identiques après coup, range l'image dans un preset et appelle-le dans les deux cues.</p></div>
 
-<div class="trap"><h3>7. Les lyres arrivent une par une</h3>
+<div class="trap"><h3 id="p-7-les-lyres-arrivent-une-par-une">7. Les lyres arrivent une par une</h3>
 <p>Sélectionne-les dans l'ordre, dimmer à 100, puis passe sur la couche <code>Delay</code> et étale de 0 à 2 secondes :</p>
 <pre><code>At Delay 0 Thru 2</code></pre>
 <p>Stocke. La colonne <code>Indiv Delay</code> affiche 2. Un cue en <code>Follow</code> attendra la dernière lyre.</p></div>
@@ -741,10 +743,11 @@ Store Cue 6 "Final" CueFade 0/1</code></pre>
 <h2>À tester en onPC</h2>
 <p>Ces points sont des déductions ou dépendent de tes réglages :</p>
 <ul>
-<li>La couche <code>Delay</code> avec <code>At Delay 0 Thru 2</code> : vérifie que l'étalement suit bien ton ordre de sélection.</li>
-<li>Les commandes de cue après un <code>Goto</code> ou un <code>Go-</code> : le manuel dit seulement que les faders Temp et de crossfade ne les lancent pas.</li>
-<li>Le noir du point 5 : contrôle que le cue 6 retrouve tous ses niveaux.</li>
-<li>Copier puis supprimer pour déplacer un cue : compare l'image des cues voisins avant et après.</li>
+<li>La couche <code>Delay</code> avec <code>At Delay 0 Thru 2</code> : vérifie que l'étalement suit bien ton ordre de sélection. <a class="retour" href="#p-7-les-lyres-arrivent-une-par-une">Voir « Les lyres arrivent une par une »</a></li>
+<li>Les commandes de cue après un <code>Goto</code> ou un <code>Go-</code> : le manuel dit seulement que les faders Temp et de crossfade ne les lancent pas. <a class="retour" href="#p-un-cue-qui-lance-autre-chose">Voir « Un cue qui lance autre chose »</a></li>
+<li>Le noir du point 5 : contrôle que le cue 6 retrouve tous ses niveaux. <a class="retour" href="#p-5-glisser-un-noir-d-une-seconde-avant-le">Voir « Glisser un noir d'une seconde avant le final »</a></li>
+<li>Copier puis supprimer pour déplacer un cue : compare l'image des cues voisins avant et après. <a class="retour" href="#p-renumeroter">Voir « Renuméroter »</a></li>
+<li><code>Delete Cue 3</code> depuis le world « Contres » : le cue doit rester, avec les autres machines. Essaie sur une copie du show. <a class="retour" href="#p-supprimer">Voir « Supprimer »</a></li>
 </ul>
 </section>
 

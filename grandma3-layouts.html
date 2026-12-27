@@ -57,6 +57,8 @@ nav ol{list-style:none;padding:0;margin:0}
 nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
 nav a:hover{color:var(--congo);text-decoration:underline}
 section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+h3[id]{scroll-margin-top:1rem}
+.retour{display:inline-block;padding:.15rem 0}
 
 .table{overflow-x:auto;margin:0 0 1.5rem}
 table{border-collapse:collapse;width:100%;text-align:left}
@@ -232,7 +234,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <section id="creer">
 <h2>Créer un plan de feu</h2>
 
-<h3>Le plus rapide : depuis une sélection</h3>
+<h3 id="p-le-plus-rapide-depuis-une-selection">Le plus rapide : depuis une sélection</h3>
 <ol>
 <li>Sélectionne tes machines <strong>dans l'ordre</strong>, de jardin à cour.</li>
 <li>Appuie sur <code>Assign</code>, puis touche une case vide du pool Layouts. Ou tape :
@@ -281,7 +283,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <tr><td><strong>Depuis une case vide</strong></td><td>En Setup, outil <code>+</code>, dessine une case, édite-la, puis <code>Object</code></td><td>Tu dessines la page avant de la remplir</td></tr>
 </tbody></table></div>
 
-<h3>Commandes d'ajout</h3>
+<h3 id="p-commandes-d-ajout">Commandes d'ajout</h3>
 <div class="table"><table>
 <thead><tr><th scope="col">But</th><th scope="col">Commande</th></tr></thead>
 <tbody>
@@ -446,7 +448,7 @@ Pos X            = 285, 535, 785, 1035, 1285, 1535</pre>
 <li>Crée une appearance par famille, avec la même image et une teinte différente.</li>
 </ol>
 
-<h3>Les modèles par défaut</h3>
+<h3 id="p-les-modeles-par-defaut">Les modèles par défaut</h3>
 <p>Chaque type d'objet a un modèle : taille, style, action, textes affichés. Règle-le <strong>avant</strong> de remplir tes pages, et tu n'auras presque rien à retoucher.</p>
 <ol>
 <li>Ouvre <code>Menu</code>, <code>Preferences and Timings</code>, <code>Layout Elements</code>.</li>
@@ -503,7 +505,7 @@ Pos X            = 285, 535, 785, 1035, 1285, 1535</pre>
 </ol>
 <p>Quatre touches, un seul écran. Avec les pools, le même geste demande trois fenêtres.</p>
 
-<h3>Le lasso et la Selection Grid</h3>
+<h3 id="p-le-lasso-et-la-selection-grid">Le lasso et la Selection Grid</h3>
 <p>Glisse le doigt autour de plusieurs machines. Le réglage <code>Selection Mode</code> change tout pour les effets :</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Lasso sur 3 ponts de 6</th><th scope="col">2D Grid (cadre vert)</th><th scope="col">Linearize (cadre jaune)</th></tr></thead>
@@ -641,7 +643,7 @@ Pos X            = 285, 535, 785, 1035, 1285, 1535</pre>
 <section id="depanner">
 <h2>Dépanner</h2>
 
-<div class="trap"><h3>Je touche une lyre, rien n'est sélectionné</h3>
+<div class="trap"><h3 id="p-je-touche-une-lyre-rien-n-est-selectionn">Je touche une lyre, rien n'est sélectionné</h3>
 <p>Setup est resté allumé : tu sélectionnes la case, pas la machine. Autre cause : l'action de la case a été changée.</p>
 <p><strong>À faire :</strong> éteins Setup. Sinon, remets <code>Action</code> sur <code>&lt;Layout Default&gt;</code>.</p></div>
 
@@ -659,7 +661,7 @@ Pos X            = 285, 535, 785, 1035, 1285, 1535</pre>
 <div class="trap"><h3>Le lasso attrape aussi les boutons</h3>
 <p><strong>À faire :</strong> <code>Lasso Filter</code> sur <code>Fixtures</code>.</p></div>
 
-<div class="trap"><h3>Mon effet part dans un ordre étrange</h3>
+<div class="trap"><h3 id="p-mon-effet-part-dans-un-ordre-etrange">Mon effet part dans un ordre étrange</h3>
 <p>La Selection Grid vient du lasso, et les cases ne sont pas alignées.</p>
 <p><strong>À faire :</strong> ouvre la fenêtre Selection Grid et compte les rangées. Aligne les cases, ou passe en <code>Linearize</code>.</p></div>
 
@@ -680,12 +682,12 @@ Pos X            = 285, 535, 785, 1035, 1285, 1535</pre>
 <h2>À tester en onPC</h2>
 <p>Ces points viennent d'un raisonnement ou ne sont pas détaillés dans le manuel :</p>
 <ul>
-<li>L'ordre exact du lasso en <code>Linearize</code> : regarde la Selection Grid après un lasso sur deux ponts.</li>
-<li>La tolérance d'alignement : à partir de quel décalage une machine change de rangée en <code>2D Grid</code>.</li>
-<li><code>Assign Group 1 Thru 8 At Layout 1</code> : où se posent les huit cases.</li>
-<li>Le sens des rangées quand tu crées un layout depuis une grille : fond en haut ou en bas.</li>
-<li>Deux cases l'une sur l'autre : laquelle reçoit le toucher.</li>
-<li>L'action par défaut de chaque type d'objet sur ta version : elle dépend de tes modèles.</li>
+<li>L'ordre exact du lasso en <code>Linearize</code> : regarde la Selection Grid après un lasso sur deux ponts. <a class="retour" href="#p-le-lasso-et-la-selection-grid">Voir « Le lasso et la Selection Grid »</a></li>
+<li>La tolérance d'alignement : à partir de quel décalage une machine change de rangée en <code>2D Grid</code>. <a class="retour" href="#p-mon-effet-part-dans-un-ordre-etrange">Voir « Mon effet part dans un ordre étrange »</a></li>
+<li><code>Assign Group 1 Thru 8 At Layout 1</code> : où se posent les huit cases. <a class="retour" href="#p-commandes-d-ajout">Voir « Commandes d'ajout »</a></li>
+<li>Le sens des rangées quand tu crées un layout depuis une grille : fond en haut ou en bas. <a class="retour" href="#p-le-plus-rapide-depuis-une-selection">Voir « Le plus rapide : depuis une sélection »</a></li>
+<li>Deux cases l'une sur l'autre : laquelle reçoit le toucher. <a class="retour" href="#p-je-touche-une-lyre-rien-n-est-selectionn">Voir « Je touche une lyre, rien n'est sélectionné »</a></li>
+<li>L'action par défaut de chaque type d'objet sur ta version : elle dépend de tes modèles. <a class="retour" href="#p-les-modeles-par-defaut">Voir « Les modèles par défaut »</a></li>
 </ul>
 </section>
 

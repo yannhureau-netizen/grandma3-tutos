@@ -57,6 +57,8 @@ nav ol{list-style:none;padding:0;margin:0}
 nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
 nav a:hover{color:var(--congo);text-decoration:underline}
 section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+h3[id]{scroll-margin-top:1rem}
+.retour{display:inline-block;padding:.15rem 0}
 
 .table{overflow-x:auto;margin:0 0 1.5rem}
 table{border-collapse:collapse;width:100%;text-align:left}
@@ -377,7 +379,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <section id="affiner">
 <h2>Affiner</h2>
 
-<h3>Corriger le retard de ta main</h3>
+<h3 id="p-corriger-le-retard-de-ta-main">Corriger le retard de ta main</h3>
 <p>En enregistrant, tu appuies souvent un peu après le temps. Trois façons de corriger :</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Portée</th><th scope="col">Geste</th></tr></thead>
@@ -443,7 +445,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <section id="seul">
 <h2>Travailler sans le son</h2>
 
-<h3>Avec le fichier audio dans la console</h3>
+<h3 id="p-avec-le-fichier-audio-dans-la-console">Avec le fichier audio dans la console</h3>
 <ol>
 <li>Copie le fichier dans <code>gma3_library/media/sounds</code>, sur la clé ou le disque.</li>
 <li>Édite une case du pool <code>Sounds</code>, touche <code>Import</code> et choisis le fichier.</li>
@@ -502,7 +504,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <section id="exemples">
 <h2>Dix situations</h2>
 
-<div class="trap"><h3>1. Le lecteur démarre au milieu en répétition</h3>
+<div class="trap"><h3 id="p-1-le-lecteur-demarre-au-milieu-en-repeti">1. Le lecteur démarre au milieu en répétition</h3>
 <p>Le groupe reprend au pont, à 2:20. Avec <code>Assert Previous Events</code> et des <code>Goto</code>, la console retrouve l'image. Sans eux, il faut attendre le prochain événement.</p></div>
 
 <div class="trap"><h3>2. Reprendre la main en plein morceau</h3>
@@ -548,7 +550,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <li>Verrouille les timecodes avec <code>Lock</code>.</li>
 </ol>
 
-<h3>La fiche à échanger avec le son et la vidéo</h3>
+<h3 id="p-la-fiche-a-echanger-avec-le-son-et-la-vi">La fiche à échanger avec le son et la vidéo</h3>
 <div class="table"><table>
 <thead><tr><th scope="col">À fixer</th><th scope="col">Exemple</th></tr></thead>
 <tbody>
@@ -602,11 +604,11 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <h2>À tester en onPC</h2>
 <p>Ces points viennent d'un raisonnement, pas d'une phrase du manuel :</p>
 <ul>
-<li>Une coupure de signal avec chaque couple <code>Auto Stop</code> et <code>Switch Off</code>. Fais-le avec un vrai câble avant le premier concert.</li>
-<li>Le départ au milieu avec <code>Assert Previous Events</code> : compare l'image avec celle d'une lecture depuis le début.</li>
-<li>Le signal qui commence 5 secondes avant l'heure du morceau : vérifie que le timecode attend bien l'heure du début.</li>
-<li>L'offset à 59 min 59,9 s : contrôle que la console garde les dixièmes.</li>
-<li>Les formats de fichiers son acceptés : la page du manuel ne les liste pas.</li>
+<li>Une coupure de signal avec chaque couple <code>Auto Stop</code> et <code>Switch Off</code>. Fais-le avec un vrai câble avant le premier concert. <a class="retour" href="#reglages">Voir « Les réglages qui comptent »</a></li>
+<li>Le départ au milieu avec <code>Assert Previous Events</code> : compare l'image avec celle d'une lecture depuis le début. <a class="retour" href="#p-1-le-lecteur-demarre-au-milieu-en-repeti">Voir « Le lecteur démarre au milieu en répétition »</a></li>
+<li>Le signal qui commence 5 secondes avant l'heure du morceau : vérifie que le timecode attend bien l'heure du début. <a class="retour" href="#p-la-fiche-a-echanger-avec-le-son-et-la-vi">Voir « La fiche à échanger avec le son et la vidéo »</a></li>
+<li>L'offset à 59 min 59,9 s : contrôle que la console garde les dixièmes. <a class="retour" href="#p-corriger-le-retard-de-ta-main">Voir « Corriger le retard de ta main »</a></li>
+<li>Les formats de fichiers son acceptés : la page du manuel ne les liste pas. <a class="retour" href="#p-avec-le-fichier-audio-dans-la-console">Voir « Avec le fichier audio dans la console »</a></li>
 </ul>
 </section>
 

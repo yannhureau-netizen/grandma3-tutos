@@ -57,6 +57,8 @@ nav ol{list-style:none;padding:0;margin:0}
 nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
 nav a:hover{color:var(--congo);text-decoration:underline}
 section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+h3[id]{scroll-margin-top:1rem}
+.retour{display:inline-block;padding:.15rem 0}
 
 .table{overflow-x:auto;margin:0 0 1.5rem}
 table{border-collapse:collapse;width:100%;text-align:left}
@@ -141,6 +143,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
     <li><a href="#updater">Mettre à jour</a></li>
     <li><a href="#cuire">Les options de Cook</a></li>
     <li><a href="#depanner">Dépanner</a></li>
+    <li><a href="#tester">À tester en onPC</a></li>
     <li><a href="#exercice">S'entraîner</a></li>
     <li><a href="grandma3-phasers.html">Tuto : les phasers</a></li>
     <li><a href="grandma3-matricks.html">Tuto : les MAtricks</a></li>
@@ -314,7 +317,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <pre><code>Store /Recipe "NoSelection"</code></pre>
 <p>Range tes recipes dans un pool <strong>All</strong>. Un pool Color accepte aussi les lignes de dimmer et de position, car le filtre du pool est ignoré pour les recipes. Tu aurais des « couleurs » qui font bouger les machines.</p>
 
-<h3>Convertir un preset existant</h3>
+<h3 id="p-convertir-un-preset-existant">Convertir un preset existant</h3>
 <p>Dans l'éditeur du preset, <code>Turn Into Recipe</code> transforme un preset de valeurs. La version phaser est proposée pour les presets phaser universels. Le résultat est <strong>Selective</strong>, même si l'original était universel : vérifie-le sur un autre type de machine.</p>
 
 <h3>Utiliser un template dans un cue</h3>
@@ -350,11 +353,11 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <pre><code>EditRecipe Sequence 2 Cue 1</code></pre>
 <p><code>Off</code>, puis un groupe ou un preset, enlève sa ligne. Attention, si plusieurs lignes l'utilisent, elles partent toutes (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_editrecipe.html">manuel : EditRecipe</a>).</p>
 
-<h3>Modifier un recipe preset</h3>
+<h3 id="p-modifier-un-recipe-preset">Modifier un recipe preset</h3>
 <p>Ouvre <code>Edit Setting</code> et change la ligne. Le preset recuit à la fermeture. <code>List References</code> te montre avant tout changement les objets qui en dépendent.</p>
 <p>Un <strong>template</strong> fonctionne autrement : il charge ses lignes dans le programmeur, et c'est cette copie que tu stockes. Les cues déjà faits ne devraient donc pas suivre si tu le modifies. Le manuel ne le dit pas noir sur blanc : teste-le en onPC. Mets ce qui doit évoluer partout dans les presets que le template utilise.</p>
 
-<h3>Recuire dans le bon ordre</h3>
+<h3 id="p-recuire-dans-le-bon-ordre">Recuire dans le bon ordre</h3>
 <p>Quand un preset de base change, les recipe presets qui l'utilisent peuvent demander une nouvelle cuisson, et les cues aussi (<a href="https://help.malighting.com/grandMA3/2.5/HTML/presets_edit.html">manuel : Edit or Update Presets</a>). Remonte donc la chaîne. Ici, les recipes sont rangées dans le pool All 1, numéro 21 :</p>
 <pre><code>Cook Preset 21.1 Thru 21.50 /MergeLowPriority
 Cook Sequence 1 Thru 20 /MergeLowPriority</code></pre>
@@ -420,6 +423,17 @@ Cook Programmer /Restart /Merge</code></pre>
 <div class="trap"><h3>Les effets ont perdu leur forme après un import</h3>
 <p>Le Partial Show Read coupe le lien entre les phaser recipes et leurs shapes.</p>
 <p><strong>À faire :</strong> utilise les shapes fournies, et contrôle chaque effet après l'import. Voir le <a href="grandma3-psr.html#controler">tuto PSR</a>.</p></div>
+</section>
+
+<section id="tester">
+<h2>À tester en onPC</h2>
+<p>Le manuel ne tranche pas ces points, ou je les ai déduits. Je n'ai rien testé sur console.</p>
+<ul>
+<li><strong>Un template modifié :</strong> les cues déjà faits avec lui changent-ils ? Je pense que non. <a class="retour" href="#p-modifier-un-recipe-preset">Voir « Modifier un recipe preset »</a></li>
+<li><strong><code>Cook /Merge</code> :</strong> une valeur entrée à la main est-elle gardée ou remplacée ? Le manuel dit les deux. <a class="retour" href="#cuire">Voir « Les options de Cook »</a></li>
+<li><strong>Après une mise à jour :</strong> change un groupe, puis un preset. Le cue suit-il tout seul, ou seulement après <code>Cook</code> ? Pour les presets, le manuel dit seulement qu'il peut falloir recuire. <a class="retour" href="#p-recuire-dans-le-bon-ordre">Voir « Recuire dans le bon ordre »</a></li>
+<li><strong>Turn Into Recipe :</strong> un preset Universal converti marche-t-il encore sur un autre type de machine ? <a class="retour" href="#p-convertir-un-preset-existant">Voir « Convertir un preset existant »</a></li>
+</ul>
 </section>
 
 <section id="exercice">

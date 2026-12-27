@@ -57,6 +57,8 @@ nav ol{list-style:none;padding:0;margin:0}
 nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
 nav a:hover{color:var(--congo);text-decoration:underline}
 section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+h3[id]{scroll-margin-top:1rem}
+.retour{display:inline-block;padding:.15rem 0}
 
 .table{overflow-x:auto;margin:0 0 1.5rem}
 table{border-collapse:collapse;width:100%;text-align:left}
@@ -159,6 +161,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
     <li><a href="#generators">Les generators</a></li>
     <li><a href="#tournee">En tournée</a></li>
     <li><a href="#depanner">Dépanner</a></li>
+    <li><a href="#tester">À tester en onPC</a></li>
     <li><a href="#exercice">S'entraîner</a></li>
     <li><a href="grandma3-matricks.html">Tuto : les MAtricks</a></li>
     <li><a href="grandma3-presets.html">Tuto : les presets</a></li>
@@ -367,13 +370,13 @@ La Selection Grid doit montrer 24 cases côte à côte, de 0 à 23.</li>
 <li><strong>Désactive le dimmer et la position de base</strong>, puis stocke le cercle seul dans un preset.</li>
 </ol>
 
-<h3>D'où viennent les 15 degrés</h3>
+<h3 id="p-d-ou-viennent-les-15-degres">D'où viennent les 15 degrés</h3>
 <pre>Écart entre deux lyres = 360 ÷ nombre de lyres</pre>
 <p>Avec 24 lyres, 360 ÷ 24 = 15°. Avec 3 ponts, 360 ÷ 18 = 20°. La dernière s'arrête un cran avant 360, car 360° et 0° sont le même point du cercle. La capture du <a href="https://help.malighting.com/grandMA3/2.5/HTML/phaser_create_circle_preset.html">manuel</a> le montre avec 8 machines : le bouton <code>360</code> place la dernière à 315°.</p>
 <p>Si ta dernière lyre affiche tout de même 360°, elle double la première. Tape alors <code>At Phase 0 Thru 345</code>, ou <code>340</code> pour 3 ponts.</p>
 <p>À 20 BPM, un cercle à deux étapes dure 6 secondes. Deux voisines ont donc un quart de seconde d'écart, et deux ponts une seconde et demie.</p>
 
-<h3>B. La vague en diagonale</h3>
+<h3 id="p-b-la-vague-en-diagonale">B. La vague en diagonale</h3>
 <p>Chaque pont fait la même vague, avec un léger retard sur le précédent. Le cercle étant actif, règle la phase pont par pont :</p>
 <pre><code>Fixture 101 Thru 106
 At Phase 0 Thru 300
@@ -467,7 +470,7 @@ Master 3.1 At BPM 120</code></pre>
 <li>Mets la forme et la répartition dans le nom : « Cercle petit 360 », « Chaser ailes ».</li>
 </ul>
 
-<h3>Le mode de preset</h3>
+<h3 id="p-le-mode-de-preset">Le mode de preset</h3>
 <p>Les trois modes sont expliqués dans le <a href="grandma3-presets.html#modes">tuto presets</a>. La phase appartient à chaque machine. Un preset stocké en <strong>Selective</strong> garde ta répartition exacte, mais seulement pour ces machines. En <strong>Global</strong> ou <strong>Universal</strong>, il s'étend aux autres, sans connaître leur place dans le nouveau groupe : réétale la phase après l'avoir appelé.</p>
 
 <h3>Quand passer aux phaser recipes</h3>
@@ -569,7 +572,7 @@ Stomp Group "Contre"</code></pre>
 Attribute "Zoom" At Generator "Bougie"</code></pre>
 <p>Un generator n'est lié à aucune machine. Il s'applique donc à n'importe quel kit, ce qui est parfait en tournée.</p>
 
-<h3>Cinq exemples</h3>
+<h3 id="p-cinq-exemples">Cinq exemples</h3>
 <p>Ces valeurs sont des points de départ que je te propose. Le rendu dépend beaucoup des machines, ajuste à l'œil.</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Effet</th><th scope="col">Attribut</th><th scope="col">Low et High</th><th scope="col">Vitesse</th><th scope="col">Le reste</th></tr></thead>
@@ -666,6 +669,17 @@ Attribute "Zoom" At Generator "Bougie"</code></pre>
 <div class="trap"><h3>Mon réglage ne touche qu'une partie de l'effet</h3>
 <p>Une seule étape est sélectionnée, ou un attribut est éteint dans la barre.</p>
 <p><strong>À faire :</strong> sélectionne toutes les étapes, rallume les attributs, et regarde si <code>Single Step</code> est resté actif.</p></div>
+</section>
+
+<section id="tester">
+<h2>À tester en onPC</h2>
+<p>Le manuel ne tranche pas ces points, ou je les ai déduits. Je n'ai rien testé sur console.</p>
+<ul>
+<li><strong>La dernière machine :</strong> après <code>At Phase 0 Thru 360</code>, affiche-t-elle 345° ou 360° avec 24 lyres ? Le manuel ne montre que le résultat du bouton 360. <a class="retour" href="#p-d-ou-viennent-les-15-degres">Voir « D'où viennent les 15 degrés »</a></li>
+<li><strong>Une phase au-dessus de 360 :</strong> <code>At Phase 90 Thru 390</code> est mon calcul. Regarde si la diagonale continue bien sur le dernier pont. <a class="retour" href="#p-b-la-vague-en-diagonale">Voir « La vague en diagonale »</a></li>
+<li><strong>Un effet en Global ou en Universal sur un autre groupe :</strong> quelle phase reçoivent les machines qui ne sont pas dans le preset ? <a class="retour" href="#p-le-mode-de-preset">Voir « Le mode de preset »</a></li>
+<li><strong>Les cinq generators :</strong> les valeurs du tableau sont de moi. Règle-les à l'œil sur tes machines. <a class="retour" href="#p-cinq-exemples">Voir « Cinq exemples »</a></li>
+</ul>
 </section>
 
 <section id="exercice">

@@ -57,6 +57,8 @@ nav ol{list-style:none;padding:0;margin:0}
 nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
 nav a:hover{color:var(--congo);text-decoration:underline}
 section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+h3[id]{scroll-margin-top:1rem}
+.retour{display:inline-block;padding:.15rem 0}
 
 .table{overflow-x:auto;margin:0 0 1.5rem}
 table{border-collapse:collapse;width:100%;text-align:left}
@@ -244,7 +246,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </ol>
 <p>Le numéro passe en premier. Deux shows numérotés de la même façon s'associent presque seuls. Deux shows sans rapport s'associent aussi, et c'est le piège : ta 101 est un spot, la leur est un blinder, et les voilà sur la même ligne.</p>
 
-<h3>Choisir qui reste</h3>
+<h3 id="p-choisir-qui-reste">Choisir qui reste</h3>
 <p>Une ligne verte sera dans le patch final. Sur une même ligne, tu ne peux garder qu'un côté. Trois boutons, entre les deux listes, prennent la sélection, prennent celle d'en face, ou la retirent.</p>
 <p>En bas, quatre raccourcis (<a href="https://help.malighting.com/grandMA3/2.5/HTML/key_rn_v2_1.html">notes de la version 2.1</a>) :</p>
 <div class="table"><table>
@@ -291,7 +293,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <li>Recommence avec un autre pool si besoin. <code>Cleanup</code> cache ce qui est déjà importé.</li>
 </ol>
 
-<h3>Les coches</h3>
+<h3 id="p-les-coches">Les coches</h3>
 <div class="table"><table>
 <thead><tr><th scope="col">Coche</th><th scope="col">Sens</th></tr></thead>
 <tbody>
@@ -311,7 +313,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </tbody></table></div>
 <p>Vert ne veut pas dire meilleur. C'est une date, rien d'autre.</p>
 
-<h3>Import Index : la case d'arrivée</h3>
+<h3 id="p-import-index-la-case-d-arrivee">Import Index : la case d'arrivée</h3>
 <p>C'est la colonne la plus importante. Modifie la cellule, ou touche une case dans tes pools à droite. Un cadre orange montre où l'objet va arriver.</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Import Index</th><th scope="col">Ce qui se passe</th></tr></thead>
@@ -322,7 +324,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </tbody></table></div>
 <p><code>&lt;Auto&gt;</code> convient quand les deux fichiers viennent du même show, par exemple ta version et celle de ton assistant. Entre deux shows sans rapport, choisis des cases vides. Garde une plage pour ça, par exemple à partir de 1001.</p>
 
-<h3>Importer dans un data pool à part</h3>
+<h3 id="p-importer-dans-un-data-pool-a-part">Importer dans un data pool à part</h3>
 <p>Un data pool est un jeu complet de pools : groupes, presets, séquences. C'est la façon la plus propre d'accueillir le show de quelqu'un d'autre, car rien ne se mélange.</p>
 <ol>
 <li>À gauche, coche un data pool autre que celui par défaut.</li>
@@ -383,7 +385,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </ol>
 <p>Un preset « Chant » corrigé en tournée ne doit pas être remplacé par celui de la maison. Regarde sa barre : si elle est rouge, le leur est plus vieux que le tien.</p>
 
-<h3>3. Jouer ton show sur le kit du festival</h3>
+<h3 id="p-3-jouer-ton-show-sur-le-kit-du-festival">3. Jouer ton show sur le kit du festival</h3>
 <p>Le festival te donne son show, patché et testé.</p>
 <ol>
 <li>Charge le show du festival. Ouvre le tien en PSR.</li>
@@ -460,13 +462,14 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <h2>À tester en onPC</h2>
 <p>Je n'ai rien testé sur console. La page PSR du manuel 2.5 porte encore la mention « Version 2.4 », donc un détail peut avoir changé.</p>
 <ul>
-<li><strong>Au départ de Prepare :</strong> quelles lignes sont déjà vertes ? Le simulateur suppose que ce sont les tiennes.</li>
-<li><strong>Use Local Only et association :</strong> les valeurs vont-elles bien aux machines d'en face, même quand tu gardes les tiennes ? L'exemple 3 repose là-dessus.</li>
-<li><strong>Machine sans partenaire :</strong> que deviennent ses valeurs dans une séquence importée ?</li>
-<li><strong>Case occupée :</strong> la console remplace, fusionne ou demande ?</li>
-<li><strong>Coches violettes :</strong> peux-tu les enlever une par une, et que devient l'objet qui en avait besoin ?</li>
-<li><strong>Data pool par défaut :</strong> peut-on l'importer en entier dans un nouveau data pool ?</li>
-<li><strong>PSR Thru :</strong> le manuel montre seulement la sélection d'un numéro, comme <code>PSR 2</code>.</li>
+<li><strong>Au départ de Prepare :</strong> quelles lignes sont déjà vertes ? Le simulateur suppose que ce sont les tiennes. <a class="retour" href="#p-choisir-qui-reste">Voir « Choisir qui reste »</a></li>
+<li><strong>Use Local Only et association :</strong> les valeurs vont-elles bien aux machines d'en face, même quand tu gardes les tiennes ? L'exemple 3 repose là-dessus. <a class="retour" href="#p-3-jouer-ton-show-sur-le-kit-du-festival">Voir « Jouer ton show sur le kit du festival »</a></li>
+<li><strong>Machine sans partenaire :</strong> que deviennent ses valeurs dans une séquence importée ? <a class="retour" href="#p-3-jouer-ton-show-sur-le-kit-du-festival">Voir « Jouer ton show sur le kit du festival »</a></li>
+<li><strong>Case occupée :</strong> la console remplace, fusionne ou demande ? <a class="retour" href="#p-import-index-la-case-d-arrivee">Voir « Import Index : la case d'arrivée »</a></li>
+<li><strong>Coches violettes :</strong> peux-tu les enlever une par une, et que devient l'objet qui en avait besoin ? <a class="retour" href="#p-les-coches">Voir « Les coches »</a></li>
+<li><strong>Data pool par défaut :</strong> peut-on l'importer en entier dans un nouveau data pool ? <a class="retour" href="#p-importer-dans-un-data-pool-a-part">Voir « Importer dans un data pool à part »</a></li>
+<li><strong>PSR Thru :</strong> le manuel montre seulement la sélection d'un numéro, comme <code>PSR 2</code>. <a class="retour" href="#controler">Voir « Contrôler après »</a></li>
+<li><strong>Macros et commandes de cue importées :</strong> visent-elles encore le bon numéro quand l'objet a changé de case ? <a class="retour" href="#controler">Voir « Contrôler après »</a></li>
 </ul>
 </section>
 

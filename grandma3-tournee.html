@@ -57,6 +57,8 @@ nav ol{list-style:none;padding:0;margin:0}
 nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
 nav a:hover{color:var(--congo);text-decoration:underline}
 section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+h3[id]{scroll-margin-top:1rem}
+.retour{display:inline-block;padding:.15rem 0}
 
 .table{overflow-x:auto;margin:0 0 1.5rem}
 table{border-collapse:collapse;width:100%;text-align:left}
@@ -140,6 +142,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
     <li><a href="#cas">Trois cas concrets</a></li>
     <li><a href="#pieges">Les pièges</a></li>
     <li><a href="#securite">Sécuriser le show</a></li>
+    <li><a href="#tester">À tester en onPC</a></li>
     <li><a href="#checklists">Checklists</a></li>
     <li><a href="grandma3-recipes.html">Tuto : les recipes</a></li>
     <li><a href="grandma3-phasers.html">Tuto : les phasers</a></li>
@@ -297,7 +300,7 @@ At Preset 2.1</code></pre>
 <h3>2. Ouvrir un fichier pour la date</h3>
 <p><code>Save as</code>, avec un nom clair : <code>TOURNEE_0312_Lyon</code>. Le nom est limité à 31 caractères (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sfh_save.html">manuel : Save a Show File</a>). Le fichier maître, lui, ne part jamais d'une salle : on n'y reporte que les améliorations artistiques.</p>
 
-<h3>3. Patcher : choisir la bonne route</h3>
+<h3 id="p-3-patcher-choisir-la-bonne-route">3. Patcher : choisir la bonne route</h3>
 <p>Les bases, les adresses et le contrôle sont dans le <a href="grandma3-patch.html">tuto patch</a>.</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Situation</th><th scope="col">Méthode</th></tr></thead>
@@ -328,7 +331,7 @@ At Preset 2.1</code></pre>
 <h3>4. Vérifier chaque machine</h3>
 <p>Avant toute position, passe-les une par une : elle s'allume, c'est le bon numéro, elle est à la bonne place, la couleur est juste, Pan et Tilt vont dans le bon sens. Corrige les inversions dans le Live Patch, pour que tout le show en profite.</p>
 
-<h3>5. Mettre à jour les groupes</h3>
+<h3 id="p-5-mettre-a-jour-les-groupes">5. Mettre à jour les groupes</h3>
 <p>Les gestes sont détaillés dans le <a href="grandma3-groupes.html#tournee">tuto groupes</a>.</p>
 <p>Fais entrer les machines locales dans les groupes par rôle et sors les absentes, en respectant l'ordre jardin-cour. Si tu as cloné, les groupes ont pu être complétés : vérifie leur ordre. Puis lance la macro de cuisson et cherche les marmites rouges.</p>
 
@@ -343,7 +346,7 @@ At Preset 2.1</code></pre>
 <section id="cas">
 <h2>Trois cas concrets</h2>
 
-<h3>Petit club : 8 machines, une heure</h3>
+<h3 id="p-petit-club-8-machines-une-heure">Petit club : 8 machines, une heure</h3>
 <ul>
 <li>Répartis le peu que tu as : 4 contres, 2 latéraux, 2 faces. Le contre fait l'image, la face fait voir le chant.</li>
 <li>Un groupe sans machine peut laisser un cue vide. Clone la fonction manquante sur une machine présente, ou mets-la dans les deux groupes. Dans ce cas, si deux lignes du même cue règlent le même attribut, une seule gagne.</li>
@@ -416,7 +419,7 @@ At Preset 2.1</code></pre>
 <li>Teste ta clé : un fichier jamais rouvert n'est pas une sauvegarde.</li>
 </ul>
 
-<h3>Console de secours</h3>
+<h3 id="p-console-de-secours">Console de secours</h3>
 <p>Un deuxième poste dans la même session suit le show en direct. Tous doivent avoir le même nom de session, la même Location, la même clé et la même version, sur les trois premiers nombres (<a href="https://help.malighting.com/grandMA3/2.5/HTML/network_session.html">manuel : Session</a>). Garde un réseau réservé à la lumière.</p>
 <p>Répète la panne avant la tournée. Débranche la console principale en préparation et regarde ce qui se passe vraiment. Vérifie aussi que ton matériel de secours peut sortir assez de paramètres pour ton kit.</p>
 <div class="stop"><p><strong>Attention quand une console revient en session.</strong> Si la fenêtre Session Data Merge s'ouvre, <code>Keep My Show File</code> impose le show de ce poste et efface le travail non sauvé des autres. Si tu as un doute, choisis <code>Cancel</code> et compare (<a href="https://help.malighting.com/grandMA3/2.5/HTML/network_session_join.html">manuel : Join a Session</a>).</p></div>
@@ -428,6 +431,18 @@ At Preset 2.1</code></pre>
 <li>Si une machine s'emballe, baisse-la avec un master ou fais-la couper au disjoncteur. Ne repatche pas en plein morceau.</li>
 <li>Entre deux morceaux, corrige une seule chose à la fois.</li>
 </ol>
+</section>
+
+<section id="tester">
+<h2>À tester en onPC</h2>
+<p>Le manuel ne tranche pas ces points, ou je les ai déduits. Je n'ai rien testé sur console.</p>
+<ul>
+<li><strong>Remplacer plusieurs types par un seul :</strong> les presets globaux restent-ils globaux ? La limite vient des notes de la 1.7. Essaie sur une copie, avec et sans la précaution. <a class="retour" href="#p-3-patcher-choisir-la-bonne-route">Voir « Patcher : choisir la bonne route »</a></li>
+<li><strong>L'ordre des groupes après un clonage :</strong> où se placent les nouvelles machines dans la grille ? <a class="retour" href="#p-5-mettre-a-jour-les-groupes">Voir « Mettre à jour les groupes »</a></li>
+<li><strong>Un groupe vide :</strong> après une cuisson, le cue garde-t-il d'anciennes valeurs, ou n'a-t-il plus rien ? <a class="retour" href="#p-petit-club-8-machines-une-heure">Voir « Petit club : 8 machines, une heure »</a></li>
+<li><strong>Une machine dans deux groupes :</strong> si deux lignes du même cue règlent son dimmer, laquelle gagne ? <a class="retour" href="#p-petit-club-8-machines-une-heure">Voir « Petit club : 8 machines, une heure »</a></li>
+<li><strong>La panne de la console principale :</strong> débranche-la en préparation, et note ce que fait celle de secours. <a class="retour" href="#p-console-de-secours">Voir « Console de secours »</a></li>
+</ul>
 </section>
 
 <section id="checklists">

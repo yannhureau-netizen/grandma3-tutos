@@ -58,6 +58,8 @@ nav ol{list-style:none;padding:0;margin:0}
 nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
 nav a:hover{color:var(--congo);text-decoration:underline}
 section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+h3[id]{scroll-margin-top:1rem}
+.retour{display:inline-block;padding:.15rem 0}
 
 .table{overflow-x:auto;margin:0 0 1.5rem}
 table{border-collapse:collapse;width:100%;text-align:left}
@@ -213,7 +215,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <h2>Préparer sur papier</h2>
 <p>Dix minutes de tableau évitent une heure de câble. Il te faut la liste des machines, leur mode et le plan de câblage.</p>
 
-<h3>Le calcul des adresses</h3>
+<h3 id="p-le-calcul-des-adresses">Le calcul des adresses</h3>
 <pre>Adresse de la machine n = première adresse + (n - 1) × écart
 Machines par univers    = 512 ÷ canaux, arrondi en dessous</pre>
 <p>Exemple avec des lyres de 39 canaux :</p>
@@ -377,7 +379,7 @@ Fixture 121 Thru 130 + 221 Thru 230 + 321 Thru 330 + 421 Thru 430</code></pre>
 </tbody></table></div>
 <p>Pour les 12 lyres : <code>PatchOffset</code> à 40, puis <code>PatchTo</code> à 2.1. Tu obtiens 2.1, 2.41, 2.81, jusqu'à 2.441.</p>
 
-<h3>En ligne de commande</h3>
+<h3 id="p-en-ligne-de-commande">En ligne de commande</h3>
 <div class="table"><table>
 <thead><tr><th scope="col">But</th><th scope="col">Commande</th></tr></thead>
 <tbody>
@@ -423,7 +425,7 @@ Fixture 121 Thru 130 + 221 Thru 230 + 321 Thru 330 + 421 Thru 430</code></pre>
 <p>L'inversion peut aussi se faire dans le menu de la machine. Choisis un seul endroit. Si la machine et la console inversent toutes les deux, tu reviens au point de départ.</p>
 <p>Si tu utilises les XYZ, évite <code>Invert 3D</code> : le manuel prévient que la sortie DMX s'inverse alors aussi. Il faut corriger le type de machine.</p>
 
-<h3>Offset Pan et Offset Tilt</h3>
+<h3 id="p-offset-pan-et-offset-tilt">Offset Pan et Offset Tilt</h3>
 <p>Une lyre est accrochée avec un quart de tour. Mets <code>Offset Pan</code> à 90, ou à -90 selon le sens. Toutes ses positions redeviennent presque justes, sans toucher un seul preset.</p>
 <p>L'offset s'applique juste avant la sortie. Tu ne le vois ni dans le programmeur ni dans les cues. Note-le, et remets-le à zéro à la date suivante.</p>
 </section>
@@ -546,7 +548,7 @@ Fixture 121 Thru 130 + 221 Thru 230 + 321 Thru 330 + 421 Thru 430</code></pre>
 <p>Sources : <a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_remove_fixtures.html">Remove Fixtures</a> et <a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_stage.html">Stages</a>. La ligne sur le changement de type est mon résumé, à contrôler sur ton show.</p>
 <div class="stop"><p><strong>Enregistre sous un nouveau nom avant d'ouvrir le patch.</strong> C'est ton seul retour en arrière sûr.</p></div>
 
-<h3>Remplacer un modèle par un autre</h3>
+<h3 id="p-remplacer-un-modele-par-un-autre">Remplacer un modèle par un autre</h3>
 <ol>
 <li><code>Save as</code>.</li>
 <li>Dans le patch, sélectionne les cases <code>FixtureType</code> des machines à remplacer.</li>
@@ -632,7 +634,7 @@ Fixture 121 Thru 130 + 221 Thru 230 + 321 Thru 330 + 421 Thru 430</code></pre>
 </ol>
 <p>Un nouveau stage fait 30 mètres de large, 30 mètres de profondeur et 15 mètres de haut. Le zéro est au milieu du sol.</p>
 
-<h3>Y mettre des machines</h3>
+<h3 id="p-y-mettre-des-machines">Y mettre des machines</h3>
 <ol>
 <li>Dans le patch, regarde le bouton <code>Stage</code> de la barre de titre. Il dit où vont tomber les nouvelles machines.</li>
 <li>Choisis le bon stage.</li>
@@ -658,7 +660,7 @@ Fixture 121 Thru 130 + 221 Thru 230 + 321 Thru 330 + 421 Thru 430</code></pre>
 <pre><code>Set Stage 2 "POSX" "40"</code></pre>
 <p>Le premier va de -15 à 15 mètres. Le deuxième, centré à 40, va de 25 à 55. Il reste 10 mètres entre les deux (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_stage.html">manuel : Stage</a>).</p>
 
-<h3>L'espace du stage et les XYZ</h3>
+<h3 id="p-l-espace-du-stage-et-les-xyz">L'espace du stage et les XYZ</h3>
 <p>Si tu programmes en pan et tilt, tu peux sauter ce passage. En <strong>XYZ</strong>, tu vises un point de la scène, et la console mesure ce point dans l'espace du stage, le <code>Stage Space</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/xyz.html">manuel : XYZ</a>).</p>
 <ul>
 <li>Mets la vraie taille de la scène <strong>avant</strong> de programmer. Les valeurs XYZ absolues vont de 0 à 100 % de cet espace. Si tu changes l'espace après coup, la même valeur peut désigner un autre point.</li>
@@ -763,7 +765,7 @@ Fixture 121 Thru 130 + 221 Thru 230 + 321 Thru 330 + 421 Thru 430</code></pre>
 <p>Le mode n'a pas le bon nombre de canaux, ou l'écart n'est pas celui des machines.</p>
 <p><strong>À faire :</strong> lis le mode <strong>et</strong> l'adresse sur l'écran de la deuxième machine. Compare avec le patch.</p></div>
 
-<div class="trap"><h3>Une machine s'allume quand je bouge le pan d'une autre</h3>
+<div class="trap"><h3 id="p-une-machine-s-allume-quand-je-bouge-le-p">Une machine s'allume quand je bouge le pan d'une autre</h3>
 <p>Deux machines se chevauchent.</p>
 <p><strong>À faire :</strong> tape <code>SelectFixtures DMXUniverse 2.41</code> avec l'adresse suspecte, puis refais les adresses.</p></div>
 
@@ -817,15 +819,15 @@ Fixture 121 Thru 130 + 221 Thru 230 + 321 Thru 330 + 421 Thru 430</code></pre>
 <h2>À tester en onPC</h2>
 <p>Ces points viennent d'un raisonnement ou ne sont pas détaillés dans le manuel :</p>
 <ul>
-<li>Une série qui ne tient pas dans l'univers : le simulateur passe la machine entière à l'univers suivant. Vérifie ce que fait ta console.</li>
-<li>Un chevauchement : est-il refusé, signalé, ou est-ce l'ancienne machine qui perd son adresse ?</li>
-<li><code>Move DMXUniverse</code> vers un univers déjà occupé.</li>
-<li><code>DMX Invert Pan</code> sur une seule copie en multipatch.</li>
-<li>Le signe de <code>Offset Pan</code> pour un quart de tour, sur ton type de lyre.</li>
-<li>Après un changement de type : ce qui reste des gobos, des prismes et des presets.</li>
-<li>Déplacer une machine d'un stage à l'autre avec <code>Cut</code> et <code>Paste</code> : sa programmation suit-elle ? Essaie sur une copie du show.</li>
-<li>Changer la taille du <code>Stage Space</code> après avoir stocké des positions XYZ.</li>
-<li>Le nom exact des champs de l'assistant, selon le mode <code>Condensed</code> ou <code>Full</code>.</li>
+<li>Une série qui ne tient pas dans l'univers : le simulateur passe la machine entière à l'univers suivant. Vérifie ce que fait ta console. <a class="retour" href="#p-le-calcul-des-adresses">Voir « Le calcul des adresses »</a></li>
+<li>Un chevauchement : est-il refusé, signalé, ou est-ce l'ancienne machine qui perd son adresse ? <a class="retour" href="#p-une-machine-s-allume-quand-je-bouge-le-p">Voir « Une machine s'allume quand je bouge le pan d'une autre »</a></li>
+<li><code>Move DMXUniverse</code> vers un univers déjà occupé. <a class="retour" href="#p-en-ligne-de-commande">Voir « En ligne de commande »</a></li>
+<li><code>DMX Invert Pan</code> sur une seule copie en multipatch. <a class="retour" href="#multipatch">Voir « Multipatch : deux machines, un seul numéro »</a></li>
+<li>Le signe de <code>Offset Pan</code> pour un quart de tour, sur ton type de lyre. <a class="retour" href="#p-offset-pan-et-offset-tilt">Voir « Offset Pan et Offset Tilt »</a></li>
+<li>Après un changement de type : ce qui reste des gobos, des prismes et des presets. <a class="retour" href="#p-remplacer-un-modele-par-un-autre">Voir « Remplacer un modèle par un autre »</a></li>
+<li>Déplacer une machine d'un stage à l'autre avec <code>Cut</code> et <code>Paste</code> : sa programmation suit-elle ? Essaie sur une copie du show. <a class="retour" href="#p-y-mettre-des-machines">Voir « Y mettre des machines »</a></li>
+<li>Changer la taille du <code>Stage Space</code> après avoir stocké des positions XYZ. <a class="retour" href="#p-l-espace-du-stage-et-les-xyz">Voir « L'espace du stage et les XYZ »</a></li>
+<li>Le nom exact des champs de l'assistant, selon le mode <code>Condensed</code> ou <code>Full</code>. <a class="retour" href="#ajouter">Voir « Ajouter des machines »</a></li>
 </ul>
 </section>
 
