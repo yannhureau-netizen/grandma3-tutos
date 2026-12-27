@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grandMA3 : le setup et les menus pas à pas</title>
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --ink:#1b1638; --soft:#5a5478;
+  --page:#fff; --wash:#f0eff8; --line:#d3d0e6;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --danger:#b3123f;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --code:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#3a22b8}
+:focus-visible{outline:3px solid #e0417c;outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
+h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+p,ul,ol,dl{max-width:70ch}
+p{margin:0 0 1rem}
+li{margin-bottom:.45rem}
+code{font:.88em/1.5 var(--code);background:var(--wash);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-left:5px solid var(--congo);padding:.8rem 1rem;margin:0 0 1rem;max-width:78ch;white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.6 var(--code)}
+pre code{background:none;padding:0;font-size:1em}
+
+.hero a{color:#fff}
+
+.hero{background:var(--congo);color:#fff;padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.hero p{font-size:1.15rem;max-width:46ch}
+.hero .small{font-size:.95rem;color:#d4cef5}
+.rig{background:var(--congo-deep);padding:1.1rem;border-radius:6px}
+.venues{display:flex;gap:.5rem;border:0;padding:0;margin:0 0 .8rem;flex-wrap:wrap}
+.venues legend{padding:0;margin-bottom:.5rem;font-size:.95rem;color:#d4cef5}
+.venues label{position:relative;cursor:pointer}
+.venues input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.venues span{display:block;padding:.5rem 1rem;border:2px solid #7466cc;border-radius:4px;font-weight:600}
+.venues input:checked+span{background:#fff;color:var(--congo);border-color:#fff}
+.venues input:focus-visible+span{outline:3px solid var(--lat);outline-offset:3px}
+.rig svg{display:block;width:100%;height:auto}
+.rig table{color:#fff;font-size:.92rem;margin:.8rem 0 0}
+.rig th,.rig td{border-color:#44339c;padding:.35rem .5rem .35rem 0}
+.rig td:first-child{white-space:nowrap}
+.rig th{color:#d4cef5}
+.rig .small{margin:.7rem 0 0}
+
+.layout{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem);display:grid;grid-template-columns:210px minmax(0,1fr);gap:4rem}
+nav{position:sticky;top:0;align-self:start;padding:3.5rem 0 2rem;max-height:100vh;overflow:auto}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--congo);text-decoration:underline}
+section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+h3[id]{scroll-margin-top:1rem}
+.retour{display:inline-block;padding:.15rem 0}
+
+.table{overflow-x:auto;margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:3px solid var(--congo);font-weight:700}
+.table table{min-width:600px;font-size:.96rem}
+.stop{border-left:5px solid var(--danger);padding:.2rem 0 .2rem 1rem;max-width:70ch;margin:1.2rem 0 1.5rem}
+.stop strong{color:var(--danger)}
+
+.trap{border-top:1px solid var(--line);padding:1.1rem 0 .4rem;max-width:78ch}
+.trap h3{margin:0 0 .4rem;font-size:1.25rem}
+.trap p{margin:0 0 .6rem}
+
+.check{border-top:5px solid var(--congo);padding-top:1rem;margin:0 0 2.5rem}
+.check h3{margin-top:0}
+.check ul{list-style:none;padding:0}
+.check label{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;padding:.3rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--congo)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+button{font:600 1rem var(--body);background:var(--congo);color:#fff;border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font-size:.95rem}
+
+@media(max-width:900px){
+  .hero-in,.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  nav{position:static;max-height:none;padding:2rem 0 0}
+  nav ol{columns:2;gap:1.5rem}
+  nav li{break-inside:avoid}
+  section{padding-top:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt}
+  .hero{background:none;color:#000;padding:0 0 1rem}
+  .hero-in,.layout{display:block;padding:0}
+  .hero .small{color:#333}
+  .rig,nav,button{display:none}
+  section{padding:1.2rem 0 0}
+  h2,h3{break-after:avoid}
+  pre,.trap,tr,.stop{break-inside:avoid}
+  .table{overflow:visible}.table table{min-width:0}
+  .check{break-before:page;font-size:12pt}
+  .check input:checked+span{text-decoration:none;color:inherit}
+}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) .6rem minmax(0,1fr);gap:.45rem}
+.menu button{background:#0f0638;border:2px solid #44339c;color:#fff;font-size:.92rem;line-height:1.25;padding:.5rem .3rem;min-height:4.2rem;overflow-wrap:anywhere}
+.menu button:nth-child(4n){grid-column:5}
+.menu button:hover{border-color:#fff}
+.menu button[aria-pressed=true]{background:#ffc95c;border-color:#ffc95c;color:var(--congo-deep)}
+.rig label.choix{display:block;margin:0 0 .9rem;color:#d4cef5;font-size:.95rem}
+.rig select{display:block;width:100%;margin-top:.35rem;padding:.6rem;font:600 1rem var(--body);color:#fff;background:#0f0638;border:2px solid #7466cc;border-radius:4px}
+#fiche{margin-top:1rem;min-height:11.5em}
+#fiche p{max-width:none;font-size:1rem;margin:0 0 .5rem}
+#fiche .nom{font:700 1.4rem/1.2 var(--head)}
+@media(max-width:480px){.menu{grid-template-columns:repeat(3,minmax(0,1fr)) .1rem minmax(0,1fr);gap:.2rem}.menu button{font:700 .76rem/1.25 var(--head);letter-spacing:-.01em;padding:.4rem 0}}
+.etiquette{display:inline-block;margin-right:.35rem;padding:.05rem .5rem;border:2px solid var(--congo);border-radius:4px;background:var(--congo);color:#fff;font-size:.8rem;font-weight:600;line-height:1.4}
+.etiquette.officiel{background:none;color:var(--congo)}
+.legende{padding-top:2rem;margin:0}
+.legende+.legende{padding-top:.6rem}
+@media print{.etiquette{background:none;color:var(--congo)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="small"><a href="index.html">Accueil</a> &nbsp; <a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-grid.html">Tuto Selection Grid</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a> &nbsp; <a href="grandma3-feuilles.html">Tuto Sequence Sheet</a> &nbsp; <a href="grandma3-psr.html">Tuto PSR</a> &nbsp; <a href="grandma3-users.html">Tuto users</a></p>
+      <h1>Le setup et les menus, pas à pas</h1>
+      <p>Tout ce que tu règles avant de programmer : les écrans, les sorties, le réseau, l'heure, la sauvegarde. Et à quoi sert chaque bouton du menu principal.</p>
+      <p class="small">Pour grandMA3 2.5. Voici le menu principal, avec ses boutons à leur vraie place. Touche un bouton pour savoir ce qu'il ouvre, ou choisis un besoin dans la liste.</p>
+    </div>
+    <div class="rig" id="sim">
+      <label class="choix">Je veux…
+        <select id="besoin"><option value="">Choisir un besoin</option></select>
+      </label>
+      <div class="menu" id="menu" role="group" aria-label="Menu principal de la console"></div>
+      <div id="fiche" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sommaire">
+<ol>
+<li><a href="#comprendre">Où vont les réglages</a></li>
+<li><a href="#ouvrir">Ouvrir le menu</a></li>
+<li><a href="#parcours">Le setup dans l'ordre</a></li>
+<li><a href="#backup">Backup</a></li>
+<li><a href="#ecrans">Configure Display</a></li>
+<li><a href="#patch">Patch et Live Patch</a></li>
+<li><a href="#connecteurs">Connector Configuration</a></li>
+<li><a href="#protocoles">DMX Protocols</a></li>
+<li><a href="#reseau">Network</a></li>
+<li><a href="#entrees">In &amp; Out</a></li>
+<li><a href="#lumieres">Desk Lights &amp; Color Theme</a></li>
+<li><a href="#reglages">Settings</a></li>
+<li><a href="#creator">Show Creator</a></li>
+<li><a href="#preferences">Preferences and Timings</a></li>
+<li><a href="#eteindre">Éteindre et verrouiller</a></li>
+<li><a href="#exemples">Quatre exemples</a></li>
+<li><a href="#depanner">Dépanner</a></li>
+<li><a href="#tester">À tester en onPC</a></li>
+<li><a href="#exercice">S'entraîner</a></li>
+</ol>
+</nav>
+<main>
+<p class="legende"><span class="etiquette">Confirmé par des utilisateurs</span> Sur le forum MA, au moins une personne a répondu que la solution était la bonne ou marchait chez elle.</p>
+<p class="legende"><span class="etiquette officiel">Officiel MA</span> Montré dans une vidéo de MA Lighting ou écrit dans le manuel, sans test d'utilisateur trouvé.</p>
+
+<section id="comprendre">
+<h2>Où vont les réglages</h2>
+<p>Avant de toucher un bouton, il faut savoir où la console range ce que tu règles. Certains réglages voyagent avec le show, d'autres restent dans la machine. C'est ce qui explique qu'un show parfait à la maison ne sorte pas une seule adresse DMX dans la salle.</p>
+<p>Quand tu charges un show, la console te propose quatre blocs à cocher (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sfh_load.html">manuel : Load a Show File</a>) :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Bloc</th><th scope="col">Traduction</th><th scope="col">Ce qu'il contient</th></tr></thead>
+<tbody>
+<tr><td><code>Show Data</code></td><td>Données du show</td><td>Le patch, tous les pools, les utilisateurs et leurs profils. C'est le seul bloc coché d'avance</td></tr>
+<tr><td><code>Local Settings</code></td><td>Réglages locaux</td><td>Les réglages propres à la machine, par exemple la Web Remote ou les réglages onPC</td></tr>
+<tr><td><code>Output Stations</code></td><td>Stations de sortie</td><td>Les prises DMX, SMPTE et MIDI de chaque appareil</td></tr>
+<tr><td><code>DMX Protocols</code></td><td>Protocoles DMX</td><td>Les lignes Art-Net et sACN</td></tr>
+</tbody></table></div>
+<p>Un bloc non coché ne vide rien : la console garde les réglages qu'elle a déjà. La règle qui en découle est simple.</p>
+<ul>
+<li><strong>Tu arrives sur la console d'une salle déjà câblée :</strong> charge seulement <code>Show Data</code>. Les sorties réglées par la salle restent en place.</li>
+<li><strong>Tu retrouves ta propre console, avec ton propre réseau :</strong> coche tout avec <code>Check All</code>.</li>
+</ul>
+
+<h3>Réglage de la station ou de la session ?</h3>
+<p>Une <strong>station</strong> est un poste de contrôle : une console, un onPC ou un replay unit. Une <strong>session</strong> est un groupe de stations qui partagent le même show en direct. Certains boutons agissent sur ta station seulement, d'autres sur tout le monde. En session, demande-toi toujours de quel côté tu te trouves avant de couper une sortie.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Seulement ta station</th><th scope="col">Toute la session</th></tr></thead>
+<tbody>
+<tr><td>L'interface réseau de l'Art-Net et du sACN, et <code>Preferred IP</code></td><td>L'entrée et la sortie Art-Net et sACN</td></tr>
+<tr><td><code>Send Art-Net If IdleMaster</code> et <code>Send sACN If IdleMaster</code></td><td>Les entrées MIDI, DC, DMX, OSC et PSN</td></tr>
+<tr><td><code>Invite</code>, <code>Web Remote</code>, <code>Remote HID</code>, <code>SFTP Access</code></td><td>Le RDM</td></tr>
+</tbody></table></div>
+<p>Cette répartition vient du menu <code>Station Control</code>, qui réunit ces interrupteurs sur une page, la station à gauche et la session à droite (<a href="https://help.malighting.com/grandMA3/2.5/HTML/network_station_control.html">manuel : Station Control</a>).</p>
+</section>
+
+<section id="ouvrir">
+<h2>Ouvrir le menu</h2>
+<p>Il existe quatre façons d'arriver au même endroit :</p>
+<ul>
+<li>sur une console, appuie sur la touche <code>Menu</code> ;</li>
+<li>en onPC, clique sur l'engrenage, dans la barre de gauche ;</li>
+<li>sur un clavier, appuie sur <code>F2</code> ;</li>
+<li>en ligne de commande, tape <code>Menu "MenuSelector"</code>.</li>
+</ul>
+<p>La barre de gauche s'appelle <code>Control Bar</code>. En onPC, elle est affichée sur les écrans 1 à 5. Sur une console, elle est cachée par défaut (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ws_ui_control_bar.html">manuel : Control Bar</a>).</p>
+
+<h3>Les boutons, d'un coup d'œil</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Bouton</th><th scope="col">En français</th><th scope="col">Tu y vas pour</th></tr></thead>
+<tbody>
+<tr><td><a href="#patch"><code>Patch</code></a></td><td>Patch</td><td>Ajouter des machines et leur donner une adresse</td></tr>
+<tr><td><a href="#patch"><code>Live Patch</code></a></td><td>Patch en direct</td><td>Corriger une adresse sans interrompre le show</td></tr>
+<tr><td><a href="#connecteurs"><code>Connector Configuration</code></a></td><td>Configuration des prises</td><td>Choisir l'univers qui sort sur chaque XLR</td></tr>
+<tr><td><a href="#lumieres"><code>Desk Lights &amp; Color Theme</code></a></td><td>Éclairage du pupitre et couleurs de l'interface</td><td>Baisser les écrans pendant le show</td></tr>
+<tr><td><a href="#reseau"><code>Network</code></a></td><td>Réseau</td><td>Relier des consoles, régler les adresses IP</td></tr>
+<tr><td><a href="#entrees"><code>In &amp; Out</code></a></td><td>Entrées et sorties</td><td>Commander la console de l'extérieur : MIDI, OSC, contacts</td></tr>
+<tr><td><a href="#protocoles"><code>DMX Protocols</code></a></td><td>Protocoles DMX</td><td>Envoyer l'Art-Net ou le sACN</td></tr>
+<tr><td><a href="#reglages"><code>Settings</code></a></td><td>Réglages</td><td>Utilisateurs, heure, mises à jour, écrans tactiles</td></tr>
+<tr><td><a href="#backup"><code>Backup</code></a></td><td>Sauvegarde</td><td>Créer, ouvrir et enregistrer un show</td></tr>
+<tr><td><a href="#backup"><code>Quick Save</code></a></td><td>Enregistrement rapide</td><td>Enregistrer tout de suite, sous le même nom</td></tr>
+<tr><td><a href="#creator"><code>Show Creator</code></a></td><td>Création du show</td><td>Créer des groupes et des presets, importer et exporter</td></tr>
+<tr><td><a href="#preferences"><code>Preferences and Timings</code></a></td><td>Préférences et temps</td><td>Choisir les valeurs par défaut des prochains objets</td></tr>
+</tbody></table></div>
+<p>Les boutons disponibles dépendent aussi de tes droits. Dans la 2.5.1, <code>Patch</code> demande le droit <code>Setup</code>, et la plupart des autres menus demandent <code>Program</code>. Si un bouton ne répond pas, regarde d'abord avec quel utilisateur tu travailles : le <a href="grandma3-users.html#droits">tuto users</a> détaille ces niveaux.</p>
+
+<h3>Le petit menu Display, en bas à droite</h3>
+<p>Il s'ouvre en même temps que le menu principal, sur chaque écran qui accepte des fenêtres. Il agit sur l'écran que tu touches :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Bouton</th><th scope="col">Effet</th></tr></thead>
+<tbody>
+<tr><td><code>Delete This Screen</code></td><td>Retire toutes les fenêtres de cet écran</td></tr>
+<tr><td><code>Delete All Screens</code></td><td>Retire toutes les fenêtres de tous les écrans</td></tr>
+<tr><td><code>Configure Display</code></td><td>Règle les barres et la taille de cet écran</td></tr>
+<tr><td><code>Set Dialogs to This Display</code></td><td>Ouvre désormais les menus sur cet écran</td></tr>
+<tr><td><code>Set Dialog Positions to Default</code></td><td>Remet les menus sur leur écran d'origine</td></tr>
+</tbody></table></div>
+<p><span class="etiquette officiel">Officiel MA</span> <strong>Un menu ne s'affiche plus ?</strong> Ton show vient d'une full-size et tu es sur une light : les menus s'ouvrent peut-être sur l'écran 3, qui n'existe pas ici. Touche <code>Set Dialog Positions to Default</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/wvm_change_location.html">manuel : Change Menu Locations</a>).</p>
+</section>
+
+<section id="parcours">
+<h2>Le setup dans l'ordre</h2>
+<p>Voici un ordre qui évite de revenir en arrière. Chaque étape renvoie à la partie qui l'explique.</p>
+<ol>
+<li><strong>Vérifie la version.</strong> Elle est écrite dans la barre de titre du menu principal. Toutes les stations d'une session doivent avoir les trois premiers nombres en commun.</li>
+<li><strong>Crée le show.</strong> <code>Menu</code>, <code>Backup</code>, <code>New Show</code>. Donne-lui un nom court. <a class="retour" href="#backup">Backup</a></li>
+<li><strong>Connecte-toi en Admin.</strong> Un nouveau show peut s'ouvrir avec l'utilisateur Guest, qui a peu de droits. Tape <code>LogIn Admin</code>. Le nom de l'utilisateur est affiché au début de la ligne de commande.</li>
+<li><strong>Règle l'heure et le lieu.</strong> <code>Settings</code>, puis <code>Date and Time</code>. <a class="retour" href="#reglages">Settings</a></li>
+<li><strong>Prépare les écrans.</strong> <code>Configure Display</code> sur chacun. <a class="retour" href="#ecrans">Configure Display</a></li>
+<li><strong>Donne une adresse IP</strong> à la console, si tu utilises le réseau. <a class="retour" href="#reseau">Network</a></li>
+<li><strong>Choisis tes sorties :</strong> prises XLR, Art-Net ou sACN. <a class="retour" href="#connecteurs">Connector Configuration</a> <a class="retour" href="#protocoles">DMX Protocols</a></li>
+<li><strong>Patche deux machines et allume-les.</strong> C'est le seul vrai test des étapes 6 et 7.</li>
+<li><strong>Règle tes temps par défaut</strong> avant de stocker le premier cue. <a class="retour" href="#preferences">Preferences and Timings</a></li>
+<li><strong>Crée ton utilisateur et ton profil.</strong> Tout est dans le <a href="grandma3-users.html">tuto users</a>.</li>
+<li><strong>Active la sauvegarde automatique, puis enregistre</strong> sur la console et sur une clé. <a class="retour" href="#backup">Backup</a></li>
+</ol>
+</section>
+
+<section id="backup">
+<h2>Backup : créer, ouvrir, enregistrer</h2>
+<p>Le menu <code>Backup</code> gère les fichiers de show. En haut à droite, le bouton du disque indique où tu travailles : <code>Internal</code> pour le disque de la console, ou le nom de ta clé USB. Regarde-le avant chaque opération.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Bouton</th><th scope="col">Ce qu'il fait</th></tr></thead>
+<tbody>
+<tr><td><code>Load</code></td><td>Ouvre un show. Un bouton bascule entre tes shows, les sauvegardes, les démos et les modèles</td></tr>
+<tr><td><code>Save</code></td><td>Enregistre sur le disque choisi. Enregistrer sur une clé enregistre aussi en interne</td></tr>
+<tr><td><code>Save As</code></td><td>Enregistre sous un autre nom</td></tr>
+<tr><td><code>New Show</code></td><td>Crée un show, en vidant les blocs que tu coches</td></tr>
+<tr><td><code>Delete</code></td><td>Supprime un fichier</td></tr>
+<tr><td><code>AutoSave Interval</code></td><td>Enregistre tout seul à intervalle régulier. Un compte à rebours s'affiche dans la barre de titre</td></tr>
+<tr><td><code>Export Media on Show Save</code></td><td>Exporte les médias au moment de l'enregistrement</td></tr>
+<tr><td><code>Description</code></td><td>Un texte libre joint au fichier : version, salle, ce qui reste à faire</td></tr>
+</tbody></table></div>
+
+<h3>Enregistrer vite</h3>
+<p><span class="etiquette officiel">Officiel MA</span> Appuie deux fois de suite sur la touche <code>Menu</code> : c'est un <code>Quick Save</code>, sans ouvrir de fenêtre (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sfh_save.html">manuel : Save a Show File</a>). Prends l'habitude de le faire à la fin de chaque morceau.</p>
+<p>Attention, <code>Quick Save</code> garde le même nom. La console conserve jusqu'à dix sauvegardes automatiques par show, mais change de nom avec <code>Save As</code> aux grandes étapes : <code>TOUR_01_PATCH</code>, <code>TOUR_02_PRESETS</code>.</p>
+<p>Un nom de show compte 31 caractères au maximum et n'accepte pas les signes <code>\ " $ * ? ^ | / : &lt; &gt;</code> ni l'accent grave.</p>
+
+<h3>New Show : que faut-il vider ?</h3>
+<p>Les cases disent ce que la console <strong>efface</strong>, pas ce qu'elle garde. Avec <code>Clear Show Data</code> seul, tu obtiens un show vide mais tu conserves tes prises, ton Art-Net et tes réglages locaux. Avec <code>Check All</code>, tu repars de zéro partout (<a href="https://help.malighting.com/grandMA3/2.5/HTML/sfh_new.html">manuel : New Show File</a>).</p>
+<div class="stop"><p><strong>N'utilise pas <code>Check All</code> sur la console d'une salle.</strong> Tu effacerais la configuration de ses sorties. Avant toute chose, enregistre une copie du show qui était chargé à ton arrivée.</p></div>
+</section>
+
+<section id="ecrans">
+<h2>Configure Display : préparer les écrans</h2>
+<p>Appuie sur <code>Menu</code>, puis touche <code>Configure Display</code> sur l'écran à régler. Le numéro de l'écran est rappelé dans la barre de titre.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">En français</th><th scope="col">Conseil</th></tr></thead>
+<tbody>
+<tr><td><code>Show Control Bar</code></td><td>Afficher la barre de commandes à gauche</td><td>Utile en onPC, où tu n'as pas de touche Menu</td></tr>
+<tr><td><code>Show View Bar</code></td><td>Afficher la barre des boutons de vue</td><td>À garder sur les écrans 1 et 2. La flèche la place en haut ou à droite, <code>+</code> ajoute une colonne</td></tr>
+<tr><td><code>Show Command Line</code></td><td>Afficher la ligne de commande</td><td>Un seul écran suffit</td></tr>
+<tr><td><code>Show Encoder Bar</code> ou <code>Show Playback Bar</code></td><td>Afficher la barre des encodeurs ou celle des executors</td><td>Encodeurs sur l'écran 1, executors sur l'écran 2</td></tr>
+<tr><td><code>Show Feedback</code></td><td>Afficher un court message de confirmation</td><td>Il te confirme que le show est bien enregistré</td></tr>
+<tr><td><code>Width</code>, <code>Height</code>, <code>Reset Size</code></td><td>Largeur, hauteur, taille d'origine</td><td>Un cadre brun signale une surface plus grande que l'écran</td></tr>
+<tr><td><code>Scale</code></td><td>Échelle de l'interface</td><td>Seulement en onPC et sur les écrans externes. Très utile sur un écran de portable</td></tr>
+<tr><td><code>Appearance</code></td><td>Apparence du fond</td><td>Une couleur par console évite de se tromper de poste</td></tr>
+<tr><td><code>WingID</code></td><td>Aile affichée dans la barre command wing</td><td>Pour choisir l'aile visible sur chaque écran</td></tr>
+</tbody></table></div>
+<p>Les écrans 1 à 7 acceptent tes fenêtres. Les écrans 8 à 12 sont les bandeaux au-dessus des faders : leur contenu est fixe (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ws_ui_display_configuration.html">manuel : Configuration of Displays</a>).</p>
+<p><span class="etiquette">Confirmé par des utilisateurs</span> <strong>Une barre cachée le reste.</strong> L'affichage des barres appartient à la station, pas au show. Si tu caches la <code>View Bar</code> sur la console d'une salle, elle sera encore cachée quand le technicien ouvrira son propre show. Remets les écrans en ordre avant de partir (<a href="https://forum.malighting.com/forum/thread/68491-bug-view-bar-persistence/">forum MA, janvier 2025</a>).</p>
+</section>
+
+<section id="patch">
+<h2>Patch et Live Patch</h2>
+<p><code>Patch</code> est le menu complet : ajouter des machines, choisir leur mode, importer un type. <code>Live Patch</code> donne accès aux réglages qui peuvent changer sans renvoyer le show à toutes les stations. Pendant un concert, ouvre toujours <code>Live Patch</code>.</p>
+<p>Tout est expliqué dans le <a href="grandma3-patch.html">tuto patch</a>, et la différence entre les deux dans <a href="grandma3-patch.html#live">sa partie Live Patch</a>.</p>
+</section>
+
+<section id="connecteurs">
+<h2>Connector Configuration : les prises</h2>
+<p>Ce menu relie les prises physiques aux univers. Il liste les appareils par famille : consoles, onPC, processing units et nodes. Touche le triangle devant un nom pour déplier l'appareil (<a href="https://help.malighting.com/grandMA3/2.5/HTML/dmx_port_config.html">manuel : DMX Port Configuration</a>).</p>
+<p>Dans la barre de titre, <code>Columns</code> change le détail affiché. Commence par <code>XLR Only</code>, qui ne montre que les ports DMX. Passe en <code>Full</code> pour modifier le mode d'un port.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Colonne</th><th scope="col">Ce que tu choisis</th></tr></thead>
+<tbody>
+<tr><td><code>Mode</code></td><td><code>Out</code> envoie le DMX, c'est le réglage normal. <code>RDM</code> l'envoie et dialogue avec les machines. <code>In</code> reçoit. <code>Off</code> coupe le port</td></tr>
+<tr><td><code>XLR</code></td><td>Le numéro d'univers qui sort sur cette prise, de 1 à 1 024</td></tr>
+<tr><td><code>Failure Mode</code></td><td>Ce que devient le DMX si le logiciel plante. <code>Hold</code> garde la dernière image tant qu'il y a du courant. Une durée la garde un moment, puis coupe</td></tr>
+<tr><td><code>Merge</code></td><td>Comment mélanger le DMX reçu : <code>HTP</code> garde la valeur la plus haute, <code>LowTP</code> la plus basse, <code>Prio</code> suit la priorité choisie. Visible en mode <code>In</code></td></tr>
+<tr><td><code>MIDI Data Mode</code></td><td>Le sens du MIDI : entrée, sortie ou les deux</td></tr>
+<tr><td><code>DC Start</code></td><td>Le premier numéro des contacts secs de cet appareil</td></tr>
+</tbody></table></div>
+<p>Exemple : l'univers 3 doit sortir sur la première prise parce que la salle a câblé sa face là. Déplie ta console, passe en <code>Full</code>, laisse le port A en <code>Out</code> et écris 3 dans sa colonne <code>XLR</code>. Ton patch ne change pas.</p>
+
+<h3>Installer une DMX-key sur Mac ou PC</h3>
+<p><span class="etiquette">Confirmé par des utilisateurs</span> La clé clignote, mais rien ne sort. Deux gestes ont réglé le problème d'un utilisateur sur Mac (<a href="https://forum.malighting.com/forum/thread/69828-dmx-key-starter-configuration-software-problem/">forum MA, mars 2026</a>) :</p>
+<ol>
+<li>Dans <code>Connector Configuration</code>, déplie la ligne de ton ordinateur avec le triangle. Fais un clic droit sur <code>New Output Configuration</code>, jusqu'à voir apparaître la ligne de type <code>DMX-key</code>. Ne clique pas sur <code>New onPC</code> : cela ajoute un ordinateur, pas une clé.</li>
+<li>Débranche la clé, démarre onPC, puis rebranche-la.</li>
+</ol>
+</section>
+
+<section id="protocoles">
+<h2>DMX Protocols : Art-Net et sACN</h2>
+<p>Ce menu envoie le DMX par le réseau. Deux boutons à gauche passent de l'Art-Net au sACN. Les deux pages se ressemblent.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>Interface</code></td><td>La carte réseau qui envoie. Choisis-la dans la liste, plutôt que de laisser <code>Auto</code> deviner</td></tr>
+<tr><td><code>Preferred IP</code></td><td>La plage d'adresses préférée. Elle ne sert que si <code>Interface</code> est sur <code>Auto</code></td></tr>
+<tr><td><code>Enable Output</code></td><td>L'interrupteur général de la sortie</td></tr>
+<tr><td><code>Enable Input</code></td><td>L'interrupteur général de l'entrée</td></tr>
+<tr><td><code>Send Art-Net If IdleMaster</code></td><td>Autorise une console seule à envoyer. Hors session, il est indispensable</td></tr>
+<tr><td><code>Setup Mode</code></td><td>Échange seulement la configuration des nodes. Avec les entrées et sorties coupées, aucun DMX ne passe</td></tr>
+<tr><td><code>Output Delay</code></td><td>Retarde l'envoi, de 0 à 30 ms, pour l'aligner sur les nodes MA</td></tr>
+</tbody></table></div>
+<p>En dessous, chaque ligne envoie un groupe d'univers. <code>Local Universe</code> est ton premier univers, <code>Amount</code> leur nombre, et la dernière colonne indique où ils arrivent.</p>
+
+<h3>Lire la couleur d'une ligne</h3>
+<p><span class="etiquette officiel">Officiel MA</span> La couleur du texte te dit ce qui se passe, sans autre outil (<a href="https://help.malighting.com/grandMA3/2.5/HTML/dmx_ethernet_artnet.html">manuel : Art-Net Menu</a>) :</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Couleur</th><th scope="col">Sens</th></tr></thead>
+<tbody>
+<tr><td>Toute la ligne en rouge</td><td>La ligne est invalide ou désactivée</td></tr>
+<tr><td>Nom en vert, clignotant ou fixe</td><td>La console envoie</td></tr>
+<tr><td>Nom en orange, clignotant ou fixe</td><td>La console reçoit</td></tr>
+</tbody></table></div>
+<p>En session, c'est la station maîtresse qui envoie le DMX réseau : fais ce contrôle sur elle.</p>
+<div class="stop"><p><strong>Trois interrupteurs, pas un.</strong> Pour qu'une console seule envoie de l'Art-Net, il faut la ligne sur <code>Enabled</code>, le bouton <code>Enable Output</code> et <code>Send Art-Net If IdleMaster</code>. Si un seul manque, rien ne sort.</p></div>
+<p>L'exemple chiffré, ligne par ligne, est dans le <a href="grandma3-patch.html#sortir">tuto patch</a>.</p>
+</section>
+
+<section id="reseau">
+<h2>Network : relier des stations</h2>
+<p>Le menu <code>Network</code> affiche tous les appareils MA du réseau. Un fond vert indique ceux qui sont en session avec toi (<a href="https://help.malighting.com/grandMA3/2.5/HTML/network_session.html">manuel : Session</a>).</p>
+
+<h3>Donner une adresse IP à la console</h3>
+<p>Une console a trois prises réseau : <code>Con1</code>, <code>Con2</code> et <code>Con3</code>. Pour leur donner une adresse :</p>
+<ol>
+<li><code>Menu</code>, <code>Network</code>, puis <code>My Interfaces</code> dans la barre de titre.</li>
+<li>Vérifie que la cellule <code>DHCP</code> est sur <code>No</code>. Le DHCP laisse le réseau attribuer l'adresse. Ici, tu veux la choisir.</li>
+<li>Modifie la cellule <code>IP</code>. Tu peux écrire l'adresse et le masque ensemble : <code>192.168.101.11/24</code> donne le masque 255.255.255.0.</li>
+<li>Touche <code>Apply Changes</code>. Il n'y a pas besoin de redémarrer.</li>
+</ol>
+<p>Deux interdits du manuel : n'utilise pas la plage <code>192.168.33.x</code>, et ne touche pas à une interface dont le nom contient <code>imx6</code>. Elle sert à l'intérieur de la console (<a href="https://help.malighting.com/grandMA3/2.5/HTML/network_interface.html">manuel : Interfaces and IP</a>). En onPC, l'adresse se change dans les réglages du Mac ou du PC.</p>
+<p><span class="etiquette">Confirmé par des utilisateurs</span> <strong>Une plage différente par prise.</strong> Un onPC et une console se voyaient dans la liste sans pouvoir entrer en session. Les trois prises de la console avaient des adresses presque identiques. Une fois les deux autres changées, la session a démarré (<a href="https://forum.malighting.com/forum/thread/70017-ma3-onpc-with-console-session/">forum MA, juillet 2026</a>). Par exemple :</p>
+<pre><code>Con1   192.168.101.11/24   session MA
+Con2   10.0.0.11/24        Art-Net ou sACN
+Con3   172.16.0.11/24      vidéo, Web Remote</code></pre>
+
+<h3>Les champs du bas</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Champ</th><th scope="col">Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>HostName</code></td><td>Le nom de ta station. Écris « FOH » ou « Secours », tu la retrouveras dans la liste</td></tr>
+<tr><td><code>Session</code></td><td>Le nom de la session</td></tr>
+<tr><td><code>Location</code></td><td>Un deuxième mot pour distinguer deux sessions. Ce n'est pas forcément un lieu</td></tr>
+<tr><td><code>Key</code></td><td>La clé, c'est-à-dire le mot de passe de la session</td></tr>
+<tr><td><code>MA-Net Interface</code></td><td>La prise utilisée pour la session</td></tr>
+<tr><td><code>Master Priority</code></td><td>Qui devient la station maîtresse : <code>Never</code>, <code>Very Low</code>, <code>Low</code>, <code>Normal</code>, <code>High</code></td></tr>
+<tr><td><code>Invite</code></td><td>Autorise les autres à inviter ta station</td></tr>
+<tr><td><code>Web Remote</code></td><td>Autorise la télécommande dans un navigateur</td></tr>
+<tr><td><code>Remote HID</code></td><td>Autorise une autre station à commander celle-ci à distance</td></tr>
+<tr><td><code>RDM</code></td><td>Active le dialogue avec les machines pour toute la session</td></tr>
+<tr><td><code>World Server</code></td><td>L'adresse du serveur MA sur internet, qui donne accès aux bibliothèques de machines en ligne</td></tr>
+<tr><td>Gros bouton à droite</td><td>Active ou coupe le réseau. Vert : actif. Rouge : coupé. Icône verte sur fond rouge : actif, mais la prise n'est pas branchée</td></tr>
+</tbody></table></div>
+<p>Le nom, la session, le lieu et la priorité ne se modifient que hors session. Coupe d'abord le réseau.</p>
+<p>Pour que deux stations se rejoignent, <code>Session</code>, <code>Location</code> et <code>Key</code> doivent être identiques, et les versions compatibles.</p>
+
+<h3>Les quatre pages, à gauche</h3>
+<ul>
+<li><code>Stations</code> : la liste des appareils, avec <code>Invite Station</code> (inviter), <code>Dismiss Station</code> (faire sortir), <code>Join Session</code> (rejoindre) et <code>Leave Session</code> (quitter).</li>
+<li><code>Keys</code> : le trousseau de clés. Crée la tienne si tu partages un réseau de festival. Pour la recréer ailleurs, il suffit de retaper le même mot dans <code>Seed</code>.</li>
+<li><code>Web Remote</code> : l'interrupteur, le QR code de chaque interface et les appareils connectés.</li>
+<li><code>Station Control</code> : tous les interrupteurs du réseau et des protocoles sur une page.</li>
+</ul>
+<div class="stop"><p><strong>La priorité décide aussi du show.</strong> Quand une station de priorité plus haute rejoint une session, c'est son show qui peut remplacer celui des autres. Laisse ta console de secours sur une priorité plus basse que la principale. La console affiche un avertissement : lis-le en entier avant de répondre (<a href="https://help.malighting.com/grandMA3/2.5/HTML/network_session_join.html">manuel : Join a Session</a>).</p></div>
+</section>
+
+<section id="entrees">
+<h2>In &amp; Out : commander de l'extérieur</h2>
+<p>Ce menu reçoit des ordres venus d'autres appareils et les relie à un objet du show : une séquence, une macro, une vue (<a href="https://help.malighting.com/grandMA3/2.5/HTML/remote_inputs.html">manuel : Remote In and Out</a>).</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Page</th><th scope="col">Ce qu'elle reçoit</th><th scope="col">Exemple</th></tr></thead>
+<tbody>
+<tr><td><code>DC Remotes</code></td><td>Des contacts secs, sur la prise arrière</td><td>Un bouton poussoir qui rallume la salle</td></tr>
+<tr><td><code>MIDI Remotes</code></td><td>Des notes ou des contrôleurs MIDI</td><td>Un pad qui flashe les blinders</td></tr>
+<tr><td><code>DMX Remotes</code></td><td>Une adresse DMX venue d'une autre console</td><td>Le fader de salle du théâtre</td></tr>
+<tr><td><code>OSC</code></td><td>Des messages réseau</td><td>Une tablette ou un logiciel de son</td></tr>
+<tr><td><code>PSN</code></td><td>Des positions 3D</td><td>Un système de suivi des artistes</td></tr>
+<tr><td><code>MVR</code></td><td>Des plans échangés par le réseau</td><td>Le visualiseur qui envoie sa version</td></tr>
+<tr><td><code>MSC</code></td><td>Du MIDI Show Control</td><td>Une régie qui envoie « Go » au cue 12</td></tr>
+</tbody></table></div>
+<p>Pour ajouter un bouton poussoir :</p>
+<ol>
+<li>Ouvre <code>DC Remotes</code> et touche <code>Insert new DCRemote</code>.</li>
+<li>Allume <code>Enable Input</code>. Le bouton devient jaune.</li>
+<li>Écris le numéro du contact dans <code>Signal</code>, par exemple 1.</li>
+<li>Modifie <code>Target</code> et choisis la séquence à jouer.</li>
+<li>Dans <code>Key</code>, choisis l'action, par exemple <code>Go+</code>.</li>
+<li>Appuie sur le bouton : la colonne <code>In</code> passe à 100 %.</li>
+</ol>
+<p><span class="etiquette officiel">Officiel MA</span> La colonne <code>In</code> est ton premier outil de dépannage. Si elle bouge, le câble est bon et le problème est dans <code>Target</code> ou <code>Key</code>. Si elle ne bouge pas, regarde le câble, <code>Signal</code> et <code>Enable Input</code>.</p>
+<p>Le timecode ne se règle pas ici : va voir <a href="grandma3-timecode.html#recevoir">le tuto timecode</a>.</p>
+</section>
+
+<section id="lumieres">
+<h2>Desk Lights &amp; Color Theme</h2>
+<p>Ce menu règle la lumière du pupitre, avec un fader par élément (<a href="https://help.malighting.com/grandMA3/2.5/HTML/si_desklights.html">manuel : Desk Lights</a>) :</p>
+<ul>
+<li><code>Desk Lights</code> : les lampes du pupitre ;</li>
+<li><code>Screens</code> : la luminosité de tous les écrans. <code>Details</code> les sépare ;</li>
+<li><code>LED Master</code> : toutes les LED des touches ;</li>
+<li><code>LED Background</code> : la lueur de fond des touches ;</li>
+<li><code>LED Feedback</code> : l'éclat des touches actives.</li>
+</ul>
+<p>Garde un peu de <code>LED Background</code> même dans le noir : c'est ce qui te permet de trouver les touches.</p>
+<p>En ligne de commande, pour mettre les lampes à 25 % :</p>
+<pre><code>Set StationSettings "DesklightsCollect"."DeskLights" Property "Master" 25</code></pre>
+<p>Cette ligne se place dans une macro « Noir salle », que tu lances en même temps que le début du show.</p>
+
+<h3>Travailler en plein soleil</h3>
+<p><span class="etiquette officiel">Officiel MA</span> Touche <code>Active Color Theme</code>, choisis <code>defaultDAYLIGHT</code>, puis <code>Import</code>. L'interface devient plus contrastée. Le thème <code>default</code> te ramène au réglage normal, et <code>default_legacy</code> à l'aspect d'avant la 2.5 (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ws_colors_color_theme.html">manuel : Color Theme</a>). En commande :</p>
+<pre><code>Import ColorTheme Library "defaultDAYLIGHT.xml" At ColorTheme /NoConfirmation</code></pre>
+</section>
+
+<section id="reglages">
+<h2>Settings : les réglages</h2>
+<p>Ce bouton ouvre une liste de menus. Certains n'existent que sur une console, d'autres seulement en onPC.</p>
+
+<h3>User Configuration</h3>
+<p>La configuration des utilisateurs : qui se connecte, avec quels droits, quel profil et quelle disposition d'écrans. C'est un sujet à part entière, traité dans le <a href="grandma3-users.html">tuto users</a>.</p>
+
+<h3>Date and Time</h3>
+<p>La date et l'heure servent au timecode, à l'agenda et au nom des sauvegardes. Quatre réglages comptent :</p>
+<ul>
+<li><code>Session Time</code> : l'heure, la date, le fuseau horaire, la latitude et la longitude ;</li>
+<li><code>Daylight Saving</code> : le passage à l'heure d'été ;</li>
+<li><code>Daylight Info</code> : l'aube, le lever, le coucher et le crépuscule, calculés d'après le lieu. Pratique en festival, pour savoir quand la scène sera dans le noir ;</li>
+<li><code>Time Server</code> : la synchronisation avec un serveur de temps (NTP).</li>
+</ul>
+<p>Avec le NTP, l'heure manuelle est verrouillée. Le serveur envoie l'heure universelle : si tu as une ou deux heures d'écart, corrige le fuseau dans <code>Session Time</code>. En session, l'heure est celle de la station maîtresse (<a href="https://help.malighting.com/grandMA3/2.5/HTML/si_date_and_time.html">manuel : Date and Time</a>).</p>
+<p>Pour Paris, écris une latitude de 48.85 et une longitude de 2.35.</p>
+
+<h3>USB Configuration</h3>
+<p>La liste des appareils USB. Tu n'as normalement rien à y changer. <code>Remove Absent</code> retire ceux qui ne sont plus branchés.</p>
+
+<h3>Software Update</h3>
+<p>Les mises à jour des appareils du réseau, et le ménage des anciens fichiers avec <code>Delete Update Files</code>. Le bouton <code>EULA</code> ouvre le contrat de licence, où se trouve aussi l'accord <code>Third-Party Software</code>. Sans lui, pas de lecture vidéo : le <a href="grandma3-bitmap.html#p-l-accord-third-party-software">tuto bitmap et NDI</a> explique pourquoi.</p>
+<div class="stop"><p><strong>Jamais un jour de show.</strong> Une mise à jour coûte du temps, et un show enregistré dans une version récente ne s'ouvre plus dans une ancienne. Fais une copie avant.</p></div>
+
+<h3>Touch Configuration <small>(console seulement)</small></h3>
+<p>Ce menu associe une dalle tactile à un écran. Si tu touches l'écran 4 et que l'écran 5 réagit :</p>
+<ol>
+<li>Prends une souris et ouvre <code>Touch Configuration</code>.</li>
+<li>Clique sur le bouton du moniteur, par exemple <code>Assign External 1 touchscreen</code>.</li>
+<li>Touche avec le doigt l'écran correspondant.</li>
+</ol>
+<p><code>Reset Assignment</code> remet tout à zéro. Le branchement des écrans se fait console éteinte, et la vidéo demande un vrai DisplayPort (<a href="https://help.malighting.com/grandMA3/2.5/HTML/fs_connect_external_screens.html">manuel : Connect External Screens</a>).</p>
+
+<h3>Extension Configuration</h3>
+<p>La liste des extensions, ces blocs de faders supplémentaires. <code>Wing ID</code> choisit quelle aile d'executors l'extension affiche. Pour en brancher une, invite-la d'abord dans le menu <code>Network</code>.</p>
+
+<h3>Local Settings <small>(console seulement)</small></h3>
+<ul>
+<li><code>Audio Out Device</code> : la sortie son ;</li>
+<li><code>Force Login</code> : demande un utilisateur à chaque démarrage ;</li>
+<li><code>Startup Showfile</code> : le show à ouvrir au démarrage. Ce bouton existe dans la 2.5.1, mais le manuel n'en parle pas ;</li>
+<li><code>Mouse Cursor Size</code> et <code>Mouse Speed</code> : la taille et la vitesse de la souris.</li>
+</ul>
+
+<h3>onPC Local Settings <small>(ordinateur seulement)</small></h3>
+<ul>
+<li><code>MIDI In Device</code> et <code>MIDI Out Device</code> : l'appareil MIDI à utiliser ;</li>
+<li><code>MIDI via onPC command wing</code> : ajoute la prise MIDI de ton command wing ;</li>
+<li><code>Audio In Device</code> et <code>Audio Out Device</code> : l'entrée et la sortie son. Depuis la 2.5, elles sont sur <code>None</code> après une installation : pense à les choisir ;</li>
+<li><code>Connect to viz-key</code> : réserve la viz-key à onPC. Désactive-le si le visualiseur du même ordinateur en a besoin ;</li>
+<li><code>Reset Date and Time</code> : reprend l'heure de l'ordinateur ;</li>
+<li><code>Cascade Displays</code> : range les fenêtres d'écran en cascade. Utile si l'une d'elles est sortie de ton écran ;</li>
+<li><code>Force Login</code> et <code>Startup Showfile</code> : comme sur console.</li>
+</ul>
+<p>Sur Mac, ne change pas l'heure du système pendant qu'onPC tourne : le manuel signale des conflits. Règle plutôt l'heure de session dans onPC.</p>
+</section>
+
+<section id="creator">
+<h2>Show Creator : créer et transférer</h2>
+<p>Ce menu réunit sept outils, dans la colonne de gauche.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Outil</th><th scope="col">Ce qu'il fait</th></tr></thead>
+<tbody>
+<tr><td><code>Import</code></td><td>Ramène des objets depuis une clé ou la bibliothèque : macros, vues, profils, apparences</td></tr>
+<tr><td><code>Export</code></td><td>Enregistre ces objets dans un petit fichier. Les objets dont ils dépendent partent avec eux</td></tr>
+<tr><td><code>Create Groups</code></td><td>Crée des groupes d'après le patch : tous, pairs et impairs, ou un par machine. Voir <a href="grandma3-groupes.html#auto">le tuto groupes</a></td></tr>
+<tr><td><code>Create Presets</code></td><td>Crée des presets de dimmer et de couleur tout faits</td></tr>
+<tr><td><code>Create Presets from FT</code></td><td>Reprend les presets rangés dans les types de machine</td></tr>
+<tr><td><code>Store Presets to FT</code></td><td>Range tes presets dans le type de machine, pour les <a href="grandma3-presets.html#retrouver">retrouver dans un autre show</a></td></tr>
+<tr><td><code>Partial Show Read</code></td><td>Reprend une partie d'un autre show. Voir <a href="grandma3-psr.html">le tuto PSR</a></td></tr>
+</tbody></table></div>
+<p>Pour exporter tes macros : <code>Export</code>, <code>ObjectType</code> sur <code>Macros</code>, choisis le disque à droite, touche les macros voulues, écris un nom, puis <code>Export</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/import-export.html">manuel : Import / Export</a>).</p>
+</section>
+
+<section id="preferences">
+<h2>Preferences and Timings : les valeurs par défaut</h2>
+<p>Ce menu décide de la tête qu'auront tes <strong>prochains</strong> objets. Changer un temps ici ne corrige pas les cues, séquences, presets et timecodes déjà stockés. C'est pour cela qu'il faut y passer avant de programmer. Exception : les modèles de layout agissent tout de suite sur les cases qui y sont liées (<a href="https://help.malighting.com/grandMA3/2.5/HTML/wvm_menus.html">manuel : Main Menu</a>).</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Page</th><th scope="col">Ce que tu y règles</th></tr></thead>
+<tbody>
+<tr><td><code>Cues</code></td><td>Les temps d'un nouveau cue : <code>CueIn Fade</code>, <code>CueOut Fade</code>, les delays, la transition, et un temps par famille d'attributs. Aussi les préférences du <a href="grandma3-cues.html#mib">Move In Black</a></td></tr>
+<tr><td><code>Sequences</code></td><td>Les <a href="grandma3-cues.html#reglages">réglages de séquence</a> appliqués à chaque nouvelle séquence</td></tr>
+<tr><td><code>Presets</code></td><td>Les réglages des nouveaux presets</td></tr>
+<tr><td><code>Timecodes</code></td><td>Le slot, le démarrage et l'arrêt automatiques, la boucle, l'affichage du temps</td></tr>
+<tr><td><code>Layout Elements</code></td><td>Le <a href="grandma3-layouts.html#p-les-modeles-par-defaut">modèle des cases</a> de layout</td></tr>
+<tr><td><code>Keyboard Shortcuts</code></td><td>Les raccourcis du clavier. <code>Load Defaults</code> remet ceux d'origine</td></tr>
+<tr><td><code>Executor Config.</code></td><td>Ce que font les touches et le fader d'un executor, selon l'objet que tu y places</td></tr>
+<tr><td><code>Timings</code></td><td>Les temps de <code>Goto</code>, <code>Go-</code>, <code>&gt;&gt;&gt;</code> et <code>&lt;&lt;&lt;</code>, et ceux du Move In Black</td></tr>
+<tr><td><code>Masters</code></td><td>Le mode de chaque master : <code>Always On</code> (toujours actif), <code>Toggle</code> (se coupe et se rallume), <code>Disabled</code> (sans effet)</td></tr>
+<tr><td><code>Groups</code></td><td>Le mode des <a href="grandma3-groupes.html#masters">group masters</a> et l'avance du curseur de grille au stockage</td></tr>
+<tr><td><code>Global</code></td><td>Les temps par mesure pour <code>Learn</code>, la source d'enregistrement du timecode, le lien des steps des phaser recipes</td></tr>
+</tbody></table></div>
+
+<h3>Un départ raisonnable pour un concert</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Valeur</th><th scope="col">Pourquoi</th></tr></thead>
+<tbody>
+<tr><td><code>CueIn Fade</code>, dans <code>Cues</code></td><td>1 seconde</td><td>Un changement net, sans être brutal. Tu mettras 0 sur les accents</td></tr>
+<tr><td><code>Go-</code>, dans <code>Timings</code></td><td>0,5 seconde</td><td>Un retour en arrière rapide, mais pas un flash</td></tr>
+<tr><td><code>Sequence</code>, dans <code>Executor Config.</code></td><td>Ta configuration préférée</td><td>Chaque nouvelle séquence arrive avec les bonnes touches</td></tr>
+</tbody></table></div>
+<p>Ces valeurs sont une proposition, pas une règle MA. Essaie-les sur un morceau, puis ajuste.</p>
+<div class="stop"><p><strong>Un master peut fausser tous tes temps.</strong> Un <code>Program Time</code> ou un <code>Rate</code> oublié change la vitesse de tout le show. La page <code>Masters</code> montre la valeur de chacun. Ceux marqués <code>(Global)</code> agissent pour tout le monde, les autres pour ton profil (<a href="https://help.malighting.com/grandMA3/2.5/HTML/masters.html">manuel : Masters</a>).</p></div>
+</section>
+
+<section id="eteindre">
+<h2>Éteindre et verrouiller</h2>
+<p>L'icône en haut de la barre de gauche, ou la touche d'alimentation, ouvre le menu d'arrêt :</p>
+<ul>
+<li><code>Shutdown</code> éteint la console ou ferme onPC ;</li>
+<li><code>Restart</code> relance le logiciel ;</li>
+<li><code>Reboot</code> redémarre toute la machine, seulement sur console ;</li>
+<li><code>Lock</code> verrouille le pupitre.</li>
+</ul>
+<p><span class="etiquette officiel">Officiel MA</span> <strong>Verrouiller pendant le changement de plateau.</strong> Appuie sur <code>MA</code>, <code>MA</code> et <code>Pause</code> ensemble, ou sur <code>F9</code> au clavier. Refais le même geste pour déverrouiller. Sans clavier, touche les coins d'un écran dans l'ordre : haut gauche, bas droit, haut droit, bas gauche (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ws_ui_desk_lock.html">manuel : Desk Lock</a>).</p>
+<p>Ce verrou évite une main posée au mauvais endroit. Il n'a pas de mot de passe : quelqu'un qui connaît la console l'ouvrira.</p>
+</section>
+
+<section id="exemples">
+<h2>Quatre exemples</h2>
+
+<h3>1. Un onPC et un node Art-Net, dans un club</h3>
+<p>Tu as un command wing, un ordinateur et un node Art-Net en <code>2.0.0.50</code>. Il attend les univers Art-Net 0 et 1.</p>
+<ol>
+<li>Dans les réglages de l'ordinateur, donne à la carte réseau l'adresse <code>2.0.0.10</code> et le masque <code>255.0.0.0</code>.</li>
+<li><code>Menu</code>, <code>DMX Protocols</code>, <code>Art-Net</code>.</li>
+<li><code>Interface</code> : choisis la carte en <code>2.0.0.10</code>.</li>
+<li>Touche <code>New Art-Net-Data</code>, puis <code>Insert new Art-Net-Data</code>, et remplis la ligne :
+<pre><code>Enabled          Yes
+Mode             Unicast
+Destination IP   2.0.0.50
+Local Universe   1
+Amount           2
+Art-Net Absolute 0</code></pre></li>
+<li>Allume <code>Enable Output</code> et <code>Send Art-Net If IdleMaster</code>.</li>
+<li>Monte une machine. Le nom de la ligne doit passer au vert.</li>
+</ol>
+<p>Pour que le DMX sorte, il faut aussi du matériel MA qui débloque des paramètres. Ici, c'est le command wing : une station seule ne contrôle que les paramètres qu'elle débloque elle-même (<a href="https://help.malighting.com/grandMA3/2.5/HTML/system_standalone.html">manuel : Standalone</a>).</p>
+
+<h3>2. Une console et un onPC de secours</h3>
+<ol>
+<li>Vérifie que les deux ont la même version.</li>
+<li>Donne-leur deux adresses de la même plage : <code>192.168.101.11/24</code> et <code>192.168.101.12/24</code>.</li>
+<li>Sur chacune, dans <code>Network</code>, écris la même <code>Session</code> et la même <code>Location</code>, et garde la même <code>Key</code>. Choisis la bonne prise dans <code>MA-Net Interface</code>.</li>
+<li><code>Master Priority</code> : <code>High</code> sur la console, <code>Normal</code> sur l'onPC.</li>
+<li>Sur la console, active le réseau avec le gros bouton. Puis fais de même sur l'onPC.</li>
+<li>Si l'onPC ne rejoint pas la session, touche la console dans sa liste, puis <code>Join Session</code>.</li>
+<li>Les deux lignes passent au vert. Connecte-toi au même utilisateur des deux côtés : elles se suivent en tout.</li>
+<li>Teste la panne : débranche la console pendant qu'un cue joue, en répétition.</li>
+</ol>
+<p>L'onPC ne prend la suite que s'il peut sortir le DMX. Règle aussi son <code>Send Art-Net If IdleMaster</code> : ce réglage est propre à chaque station.</p>
+<p>Pour voir autre chose sur l'écran de secours, utilise une <a href="grandma3-users.html#screenconfig">configuration d'écrans</a>.</p>
+
+<h3>3. Une heure sur la console d'un festival</h3>
+<ol>
+<li>Enregistre le show en place sous un nouveau nom, sur ta clé.</li>
+<li>Demande au technicien les univers et les réglages qu'il ne faut pas toucher.</li>
+<li><code>Backup</code>, <code>Load</code>, ton show, avec seulement <code>Show Data</code> coché.</li>
+<li>Touche <code>Set Dialog Positions to Default</code> si un menu manque.</li>
+<li>Décale tes univers dans le patch, sans modifier les lignes Art-Net de la salle.</li>
+<li>Vérifie que tes entrées <code>MIDI</code>, <code>DC</code> et <code>OSC</code> ne réagissent pas à ses signaux, dans <code>Station Control</code>.</li>
+<li>Après le show, recharge son fichier et remets les barres des écrans.</li>
+</ol>
+
+<h3>4. Une macro « Début de show »</h3>
+<p>Elle baisse les lampes du pupitre et enregistre le show. Crée une macro et ajoute ces lignes :</p>
+<pre><code>Set StationSettings "DesklightsCollect"."DeskLights" Property "Master" 15
+SaveShow</code></pre>
+<p>Lance-la dix minutes avant l'entrée, jamais pendant un morceau : un gros show met du temps à s'enregistrer.</p>
+</section>
+
+<section id="depanner">
+<h2>Dépanner</h2>
+<div class="trap"><h3>Rien ne sort en Art-Net</h3>
+<p>La ligne est rouge, ou elle est normale mais les machines restent noires.</p>
+<p><strong>À faire :</strong> vérifie dans l'ordre <code>Enabled</code>, <code>Enable Output</code>, <code>Send Art-Net If IdleMaster</code>, <code>Interface</code>, puis l'univers d'arrivée. Pour le reste, va voir <a href="grandma3-patch.html#controler">le tuto patch</a>.</p></div>
+
+<div class="trap"><h3>Deux stations se voient mais ne se rejoignent pas</h3>
+<p>La session, le lieu, la clé ou la version diffère. Deux prises peuvent aussi être dans la même plage d'adresses.</p>
+<p><strong>À faire :</strong> filtre la liste sur <code>Wrong Version</code>. Compare ensuite les trois champs. Ouvre enfin la fenêtre <code>System Monitor</code> : elle affiche la raison du refus quand tu touches <code>Invite Station</code>. Sur un PC, vérifie aussi le pare-feu.</p></div>
+
+<div class="trap"><h3>Une fenêtre de connexion bloque un show reçu</h3>
+<p>Le show d'un collègue s'ouvre sur <code>Please Login</code>, et tu n'as pas son mot de passe.</p>
+<p><strong>À faire :</strong> <span class="etiquette">Confirmé par des utilisateurs</span> entre <code>Admin</code>, sans mot de passe (<a href="https://forum.malighting.com/forum/thread/69476-user-login-password/">forum MA, octobre 2025</a>). Le manuel l'explique : celui d'Admin est remis à zéro à chaque chargement. Coupe ensuite <code>Force Login</code> si tu n'en veux pas.</p></div>
+
+<div class="trap"><h3>Le bouton que je cherche ne répond pas</h3>
+<p>Tu es connecté en <code>Guest</code>, ou avec un utilisateur limité.</p>
+<p><strong>À faire :</strong> lis le nom au début de la ligne de commande, puis tape <code>LogIn Admin</code>.</p></div>
+
+<div class="trap"><h3>La console se comporte bizarrement dès le démarrage</h3>
+<p>Un réglage de station est abîmé, ou le show bloque au chargement.</p>
+<p><strong>À faire :</strong> <span class="etiquette officiel">Officiel MA</span> fais un <em>clean start</em>, un démarrage à vide. Sur Mac, maintiens <code>Option</code> en ouvrant onPC. Sur PC, lance <code>grandMA3 onPC Clean Start</code> depuis le menu Démarrer. Sur console, maintiens <code>Ctrl</code> en choisissant le mode au démarrage. Attention : tous les réglages reviennent à ceux d'usine, tu devras refaire les sorties et le réseau (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ts_clean_start.html">manuel : Clean Start</a>).</p></div>
+
+<div class="trap"><h3>La télécommande ne marche plus après la macro Panic</h3>
+<p>La macro <code>Panic</code> ne fait pas que remonter les masters. Elle coupe aussi la Web Remote, le RDM, l'agenda et les entrées MIDI, DC, DMX, OSC et PSN.</p>
+<p><strong>À faire :</strong> rallume ce dont tu as besoin dans <code>Network</code>, <code>Station Control</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ts_panic_macro.html">manuel : Panic Macro</a>).</p></div>
+</section>
+
+<section id="tester">
+<h2>À tester en onPC</h2>
+<p>Les noms des menus ont été relevés dans les fichiers d'onPC 2.5.1, et leur rôle dans le manuel. Je n'ai rien essayé sur console. Voici ce qui mérite un essai :</p>
+<ul>
+<li><strong>Startup Showfile :</strong> que se passe-t-il si le fichier choisi a été supprimé ? <a class="retour" href="#reglages">Voir « Settings »</a></li>
+<li><strong>Export Media on Show Save :</strong> où vont les fichiers, et combien de place prennent-ils ? Le manuel n'en parle pas. <a class="retour" href="#backup">Voir « Backup »</a></li>
+<li><strong>Droits et boutons :</strong> un bouton interdit est-il grisé ou caché ? <a class="retour" href="#ouvrir">Voir « Ouvrir le menu »</a></li>
+<li><strong>Thème de couleurs :</strong> reste-t-il en place quand tu charges un autre show ? <a class="retour" href="#lumieres">Voir « Desk Lights »</a></li>
+<li><strong>Macro de début de show :</strong> la commande des lampes n'a d'effet visible que sur un pupitre équipé. <a class="retour" href="#exemples">Voir « Quatre exemples »</a></li>
+</ul>
+</section>
+
+<section id="exercice">
+<h2>S'entraîner</h2>
+<p>Trois quarts d'heure en onPC, sur un show vide. Enregistre d'abord ton vrai show sous un autre nom.</p>
+<div class="check"><h3>Le parcours complet</h3><ul>
+<li>Ouvrir le menu principal de deux façons différentes</li>
+<li>Créer un show avec Clear Show Data seul</li>
+<li>Se connecter en Admin et le vérifier dans la ligne de commande</li>
+<li>Régler le fuseau, la latitude et la longitude, puis lire l'heure du coucher du soleil</li>
+<li>Cacher et remettre la View Bar de l'écran 2</li>
+<li>Changer l'échelle d'un écran avec Scale</li>
+<li>Envoyer les menus sur l'écran 2, puis les remettre à leur place</li>
+<li>Créer une ligne Art-Net et la faire passer du rouge au normal</li>
+<li>Trouver l'adresse IP de l'ordinateur dans My Interfaces</li>
+<li>Repérer dans Station Control ce qui agit sur toute la session</li>
+<li>Mettre CueIn Fade à 1 seconde, stocker un cue et vérifier son temps</li>
+<li>Exporter une macro, la supprimer, puis l'importer</li>
+<li>Passer en thème DAYLIGHT, puis revenir au thème d'origine</li>
+<li>Verrouiller et déverrouiller le pupitre</li>
+<li>Activer AutoSave et retrouver la sauvegarde dans Backup Shows</li>
+</ul></div>
+<p><button type="button" id="reset">Tout décocher</button></p>
+</section>
+
+<footer>
+<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-grid.html">Tuto Selection Grid</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a> &nbsp; <a href="grandma3-feuilles.html">Tuto Sequence Sheet</a> &nbsp; <a href="grandma3-psr.html">Tuto PSR</a> &nbsp; <a href="grandma3-users.html">Tuto users</a></p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/wvm_menus.html">manuel grandMA3 2.5</a>, complété par les sources MA citées dans le texte. Les procédures n'ont pas été testées sur console.</p>
+</footer>
+</main>
+</div>
+
+<script>
+// Bloc isolé : les noms ne débordent pas sur le script commun plus bas.
+{
+  const $ = id => document.getElementById(id);
+  // Ordre et place des boutons : fichier menu_selector.uixml de la 2.5.1.
+  const MENUS = {
+    "Patch":["Patch","Ajoute des machines, choisit leur mode et leur donne une adresse.","patch"],
+    "Live Patch":["Patch en direct","Corrige une adresse ou une position sans renvoyer le show. C'est celui à ouvrir pendant un concert.","patch"],
+    "Connector Configuration":["Configuration des prises","Choisit l'univers qui sort sur chaque XLR, et règle le MIDI et les contacts secs.","connecteurs"],
+    "Desk Lights & Color Theme":["Éclairage du pupitre et couleurs","Règle les lampes, les écrans et les LED. Le thème DAYLIGHT aide en plein soleil.","lumieres"],
+    "Network":["Réseau","Relie des stations dans une session, donne les adresses IP et active la Web Remote.","reseau"],
+    "In & Out":["Entrées et sorties","Reçoit des ordres de l'extérieur : MIDI, contacts, DMX, OSC, PSN.","entrees"],
+    "DMX Protocols":["Protocoles DMX","Envoie et reçoit l'Art-Net et le sACN.","protocoles"],
+    "Settings":["Réglages","Ouvre une liste : utilisateurs, date et heure, mises à jour, écrans tactiles, extensions, réglages locaux.","reglages"],
+    "Backup":["Sauvegarde","Crée, ouvre et enregistre les shows, et active la sauvegarde automatique.","backup"],
+    "Quick Save":["Enregistrement rapide","Enregistre tout de suite sous le même nom. Deux appuis sur la touche Menu font pareil.","backup"],
+    "Show Creator":["Création du show","Crée des groupes et des presets, importe, exporte, et contient le Partial Show Read.","creator"],
+    "Preferences and Timings":["Préférences et temps","Fixe les valeurs par défaut des prochains cues, séquences, presets et executors.","preferences"]
+  };
+  const BESOINS = [
+    ["ajouter douze lyres","Patch",""],
+    ["changer l'univers d'une prise XLR","Connector Configuration","Déplie ta console, puis change la colonne XLR."],
+    ["envoyer de l'Art-Net avec une console seule","DMX Protocols","N'oublie pas Send Art-Net If IdleMaster."],
+    ["brancher une console de secours","Network","Même session, même Location, même clé."],
+    ["utiliser mon téléphone comme télécommande","Network","Page Web Remote : scanne le QR code."],
+    ["flasher les blinders avec un pad MIDI","In & Out","Page MIDI Remotes."],
+    ["remettre la console à l'heure","Settings","Puis Date and Time."],
+    ["créer un utilisateur pour mon assistant","Settings","Puis User Configuration."],
+    ["corriger un écran tactile qui répond à la place d'un autre","Settings","Puis Touch Configuration, sur console."],
+    ["baisser les écrans pendant le show","Desk Lights & Color Theme","Fader Screens."],
+    ["que mes prochains cues aient un fade d'une seconde","Preferences and Timings","Page Cues, CueIn Fade."],
+    ["reprendre une séquence d'un autre show","Show Creator","Partial Show Read."],
+    ["enregistrer toutes les quinze minutes","Backup","AutoSave Interval."]
+  ];
+  BESOINS.forEach(([t,m]) => console.assert(MENUS[m], "menu inconnu pour : "+t));
+  console.assert(Object.values(MENUS).every(m => $(m[2])), "chaque fiche mène à une partie de la page");
+  const montre = (nom, astuce="") => {
+    document.querySelectorAll("#menu button").forEach(b => b.setAttribute("aria-pressed", b.dataset.menu===nom));
+    const [fr,role,ancre] = MENUS[nom], ligne = (t,c) => { const p = document.createElement("p"); p.textContent = t; if (c) p.className = c; return p; };
+    const lien = document.createElement("a"), p = document.createElement("p");
+    lien.href = "#"+ancre; lien.textContent = `Lire la partie sur ${nom}`; p.append(lien);
+    $("fiche").replaceChildren(ligne(fr,"nom"), ligne(role), ...(astuce ? [ligne(astuce)] : []), p);
+  };
+  Object.keys(MENUS).forEach(nom => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.menu = nom; b.textContent = nom;
+    b.addEventListener("click", () => { $("besoin").value = ""; montre(nom); });
+    $("menu").append(b);
+  });
+  BESOINS.forEach(([t],i) => $("besoin").add(new Option(t,i)));
+  $("besoin").addEventListener("change", e => { if (e.target.value!=="") montre(BESOINS[e.target.value][1], BESOINS[e.target.value][2]); });
+  montre("Backup");
+}
+
+// Le stockage peut être bloqué (navigation privée) : les cases marchent quand même.
+const CLE = "ma3-setup-checks";
+let faits = [];
+try { faits = JSON.parse(localStorage.getItem(CLE)) || []; } catch {}
+const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch {} };
+const cases = [...document.querySelectorAll(".check li")].map(li=>{
+  const texte = li.textContent, label = document.createElement("label"),
+        box = document.createElement("input"), span = document.createElement("span");
+  box.type = "checkbox"; box.checked = faits.includes(texte); span.textContent = texte;
+  box.addEventListener("change",()=>{ faits = faits.filter(t=>t!==texte); if(box.checked) faits.push(texte); sauve(); });
+  label.append(box,span); li.replaceChildren(label);
+  return box;
+});
+document.getElementById("reset").addEventListener("click",()=>{ cases.forEach(b=>b.checked=false); faits=[]; sauve(); });
+</script>
+</body>
+</html>

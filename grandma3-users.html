@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grandMA3 : users, profils et écrans pas à pas</title>
+<style>
+:root{
+  --congo:#21126b; --congo-deep:#170b50; --ink:#1b1638; --soft:#5a5478;
+  --page:#fff; --wash:#f0eff8; --line:#d3d0e6;
+  --face:#ffc95c; --contre:#63cbff; --lat:#ff86b0; --sol:#86eeb0;
+  --danger:#b3123f;
+  --body:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --head:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --code:ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#3a22b8}
+:focus-visible{outline:3px solid #e0417c;outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin:0 0 1rem}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;margin:0 0 1rem}
+h3{font-size:1.4rem;font-weight:700;margin:2.2rem 0 .5rem}
+p,ul,ol,dl{max-width:70ch}
+p{margin:0 0 1rem}
+li{margin-bottom:.45rem}
+code{font:.88em/1.5 var(--code);background:var(--wash);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--wash);border-left:5px solid var(--congo);padding:.8rem 1rem;margin:0 0 1rem;max-width:78ch;white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.6 var(--code)}
+pre code{background:none;padding:0;font-size:1em}
+
+.hero a{color:#fff}
+
+.hero{background:var(--congo);color:#fff;padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center}
+.hero p{font-size:1.15rem;max-width:46ch}
+.hero .small{font-size:.95rem;color:#d4cef5}
+.rig{background:var(--congo-deep);padding:1.1rem;border-radius:6px}
+.venues{display:flex;gap:.5rem;border:0;padding:0;margin:0 0 .8rem;flex-wrap:wrap}
+.venues legend{padding:0;margin-bottom:.5rem;font-size:.95rem;color:#d4cef5}
+.venues label{position:relative;cursor:pointer}
+.venues input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.venues span{display:block;padding:.5rem 1rem;border:2px solid #7466cc;border-radius:4px;font-weight:600}
+.venues input:checked+span{background:#fff;color:var(--congo);border-color:#fff}
+.venues input:focus-visible+span{outline:3px solid var(--lat);outline-offset:3px}
+.rig svg{display:block;width:100%;height:auto}
+.rig table{color:#fff;font-size:.92rem;margin:.8rem 0 0}
+.rig th,.rig td{border-color:#44339c;padding:.35rem .5rem .35rem 0}
+.rig td:first-child{white-space:nowrap}
+.rig th{color:#d4cef5}
+.rig .small{margin:.7rem 0 0}
+
+.layout{max-width:1240px;margin:auto;padding:0 clamp(1.1rem,5vw,4rem);display:grid;grid-template-columns:210px minmax(0,1fr);gap:4rem}
+nav{position:sticky;top:0;align-self:start;padding:3.5rem 0 2rem;max-height:100vh;overflow:auto}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:block;padding:.38rem 0;color:var(--soft);text-decoration:none;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--congo);text-decoration:underline}
+section{padding:3.5rem 0 1rem;scroll-margin-top:0}
+h3[id]{scroll-margin-top:1rem}
+.retour{display:inline-block;padding:.15rem 0}
+
+.table{overflow-x:auto;margin:0 0 1.5rem}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:3px solid var(--congo);font-weight:700}
+.table table{min-width:600px;font-size:.96rem}
+.stop{border-left:5px solid var(--danger);padding:.2rem 0 .2rem 1rem;max-width:70ch;margin:1.2rem 0 1.5rem}
+.stop strong{color:var(--danger)}
+
+.trap{border-top:1px solid var(--line);padding:1.1rem 0 .4rem;max-width:78ch}
+.trap h3{margin:0 0 .4rem;font-size:1.25rem}
+.trap p{margin:0 0 .6rem}
+
+.check{border-top:5px solid var(--congo);padding-top:1rem;margin:0 0 2.5rem}
+.check h3{margin-top:0}
+.check ul{list-style:none;padding:0}
+.check label{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;padding:.3rem 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--congo)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+button{font:600 1rem var(--body);background:var(--congo);color:#fff;border:0;border-radius:4px;padding:.7rem 1.1rem;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font-size:.95rem}
+
+@media(max-width:900px){
+  .hero-in,.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  nav{position:static;max-height:none;padding:2rem 0 0}
+  nav ol{columns:2;gap:1.5rem}
+  nav li{break-inside:avoid}
+  section{padding-top:2.2rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt}
+  .hero{background:none;color:#000;padding:0 0 1rem}
+  .hero-in,.layout{display:block;padding:0}
+  .hero .small{color:#333}
+  .rig,nav,button{display:none}
+  section{padding:1.2rem 0 0}
+  h2,h3{break-after:avoid}
+  pre,.trap,tr,.stop{break-inside:avoid}
+  .table{overflow:visible}.table table{min-width:0}
+  .check{break-before:page;font-size:12pt}
+  .check input:checked+span{text-decoration:none;color:inherit}
+}
+.rig fieldset{border:0;padding:0;margin:0 0 1rem}
+.rig legend{padding:0;margin-bottom:.4rem;color:#d4cef5;font-size:.95rem}
+.rig fieldset label{display:flex;gap:.55rem;align-items:baseline;padding:.3rem 0;font-size:.98rem;cursor:pointer}
+.rig fieldset input{accent-color:#ffc95c;width:1.1rem;height:1.1rem;flex:none}
+.postes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.poste{border:2px solid #7466cc;border-radius:6px;background:#0f0638;padding:.6rem .7rem}
+.poste h2{font:700 1.15rem/1.2 var(--head);margin:0 0 .4rem;color:#fff}
+.poste dl{margin:0;font-size:.88rem;line-height:1.35}
+.poste dt{color:#b9b0ea}
+.poste dd{margin:0 0 .45rem;overflow-wrap:anywhere;color:#fff}
+.scene{margin:.8rem 0;display:flex;gap:.5rem;align-items:center;font-size:.92rem}
+#lyres{display:flex;gap:.4rem}
+.scene i{flex:none;width:1.3rem;height:1.3rem;border-radius:50%;background:#2d1f7d;border:2px solid #7466cc}
+.scene i.on{background:#ff4b5c;border-color:#fff}
+.gestes{display:flex;flex-wrap:wrap;gap:.45rem}
+.gestes button{background:#0f0638;border:2px solid #7466cc;color:#fff;font-size:.92rem;padding:.5rem .7rem}
+.gestes button:hover{border-color:#fff}
+#message{margin:.8rem 0 0;max-width:none;font-size:1rem;min-height:4.6em}
+.etiquette{display:inline-block;margin-right:.35rem;padding:.05rem .5rem;border:2px solid var(--congo);border-radius:4px;background:var(--congo);color:#fff;font-size:.8rem;font-weight:600;line-height:1.4}
+.etiquette.officiel{background:none;color:var(--congo)}
+.legende{padding-top:2rem;margin:0}
+.legende+.legende{padding-top:.6rem}
+@media print{.etiquette{background:none;color:var(--congo)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="small"><a href="index.html">Accueil</a> &nbsp; <a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-grid.html">Tuto Selection Grid</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a> &nbsp; <a href="grandma3-feuilles.html">Tuto Sequence Sheet</a> &nbsp; <a href="grandma3-psr.html">Tuto PSR</a> &nbsp; <a href="grandma3-setup.html">Tuto setup</a></p>
+      <h1>Users, profils et écrans, pas à pas</h1>
+      <p>Qui se connecte, avec quels droits, quelles habitudes et quelles vues. C'est ce qui permet de travailler à deux sans se gêner, et de retrouver ses repères sur n'importe quelle console.</p>
+      <p class="small">Pour grandMA3 2.5. Deux postes sont dans la même session. Choisis comment le poste B se connecte, puis agis et regarde ce qui bouge en face.</p>
+    </div>
+    <div class="rig" id="sim">
+      <fieldset><legend>Le poste B se connecte avec</legend>
+        <label><input type="radio" name="b" value="meme" checked> Léa, le même user</label>
+        <label><input type="radio" name="b" value="config"> Léa Secours : même profil, autres écrans</label>
+        <label><input type="radio" name="b" value="profil"> Tom : un autre profil</label>
+      </fieldset>
+      <div class="postes">
+        <div class="poste" id="posteA"></div>
+        <div class="poste" id="posteB"></div>
+      </div>
+      <div class="scene"><span>Sur scène</span><span id="lyres" role="img"></span></div>
+      <div class="gestes">
+        <button type="button" data-geste="select">A sélectionne les lyres</button>
+        <button type="button" data-geste="rouge">A met du rouge</button>
+        <button type="button" data-geste="store">A stocke un preset</button>
+        <button type="button" data-geste="vueA">A change de vue</button>
+        <button type="button" data-geste="vueB">B change de vue</button>
+        <button type="button" data-geste="zero">Recommencer</button>
+      </div>
+      <p id="message" aria-live="polite"></p>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sommaire">
+<ol>
+<li><a href="#comprendre">User, profil, écrans</a></li>
+<li><a href="#choisir">Que faut-il créer ?</a></li>
+<li><a href="#defaut">Les users d'origine</a></li>
+<li><a href="#creer">Créer un user</a></li>
+<li><a href="#droits">Les droits</a></li>
+<li><a href="#profil">Régler son profil</a></li>
+<li><a href="#screenconfig">Les configurations d'écrans</a></li>
+<li><a href="#vues">Les vues et leurs boutons</a></li>
+<li><a href="#deux">Travailler à plusieurs</a></li>
+<li><a href="#emporter">Emporter son profil</a></li>
+<li><a href="#exemples">Quatre exemples</a></li>
+<li><a href="#depanner">Dépanner</a></li>
+<li><a href="#tester">À tester en onPC</a></li>
+<li><a href="#exercice">S'entraîner</a></li>
+</ol>
+</nav>
+<main>
+<p class="legende"><span class="etiquette">Confirmé par des utilisateurs</span> Sur le forum MA, au moins une personne a répondu que la solution était la bonne ou marchait chez elle.</p>
+<p class="legende"><span class="etiquette officiel">Officiel MA</span> Montré dans une vidéo de MA Lighting ou écrit dans le manuel, sans test d'utilisateur trouvé.</p>
+
+<section id="comprendre">
+<h2>User, profil, écrans</h2>
+<p>Trois mots se ressemblent et désignent trois choses différentes. Un exemple aide à les séparer : tu entres dans une salle avec ton badge, tu t'assieds à ton bureau, et tu y poses tes écrans à ta façon.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Nom dans la console</th><th scope="col">En français</th><th scope="col">Dans l'exemple</th><th scope="col">Ce qu'il contient</th></tr></thead>
+<tbody>
+<tr><td><code>User</code></td><td>Utilisateur</td><td>Le badge</td><td>Un nom de connexion, un mot de passe, des droits, la langue du clavier, un profil et une configuration d'écrans</td></tr>
+<tr><td><code>User Profile</code></td><td>Profil d'utilisateur</td><td>Le bureau</td><td>Le programmeur, la sélection, la séquence sélectionnée, la page en cours, les vues, les préférences</td></tr>
+<tr><td><code>Screen Configuration</code></td><td>Configuration d'écrans</td><td>La place des écrans</td><td>Les fenêtres ouvertes sur les écrans 1 à 7, la taille de ces zones et le contenu des boutons de vue</td></tr>
+</tbody></table></div>
+<p>Un user a toujours <strong>un</strong> profil et <strong>une</strong> configuration d'écrans. Un même profil peut servir à plusieurs users, et il contient plusieurs configurations d'écrans (<a href="https://help.malighting.com/grandMA3/2.5/HTML/user_create.html">manuel : Create User</a>).</p>
+<p>Tout le reste appartient au show, donc à tout le monde : le patch, les groupes, les presets, les séquences. La lumière qui sort est commune aussi. Aucun profil ne t'empêche d'allumer la face pendant qu'un collègue règle ses noirs.</p>
+
+<h3>Ce que voit le deuxième poste</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Le poste B utilise</th><th scope="col">Programmeur</th><th scope="col">Vues</th><th scope="col">Pour</th></tr></thead>
+<tbody>
+<tr><td>Le même user</td><td>Le même</td><td>Les mêmes</td><td>Une console de secours qui suit en tout</td></tr>
+<tr><td>Un autre user, avec le même profil et d'autres écrans</td><td>Le même</td><td>Différentes</td><td>Un ordinateur 3D, une tablette, un secours qui sert d'écran en plus</td></tr>
+<tr><td>Un autre user, avec un autre profil</td><td>Séparé</td><td>Différentes</td><td>Deux personnes qui programment en même temps</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="choisir">
+<h2>Que faut-il créer ?</h2>
+<p>Pose-toi deux questions, dans cet ordre.</p>
+<ol>
+<li><strong>Est-ce une autre personne qui programme ?</strong> Si oui, crée un user et un profil. Chacun garde sa sélection et ses valeurs.</li>
+<li><strong>Est-ce toi, sur un deuxième appareil ?</strong> Si tu veux y voir autre chose, crée un user avec ton profil et une nouvelle configuration d'écrans. Si tu veux un miroir, connecte-toi au même user.</li>
+</ol>
+<p>Tu travailles seul sur une seule console ? Crée quand même un user et un profil à ton nom. Tes préférences ne seront pas mélangées à celles d'<code>Admin</code>, et tu pourras les emporter.</p>
+</section>
+
+<section id="defaut">
+<h2>Les users d'origine</h2>
+<p>Chaque nouveau show contient quatre users. Ils partagent tous le profil <code>Default</code>.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">User</th><th scope="col">Rôle</th><th scope="col">À savoir</th></tr></thead>
+<tbody>
+<tr><td><code>Admin</code></td><td>Il peut tout faire</td><td>Son mot de passe est effacé à chaque chargement du show</td></tr>
+<tr><td><code>Guest</code></td><td>Invité</td><td>C'est lui que tu retrouves après <code>LogOut</code>. Il ne peut pas avoir de mot de passe</td></tr>
+<tr><td><code>3D</code></td><td>Un ordinateur qui montre la 3D</td><td>Il a sa propre configuration d'écrans</td></tr>
+<tr><td><code>Remote</code></td><td>La <a href="grandma3-layouts.html">Web Remote</a></td><td>Depuis la 2.5, il a le droit <code>Presets</code> par défaut</td></tr>
+</tbody></table></div>
+<p>Garde-les tels quels et crée les tiens à côté. Tu as toujours une porte de secours avec <code>Admin</code>.</p>
+<div class="stop"><p><strong>Un mot de passe ne protège pas le show.</strong> N'importe qui peut entrer avec <code>Admin</code>, sans mot de passe, après avoir rechargé le fichier. Les droits évitent les erreurs, pas la malveillance.</p></div>
+</section>
+
+<section id="creer">
+<h2>Créer un user</h2>
+<ol>
+<li>Ouvre <code>Menu</code>, <code>Settings</code>, puis <code>User Configuration</code>.</li>
+<li>Commence par le profil : à gauche, touche <code>Profiles</code>, puis <code>Insert</code>. Nomme-le <code>Tom</code>.</li>
+<li>Reviens à la page des users et touche <code>Insert</code>.</li>
+<li>Remplis la ligne :
+<pre><code>Name            Tom
+Password        (vide, ou un mot simple)
+Profile         Tom
+Screen Config   Default
+Rights          Program</code></pre></li>
+<li>Touche <code>Login</code>. La ligne de commande affiche <code>Tom[Fixture]&gt;</code>.</li>
+<li>Enregistre le show : les users et les profils sont dedans.</li>
+</ol>
+<p>Commencer par le profil évite l'oubli le plus courant : un nouveau user branché sur le profil <code>Default</code>, qui partage son programmeur avec tout le monde.</p>
+
+<h3>Se connecter et changer de user</h3>
+<p>Dans le pool <code>Users</code>, touche un user : tu es connecté. Une barre verte marque ceux qui le sont déjà. En ligne de commande :</p>
+<pre><code>LogIn "Tom"
+LogIn "Tom" "motdepasse"
+LogOut
+List User</code></pre>
+<p>Le mot de passe respecte les majuscules. Pour le user <code>Remote</code>, les guillemets sont obligatoires, car c'est aussi un mot de commande : <code>LogIn "Remote"</code> (<a href="https://help.malighting.com/grandMA3/2.5/HTML/network_webremote.html">manuel : Web Remote</a>).</p>
+<p>Tu peux aussi placer un user sur un bouton de vue, pour en changer d'un doigt :</p>
+<pre><code>Assign User "Tom" At ViewButton 1.1</code></pre>
+<p>Donne une <code>Appearance</code> à ton user : elle s'affiche dans le pool et quand la console est verrouillée.</p>
+</section>
+
+<section id="droits">
+<h2>Les droits</h2>
+<p>Le champ <code>Rights</code> fixe ce que le user peut faire. Il y a six niveaux, du plus large au plus étroit (<a href="https://help.malighting.com/grandMA3/2.5/HTML/users_and_profiles_configuration.html">manuel : Users and Profiles Configuration</a>).</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Niveau</th><th scope="col">Ce qu'il permet</th><th scope="col">Pour qui</th></tr></thead>
+<tbody>
+<tr><td><code>Admin</code></td><td>Tout</td><td>Toi, le jour du montage</td></tr>
+<tr><td><code>Setup</code></td><td>Le setup et le patch. Quelques fonctions de la console restent fermées</td><td>Un technicien réseau ou patch</td></tr>
+<tr><td><code>Program</code></td><td>Programmer, et corriger dans <code>Live Patch</code>. Pas de patch complet</td><td>Un deuxième programmeur</td></tr>
+<tr><td><code>Presets</code></td><td>Mettre à jour les presets qui existent. Pas de nouveau preset, pas de cue modifié</td><td>Un assistant qui refait les positions</td></tr>
+<tr><td><code>Playback</code></td><td>Jouer le show, sans rien stocker</td><td>Un opérateur qui lance les cues</td></tr>
+<tr><td><code>View</code></td><td>Appeler des vues et changer de user. Pas de programmeur</td><td>Un écran d'information</td></tr>
+</tbody></table></div>
+<p>Donne le niveau le plus bas qui permet de faire le travail. Pour la tournée, un user « Show » en <code>Playback</code> t'évite un <code>Store</code> accidentel à 22 heures. Passe sur ton user habituel pendant les balances.</p>
+<p>Les droits limitent les <strong>actions</strong>. Pour limiter les <strong>machines</strong>, utilise un world : le <a href="grandma3-worlds.html#deux">tuto worlds et filtres</a> montre comment combiner les deux.</p>
+</section>
+
+<section id="profil">
+<h2>Régler son profil</h2>
+<p>Ouvre <code>User Configuration</code>, puis <code>Profiles</code>. En commande :</p>
+<pre><code>Menu "UserConfiguration" /Tab "Profiles"</code></pre>
+<p>La liste est longue. Voici les réglages qui changent vraiment le quotidien.</p>
+
+<h3>Les encodeurs et la molette</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Effet</th></tr></thead>
+<tbody>
+<tr><td><code>Wheel Resolution</code></td><td>Vitesse de la molette : <code>Coarse</code> (rapide), <code>Normal</code>, <code>Fine</code> (précise)</td></tr>
+<tr><td><code>Wheel Mode</code></td><td>Comment la molette traite des dimmers de niveaux différents. Voir l'exemple juste après</td></tr>
+<tr><td><code>Screen Encoder</code></td><td>L'encodeur de droite déplace le curseur à l'écran. Coupe-le si tu le tournes sans le vouloir</td></tr>
+<tr><td><code>Edit Encoder Bar</code></td><td>Ouvre la résolution et l'unité d'affichage de chaque attribut : des degrés pour le pan, des pour cent pour le dimmer</td></tr>
+</tbody></table></div>
+<p>Exemple pour <code>Wheel Mode</code>. La machine 1 est à 50, la machine 2 à 60. Tu montes les deux à fond, puis tu redescends :</p>
+<ul>
+<li>en <code>Additive</code>, l'écart est perdu une fois en haut, et elles redescendent ensemble ;</li>
+<li>en <code>Incremental</code>, l'écart est gardé : la machine 1 redescend la première, et la 2 suit quand la 1 arrive à 90 ;</li>
+<li>en <code>Prop.+</code>, l'écart se réduit en montant, et elles arrivent à 100 % en même temps ;</li>
+<li>en <code>Prop.-</code>, l'écart grandit en montant, et elles arrivent à 0 % en même temps.</li>
+</ul>
+
+<h3>La saisie</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Effet</th></tr></thead>
+<tbody>
+<tr><td><code>Single Digit Input</code></td><td>Un seul chiffre vaut une dizaine : <code>At 5</code> donne 50 %. Très rapide, mais à prévoir si vous êtes plusieurs</td></tr>
+<tr><td><code>Normal Value</code></td><td>Le niveau donné par deux appuis sur <code>At</code></td></tr>
+<tr><td><code>Time Key Target</code></td><td>La touche <code>Time</code> vise les temps du cue ou ceux des machines</td></tr>
+<tr><td><code>Precise Edit</code></td><td>Coupé, il devient plus facile de toucher une case au doigt sans commencer une sélection</td></tr>
+</tbody></table></div>
+
+<h3>L'affichage</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Effet</th></tr></thead>
+<tbody>
+<tr><td><code>Speed Readout</code></td><td>Les vitesses en <code>Hertz</code>, en <code>BPM</code> ou en secondes. En concert, choisis <code>BPM</code></td></tr>
+<tr><td><code>Preset Readout</code></td><td>Affiche le numéro du preset, son nom, sa valeur, ou un mélange des trois</td></tr>
+<tr><td><code>Time Readout</code> et <code>Frame Readout</code></td><td>Le format du temps et des images</td></tr>
+<tr><td><code>Encoder Bar Type</code></td><td>En onPC ou sur une compact, remplace la barre des encodeurs par les étiquettes des executors ou des X-keys</td></tr>
+</tbody></table></div>
+
+<h3>Le filet de sécurité</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Réglage</th><th scope="col">Effet</th></tr></thead>
+<tbody>
+<tr><td><code>Create Oops</code></td><td>Active la touche <code>Oops</code>, qui annule la dernière action. Ne la coupe pas</td></tr>
+<tr><td><code>Oops Programmer</code>, <code>Oops Selection</code>, <code>Oops Views</code></td><td>Choisissent si <code>Oops</code> annule aussi une valeur, une sélection, un changement de vue</td></tr>
+<tr><td><code>Oops Confirmation</code></td><td>Demande une confirmation : toujours, pour les actions importantes avec <code>Main</code>, ou jamais</td></tr>
+</tbody></table></div>
+<p>Pour un réglage que tu changes souvent, une macro suffit. Celle-ci agit sur le profil de la personne connectée :</p>
+<pre><code>Set CurrentUserProfile "Wheelresolution" "Fine"</code></pre>
+</section>
+
+<section id="screenconfig">
+<h2>Les configurations d'écrans</h2>
+<p>Une configuration d'écrans retient les fenêtres ouvertes et tous les boutons de vue. En changer remplace donc tout ton espace de travail d'un coup. Elle appartient au profil, et il n'existe pas de pool pour les voir (<a href="https://help.malighting.com/grandMA3/2.5/HTML/user_screen_config.html">manuel : Screen Configuration</a>).</p>
+
+<h3>En créer une</h3>
+<p>Connecte-toi au bon profil, puis tape :</p>
+<pre><code>List ScreenConfiguration
+Store ScreenConfiguration 11 "Show"</code></pre>
+<p>La première ligne montre les numéros déjà pris. Prends un numéro libre pour la seconde.</p>
+<p>Tu peux aussi partir d'une configuration existante, ce qui évite de replacer chaque fenêtre :</p>
+<pre><code>Copy ScreenConfiguration "Show" At ScreenConfiguration 12
+Label ScreenConfiguration 12 "Balances"</code></pre>
+<p>Depuis le menu, modifie la cellule <code>Screen Config</code> d'un user et touche <code>New</code>. Le nom se donne ensuite en ligne de commande.</p>
+
+<h3>Passer de l'une à l'autre</h3>
+<pre><code>ScreenConfiguration "Show"</code></pre>
+<p><span class="etiquette officiel">Officiel MA</span> <strong>Mets-la sur un bouton.</strong> Une configuration d'écrans se place sur un bouton de vue ou sur un executor (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_screenconfiguration.html">manuel : ScreenConfiguration</a>) :</p>
+<pre><code>Assign ScreenConfiguration "Show" At ViewButton 1.10</code></pre>
+<p>Place le bouton de retour <strong>dans l'autre configuration</strong>. Chacune a ses propres boutons : sans lui, tu devras revenir en ligne de commande.</p>
+
+<h3>Une configuration par taille de console</h3>
+<p>Ton show passe d'une full-size à une light, puis à un onPC ? Prépare une configuration par modèle, et une macro pour chacune. Un modérateur du forum MA conseille cette méthode à un utilisateur qui changeait de console à chaque date (<a href="https://forum.malighting.com/forum/thread/8205-busk-showfile-on-diffrent-sizes-of-consoles/">forum MA, décembre 2022</a>).</p>
+<pre><code>Macro « Full-size »   ScreenConfiguration "Fullsize"
+Macro « Light »       ScreenConfiguration "Light"
+Macro « onPC »        ScreenConfiguration "Portable"</code></pre>
+<div class="stop"><p><strong>Les barres ne suivent pas.</strong> La <code>View Bar</code>, la ligne de commande et la taille des écrans se règlent dans <code>Configure Display</code>, qui appartient à la console. Va voir <a href="grandma3-setup.html#ecrans">le tuto setup</a>.</p></div>
+</section>
+
+<section id="vues">
+<h2>Les vues et leurs boutons</h2>
+<p>Une <strong>vue</strong> est une disposition de fenêtres sur un ou plusieurs écrans. Elle est rangée dans le pool <code>Views</code> du profil. Un <strong>bouton de vue</strong> (<code>View Button</code>) l'appelle. Les vues sont donc communes à toutes les configurations d'écrans d'un profil, mais les boutons changent de l'une à l'autre.</p>
+<ol>
+<li>Dispose tes fenêtres.</li>
+<li>Appuie sur <code>Store</code>, puis touche un bouton de vue vide. Tu peux aussi garder le doigt sur le bouton.</li>
+<li>Choisis les écrans à enregistrer. Le dernier écran touché est proposé d'avance.</li>
+<li>Écris un nom et touche <code>OK</code>.</li>
+</ol>
+<p>N'enregistre que l'écran utile. Une vue stockée sur tous les écrans efface ta 3D chaque fois que tu l'appelles.</p>
+<p>En ligne de commande, le numéro du bouton se lit écran, point, bouton. Garde <code>MA</code> appuyé pour voir ces numéros.</p>
+<pre><code>Store View 15 "Couleurs" /Screen "1,2"
+Assign View 15 At ViewButton 1.7
+View 15</code></pre>
+<p><span class="etiquette officiel">Officiel MA</span> <strong>Une photo sur le bouton.</strong> Au moment du stockage, avec un seul écran choisi, active le bouton de capture d'écran. L'image de la vue devient son apparence (<a href="https://help.malighting.com/grandMA3/2.5/HTML/wvm_store_recall.html">manuel : Store and Recall Views</a>).</p>
+
+<h3>Six vues pour commencer</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Vue</th><th scope="col">Écran 1</th><th scope="col">Pour</th></tr></thead>
+<tbody>
+<tr><td>Prog</td><td>Fixture Sheet, groupes, presets All</td><td>La vue de travail</td></tr>
+<tr><td>Couleurs</td><td>Groupes, presets Color, Color Picker</td><td>Fabriquer la palette</td></tr>
+<tr><td>Positions</td><td>Groupes, presets Position, 3D</td><td>Refaire les positions en arrivant</td></tr>
+<tr><td>Cues</td><td><a href="grandma3-feuilles.html">Sequence Sheet et Content Sheet</a></td><td>Corriger un morceau</td></tr>
+<tr><td>Show</td><td><a href="grandma3-layouts.html">Layout</a> plein écran</td><td>Jouer</td></tr>
+<tr><td>Secours</td><td>DMX Sheet, System Monitor, Fixture Sheet</td><td>Comprendre une panne</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="deux">
+<h2>Travailler à plusieurs</h2>
+<p>Avec deux profils, chacun a son programmeur. Restent les objets communs et la lumière, et c'est là que les surprises arrivent.</p>
+
+<h3>Quand vous modifiez le même objet</h3>
+<p>La console verrouille un objet pendant qu'une personne le modifie. Un cadenas rouge signale un objet entièrement pris. Un cadenas jaune signale qu'une partie seulement est occupée, par exemple une ligne de macro (<a href="https://help.malighting.com/grandMA3/2.5/HTML/user_ownership.html">manuel : Object Ownership</a>).</p>
+<p><span class="etiquette officiel">Officiel MA</span> <strong>Ton collègue est parti en laissant un groupe ouvert ?</strong> Demande la main :</p>
+<pre><code>ListOwnership
+DropOwnership Group 1</code></pre>
+<p>Une fenêtre s'ouvre chez lui pendant dix secondes. S'il ne répond pas, tu récupères l'objet.</p>
+
+<h3>Quand une machine garde une valeur que tu n'as pas mise</h3>
+<p><span class="etiquette">Confirmé par des utilisateurs</span> Tu fais <code>Clear</code> et la valeur reste. Elle peut venir du programmeur d'un autre profil. Cette commande vide tous les programmeurs du show (<a href="https://forum.malighting.com/forum/thread/7930-unable-to-store-position-values-in-cue/">forum MA, juillet 2022</a>) :</p>
+<pre><code>Off UserProfile Thru</code></pre>
+<p>Préviens les autres avant de la lancer : tout ce qu'ils n'ont pas stocké est perdu. <code>Off User Thru</code> fait presque pareil, mais oublie les profils qui n'ont plus de user.</p>
+
+<h3>Ce qui est à toi, ce qui est à tous</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Propre à ton profil</th><th scope="col">Commun à toute la session</th></tr></thead>
+<tbody>
+<tr><td>Le programmeur, <code>Blind</code> et <code>Preview</code></td><td>Le DMX qui sort</td></tr>
+<tr><td>La page d'executors en cours</td><td>Les séquences placées sur les executors</td></tr>
+<tr><td>Les masters notés à ton nom, comme <code>Selected (Tom)</code></td><td>Les masters <code>(Global)</code></td></tr>
+<tr><td>Les vues et les préférences</td><td>Les presets, groupes et macros</td></tr>
+</tbody></table></div>
+<p><code>Preview</code> agit sur tous les users du même profil. Si tu prépares le morceau suivant en preview sur le secours, ta console principale y passe aussi. Pour préparer pendant que le show tourne, prends un deuxième profil (<a href="https://help.malighting.com/grandMA3/2.5/HTML/preview.html">manuel : Preview</a>).</p>
+
+<h3>Trois règles à se dire avant de commencer</h3>
+<ol>
+<li>Qui stocke dans quelle séquence, et dans quels numéros de presets.</li>
+<li>Qui tient le grand master.</li>
+<li>Qui enregistre le show, et sous quel nom.</li>
+</ol>
+<p>Pour partager les machines, continue avec <a href="grandma3-worlds.html#deux">la partie « Travailler à deux » du tuto worlds</a>.</p>
+</section>
+
+<section id="emporter">
+<h2>Emporter son profil</h2>
+<p>Un profil exporté contient tes vues, tes préférences et tes configurations d'écrans. Garde-le sur ta clé, à côté de tes shows.</p>
+<p><span class="etiquette">Confirmé par des utilisateurs</span> Un modérateur du forum MA a refait ces étapes avec succès, dans une version 1.1 (<a href="https://forum.malighting.com/forum/thread/4128-screen-views-and-profile/">forum MA, avril 2020</a>). Les boutons existent toujours en 2.5 :</p>
+<ol>
+<li>Dans l'ancien show, ouvre <code>User Configuration</code>, puis <code>Profiles</code>.</li>
+<li>Choisis ton profil et touche <code>Export</code>.</li>
+<li>Ouvre le nouveau show et retourne sur la même page.</li>
+<li>Touche <code>Import</code> et choisis ton fichier.</li>
+<li>Va dans la page des users et crée ton user. Donne-lui le profil importé et la bonne configuration d'écrans.</li>
+<li>Connecte-toi avec ce user, puis enregistre.</li>
+</ol>
+<p>N'oublie pas l'étape 5. Sans elle, le profil est dans le show, mais personne ne l'utilise.</p>
+<p>Tu peux faire la même chose avec <code>Show Creator</code> : <code>Export</code> ou <code>Import</code>, avec <code>ObjectType</code> sur <code>UserProfiles</code>.</p>
+<div class="stop"><p><strong>Une vue garde des liens vers le show.</strong> Un layout, un pool de presets ou une séquence affichés dans tes vues doivent exister dans le nouveau show. Vérifie chaque vue après l'import.</p></div>
+</section>
+
+<section id="exemples">
+<h2>Quatre exemples</h2>
+
+<h3>1. La console de secours qui sert d'écran en plus</h3>
+<p>C'est l'exemple du manuel. Tu es seul, avec deux consoles en session. Le secours doit garder ton programmeur, mais montrer autre chose.</p>
+<ol>
+<li>Crée la configuration d'écrans, depuis ta console : <code>Store ScreenConfiguration 11 "Secours"</code>.</li>
+<li>Ajoute un user <code>Léa Secours</code> avec le profil <code>Léa</code>, la configuration <code>Secours</code> et les mêmes droits que toi.</li>
+<li>Sur la console de secours, tape <code>LogIn "Léa Secours"</code>.</li>
+<li>Ouvre-y la Sequence Sheet et la 3D. Ta console principale ne bouge pas.</li>
+<li>Sélectionne une machine d'un côté : elle est sélectionnée des deux.</li>
+</ol>
+<p>Si la principale tombe, tu continues sur l'autre avec le même programmeur. La mise en session est expliquée dans le <a href="grandma3-setup.html#exemples">tuto setup</a>.</p>
+
+<h3>2. Un ordinateur pour la 3D</h3>
+<p><span class="etiquette">Confirmé par des utilisateurs</span> Deux ordinateurs en session changeaient de vue ensemble. Ils étaient tous les deux connectés en <code>Admin</code>. Il a suffi de connecter le deuxième au user <code>3D</code> (<a href="https://forum.malighting.com/forum/thread/6008-2-pcs-in-session-always-show-the-same-views/">forum MA, septembre 2021</a>) :</p>
+<pre><code>LogIn "3D"</code></pre>
+<p>Le user <code>3D</code> utilise le profil <code>Default</code>. Si tu travailles avec ton propre profil, crée plutôt un user « 3D Léa », avec ton profil et sa configuration d'écrans. La 3D pourra alors suivre ton <code>Blind</code>.</p>
+
+<h3>3. La tablette de la conceptrice lumière</h3>
+<p>Elle veut voir les cues et retoucher une couleur, sans risquer de casser la programmation.</p>
+<ol>
+<li>Crée la configuration <code>Tablette</code>. Prépare l'écran 1 : c'est lui que montre la Web Remote.</li>
+<li>Crée le user <code>Alice</code>, avec cette configuration et le droit <code>Presets</code>. Garde ton profil si vous travaillez ensemble sur la même sélection, ou donne-lui le sien pour séparer les programmeurs.</li>
+<li>Dans <code>Network</code>, active <code>Web Remote</code>.</li>
+<li>Sur la tablette, ouvre l'adresse de la console, avec le user :
+<pre><code>http://192.168.101.11:8080/?user=Alice</code></pre></li>
+</ol>
+<p><span class="etiquette officiel">Officiel MA</span> Cette adresse évite de passer par le user <code>Remote</code> à chaque connexion. Le manuel prévoit aussi <code>&amp;password=</code> à la fin, mais le mot de passe se lit alors en clair dans la barre d'adresse et dans l'historique.</p>
+<p><span class="etiquette">Confirmé par des utilisateurs</span> Un user à part, avec le même profil et une autre configuration d'écrans, permet aussi de garder la barre des encodeurs sur l'iPad et de l'enlever ailleurs (<a href="https://forum.malighting.com/forum/thread/69598-independent-web-remote-view-encoder-bar/">forum MA, décembre 2025</a>).</p>
+
+<h3>4. Deux programmeurs avant une première</h3>
+<p>Léa fait la face et les lyres. Tom fait la vidéo et les effets.</p>
+<div class="table"><table>
+<thead><tr><th scope="col"></th><th scope="col">Léa</th><th scope="col">Tom</th></tr></thead>
+<tbody>
+<tr><td>Profil</td><td><code>Léa</code></td><td><code>Tom</code></td></tr>
+<tr><td>Droits</td><td><code>Admin</code></td><td><code>Program</code></td></tr>
+<tr><td>World</td><td>« Lumière »</td><td>« Vidéo »</td></tr>
+<tr><td>Presets</td><td>1 à 100</td><td>101 à 200</td></tr>
+<tr><td>Séquences</td><td>1 à 50</td><td>51 à 100</td></tr>
+</tbody></table></div>
+<p>Avant la répétition, chacun vide son programmeur. Si une machine reste bloquée, <code>Off UserProfile Thru</code> tranche.</p>
+</section>
+
+<section id="depanner">
+<h2>Dépanner</h2>
+<div class="trap"><h3>Les deux consoles changent de vue ensemble</h3>
+<p>Elles sont connectées au même user, ou à deux users qui ont la même configuration d'écrans.</p>
+<p><strong>À faire :</strong> compare les colonnes <code>Profile</code> et <code>Screen Config</code> des deux users. Change la seconde pour l'un d'eux.</p></div>
+
+<div class="trap"><h3>Ma sélection saute quand mon collègue travaille</h3>
+<p>Vous avez deux users, mais un seul profil.</p>
+<p><strong>À faire :</strong> crée un profil à son nom et mets-le dans la colonne <code>Profile</code> de son user.</p></div>
+
+<div class="trap"><h3>Toutes mes vues ont disparu</h3>
+<p>Tu es connecté avec un autre user, souvent <code>Admin</code> ou <code>Guest</code>, donc sur un autre profil.</p>
+<p><strong>À faire :</strong> lis le nom au début de la ligne de commande, puis reconnecte-toi avec <code>LogIn</code>. Si le nom est bon, regarde si la configuration d'écrans a changé.</p></div>
+
+<div class="trap"><h3>Impossible de stocker</h3>
+<p>Les droits <code>Presets</code>, <code>Playback</code> et <code>View</code> interdisent de créer un nouvel objet.</p>
+<p><strong>À faire :</strong> connecte-toi avec un user en <code>Program</code> ou plus.</p></div>
+
+<div class="trap"><h3>La tablette se connecte toujours en Remote</h3>
+<p>C'est le comportement normal de la Web Remote.</p>
+<p><strong>À faire :</strong> ajoute <code>/?user=</code> et le nom à la fin de l'adresse, puis enregistre-la en favori. <code>Admin</code>, <code>Guest</code> et <code>3D</code> ne peuvent pas se connecter par ce moyen.</p></div>
+
+<div class="trap"><h3>At 5 donne 50 %</h3>
+<p><code>Single Digit Input</code> est actif dans le profil.</p>
+<p><strong>À faire :</strong> coupe-le dans <code>Profiles</code>, ou tape <code>At 5.0</code>. Le manuel précise qu'un nombre à virgule est pris tel quel.</p></div>
+</section>
+
+<section id="tester">
+<h2>À tester en onPC</h2>
+<p>Les menus et les commandes viennent du manuel 2.5 et des fils du forum cités. Je n'ai rien essayé sur console. Ces points méritent un essai :</p>
+<ul>
+<li><strong>Import d'un profil :</strong> si un profil est sélectionné au moment d'<code>Import</code>, est-il remplacé ? Fais l'essai sur une copie, avec la ligne vide sélectionnée, puis avec ton profil. <a class="retour" href="#emporter">Voir « Emporter son profil »</a></li>
+<li><strong>Nouvelle configuration d'écrans :</strong> en version 1.5, il fallait enregistrer puis recharger le show avant de l'utiliser (<a href="https://forum.malighting.com/forum/thread/5581-screenconfig/">forum MA, juillet 2021</a>). Est-ce corrigé ? <a class="retour" href="#screenconfig">Voir « Les configurations d'écrans »</a></li>
+<li><strong>Droits du user Remote :</strong> le manuel dit que ceux des users d'origine sont fixes, mais il donne aussi l'exemple <code>Set User "Remote" "Rights" "Playback"</code>. Que se passe-t-il ? <a class="retour" href="#defaut">Voir « Les users d'origine »</a></li>
+<li><strong>Live Patch en droit Program :</strong> le manuel l'autorise, mais le fichier du menu de la 2.5.1 demande <code>Setup</code> pour ce bouton. Est-il accessible ? <a class="retour" href="#droits">Voir « Les droits »</a></li>
+<li><strong>Adresse avec user, sans mot de passe :</strong> le manuel ne montre que la forme complète. <a class="retour" href="#exemples">Voir « Quatre exemples »</a></li>
+<li><strong>At 5.0 :</strong> donne-t-il bien 5 % avec <code>Single Digit Input</code> ? <a class="retour" href="#depanner">Voir « Dépanner »</a></li>
+</ul>
+</section>
+
+<section id="exercice">
+<h2>S'entraîner</h2>
+<p>Une heure, avec un seul onPC. Un deuxième ordinateur ou un téléphone rend la fin plus parlante.</p>
+<div class="check"><h3>Le parcours complet</h3><ul>
+<li>Sauver une copie du show avant de commencer</li>
+<li>Créer un profil à ton nom, puis un user qui l'utilise</li>
+<li>Se connecter et lire le nouveau nom dans la ligne de commande</li>
+<li>Passer Speed Readout en BPM et vérifier que Admin n'a pas changé</li>
+<li>Comparer les quatre Wheel Mode avec deux machines à 50 et 60</li>
+<li>Stocker trois vues, dont une avec une capture d'écran</li>
+<li>Créer une deuxième configuration d'écrans et la nommer</li>
+<li>Passer de l'une à l'autre avec deux boutons de vue</li>
+<li>Créer un user Playback et constater que Store ne marche plus</li>
+<li>Mettre une valeur avec un user, puis se connecter avec un autre profil et la retrouver sur scène</li>
+<li>Vider tous les programmeurs avec Off UserProfile Thru</li>
+<li>Ouvrir la Web Remote avec son propre user</li>
+<li>Exporter son profil, créer un show vide et l'y importer</li>
+<li>Donner le profil importé à un user et retrouver ses vues</li>
+</ul></div>
+<p><button type="button" id="reset">Tout décocher</button></p>
+</section>
+
+<footer>
+<p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-grid.html">Tuto Selection Grid</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a> &nbsp; <a href="grandma3-feuilles.html">Tuto Sequence Sheet</a> &nbsp; <a href="grandma3-psr.html">Tuto PSR</a> &nbsp; <a href="grandma3-setup.html">Tuto setup</a></p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/users_and_profiles_configuration.html">manuel grandMA3 2.5</a>, complété par les sources MA citées dans le texte. Les procédures n'ont pas été testées sur console.</p>
+</footer>
+</main>
+</div>
+
+<script>
+// Bloc isolé : les noms ne débordent pas sur le script commun plus bas.
+{
+  const $ = id => document.getElementById(id);
+  // Un poste = un user. Le programmeur suit le profil, la vue suit le profil et sa configuration d'écrans, les presets suivent le show.
+  const LEA = {user:"Léa", profil:"Léa", ecrans:"Principal"};
+  const B = {meme:LEA, config:{user:"Léa Secours", profil:"Léa", ecrans:"Secours"}, profil:{user:"Tom", profil:"Tom", ecrans:"Principal"}};
+  const VUES = ["Prog","Cues","3D"];
+  const neuf = b => ({b, prog:{}, vue:{}, presets:0});
+  const lit = (e,p) => ({sel:false, rouge:false, ...e.prog[p.profil], vue:VUES[e.vue[p.profil+"/"+p.ecrans] || 0]});
+  const agit = (e,g) => {
+    const n = {...e, prog:{...e.prog}, vue:{...e.vue}}, moi = lit(e,LEA);
+    if (g==="select") n.prog["Léa"] = {sel:true, rouge:moi.rouge};
+    if (g==="rouge" && moi.sel) n.prog["Léa"] = {sel:true, rouge:true};
+    if (g==="store" && moi.rouge) n.presets++;
+    if (g==="vueA" || g==="vueB") { const p = g==="vueA" ? LEA : B[e.b], c = p.profil+"/"+p.ecrans; n.vue[c] = ((n.vue[c]||0)+1) % VUES.length; }
+    return n;
+  };
+  const joue = (b,...g) => { const e = g.reduce(agit, neuf(b)); return {a:lit(e,LEA), b:lit(e,B[b]), presets:e.presets}; };
+  let t = joue("meme","select","vueA"); console.assert(t.b.sel && t.b.vue==="Cues", "même user : tout est partagé");
+  t = joue("config","select","vueB");   console.assert(t.b.sel && t.a.vue==="Prog" && t.b.vue==="Cues", "même profil : programmeur commun, vues séparées");
+  t = joue("profil","select","rouge","store"); console.assert(!t.b.sel && t.a.rouge && t.presets===1, "autre profil : programmeur séparé, preset commun");
+  t = joue("profil","rouge","store");   console.assert(!t.a.rouge && !t.presets, "rien sans sélection");
+
+  let etat = neuf("meme");
+  const carte = (id,lettre,p) => {
+    const s = lit(etat,p), h = document.createElement("h2"), dl = document.createElement("dl");
+    h.textContent = `Poste ${lettre}`;
+    [["User",p.user],["Profil",p.profil],["Écrans",p.ecrans],["Vue ouverte",s.vue],["Programmeur",s.sel ? (s.rouge ? "Lyres en rouge" : "Lyres sélectionnées") : "vide"],["Pool Color",etat.presets ? `Rouge × ${etat.presets}` : "aucun preset"]]
+      .forEach(([a,b]) => { const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = a; dd.textContent = b; dl.append(dt,dd); });
+    $(id).replaceChildren(h,dl);
+  };
+  const DIT = {
+    select:{meme:"B voit la même sélection : c'est le même programmeur.", config:"B a la même sélection : les deux users partagent le profil Léa.", profil:"Rien ne change dans le programmeur de Tom. Il garde sa propre sélection."},
+    rouge:{meme:"La valeur est dans le programmeur des deux postes, et sur scène.", config:"La valeur est dans le programmeur des deux postes, et sur scène.", profil:"Tom voit le rouge sur scène, mais son programmeur reste vide. S'il fait Clear, les lyres restent rouges."},
+    store:{meme:"Le preset appartient au show : il est dans le pool des deux postes.", config:"Le preset appartient au show : il est dans le pool des deux postes.", profil:"Tom a un autre profil, et pourtant il reçoit le preset : les presets appartiennent au show."},
+    vueA:{meme:"B change de vue aussi. Un même user donne un miroir complet.", config:"B garde sa vue : il a sa propre configuration d'écrans.", profil:"B garde sa vue : les vues appartiennent au profil."},
+    vueB:{meme:"A change de vue aussi. Un même user donne un miroir complet.", config:"A garde sa vue. Le secours sert d'écran en plus.", profil:"A garde sa vue : chacun chez soi."}
+  };
+  const jour = msg => {
+    carte("posteA","A",LEA); carte("posteB","B",B[etat.b]);
+    const rouge = lit(etat,LEA).rouge;
+    $("lyres").innerHTML = `<i class="${rouge ? "on" : ""}"></i>`.repeat(4);
+    $("lyres").setAttribute("aria-label", rouge ? "Quatre lyres en rouge" : "Quatre lyres éteintes");
+    $("message").textContent = msg;
+  };
+  document.querySelectorAll("[name=b]").forEach(r => r.addEventListener("change", () => { etat = {...etat, b:r.value}; jour({meme:"Même user des deux côtés : programmeur, vues et boutons sont communs.", config:"Deux users, un seul profil : le programmeur est commun, les vues sont séparées.", profil:"Deux profils : chacun son programmeur et ses vues. Le show et la lumière restent communs."}[r.value]); }));
+  document.querySelectorAll("[data-geste]").forEach(b => b.addEventListener("click", () => {
+    const g = b.dataset.geste, moi = lit(etat,LEA);
+    if (g==="zero") { etat = neuf(etat.b); return jour("Les programmeurs sont vides et les vues sont revenues au départ."); }
+    const manque = g==="rouge" && !moi.sel ? "Sélectionne d'abord les lyres." : g==="store" && !moi.rouge ? "Le programmeur ne contient aucune couleur : mets d'abord du rouge." : "";
+    etat = agit(etat,g); jour(manque || DIT[g][etat.b]);
+  }));
+  jour("Commence par « A sélectionne les lyres », puis change la connexion du poste B.");
+}
+
+// Le stockage peut être bloqué (navigation privée) : les cases marchent quand même.
+const CLE = "ma3-users-checks";
+let faits = [];
+try { faits = JSON.parse(localStorage.getItem(CLE)) || []; } catch {}
+const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch {} };
+const cases = [...document.querySelectorAll(".check li")].map(li=>{
+  const texte = li.textContent, label = document.createElement("label"),
+        box = document.createElement("input"), span = document.createElement("span");
+  box.type = "checkbox"; box.checked = faits.includes(texte); span.textContent = texte;
+  box.addEventListener("change",()=>{ faits = faits.filter(t=>t!==texte); if(box.checked) faits.push(texte); sauve(); });
+  label.append(box,span); li.replaceChildren(label);
+  return box;
+});
+document.getElementById("reset").addEventListener("click",()=>{ cases.forEach(b=>b.checked=false); faits=[]; sauve(); });
+</script>
+</body>
+</html>
