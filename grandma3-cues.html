@@ -463,6 +463,15 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <p>Au pavé, la deuxième pression sur <code>Cue</code> écrit <code>Part</code>.</p>
 <p>Un attribut d'une machine ne peut être que dans une part par cue. Avec <code>Allow Duplicates</code>, il peut être dans plusieurs, et la part au numéro le plus haut gagne.</p>
 
+<h3>Un accent qui se retire tout seul</h3>
+<p>Les contres s'ouvrent depuis le centre, puis rendent la main, sur un seul Go (<a href="https://www.youtube.com/watch?v=eWxInyl-9kA">vidéo MA : One Shot Sequence</a>) :</p>
+<ol>
+<li>Dans la part 0, une ligne de recipe avec la valeur, <code>XWings</code> 2 et un delay de 0 à 0.5.</li>
+<li>Dans la part 1, la même ligne avec <code>Release</code> et un delay de 0.1 à 0.6.</li>
+<li>Dans les réglages de la séquence, active <code>Allow Duplicates</code> et désactive le wraparound.</li>
+<li>Mets le <code>Trig</code> de l'OffCue sur <code>Follow</code>.</li>
+</ol>
+
 <h3>Part ou cue en Follow ?</h3>
 <ul>
 <li><strong>Une part</strong> si tout appartient à la même image. Tu ne risques pas de rester bloqué au milieu.</li>
@@ -521,6 +530,13 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </ol>
 <p>C'est plus sûr que <code>Goto</code> : tu prépares au calme et tu pars sur le temps.</p>
 
+<h3>Un bouton Temp qui s'éteint sans virer de couleur</h3>
+<p>Au relâchement, le dimmer descend et la teinte repart en même temps : on voit la couleur changer. Dans l'OffCue, mets <code>CueInDelay</code> à 1 et <code>CueOutDelay</code> à 0, avec un fade d'une seconde au plus. Le dimmer descend tout de suite, le reste attend. Un temps réglé par attribut n'aurait pas d'effet : en mai 2026, l'OffCue ne les jouait pas (<a href="https://forum.malighting.com/forum/thread/69902-temp-flash-fade-out-dimmer-only-keep-cto-value/">forum MA, mai 2026</a>).</p>
+
+<h3>Le fader Temp en commande</h3>
+<p>Précise <code>Sequence</code>, sinon le master peut bouger aussi (<a href="https://forum.malighting.com/forum/thread/69767-macro-to-control-fadertemp-also-controlling-fadermaster/">forum MA, février 2026</a>) :</p>
+<pre><code>FaderTemp Sequence "Blinders" At 0 Fade 3</code></pre>
+
 <h3>Quand deux séquences veulent la même machine</h3>
 <p>Par défaut, la dernière qui parle gagne : c'est <code>LTP</code>. Change la priorité d'une séquence quand ça ne convient pas.</p>
 <div class="table"><table>
@@ -563,6 +579,13 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </tbody></table></div>
 <p>L'erreur classique est de copier un refrain en <code>Content</code>. Il arrive sans la face, qui venait du cue 2 (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_copy.html">manuel : Copy Cues</a>).</p>
 <p>Coche aussi <code>Cue Only</code> si la copie arrive au milieu d'une séquence, pour protéger la suite.</p>
+<p><strong>Et avec des recipes ?</strong> <code>Status</code> copie bien l'image, mais ce qui venait des cues d'avant arrive en valeurs brutes. Pour garder les recipes :</p>
+<ol>
+<li>Copie toutes les lignes de recipe, du CueZero jusqu'au cue d'origine.</li>
+<li>Colle-les dans le cue d'arrivée.</li>
+<li>Lance <code>CleanUp</code> sur ce cue, puis <code>Cook</code>.</li>
+</ol>
+<p>Deux utilisateurs l'ont confirmé (<a href="https://forum.malighting.com/forum/thread/68587-copy-cue-status-in-a-sequence-made-with-recipes/">forum MA, février 2025</a>, donc avant la 2.5) : fais un premier essai sur une copie de la séquence.</p>
 
 <h3 id="p-supprimer">Supprimer</h3>
 <p>Supprimer un cue retire ses changements, donc la suite peut bouger.</p>
@@ -775,7 +798,7 @@ Store Cue 6 "Final" CueFade 0/1</code></pre>
 
 <footer>
 <p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-grid.html">Tuto Selection Grid</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a> &nbsp; <a href="grandma3-feuilles.html">Tuto Sequence Sheet</a> &nbsp; <a href="grandma3-psr.html">Tuto PSR</a></p>
-<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_sequence.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_sequence.html">manuel grandMA3 2.5</a>, complété par les sources MA citées dans le texte. Les procédures n'ont pas été testées sur console.</p>
 </footer>
 </main>
 </div>

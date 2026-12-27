@@ -353,6 +353,23 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <pre><code>EditRecipe Sequence 2 Cue 1</code></pre>
 <p><code>Off</code>, puis un groupe ou un preset, enlève sa ligne. Attention, si plusieurs lignes l'utilisent, elles partent toutes (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_editrecipe.html">manuel : EditRecipe</a>).</p>
 
+<h3 id="p-changer-plusieurs-lignes">Changer plusieurs lignes d'un coup</h3>
+<p>Sauvegarde avant, et remplace les numéros par les tiens. Dans <code>Part 0.1</code>, le premier chiffre est la part, le second la ligne de recipe.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">But</th><th scope="col">Commande</th><th scope="col">Confirmé</th></tr></thead>
+<tbody>
+<tr><td>Mettre les MAtricks 6 sur toutes les lignes</td><td><code>Assign MAtricks 6 At Sequence 188 Cue 1 Thru Part *.*</code></td><td><a href="https://forum.malighting.com/forum/thread/69993-syntax-for-assigning-matricks-pool-item-to-recipe-line-in-sequence-2-4-2-2/">forum MA, juillet 2026</a></td></tr>
+<tr><td>Changer le groupe des lignes qui portent un tag</td><td><code>Assign Group 1 At Sequence 5 Cue 1 Thru Part *.* If Tag "Spots"</code></td><td><a href="https://forum.malighting.com/forum/thread/69412-change-selection-of-recipe-via-tags/">forum MA, octobre 2025</a></td></tr>
+<tr><td>Inverser le sens de la phase</td><td><code>Set Sequence 101 Cue 2 Part 0.1 Property "PhaseFromX" "Swap Phase"</code></td><td><a href="https://forum.malighting.com/forum/thread/69919-commands-for-new-recipe/">forum MA, 2026</a></td></tr>
+<tr><td>Régler la transition d'une seule étape</td><td><code>Set Sequence 1 Cue 1 Part 0.1."PhaserRecipeSteps".1.1 Property "TransX" "50"</code></td><td><a href="https://forum.malighting.com/forum/thread/69950-targeting-individual-steps-in-phaser-recipes/">forum MA, juin 2026</a></td></tr>
+</tbody></table></div>
+<ul>
+<li>Pars du cue 1. Sinon la commande crée des lignes invalides dans le CueZero.</li>
+<li>Pose le tag sur les lignes de recipe. Sur la séquence, il ne sert à rien ici.</li>
+<li>Ne mets aucun espace autour de <code>"PhaserRecipeSteps"</code>. Pour l'étape 2, écris <code>.2.1</code> à la fin.</li>
+<li>N'enchaîne pas ces commandes sur beaucoup de séquences pendant un show : un utilisateur a signalé des plantages.</li>
+</ul>
+
 <h3 id="p-modifier-un-recipe-preset">Modifier un recipe preset</h3>
 <p>Ouvre <code>Edit Setting</code> et change la ligne. Le preset recuit à la fermeture. <code>List References</code> te montre avant tout changement les objets qui en dépendent.</p>
 <p>Un <strong>template</strong> fonctionne autrement : il charge ses lignes dans le programmeur, et c'est cette copie que tu stockes. Les cues déjà faits ne devraient donc pas suivre si tu le modifies. Le manuel ne le dit pas noir sur blanc : teste-le en onPC. Mets ce qui doit évoluer partout dans les presets que le template utilise.</p>
@@ -456,7 +473,7 @@ Cook Programmer /Restart /Merge</code></pre>
 
 <footer>
 <p><a href="grandma3-tournee.html">Retour au tuto tournée</a></p>
-<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/recipes.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/recipes.html">manuel grandMA3 2.5</a>, complété par les sources MA citées dans le texte. Les procédures n'ont pas été testées sur console.</p>
 </footer>
 </main>
 </div>

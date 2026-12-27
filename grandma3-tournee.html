@@ -337,6 +337,15 @@ At Preset 2.1</code></pre>
 
 <h3>6. Refaire les positions</h3>
 <p>Commence par celles que le public verra le plus : chant, musiciens, public. Pour chaque preset : groupe, appel du preset, <code>Highlt</code>, correction machine par machine avec <code>Next</code>, puis <code>Update</code>. Termine par les éventails, plus rapides avec Align. Si tes positions servent dans des recipes, <a href="grandma3-recipes.html#updater">recuis ensuite</a>.</p>
+<p><strong>Dégrossir avec Store Offset.</strong> Si ta 3D correspond au plateau réel, corrige d'abord toutes les lyres d'un coup :</p>
+<ol>
+<li>Avant la tournée, fais un preset « Repère » : toutes les lyres sur un même point fixe, faisceau serré.</li>
+<li>Dans la salle, appelle-le et revise ce point, machine par machine.</li>
+<li>Garde ces corrections dans le programmeur et les machines sélectionnées, puis tape :
+<pre><code>Store Offset</code></pre></li>
+<li>Choisis <code>Overwrite</code>, puis contrôle tes autres positions.</li>
+</ol>
+<p>Le résultat est plus précis quand les écarts sont petits (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_offset.html">manuel : Offset</a>, <a href="https://www.youtube.com/watch?v=VmvHw4luxwg">vidéo MA : Touring Offset</a>).</p>
 <p><strong>Et les XYZ ?</strong> Si tes machines sont placées précisément en 3D, elles peuvent viser un point de l'espace ou un MArker, et un seul déplacement corrige tout. La fonction Position Calibration calcule l'emplacement réel d'une machine à partir de 3 points visés, ou de préférence 4 (<a href="https://help.malighting.com/grandMA3/2.5/HTML/patch_position_fixtures.html">manuel : Position Fixtures</a>). Cela vaut le coup si tu as du temps de montage et un kit fixe. Pour un changement de plateau de 30 minutes, reste aux presets.</p>
 
 <h3>7. Passer les cues</h3>
@@ -401,7 +410,7 @@ At Preset 2.1</code></pre>
 
 <div class="trap"><h3>Tout est sombre sans raison</h3>
 <p>Un group master ou le Grand Master est resté bas.</p>
-<p><strong>À faire :</strong> en 2.5, maintiens <code>Group</code> pour ouvrir la fenêtre Masters. Elle indique combien de masters ne sont pas à leur valeur par défaut.</p></div>
+<p><strong>À faire :</strong> en 2.5, maintiens <code>Group</code> pour ouvrir la fenêtre Masters. Elle indique combien de masters ne sont pas à leur valeur par défaut. En préparation, la macro <code>Panic</code> fournie avec la console remet à zéro les masters, le blind, le freeze et d'autres réglages oubliés. Sauvegarde avant, et ne la lance jamais pendant un show (<a href="https://www.youtube.com/watch?v=P9mUgBbU77w">vidéo MA : Panic Macro</a>).</p></div>
 
 <div class="trap"><h3>Le show ne s'ouvre pas sur l'autre console</h3>
 <p>Un show enregistré dans une version plus récente n'est pas fait pour revenir en arrière.</p>
@@ -493,7 +502,7 @@ At Preset 2.1</code></pre>
 </section>
 
 <footer>
-<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/help.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console. Les étapes peuvent différer dans une autre version.</p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/help.html">manuel grandMA3 2.5</a>, complété par les sources MA citées dans le texte. Les procédures n'ont pas été testées sur console. Les étapes peuvent différer dans une autre version.</p>
 </footer>
 </main>
 </div>

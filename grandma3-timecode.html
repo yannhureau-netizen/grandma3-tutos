@@ -360,6 +360,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <li>En vue <code>Text</code>, règle <code>Token</code> sur <code>Goto</code> et <code>Cue Destination</code> sur le cue 3.</li>
 </ol>
 <div class="stop"><p><strong>Remplis toujours Cue Destination.</strong> Sans elle, un <code>Go+</code> lance le cue suivant, quel qu'il soit. Le jour où tu pars au milieu, tous les cues sont décalés.</p></div>
+<p><strong>Exception : un phaser qui saute à chaque cue.</strong> Avec des recipes, un <code>Goto</code> peut relancer le mouvement. Passe alors <code>Token</code> sur <code>Go+</code>, en gardant <code>Cue Destination</code> remplie. Tu n'as pas à réenregistrer : la cellule se change en vue <code>Text</code> (<a href="https://forum.malighting.com/forum/thread/69750-timecode-issue/">forum MA, février 2026</a>).</p>
 
 <h3>Ajouter une série de flashs</h3>
 <p>L'outil d'ajout multiple demande un nombre et un intervalle. L'intervalle vient du tempo :</p>
@@ -583,6 +584,10 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <p>Les événements sont des <code>Go+</code> sans destination, et la séquence n'est pas partie du bon endroit.</p>
 <p><strong>À faire :</strong> remplis <code>Cue Destination</code>, ou passe en <code>Goto</code>.</p></div>
 
+<div class="trap"><h3>Le mouvement redémarre à chaque cue</h3>
+<p>Les événements sont des <code>Goto</code>, et tes cues contiennent des recipes avec un phaser.</p>
+<p><strong>À faire :</strong> en vue <code>Text</code>, passe <code>Token</code> sur <code>Go+</code> et garde <code>Cue Destination</code>. Un utilisateur l'a confirmé sur le <a href="https://forum.malighting.com/forum/thread/69750-timecode-issue/">forum MA, février 2026</a>. Refais ensuite un départ au milieu du morceau, pour vérifier que l'image revient.</p></div>
+
 <div class="trap"><h3>Tout est en retard du même écart</h3>
 <p>Ta main à l'enregistrement, ou la chaîne audio ou vidéo.</p>
 <p><strong>À faire :</strong> réduis l'offset. Si le retard grandit pendant le morceau, ce n'est pas l'offset : compare la version du fichier son et la cadence.</p></div>
@@ -637,7 +642,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 
 <footer>
 <p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-layouts.html">Tuto layouts</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-grid.html">Tuto Selection Grid</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a> &nbsp; <a href="grandma3-feuilles.html">Tuto Sequence Sheet</a> &nbsp; <a href="grandma3-psr.html">Tuto PSR</a></p>
-<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/timecode.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/timecode.html">manuel grandMA3 2.5</a>, complété par les sources MA citées dans le texte. Les procédures n'ont pas été testées sur console.</p>
 </footer>
 </main>
 </div>

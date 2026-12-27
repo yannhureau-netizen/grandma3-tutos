@@ -242,6 +242,8 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </ol>
 <p>Chaque machine s'allume un temps sur huit. Avec un autre nombre de machines N, mets <code>Measure</code> à N et la largeur éteinte à (N - 1) × 100. Pour ne pas refaire ce calcul dans chaque salle, crée-le en phaser recipe avec <code>Adaptive Width</code> et <code>Adaptive Measure</code> (<a href="grandma3-recipes.html#phaser">tuto recipes</a>).</p>
 
+<p><strong>Tu ajoutes un chaser de couleur et tu ne vois qu'une teinte ?</strong> La couleur change pendant que le dimmer est à 0. Décale la phase de la couleur de 90° : le changement se voit dans l'allumage. Selon ton effet, essaie aussi 180 ou 270 (<a href="https://forum.malighting.com/forum/thread/70222-offsetting-a-phaser-by-half-a-beat-using-a-speedmaster/">forum MA, décembre 2026</a>).</p>
+
 <h3>3. Le cercle autour d'une position</h3>
 <ol>
 <li>Sélectionne les machines et ouvre le Phaser Editor.</li>
@@ -316,12 +318,16 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </tbody></table></div>
 <p>Règle MAtricks <strong>avant</strong> de taper la phase. Changer la sélection ensuite ne redistribue pas les valeurs déjà données (<a href="https://help.malighting.com/grandMA3/2.5/HTML/matricks_shuffle.html">manuel : Shuffle</a>). Dans une recipe, au contraire, la répartition est recalculée à chaque cuisson.</p>
 
+<h3>Un temps de noir entre deux passages</h3>
+<p>Tu veux que la vague traverse la rangée, puis que tout reste éteint avant le passage suivant. Étale la phase sur moins de 360, par exemple <code>0 Thru 150</code>. Mets une transition très courte pour l'allumage et une plus longue pour le retour à 0 (<a href="https://forum.malighting.com/forum/thread/69832-phaser-with-black-time/">forum MA, mars 2026</a>).</p>
+
 <h3>Des mouvements en miroir</h3>
 <p>Avec des ailes seules, les deux côtés tournent dans le même sens. Pour un vrai miroir, mets <code>XWings</code> à 2, puis <code>Transform</code> sur <code>Mirror</code> en bas de la fenêtre MAtricks.</p>
 <ul>
 <li>Avec un nombre impair, la machine du milieu ne fait que du tilt, pour garder la symétrie.</li>
 <li>Le miroir crée des valeurs brutes. Stocke-le dans un preset avec ses MAtricks avant de l'utiliser dans un cue, sinon tu perds la référence (<a href="https://help.malighting.com/grandMA3/2.5/HTML/matricks_transform.html">manuel : Transform</a>).</li>
 </ul>
+<p>Depuis la 2.5, une shape peut contenir ses propres MAtricks. Range le miroir dans une shape de cercle, et tu réutilises ce cercle symétrique dans tes phaser recipes (<a href="https://www.youtube.com/watch?v=yEoDGBdXh8U">vidéo MA : 2.5 Cleanup</a>).</p>
 </section>
 
 <section id="grille">
@@ -525,6 +531,25 @@ Delete Step 3</code></pre>
 Stomp FeatureGroup "Position"
 Stomp Group "Contre"</code></pre>
 <p>Stomp agit dans le programmeur. Stocke ensuite le résultat dans le cue d'arrêt (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_stomp.html">manuel : Stomp</a>).</p>
+
+<h3>Figer le mouvement là où il est</h3>
+<p>Stomp revient à la dernière valeur fixe. <code>Capture</code> garde la position du moment :</p>
+<pre><code>Capture FeatureGroup "Position"</code></pre>
+<p>Un double appui sur la touche <code>Stomp</code> écrit <code>Capture</code>. Le résultat est une valeur brute, sans lien à tes presets : elle ne suivra pas dans la salle suivante (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_capture.html">manuel : Capture</a>, confirmé sur le <a href="https://forum.malighting.com/forum/thread/69731-store-paused-phaser-like-absolute-value/">forum MA, février 2026</a>).</p>
+
+<h3>Arrêter un seul groupe</h3>
+<p>Un effet relatif tourne sur les beams et les spots. Tu veux un bouton qui calme les beams et laisse tourner les spots :</p>
+<ol>
+<li>Crée un preset universel avec la valeur relative à 0 pour l'attribut à arrêter.</li>
+<li>Crée une séquence d'un seul cue, avec une ligne de recipe : le groupe des beams et ce preset.</li>
+<li>Mets-la sur un bouton <code>Toggle</code>. Quand tu la coupes, l'effet reprend.</li>
+</ol>
+<p>Sur un fader <code>Temp</code>, elle règle l'ampleur de l'effet. Son auteur l'utilise avec des phasers relatifs et n'est pas sûr du résultat en absolu (<a href="https://forum.malighting.com/forum/thread/69646-pause-a-specific-group-running-a-phaser-in-a-sequence/">forum MA, janvier 2026</a>).</p>
+
+<h3>En jouant à la main</h3>
+<p>Un cercle relatif tourne dans le programmeur. Touche deux fois un preset de position : les machines y vont et le cercle s'arrête (<a href="https://www.youtube.com/watch?v=VS4sNM-ZmTM">vidéo MA : double tap</a>).</p>
+
+<h3>Entre deux séquences</h3>
 <p>Dans les réglages d'une séquence, <code>Auto Stomp</code> permet à une valeur absolue d'un cue d'arrêter un phaser lancé par une autre exécution. Utile avec une page d'effets joués à la main par-dessus la conduite.</p>
 </section>
 
@@ -704,7 +729,7 @@ Attribute "Zoom" At Generator "Bougie"</code></pre>
 
 <footer>
 <p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a></p>
-<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/phaser.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/phaser.html">manuel grandMA3 2.5</a>, complété par les sources MA citées dans le texte. Les procédures n'ont pas été testées sur console.</p>
 </footer>
 </main>
 </div>

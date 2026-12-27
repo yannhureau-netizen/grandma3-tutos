@@ -296,6 +296,11 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <tr><td>Sélectionner les machines du plan, et elles seules</td><td><code>SelectFixtures Layout 1</code></td></tr>
 </tbody></table></div>
 <p>La dernière commande ignore les machines contenues dans les groupes posés sur le layout. Elle ne prend que celles qui ont leur propre case.</p>
+
+<h3>Réunir deux layouts</h3>
+<p>Copier un layout sur un autre l'écrase. Pour ajouter ses cases à la suite, vise la première place libre, ici la 50 :</p>
+<pre><code>Copy Layout 1.* At Layout 2.50</code></pre>
+<p>Pour connaître cette place, sélectionne toutes les cases du layout d'arrivée : la console affiche leur nombre (<a href="https://forum.malighting.com/forum/thread/68824-copy-paste-elements-between-layouts/">forum MA, mars 2025</a>).</p>
 </section>
 
 <section id="outils">
@@ -645,7 +650,7 @@ Pos X            = 285, 535, 785, 1035, 1285, 1535</pre>
 
 <div class="trap"><h3 id="p-je-touche-une-lyre-rien-n-est-selectionn">Je touche une lyre, rien n'est sélectionné</h3>
 <p>Setup est resté allumé : tu sélectionnes la case, pas la machine. Autre cause : l'action de la case a été changée.</p>
-<p><strong>À faire :</strong> éteins Setup. Sinon, remets <code>Action</code> sur <code>&lt;Layout Default&gt;</code>.</p></div>
+<p><strong>À faire :</strong> éteins Setup. Sinon, remets <code>Action</code> sur <code>&lt;Layout Default&gt;</code>. Si aucune machine ne répond, le modèle par défaut a perdu son action : dans <code>Layout Element Defaults</code>, remets celle des machines sur <code>SelectFixtures</code> (<a href="https://forum.malighting.com/forum/thread/69549-layouts-fixtures-selection-somehow-disabled-ver-2-3-1-1/">forum MA, novembre 2025</a>).</p></div>
 
 <div class="trap"><h3>Mes cases bougent pendant le show</h3>
 <p><strong>À faire :</strong> <code>Oops</code>, puis Setup sur Off et <code>Lock Position</code> sur On.</p></div>
@@ -716,7 +721,7 @@ Pos X            = 285, 535, 785, 1035, 1285, 1535</pre>
 
 <footer>
 <p><a href="grandma3-tournee.html">Tuto tournée</a> &nbsp; <a href="grandma3-recipes.html">Tuto recipes</a> &nbsp; <a href="grandma3-phasers.html">Tuto phasers</a> &nbsp; <a href="grandma3-matricks.html">Tuto MAtricks</a> &nbsp; <a href="grandma3-presets.html">Tuto presets</a> &nbsp; <a href="grandma3-cues.html">Tuto cues</a> &nbsp; <a href="grandma3-timecode.html">Tuto timecode</a> &nbsp; <a href="grandma3-patch.html">Tuto patch</a> &nbsp; <a href="grandma3-groupes.html">Tuto groupes</a> &nbsp; <a href="grandma3-grid.html">Tuto Selection Grid</a> &nbsp; <a href="grandma3-worlds.html">Tuto worlds et filtres</a> &nbsp; <a href="grandma3-bitmap.html">Tuto bitmap et NDI</a> &nbsp; <a href="grandma3-feuilles.html">Tuto Sequence Sheet</a> &nbsp; <a href="grandma3-psr.html">Tuto PSR</a></p>
-<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/layouts.html">manuel grandMA3 2.5</a>. Les procédures n'ont pas été testées sur console.</p>
+<p>Rédigé en décembre 2026 d'après le <a href="https://help.malighting.com/grandMA3/2.5/HTML/layouts.html">manuel grandMA3 2.5</a>, complété par les sources MA citées dans le texte. Les procédures n'ont pas été testées sur console.</p>
 </footer>
 </main>
 </div>
