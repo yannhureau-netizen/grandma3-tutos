@@ -114,6 +114,11 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 .deux{grid-template-columns:1fr;gap:.2rem;margin-top:0}
 .recu{font:700 clamp(1.7rem,6vw,2.6rem)/1.1 var(--code);color:var(--sol);margin:1rem 0 0}
 #etat{font-size:1.02rem;color:#fff;min-height:3.2em}
+.etiquette{display:inline-block;margin-right:.35rem;padding:.05rem .5rem;border:2px solid var(--congo);border-radius:4px;background:var(--congo);color:#fff;font-size:.8rem;font-weight:600;line-height:1.4}
+.etiquette.officiel{background:none;color:var(--congo)}
+.legende{padding-top:2rem;margin:0}
+.legende+.legende{padding-top:.6rem}
+@media print{.etiquette{background:none;color:var(--congo)}}
 </style>
 </head>
 <body>
@@ -170,6 +175,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </nav>
 
 <main>
+<p class="legende"><span class="etiquette">Confirmé par des utilisateurs</span> Sur le forum MA, au moins une personne a répondu que la solution était la bonne ou marchait chez elle.</p>
 <section id="comprendre">
 <h2>Comprendre</h2>
 <p>Le timecode est une horloge. La machine qui lit la musique envoie l'heure en continu, et ta console déclenche des actions à des heures précises. À 1 minute 24, le cue 4 part, tous les soirs au même endroit du morceau.</p>
@@ -360,7 +366,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <li>En vue <code>Text</code>, règle <code>Token</code> sur <code>Goto</code> et <code>Cue Destination</code> sur le cue 3.</li>
 </ol>
 <div class="stop"><p><strong>Remplis toujours Cue Destination.</strong> Sans elle, un <code>Go+</code> lance le cue suivant, quel qu'il soit. Le jour où tu pars au milieu, tous les cues sont décalés.</p></div>
-<p><strong>Exception : un phaser qui saute à chaque cue.</strong> Avec des recipes, un <code>Goto</code> peut relancer le mouvement. Passe alors <code>Token</code> sur <code>Go+</code>, en gardant <code>Cue Destination</code> remplie. Tu n'as pas à réenregistrer : la cellule se change en vue <code>Text</code> (<a href="https://forum.malighting.com/forum/thread/69750-timecode-issue/">forum MA, février 2026</a>).</p>
+<p><span class="etiquette">Confirmé par des utilisateurs</span> <strong>Exception : un phaser qui saute à chaque cue.</strong> Avec des recipes, un <code>Goto</code> peut relancer le mouvement. Passe alors <code>Token</code> sur <code>Go+</code>, en gardant <code>Cue Destination</code> remplie. Tu n'as pas à réenregistrer : la cellule se change en vue <code>Text</code> (<a href="https://forum.malighting.com/forum/thread/69750-timecode-issue/">forum MA, février 2026</a>).</p>
 
 <h3>Ajouter une série de flashs</h3>
 <p>L'outil d'ajout multiple demande un nombre et un intervalle. L'intervalle vient du tempo :</p>
@@ -586,7 +592,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 
 <div class="trap"><h3>Le mouvement redémarre à chaque cue</h3>
 <p>Les événements sont des <code>Goto</code>, et tes cues contiennent des recipes avec un phaser.</p>
-<p><strong>À faire :</strong> en vue <code>Text</code>, passe <code>Token</code> sur <code>Go+</code> et garde <code>Cue Destination</code>. Un utilisateur l'a confirmé sur le <a href="https://forum.malighting.com/forum/thread/69750-timecode-issue/">forum MA, février 2026</a>. Refais ensuite un départ au milieu du morceau, pour vérifier que l'image revient.</p></div>
+<p><span class="etiquette">Confirmé par des utilisateurs</span> <strong>À faire :</strong> en vue <code>Text</code>, passe <code>Token</code> sur <code>Go+</code> et garde <code>Cue Destination</code>. Un utilisateur l'a confirmé sur le <a href="https://forum.malighting.com/forum/thread/69750-timecode-issue/">forum MA, février 2026</a>. Refais ensuite un départ au milieu du morceau, pour vérifier que l'image revient.</p></div>
 
 <div class="trap"><h3>Tout est en retard du même écart</h3>
 <p>Ta main à l'enregistrement, ou la chaîne audio ou vidéo.</p>

@@ -103,6 +103,11 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
   .check{break-before:page;font-size:12pt}
   .check input:checked+span{text-decoration:none;color:inherit}
 }
+.etiquette{display:inline-block;margin-right:.35rem;padding:.05rem .5rem;border:2px solid var(--congo);border-radius:4px;background:var(--congo);color:#fff;font-size:.8rem;font-weight:600;line-height:1.4}
+.etiquette.officiel{background:none;color:var(--congo)}
+.legende{padding-top:2rem;margin:0}
+.legende+.legende{padding-top:.6rem}
+@media print{.etiquette{background:none;color:var(--congo)}}
 </style>
 </head>
 <body>
@@ -162,6 +167,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </nav>
 
 <main>
+<p class="legende"><span class="etiquette">Confirmé par des utilisateurs</span> Sur le forum MA, au moins une personne a répondu que la solution était la bonne ou marchait chez elle.</p>
 <section id="comprendre">
 <h2>Comprendre la cuisson</h2>
 
@@ -354,7 +360,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <p><code>Off</code>, puis un groupe ou un preset, enlève sa ligne. Attention, si plusieurs lignes l'utilisent, elles partent toutes (<a href="https://help.malighting.com/grandMA3/2.5/HTML/keyword_editrecipe.html">manuel : EditRecipe</a>).</p>
 
 <h3 id="p-changer-plusieurs-lignes">Changer plusieurs lignes d'un coup</h3>
-<p>Sauvegarde avant, et remplace les numéros par les tiens. Dans <code>Part 0.1</code>, le premier chiffre est la part, le second la ligne de recipe.</p>
+<p><span class="etiquette">Confirmé par des utilisateurs</span> Sauvegarde avant, et remplace les numéros par les tiens. Dans <code>Part 0.1</code>, le premier chiffre est la part, le second la ligne de recipe.</p>
 <div class="table"><table>
 <thead><tr><th scope="col">But</th><th scope="col">Commande</th><th scope="col">Confirmé</th></tr></thead>
 <tbody>

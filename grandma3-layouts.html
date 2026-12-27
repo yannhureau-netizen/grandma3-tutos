@@ -116,6 +116,11 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 #feuille g:focus-visible{outline:3px solid var(--lat)}
 #message{color:#fff;font-size:1.02rem;min-height:3em}
 #grille{color:var(--sol);font-weight:700}
+.etiquette{display:inline-block;margin-right:.35rem;padding:.05rem .5rem;border:2px solid var(--congo);border-radius:4px;background:var(--congo);color:#fff;font-size:.8rem;font-weight:600;line-height:1.4}
+.etiquette.officiel{background:none;color:var(--congo)}
+.legende{padding-top:2rem;margin:0}
+.legende+.legende{padding-top:.6rem}
+@media print{.etiquette{background:none;color:var(--congo)}}
 </style>
 </head>
 <body>
@@ -169,6 +174,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </nav>
 
 <main>
+<p class="legende"><span class="etiquette">Confirmé par des utilisateurs</span> Sur le forum MA, au moins une personne a répondu que la solution était la bonne ou marchait chez elle.</p>
 <section id="comprendre">
 <h2>Comprendre</h2>
 <p>Un <strong>layout</strong> est une feuille de dessin. Tu y poses tes machines à leur vraie place, et autour, les boutons dont tu as besoin : groupes, couleurs, positions, séquences, macros. Ensuite, tu joues sur cette feuille avec le doigt.</p>
@@ -298,7 +304,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <p>La dernière commande ignore les machines contenues dans les groupes posés sur le layout. Elle ne prend que celles qui ont leur propre case.</p>
 
 <h3>Réunir deux layouts</h3>
-<p>Copier un layout sur un autre l'écrase. Pour ajouter ses cases à la suite, vise la première place libre, ici la 50 :</p>
+<p><span class="etiquette">Confirmé par des utilisateurs</span> Copier un layout sur un autre l'écrase. Pour ajouter ses cases à la suite, vise la première place libre, ici la 50 :</p>
 <pre><code>Copy Layout 1.* At Layout 2.50</code></pre>
 <p>Pour connaître cette place, sélectionne toutes les cases du layout d'arrivée : la console affiche leur nombre (<a href="https://forum.malighting.com/forum/thread/68824-copy-paste-elements-between-layouts/">forum MA, mars 2025</a>).</p>
 </section>
@@ -650,7 +656,7 @@ Pos X            = 285, 535, 785, 1035, 1285, 1535</pre>
 
 <div class="trap"><h3 id="p-je-touche-une-lyre-rien-n-est-selectionn">Je touche une lyre, rien n'est sélectionné</h3>
 <p>Setup est resté allumé : tu sélectionnes la case, pas la machine. Autre cause : l'action de la case a été changée.</p>
-<p><strong>À faire :</strong> éteins Setup. Sinon, remets <code>Action</code> sur <code>&lt;Layout Default&gt;</code>. Si aucune machine ne répond, le modèle par défaut a perdu son action : dans <code>Layout Element Defaults</code>, remets celle des machines sur <code>SelectFixtures</code> (<a href="https://forum.malighting.com/forum/thread/69549-layouts-fixtures-selection-somehow-disabled-ver-2-3-1-1/">forum MA, novembre 2025</a>).</p></div>
+<p><strong>À faire :</strong> éteins Setup. Sinon, remets <code>Action</code> sur <code>&lt;Layout Default&gt;</code>. <span class="etiquette">Confirmé par des utilisateurs</span> Si aucune machine ne répond, le modèle par défaut a perdu son action : dans <code>Layout Element Defaults</code>, remets celle des machines sur <code>SelectFixtures</code> (<a href="https://forum.malighting.com/forum/thread/69549-layouts-fixtures-selection-somehow-disabled-ver-2-3-1-1/">forum MA, novembre 2025</a>).</p></div>
 
 <div class="trap"><h3>Mes cases bougent pendant le show</h3>
 <p><strong>À faire :</strong> <code>Oops</code>, puis Setup sur Off et <code>Lock Position</code> sur On.</p></div>

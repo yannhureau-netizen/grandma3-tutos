@@ -103,6 +103,11 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
   .check{break-before:page;font-size:12pt}
   .check input:checked+span{text-decoration:none;color:inherit}
 }
+.etiquette{display:inline-block;margin-right:.35rem;padding:.05rem .5rem;border:2px solid var(--congo);border-radius:4px;background:var(--congo);color:#fff;font-size:.8rem;font-weight:600;line-height:1.4}
+.etiquette.officiel{background:none;color:var(--congo)}
+.legende{padding-top:2rem;margin:0}
+.legende+.legende{padding-top:.6rem}
+@media print{.etiquette{background:none;color:var(--congo)}}
 </style>
 </head>
 <body>
@@ -162,6 +167,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </nav>
 
 <main>
+<p class="legende"><span class="etiquette officiel">Officiel MA</span> Montré dans une vidéo de MA Lighting ou écrit dans le manuel, sans test d'utilisateur trouvé.</p>
 <p style="margin-top:3.5rem">Les passages suivis d'un lien « manuel » viennent de la documentation MA. Le reste relève de la méthode : garde ce qui colle à ta façon de travailler.</p>
 
 <section id="fichier" style="padding-top:1rem">
@@ -337,7 +343,7 @@ At Preset 2.1</code></pre>
 
 <h3>6. Refaire les positions</h3>
 <p>Commence par celles que le public verra le plus : chant, musiciens, public. Pour chaque preset : groupe, appel du preset, <code>Highlt</code>, correction machine par machine avec <code>Next</code>, puis <code>Update</code>. Termine par les éventails, plus rapides avec Align. Si tes positions servent dans des recipes, <a href="grandma3-recipes.html#updater">recuis ensuite</a>.</p>
-<p><strong>Dégrossir avec Store Offset.</strong> Si ta 3D correspond au plateau réel, corrige d'abord toutes les lyres d'un coup :</p>
+<p><span class="etiquette officiel">Officiel MA</span> <strong>Dégrossir avec Store Offset.</strong> Si ta 3D correspond au plateau réel, corrige d'abord toutes les lyres d'un coup :</p>
 <ol>
 <li>Avant la tournée, fais un preset « Repère » : toutes les lyres sur un même point fixe, faisceau serré.</li>
 <li>Dans la salle, appelle-le et revise ce point, machine par machine.</li>
@@ -410,7 +416,7 @@ At Preset 2.1</code></pre>
 
 <div class="trap"><h3>Tout est sombre sans raison</h3>
 <p>Un group master ou le Grand Master est resté bas.</p>
-<p><strong>À faire :</strong> en 2.5, maintiens <code>Group</code> pour ouvrir la fenêtre Masters. Elle indique combien de masters ne sont pas à leur valeur par défaut. En préparation, la macro <code>Panic</code> fournie avec la console remet à zéro les masters, le blind, le freeze et d'autres réglages oubliés. Sauvegarde avant, et ne la lance jamais pendant un show (<a href="https://www.youtube.com/watch?v=P9mUgBbU77w">vidéo MA : Panic Macro</a>).</p></div>
+<p><strong>À faire :</strong> en 2.5, maintiens <code>Group</code> pour ouvrir la fenêtre Masters. Elle indique combien de masters ne sont pas à leur valeur par défaut. <span class="etiquette officiel">Officiel MA</span> En préparation, la macro <code>Panic</code> fournie avec la console remet à zéro les masters, le blind, le freeze et d'autres réglages oubliés. Sauvegarde avant, et ne la lance jamais pendant un show (<a href="https://www.youtube.com/watch?v=P9mUgBbU77w">vidéo MA : Panic Macro</a>).</p></div>
 
 <div class="trap"><h3>Le show ne s'ouvre pas sur l'autre console</h3>
 <p>Un show enregistré dans une version plus récente n'est pas fait pour revenir en arrière.</p>

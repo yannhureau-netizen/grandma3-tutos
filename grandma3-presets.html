@@ -125,6 +125,11 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 .clair{color:#fff;margin:1.2rem 0 1.5rem;max-width:700px}
 .clair .small{color:#d4cef5}
 .clair svg{margin-top:1rem}
+.etiquette{display:inline-block;margin-right:.35rem;padding:.05rem .5rem;border:2px solid var(--congo);border-radius:4px;background:var(--congo);color:#fff;font-size:.8rem;font-weight:600;line-height:1.4}
+.etiquette.officiel{background:none;color:var(--congo)}
+.legende{padding-top:2rem;margin:0}
+.legende+.legende{padding-top:.6rem}
+@media print{.etiquette{background:none;color:var(--congo)}}
 </style>
 </head>
 <body>
@@ -175,6 +180,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </nav>
 
 <main>
+<p class="legende"><span class="etiquette officiel">Officiel MA</span> Montré dans une vidéo de MA Lighting ou écrit dans le manuel, sans test d'utilisateur trouvé.</p>
 <section id="comprendre">
 <h2>Comprendre</h2>
 
@@ -508,7 +514,7 @@ At Preset 2.1</code></pre>
 <li>Sélectionne tout le groupe et appelle le preset.</li>
 </ol>
 <p>Cinq points au maximum par axe. Appelé dans le programmeur, il laisse des valeurs brutes, sans lien. Pour garder le lien, passe par une <a href="grandma3-recipes.html#presets">recipe</a>.</p>
-<p>Depuis la 2.4, tu peux passer le <code>Preset Mode</code> d'un MAgic sur <code>Universal</code> : le dégradé marche alors sur tous tes types de machines (<a href="https://www.youtube.com/watch?v=PPU9t819GjQ">vidéo MA : 2.4 Preset Improvements</a>).</p>
+<p><span class="etiquette officiel">Officiel MA</span> Depuis la 2.4, tu peux passer le <code>Preset Mode</code> d'un MAgic sur <code>Universal</code> : le dégradé marche alors sur tous tes types de machines (<a href="https://www.youtube.com/watch?v=PPU9t819GjQ">vidéo MA : 2.4 Preset Improvements</a>).</p>
 
 <h3>Avec des temps</h3>
 <p>Un bleu qui arrive toujours en 2 secondes : stocke la couleur et le fade ensemble. Attention en busking, car ces temps passent avant le Programmer Time master.</p>

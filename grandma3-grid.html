@@ -121,6 +121,11 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 .touches{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 0}
 .mini{display:block;width:104px;height:auto}
 #outils-table td:nth-child(n+3),#outils-table th:nth-child(n+3){width:120px}
+.etiquette{display:inline-block;margin-right:.35rem;padding:.05rem .5rem;border:2px solid var(--congo);border-radius:4px;background:var(--congo);color:#fff;font-size:.8rem;font-weight:600;line-height:1.4}
+.etiquette.officiel{background:none;color:var(--congo)}
+.legende{padding-top:2rem;margin:0}
+.legende+.legende{padding-top:.6rem}
+@media print{.etiquette{background:none;color:var(--congo)}}
 </style>
 </head>
 <body>
@@ -170,6 +175,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </nav>
 
 <main>
+<p class="legende"><span class="etiquette">Confirmé par des utilisateurs</span> Sur le forum MA, au moins une personne a répondu que la solution était la bonne ou marchait chez elle.</p>
 <section id="comprendre">
 <h2>Comprendre</h2>
 <p>La <strong>Selection Grid</strong> est une fenêtre pleine de cases. Chaque machine sélectionnée occupe une case. La console s'en sert pour les MAtricks, les phasers, les plages comme <code>0 Thru 100</code> et l'ordre de sélection (<a href="https://help.malighting.com/grandMA3/2.5/HTML/operate_selection.html">manuel : Selection Grid</a>).</p>
@@ -369,7 +375,7 @@ Store Group 12 /Merge /GridMergeMode "Off"</code></pre>
 <p>Avec <code>AppendX</code>, ce pont irait à droite des deux autres, et ta vague s'allongerait.</p>
 
 <h3>Garder une partie des cellules</h3>
-<p>Tes barres ont deux blocs de cellules, <code>.1</code> et <code>.2</code>, et tu ne veux que le premier. Une fois descendu aux cellules avec <code>Down</code>, enlève l'autre bloc :</p>
+<p><span class="etiquette">Confirmé par des utilisateurs</span> Tes barres ont deux blocs de cellules, <code>.1</code> et <code>.2</code>, et tu ne veux que le premier. Une fois descendu aux cellules avec <code>Down</code>, enlève l'autre bloc :</p>
 <pre><code>- Fixture *.2</code></pre>
 <p>Les cellules restantes gardent leur case. Passer par MAtricks avait cassé la grille de l'utilisateur qui posait la question (<a href="https://forum.malighting.com/forum/thread/69781-preserve-grid-position-of-master-fixture-group-when-storing-individual-pixels-as/">forum MA, mars 2026</a>).</p>
 

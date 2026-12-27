@@ -121,6 +121,11 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 #liste{color:var(--contre);font-weight:700}
 #message{color:#fff;font-size:1.02rem;min-height:4.6em;margin-top:.8rem}
 #message.alerte{color:#ffb3bd}
+.etiquette{display:inline-block;margin-right:.35rem;padding:.05rem .5rem;border:2px solid var(--congo);border-radius:4px;background:var(--congo);color:#fff;font-size:.8rem;font-weight:600;line-height:1.4}
+.etiquette.officiel{background:none;color:var(--congo)}
+.legende{padding-top:2rem;margin:0}
+.legende+.legende{padding-top:.6rem}
+@media print{.etiquette{background:none;color:var(--congo)}}
 </style>
 </head>
 <body>
@@ -181,6 +186,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </nav>
 
 <main>
+<p class="legende"><span class="etiquette officiel">Officiel MA</span> Montré dans une vidéo de MA Lighting ou écrit dans le manuel, sans test d'utilisateur trouvé.</p>
 <section id="comprendre">
 <h2>Comprendre</h2>
 <p>Le <strong>patch</strong> répond à trois questions pour chaque machine : qui es-tu, comment fonctionnes-tu, et où dois-je t'envoyer les ordres ?</p>
@@ -775,7 +781,7 @@ Fixture 121 Thru 130 + 221 Thru 230 + 321 Thru 330 + 421 Thru 430</code></pre>
 
 <div class="trap"><h3>Corriger un type en change un autre</h3>
 <p>Tu as dupliqué un type de machine. Les deux partagent leurs presets Global : la couleur corrigée sur l'un remplace celle de l'autre.</p>
-<p><strong>À faire :</strong> dans <code>Fixture Types</code>, passe la colonne <code>ShareGlobal</code> sur <code>No</code> pour ces types. Fais-le depuis Patch, car Live Patch ne le permet pas (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ft_import.html">manuel : Import Fixture Types</a>, <a href="https://forum.malighting.com/forum/thread/68725-duplicate-fixture-type-and-global-presets/">forum MA, mars 2025</a>).</p></div>
+<p><span class="etiquette officiel">Officiel MA</span> <strong>À faire :</strong> dans <code>Fixture Types</code>, passe la colonne <code>ShareGlobal</code> sur <code>No</code> pour ces types. Fais-le depuis Patch, car Live Patch ne le permet pas (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ft_import.html">manuel : Import Fixture Types</a>, <a href="https://forum.malighting.com/forum/thread/68725-duplicate-fixture-type-and-global-presets/">forum MA, mars 2025</a>).</p></div>
 
 <div class="trap"><h3>La couleur est fausse, le reste marche</h3>
 <p>Deux modes au même nombre de canaux, dans un autre ordre.</p>

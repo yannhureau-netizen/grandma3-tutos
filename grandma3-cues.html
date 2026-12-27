@@ -120,6 +120,11 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 .feuille .change{background:#4a36ad;box-shadow:inset 3px 0 var(--face)}
 .rig .feuille td{padding-left:.5rem}.rig .feuille thead th:not(:first-child){padding-left:.5rem}
 @media(max-width:480px){.rig .feuille table{font-size:.82rem}.rig .feuille th,.rig .feuille td{padding-right:.3rem}.rig .feuille thead th{white-space:normal}}
+.etiquette{display:inline-block;margin-right:.35rem;padding:.05rem .5rem;border:2px solid var(--congo);border-radius:4px;background:var(--congo);color:#fff;font-size:.8rem;font-weight:600;line-height:1.4}
+.etiquette.officiel{background:none;color:var(--congo)}
+.legende{padding-top:2rem;margin:0}
+.legende+.legende{padding-top:.6rem}
+@media print{.etiquette{background:none;color:var(--congo)}}
 </style>
 </head>
 <body>
@@ -178,6 +183,8 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </nav>
 
 <main>
+<p class="legende"><span class="etiquette">Confirmé par des utilisateurs</span> Sur le forum MA, au moins une personne a répondu que la solution était la bonne ou marchait chez elle.</p>
+<p class="legende"><span class="etiquette officiel">Officiel MA</span> Montré dans une vidéo de MA Lighting ou écrit dans le manuel, sans test d'utilisateur trouvé.</p>
 <section id="comprendre">
 <h2>Comprendre</h2>
 <p>Un <strong>cue</strong> est un changement enregistré : ce qui bouge, et en combien de temps. Une <strong>séquence</strong> est une liste de cues dans l'ordre. Un <strong>executor</strong> est la poignée qui la joue : un fader et des boutons.</p>
@@ -464,7 +471,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <p>Un attribut d'une machine ne peut être que dans une part par cue. Avec <code>Allow Duplicates</code>, il peut être dans plusieurs, et la part au numéro le plus haut gagne.</p>
 
 <h3>Un accent qui se retire tout seul</h3>
-<p>Les contres s'ouvrent depuis le centre, puis rendent la main, sur un seul Go (<a href="https://www.youtube.com/watch?v=eWxInyl-9kA">vidéo MA : One Shot Sequence</a>) :</p>
+<p><span class="etiquette officiel">Officiel MA</span> Les contres s'ouvrent depuis le centre, puis rendent la main, sur un seul Go (<a href="https://www.youtube.com/watch?v=eWxInyl-9kA">vidéo MA : One Shot Sequence</a>) :</p>
 <ol>
 <li>Dans la part 0, une ligne de recipe avec la valeur, <code>XWings</code> 2 et un delay de 0 à 0.5.</li>
 <li>Dans la part 1, la même ligne avec <code>Release</code> et un delay de 0.1 à 0.6.</li>
@@ -531,10 +538,10 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <p>C'est plus sûr que <code>Goto</code> : tu prépares au calme et tu pars sur le temps.</p>
 
 <h3>Un bouton Temp qui s'éteint sans virer de couleur</h3>
-<p>Au relâchement, le dimmer descend et la teinte repart en même temps : on voit la couleur changer. Dans l'OffCue, mets <code>CueInDelay</code> à 1 et <code>CueOutDelay</code> à 0, avec un fade d'une seconde au plus. Le dimmer descend tout de suite, le reste attend. Un temps réglé par attribut n'aurait pas d'effet : en mai 2026, l'OffCue ne les jouait pas (<a href="https://forum.malighting.com/forum/thread/69902-temp-flash-fade-out-dimmer-only-keep-cto-value/">forum MA, mai 2026</a>).</p>
+<p><span class="etiquette">Confirmé par des utilisateurs</span> Au relâchement, le dimmer descend et la teinte repart en même temps : on voit la couleur changer. Dans l'OffCue, mets <code>CueInDelay</code> à 1 et <code>CueOutDelay</code> à 0, avec un fade d'une seconde au plus. Le dimmer descend tout de suite, le reste attend. Un temps réglé par attribut n'aurait pas d'effet : en mai 2026, l'OffCue ne les jouait pas (<a href="https://forum.malighting.com/forum/thread/69902-temp-flash-fade-out-dimmer-only-keep-cto-value/">forum MA, mai 2026</a>).</p>
 
 <h3>Le fader Temp en commande</h3>
-<p>Précise <code>Sequence</code>, sinon le master peut bouger aussi (<a href="https://forum.malighting.com/forum/thread/69767-macro-to-control-fadertemp-also-controlling-fadermaster/">forum MA, février 2026</a>) :</p>
+<p><span class="etiquette">Confirmé par des utilisateurs</span> Précise <code>Sequence</code>, sinon le master peut bouger aussi (<a href="https://forum.malighting.com/forum/thread/69767-macro-to-control-fadertemp-also-controlling-fadermaster/">forum MA, février 2026</a>) :</p>
 <pre><code>FaderTemp Sequence "Blinders" At 0 Fade 3</code></pre>
 
 <h3>Quand deux séquences veulent la même machine</h3>
@@ -579,7 +586,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 </tbody></table></div>
 <p>L'erreur classique est de copier un refrain en <code>Content</code>. Il arrive sans la face, qui venait du cue 2 (<a href="https://help.malighting.com/grandMA3/2.5/HTML/cue_copy.html">manuel : Copy Cues</a>).</p>
 <p>Coche aussi <code>Cue Only</code> si la copie arrive au milieu d'une séquence, pour protéger la suite.</p>
-<p><strong>Et avec des recipes ?</strong> <code>Status</code> copie bien l'image, mais ce qui venait des cues d'avant arrive en valeurs brutes. Pour garder les recipes :</p>
+<p><span class="etiquette">Confirmé par des utilisateurs</span> <strong>Et avec des recipes ?</strong> <code>Status</code> copie bien l'image, mais ce qui venait des cues d'avant arrive en valeurs brutes. Pour garder les recipes :</p>
 <ol>
 <li>Copie toutes les lignes de recipe, du CueZero jusqu'au cue d'origine.</li>
 <li>Colle-les dans le cue d'arrivée.</li>
