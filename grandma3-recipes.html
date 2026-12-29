@@ -288,6 +288,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <li>Recommence pour chaque étape supplémentaire, puis stocke.</li>
 </ol>
 <p>Comme les étapes sont des presets de position, le mouvement suivra les positions que tu refais dans chaque salle.</p>
+<p>Pour un effet à poser sur n'importe quel type de machine, voir <a href="#p-phaser-toutes-machines">Un phaser recipe template pour toutes les machines</a>.</p>
 
 <h3>Avec le Recipe Editor</h3>
 <p>Touche <code>Add Phaser Recipe</code>, choisis la sélection, puis l'attribut et une valeur absolue ou relative par étape. Cette voie est utile pour un effet relatif, par exemple un dimmer qui ondule de 20 % autour du niveau du cue.</p>
@@ -334,6 +335,30 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 4rem;font
 <li>Stocke dans le cue.</li>
 </ol>
 <p>Ce raccourci date de la 2.5. Il demande un template sans groupe ni MAtricks enregistrés, car ceux du template passent avant les tiens (<a href="https://help.malighting.com/grandMA3/2.5/HTML/rn_features-2-5.html">manuel : Features 2.5</a>).</p>
+
+<h3 id="p-phaser-toutes-machines">Un phaser recipe template pour toutes les machines</h3>
+<p>Une phaser recipe n'a pas de réglage Universal. Ce mode concerne les valeurs rangées dans un preset, alors qu'une recipe contient une consigne. Pour obtenir un effet qui se pose sur n'importe quel groupe, réunis trois choses :</p>
+<ul>
+<li>des presets <strong>Universal</strong> comme étapes, pour que chaque type de machine sache quoi faire ;</li>
+<li>une recipe <strong>sans sélection</strong>, pour choisir le groupe au dernier moment ;</li>
+<li>une <strong>phase étalée</strong>, recalculée selon le nombre de machines.</li>
+</ul>
+<p>Active ensuite <code>Recipe Template</code> (modèle de recipe) sur ce preset. Quand tu le touches, il charge ses lignes de recipe dans le programmeur, et ton cue garde une vraie recipe, que tu peux recuire. Sans ce réglage, l'effet se pose aussi sur n'importe quel groupe, mais tu n'obtiens que des valeurs. C'est pratique pour improviser, moins pour une conduite de tournée.</p>
+<p>Un template ne marche pas partout d'office. S'il contient un groupe, il reste lié à ce groupe. Si ses étapes sont des presets Selective, il ne marche que sur les machines stockées dans ces presets.</p>
+<p>Exemple : une vague du bleu au blanc.</p>
+<ol>
+<li>Vérifie que tes presets couleur « Bleu » et « Blanc » sont en Universal. Sinon, reprends <a href="grandma3-presets.html#modes">les trois modes de preset</a>.</li>
+<li>Ouvre la fenêtre Recipe Editor, active <code>Edit Recipe</code>, puis touche un groupe de machines à couleurs. Il sert seulement à construire et à voir l'effet.</li>
+<li>Touche « Bleu », puis <code>Next Step</code> (étape suivante) dans la barre d'encodeurs, puis « Blanc ».</li>
+<li>Dans la ligne violette du Recipe Editor, règle <code>Phase X</code> sur <code>0 Thru 360</code>. La vague se répartit sur le groupe.</li>
+<li>Range l'effet sans son groupe : tape la commande ci-dessous, puis touche une case vide d'un pool All.
+<pre><code>Store /Recipe "NoSelection"</code></pre></li>
+<li>Ouvre l'éditeur de ce preset. Vérifie que <code>Selection</code> est vide, puis active <code>Recipe Template</code> dans les <code>Settings</code>.</li>
+<li>Quitte Edit Recipe avec <code>Esc</code> et vide le programmeur. Touche un autre groupe, puis le template : la vague se répartit sur les nouvelles machines. Stocke dans un cue.</li>
+</ol>
+<p>Seules les machines qui ont l'attribut répondent : un projecteur sans couleur ne fera pas la vague.</p>
+<p><strong>Pour un mouvement, n'utilise pas de positions Universal.</strong> Chaque machine a besoin de son propre pan et de son propre tilt pour viser juste. Garde des presets de position Selective, complétés pour toutes les machines concernées. Tu peux aussi faire un mouvement relatif autour de la position du cue.</p>
+<p>Évite de partir d'un preset phaser Universal avec <code>Turn Into Phaser Recipe</code> : la recipe obtenue est Selective (<a href="https://help.malighting.com/grandMA3/2.5/HTML/rn_features-2-5.html">manuel : Features 2.5</a>).</p>
 
 <h3>Garder le lien d'un MAgic preset</h3>
 <p>Un MAgic preset, comme un dégradé du bleu au jaune, perd son lien quand tu l'appelles dans le programmeur : il laisse des valeurs brutes. Placé dans une recipe, il garde sa référence et se recalcule sur le nombre de machines (<a href="https://help.malighting.com/grandMA3/2.5/HTML/presets_create.html">manuel : Create New Presets</a>).</p>
@@ -456,6 +481,7 @@ Cook Programmer /Restart /Merge</code></pre>
 <li><strong><code>Cook /Merge</code> :</strong> une valeur entrée à la main est-elle gardée ou remplacée ? Le manuel dit les deux. <a class="retour" href="#cuire">Voir « Les options de Cook »</a></li>
 <li><strong>Après une mise à jour :</strong> change un groupe, puis un preset. Le cue suit-il tout seul, ou seulement après <code>Cook</code> ? Pour les presets, le manuel dit seulement qu'il peut falloir recuire. <a class="retour" href="#p-recuire-dans-le-bon-ordre">Voir « Recuire dans le bon ordre »</a></li>
 <li><strong>Turn Into Recipe :</strong> un preset Universal converti marche-t-il encore sur un autre type de machine ? <a class="retour" href="#p-convertir-un-preset-existant">Voir « Convertir un preset existant »</a></li>
+<li><strong>La vague bleu et blanc en template :</strong> la phase se répartit-elle bien quand tu passes de 4 à 12 machines, et d'un type à un autre ? J'ai assemblé cette méthode à partir de plusieurs pages du manuel. <a class="retour" href="#p-phaser-toutes-machines">Voir « Un phaser recipe template pour toutes les machines »</a></li>
 </ul>
 </section>
 
