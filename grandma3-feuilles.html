@@ -251,12 +251,31 @@ figcaption{margin-top:.6rem;font-size:.96rem}
 <tr><td>Une cellule grise</td><td>Modifiable</td></tr>
 <tr><td>Une cellule noire</td><td>Pas modifiable&nbsp;: calculée, ou sans objet ici</td></tr>
 <tr><td><code>cmd</code> en bas à droite du nom</td><td>Le cue lance une commande valide et active</td></tr>
+<tr><td>De petites barres de couleur en haut à droite du nom</td><td>Le type de contenu stocké dans le cue. Le code est <a href="#p-les-barres-du-nom">juste en dessous</a></td></tr>
 <tr><td>Une petite marmite</td><td>Le cue contient des lignes de <a href="grandma3-recipes.html">recipe</a>. Elle ne dit pas si elles sont cuites</td></tr>
 <tr><td><code>UL</code> dans <code>Lock</code></td><td>Tu as verrouillé ce cue. <code>PL</code> est un verrou de la console, qu'on n'enlève pas</td></tr>
 <tr><td>Une ligne blanche horizontale</td><td>Un <code>Release</code> ou un <code>Break</code> arrête le tracking ici</td></tr>
 <tr><td>Du jaune dans l'en-tête, des points d'exclamation dans les cellules</td><td>Un réglage plus fort écrase la colonne&nbsp;: <code>Executor Time</code>, crossfade à la main, MIB forcé ou <code>Cue Command</code> forcé</td></tr>
 </tbody></table></div>
 <p>Ce dernier signe explique beaucoup de fades «&nbsp;faux&nbsp;». La valeur stockée est toujours là, elle n'est pas utilisée pour l'instant.</p>
+
+<h3 id="p-les-barres-du-nom">Les barres de couleur dans la colonne <code>Name</code></h3>
+<p>Ces barres résument ce que contient le cue ou la part, toutes machines confondues. Elles restent visibles quand <code>Track Sheet</code> est éteint (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ws_colors_markers.html">manuel&nbsp;: Colored Indicators</a>). Un même nom peut en porter plusieurs côte à côte&nbsp;:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Barre</th><th scope="col">Le cue contient au moins</th></tr></thead>
+<tbody>
+<tr><td>Cyan clair</td><td>Une valeur absolue qui vient d'un preset</td></tr>
+<tr><td>Cyan foncé</td><td>Une valeur relative qui vient d'un preset</td></tr>
+<tr><td>Mauve (rose pâle)</td><td>Une valeur relative, c'est-à-dire un décalage ajouté à la valeur absolue</td></tr>
+<tr><td>Violet</td><td>Un phaser</td></tr>
+<tr><td>Vert</td><td>Un fade individuel, réglé sur des machines et non dans la colonne <code>CueIn Fade</code></td></tr>
+<tr><td>Orange</td><td>Un delay individuel</td></tr>
+</tbody></table></div>
+<p>Par exemple, vert, orange et cyan clair sur le même nom&nbsp;: le cue utilise des presets, avec des fades et des delays individuels.</p>
+<ul>
+<li><strong>Aucune barre ne veut pas dire que le cue est vide.</strong> Sur les captures du manuel, un cue qui ne contient que des valeurs absolues brutes, sans preset, n'a pas de barre. Le rouge de ces valeurs n'apparaît que dans les colonnes d'attributs.</li>
+<li><strong>Une barre cyan ne veut pas dire que tout vient de presets.</strong> Le même cue peut aussi contenir des valeurs brutes. Pour les trouver, active <code>Track Sheet</code> et lis <a href="#p-les-traits-au-dessus-des-valeurs">les traits au-dessus des valeurs</a>.</li>
+</ul>
 
 <h3>Régler les temps aux encodeurs</h3>
 <p>Touche la feuille pour lui donner le focus. La barre d'encodeurs passe sur les réglages du cue sélectionné&nbsp;: un anneau par temps, et plusieurs pages en haut à gauche. Tu ajustes un fade sans ouvrir de cellule.</p>
@@ -350,17 +369,20 @@ figcaption{margin-top:.6rem;font-size:.96rem}
 </tbody></table></div>
 <p>Ce sont les couleurs du thème d'origine (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ws_colors_system.html">manuel&nbsp;: System Colors</a>). Dans le simulateur, la valeur bloquée est la face du cue 4&nbsp;: 70, alors qu'elle était déjà à 70 depuis le cue 2.</p>
 
-<h3>Les traits au-dessus des valeurs</h3>
+<h3 id="p-les-traits-au-dessus-des-valeurs">Les traits au-dessus des valeurs</h3>
 <p>Une barre épaisse signale une valeur stockée dans le cue, un trait fin une valeur suivie. Leur couleur dit de quoi il s'agit (<a href="https://help.malighting.com/grandMA3/2.5/HTML/ws_colors_markers.html">manuel&nbsp;: Colored Indicators</a>)&nbsp;:</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Trait</th><th scope="col">Contenu</th></tr></thead>
 <tbody>
+<tr><td>Rouge</td><td>Valeur absolue</td></tr>
+<tr><td>Mauve (rose pâle)</td><td>Valeur relative</td></tr>
 <tr><td>Cyan clair</td><td>Valeur absolue qui vient d'un preset</td></tr>
 <tr><td>Cyan foncé</td><td>Valeur relative qui vient d'un preset</td></tr>
 <tr><td>Violet</td><td>Phaser</td></tr>
 <tr><td>Vert</td><td>Fade individuel</td></tr>
 <tr><td>Orange</td><td>Delay individuel</td></tr>
 </tbody></table></div>
+<p>Plusieurs couleurs peuvent se suivre sur la même valeur&nbsp;: rouge puis cyan clair, c'est une valeur absolue qui vient d'un preset. Rouge seul, c'est une valeur absolue brute.</p>
 <p>Un petit repère vert dans le coin en haut à droite est autre chose&nbsp;: la valeur vient d'une recipe.</p>
 <p>Le trait cyan est utile avant une tournée. Une position qui n'en a pas est une valeur brute&nbsp;: elle ne suivra pas quand tu referas tes <a href="grandma3-presets.html">presets</a>.</p>
 
@@ -691,6 +713,7 @@ Pour un seul cue et une seule famille&nbsp;:
 <p>Le manuel ne tranche pas ces points, ou je les ai déduits&nbsp;:</p>
 <ul>
 <li>Le nom exact du bouton qui extrait un preset dans le calculateur, et la place de <code>Block</code> à côté de <code>Unblock</code>. <a class="retour" href="#p-les-boutons-specials">Voir « Les boutons Specials »</a></li>
+<li>Les barres de la colonne <code>Name</code>&nbsp;: stocke un cue avec un dimmer à 50 sans preset et vérifie qu'aucune barre n'apparaît. Je le déduis des captures du manuel, le texte ne le précise pas. <a class="retour" href="#p-les-barres-du-nom">Voir « Les barres de couleur dans la colonne Name »</a></li>
 <li>Rappeler une vue&nbsp;: vérifie que chaque feuille retrouve son column set et ses masques. Le manuel le confirme pour la barre de titre et conseille les vues pour garder l'ordre des colonnes. <a class="retour" href="#p-enregistrer-les-vues">Voir « Enregistrer les vues »</a></li>
 <li>Deux Content Sheets en <code>Manual</code>&nbsp;: vérifie que chacune garde bien son propre cue. <a class="retour" href="#p-8-le-refrain-2-ne-ressemble-pas-au-refra">Voir « Le refrain 2 ne ressemble pas au refrain 1 »</a></li>
 <li>Le masque <code>Changed</code> après un <code>Unblock</code>&nbsp;: les lignes sans changement devraient disparaître. <a class="retour" href="#masques">Voir « Masquer le superflu »</a></li>
